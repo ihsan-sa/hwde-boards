@@ -1,0 +1,758 @@
+* u20_loop_step: U20 OPA2171 -> R22/R23 22R -> Q20/Q21 IRFP260N -> R20/R21 20 mOhm -> R26/R27 1k -> FB
+*   closed current loop, small-signal step response (overshoot and settling)
+* source netlist: kicad/PCB-0024-A_lumina-flash.net (kicad/gen/pulse_sheet.py, data_sheet.py)
+* rename map: xN.ref=/REF_G  xN.inp=U20 pin 3/5  xN.fb=/FB1 (/FB2)  xN.gate_o=/GATE1_O
+*   xN.gate=/GATE1  xN.src=/SRC1 (shunt top, I = v/20m)  xN.drn=/LED_K1  xN.la=LED string
+*   cathode at the array  xN.sn=R76/C78 junction  xN.cm=/COMP1_M  xN.clampg=/CLAMP_G  xN.pwmref=/PWM_REF
+* channel B (U20B, R23, Q21, R21, R27, C72, C76, R29, R73, R75, C74, D71, R77, C79) is the same circuit.
+* models: same cards as u20_loop_ac.cir / pulse_edge.cir (OPA2171 GBW 3 MHz 1.5 V/us macro
+*   with Ro 50 / 150 / 300 R corners, IRFP260N VDMOS with Ciss ~4 nF, vto = Vth corner 2 / 4 V;
+*   kp 13 (datasheet gfs 27 S min) and,
+*   in the instances ending in T, kp 28 (about typical, our estimate).
+* corners (25 per bench): 10 % / 100 % x FET Vth 2 / 4 V x harness L 0.3 / 1.0 / 1.5 uH
+*   (a / b / c in the names) x op-amp Ro 50 / 300 R, plus 50 % at Vth 3 V, 1 uH, 300 R.
+*   Name = <op><L><Ro>, e.g. 100lc300 = 100 %, Vth 2 V, 1.5 uH, 300 R.
+*   More letters: d / e / f = 10 nH / 200 nH / 3 uH, g = 0.5 uH; a trailing t = kp 28.
+* parasitics (P10 review N2, m2): harness Lh in series with the LED string (J3 to the
+*   array); BANK feed 10 nH + 5 mR; FET source to shunt 10 nH (Lsrc); shunt ESL to the GND
+*   plane 1.5 nH (Lsh, R20.2/R21.2 patch vias).
+* drain snubber (P11 loop trade): R76/R77 3.3 R 0805 + C78/C79 1 uF 50 V X7R 1206 from
+*   LED_K1/LED_K2 to BANK, tight at the drain. C is modelled at 0.5 uF, the low DC-bias value
+*   at 20 V and 85 C with tolerance; 3 nH is the part ESL plus its two short traces.
+* gate buffer (P11 loop trade): U20 out (OA1/OA2) -> MMBT3904/MMBT3906 emitter follower
+*   (Q27/Q28, Q29/Q30; QN/QP 2N3904/2N3906-like models) -> RX R115/R116 47R -> GATEk_O;
+*   RBB R117/R118 2.2k emitter to GND. Kick R74/R75 33k + C73/C74 820p.
+* compensation (retune 2026-12-25): C71+C75 (C72+C76) 2 x 1.2 nF C0G in series, R26/R27 1k,
+*   R72/R73 3.3k, R28/R29 2M. C77 10 nF at REF_G (kicad/sims/ref_settle.cir). The older kp 5.2
+*   FET model was below the datasheet minimum gain and hid a near-oscillation.
+* stimulus: the channel settles from its operating point at code 255 (100 %) or 26 (10 %);
+*   at 200 us a step of ~7 % of the reference (10 mV at 100 %, 1 mV at 10 %) is added in
+*   series with REF_G at U20's + input, so the loop alone (not the R70/C77 filter) sets
+*   the response. SRC follows with the closed-loop gain.
+* design intent: overshoot <= 20 % of the step and SRC inside +-5 % of the step from
+*   30 us after the step at every corner (the PWM edge spec allows 100 us rise;
+*   pulse_edge.cir checks large-signal).
+* covers: U20 Q20 Q21 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 C71 C72 C75 C76 C73 C74 R72 R73 R74 R75 D70 D71 Q22 R70 C77 R36 R34 R35 C34 C35 R76 R77 C78 C79 Q27 Q28 Q29 Q30 R115 R116 R117 R118
+.param vosx=0
+* rshunt (pinned 2026-12-14): 1 G from every node to ground, the same value pcb-flow's sim gate
+*   injects when a bench does not set it, so the gate and plain ngspice run the same circuit.
+*   It stands in for FET/board leakage: with the FET off and the LED string at IS 1e-20 the
+*   drain (LED_K1) has no other DC path, and without it the drain idles at BANK (23 V), C78
+*   must swing ~17 V at turn-on and ilr10 is 123-126 us; with it the drain idles ~12 V (ilr10 96 us).
+*   The loop benches also need it to find the on-state operating point.
+.options savecurrents rshunt=1e9
+
+.model QN NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model QP PNP(IS=1.41f XTI=3 EG=1.11 VAF=18.7 BF=180.7 NE=1.5 ISE=0 IKF=80m XTB=1.5 BR=4.977 NC=2 ISC=0 IKR=0 RC=2.5 CJC=9.728p MJC=.5776 VJC=.75 FC=.5 CJE=8.063p MJE=.3677 VJE=.75 TR=33.42n TF=179.3p ITF=.4 VTF=4 XTF=6 RB=10)
+.model DLED D(IS=1e-20 N=14 RS=0.3)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p)
+.model DCL D(IS=1e-14 N=0.05)
+
+* ro: open-loop output resistance (the datasheet gives none; 50 R and 300 R corners)
+.subckt OPA2171B inp inn out vcc vee params: vos=0 ro=50
+Vos inp inp2 DC {vos}
+B1 vee int I = max(min(0.01885*v(inp2,inn), 1.5m), -1.5m)
+C1 int vee 1n
+R1 int vee 53meg
+D1 int hi DCL
+Vhi hi vee 11.95
+D2 lo int DCL
+Vlo lo vee 0.02
+E1 o0 vee int vee 1
+Rp o0 o2 1k
+Cp o2 vee 32p
+E2 o1 vee o2 vee 1
+Ro o1 out {ro}
+.ends
+
+* one sink channel, RUN high (Q22 on: CLAMP_G ~0 V, D70 off), loop closed;
+*   Vstp in series with REF_G at U20 inp: a small step of dv at 200 us
+.subckt CHAC params: vth=4 code=255 dv=10m lh=1u ro=50 kp=13
+Vp12 p12 0 12
+Vp5 p5 0 5
+Vraw raw 0 {5*code/256}
+R34 raw f1 5.6k
+C34 f1 0 10n
+R35 f1 pwmref 5.6k
+C35 pwmref 0 100n
+R36 pwmref 0 330
+R70 pwmref ref 1k
+C77 ref 0 10n
+R71 p12 clampg 5.6k
+Rq22 clampg 0 2
+D70 clampg ca D4148
+R72 ca fb 3.3k
+R74 clampg ka 33k
+C73 ka fb 820p
+Vstp inp ref PULSE(0 {dv} 200u 10n 10n 1 2)
+XU20 inp fb oa p12 0 OPA2171B vos={vosx} ro={ro}
+QB1 p12 oa eb QN
+QB2 0 oa eb QP
+RX eb gate_o 47
+RBB eb 0 2.2k
+R22 gate_o gate 22
+R24 gate 0 10k
+M20 drn gate s0 IRFP260N
+Lsrc s0 src 10n
+R20 src s1 20m
+Lsh s1 0 1.5n
+R26 src fb 1k
+C71 gate_o cm 1.2n
+C75 cm fb 1.2n
+R28 p5 fb 2meg
+Vbank bank0 0 23
+Rbk bank0 bk1 5m
+Lbk bk1 bank 10n
+DL bank la DLED
+Lh la drn {lh}
+R76 drn sn 3.3
+C78 sn sn2 0.5u
+Lsn sn2 bank 3n
+.model IRFP260N VDMOS(vto={vth} kp={kp} rd=10m rs=5m cgs=3.5n cgdmax=1.5n cgdmin=0.1n a=0.3 is=1e-9 cjo=2n)
+.ends
+
+X100HA50 CHAC vth=4 code=255 dv=10m lh=0.3u ro=50
+X100HA300 CHAC vth=4 code=255 dv=10m lh=0.3u ro=300
+X100HB50 CHAC vth=4 code=255 dv=10m lh=1u ro=50
+X100HB300 CHAC vth=4 code=255 dv=10m lh=1u ro=300
+X100HC50 CHAC vth=4 code=255 dv=10m lh=1.5u ro=50
+X100HC300 CHAC vth=4 code=255 dv=10m lh=1.5u ro=300
+X100LA50 CHAC vth=2 code=255 dv=10m lh=0.3u ro=50
+X100LA300 CHAC vth=2 code=255 dv=10m lh=0.3u ro=300
+X100LB50 CHAC vth=2 code=255 dv=10m lh=1u ro=50
+X100LB300 CHAC vth=2 code=255 dv=10m lh=1u ro=300
+X100LC50 CHAC vth=2 code=255 dv=10m lh=1.5u ro=50
+X100LC300 CHAC vth=2 code=255 dv=10m lh=1.5u ro=300
+X10HA50 CHAC vth=4 code=26 dv=1m lh=0.3u ro=50
+X10HA300 CHAC vth=4 code=26 dv=1m lh=0.3u ro=300
+X10HB50 CHAC vth=4 code=26 dv=1m lh=1u ro=50
+X10HB300 CHAC vth=4 code=26 dv=1m lh=1u ro=300
+X10HC50 CHAC vth=4 code=26 dv=1m lh=1.5u ro=50
+X10HC300 CHAC vth=4 code=26 dv=1m lh=1.5u ro=300
+X10LA50 CHAC vth=2 code=26 dv=1m lh=0.3u ro=50
+X10LA300 CHAC vth=2 code=26 dv=1m lh=0.3u ro=300
+X10LB50 CHAC vth=2 code=26 dv=1m lh=1u ro=50
+X10LB300 CHAC vth=2 code=26 dv=1m lh=1u ro=300
+X10LC50 CHAC vth=2 code=26 dv=1m lh=1.5u ro=50
+X10LC300 CHAC vth=2 code=26 dv=1m lh=1.5u ro=300
+
+X100HG50 CHAC vth=4 code=255 dv=10m lh=0.5u ro=50
+X100HAG00 CHAC vth=4 code=255 dv=10m lh=0.5u ro=300
+X100LG50 CHAC vth=2 code=255 dv=10m lh=0.5u ro=50
+X100LAG00 CHAC vth=2 code=255 dv=10m lh=0.5u ro=300
+X10HG50 CHAC vth=4 code=26 dv=1m lh=0.5u ro=50
+X10HAG00 CHAC vth=4 code=26 dv=1m lh=0.5u ro=300
+X10LG50 CHAC vth=2 code=26 dv=1m lh=0.5u ro=50
+X10LAG00 CHAC vth=2 code=26 dv=1m lh=0.5u ro=300
+
+X100HA50T CHAC vth=4 code=255 dv=10m lh=0.3u ro=50 kp=28
+X100HA300T CHAC vth=4 code=255 dv=10m lh=0.3u ro=300 kp=28
+X100HB50T CHAC vth=4 code=255 dv=10m lh=1u ro=50 kp=28
+X100HB300T CHAC vth=4 code=255 dv=10m lh=1u ro=300 kp=28
+X100HC50T CHAC vth=4 code=255 dv=10m lh=1.5u ro=50 kp=28
+X100HC300T CHAC vth=4 code=255 dv=10m lh=1.5u ro=300 kp=28
+X100LA50T CHAC vth=2 code=255 dv=10m lh=0.3u ro=50 kp=28
+X100LA300T CHAC vth=2 code=255 dv=10m lh=0.3u ro=300 kp=28
+X100LB50T CHAC vth=2 code=255 dv=10m lh=1u ro=50 kp=28
+X100LB300T CHAC vth=2 code=255 dv=10m lh=1u ro=300 kp=28
+X100LC50T CHAC vth=2 code=255 dv=10m lh=1.5u ro=50 kp=28
+X100LC300T CHAC vth=2 code=255 dv=10m lh=1.5u ro=300 kp=28
+X10HA50T CHAC vth=4 code=26 dv=1m lh=0.3u ro=50 kp=28
+X10HA300T CHAC vth=4 code=26 dv=1m lh=0.3u ro=300 kp=28
+X10HB50T CHAC vth=4 code=26 dv=1m lh=1u ro=50 kp=28
+X10HB300T CHAC vth=4 code=26 dv=1m lh=1u ro=300 kp=28
+X10HC50T CHAC vth=4 code=26 dv=1m lh=1.5u ro=50 kp=28
+X10HC300T CHAC vth=4 code=26 dv=1m lh=1.5u ro=300 kp=28
+X10LA50T CHAC vth=2 code=26 dv=1m lh=0.3u ro=50 kp=28
+X10LA300T CHAC vth=2 code=26 dv=1m lh=0.3u ro=300 kp=28
+X10LB50T CHAC vth=2 code=26 dv=1m lh=1u ro=50 kp=28
+X10LB300T CHAC vth=2 code=26 dv=1m lh=1u ro=300 kp=28
+X10LC50T CHAC vth=2 code=26 dv=1m lh=1.5u ro=50 kp=28
+X10LC300T CHAC vth=2 code=26 dv=1m lh=1.5u ro=300 kp=28
+X100HG50T CHAC vth=4 code=255 dv=10m lh=0.5u ro=50 kp=28
+X100HAG00T CHAC vth=4 code=255 dv=10m lh=0.5u ro=300 kp=28
+X100LG50T CHAC vth=2 code=255 dv=10m lh=0.5u ro=50 kp=28
+X100LAG00T CHAC vth=2 code=255 dv=10m lh=0.5u ro=300 kp=28
+X10HG50T CHAC vth=4 code=26 dv=1m lh=0.5u ro=50 kp=28
+X10HAG00T CHAC vth=4 code=26 dv=1m lh=0.5u ro=300 kp=28
+X10LG50T CHAC vth=2 code=26 dv=1m lh=0.5u ro=50 kp=28
+X10LAG00T CHAC vth=2 code=26 dv=1m lh=0.5u ro=300 kp=28
+
+.tran 20n 400u
+.meas tran v0100ha50 AVG v(x100ha50.src) FROM=150u TO=199u
+.meas tran vf100ha50 AVG v(x100ha50.src) FROM=350u TO=400u
+.meas tran mx100ha50 MAX v(x100ha50.src) FROM=200u TO=400u
+.meas tran hi100ha50 MAX v(x100ha50.src) FROM=230u TO=400u
+.meas tran lo100ha50 MIN v(x100ha50.src) FROM=230u TO=400u
+.meas tran os100ha50 param='100*(mx100ha50-vf100ha50)/(vf100ha50-v0100ha50)'
+.meas tran sh100ha50 param='100*(hi100ha50-vf100ha50)/(vf100ha50-v0100ha50)'
+.meas tran sl100ha50 param='100*(vf100ha50-lo100ha50)/(vf100ha50-v0100ha50)'
+.meas tran gcl100ha50 param='(vf100ha50-v0100ha50)/10m'
+.meas tran v0100ha300 AVG v(x100ha300.src) FROM=150u TO=199u
+.meas tran vf100ha300 AVG v(x100ha300.src) FROM=350u TO=400u
+.meas tran mx100ha300 MAX v(x100ha300.src) FROM=200u TO=400u
+.meas tran hi100ha300 MAX v(x100ha300.src) FROM=230u TO=400u
+.meas tran lo100ha300 MIN v(x100ha300.src) FROM=230u TO=400u
+.meas tran os100ha300 param='100*(mx100ha300-vf100ha300)/(vf100ha300-v0100ha300)'
+.meas tran sh100ha300 param='100*(hi100ha300-vf100ha300)/(vf100ha300-v0100ha300)'
+.meas tran sl100ha300 param='100*(vf100ha300-lo100ha300)/(vf100ha300-v0100ha300)'
+.meas tran gcl100ha300 param='(vf100ha300-v0100ha300)/10m'
+.meas tran v0100hb50 AVG v(x100hb50.src) FROM=150u TO=199u
+.meas tran vf100hb50 AVG v(x100hb50.src) FROM=350u TO=400u
+.meas tran mx100hb50 MAX v(x100hb50.src) FROM=200u TO=400u
+.meas tran hi100hb50 MAX v(x100hb50.src) FROM=230u TO=400u
+.meas tran lo100hb50 MIN v(x100hb50.src) FROM=230u TO=400u
+.meas tran os100hb50 param='100*(mx100hb50-vf100hb50)/(vf100hb50-v0100hb50)'
+.meas tran sh100hb50 param='100*(hi100hb50-vf100hb50)/(vf100hb50-v0100hb50)'
+.meas tran sl100hb50 param='100*(vf100hb50-lo100hb50)/(vf100hb50-v0100hb50)'
+.meas tran gcl100hb50 param='(vf100hb50-v0100hb50)/10m'
+.meas tran v0100hb300 AVG v(x100hb300.src) FROM=150u TO=199u
+.meas tran vf100hb300 AVG v(x100hb300.src) FROM=350u TO=400u
+.meas tran mx100hb300 MAX v(x100hb300.src) FROM=200u TO=400u
+.meas tran hi100hb300 MAX v(x100hb300.src) FROM=230u TO=400u
+.meas tran lo100hb300 MIN v(x100hb300.src) FROM=230u TO=400u
+.meas tran os100hb300 param='100*(mx100hb300-vf100hb300)/(vf100hb300-v0100hb300)'
+.meas tran sh100hb300 param='100*(hi100hb300-vf100hb300)/(vf100hb300-v0100hb300)'
+.meas tran sl100hb300 param='100*(vf100hb300-lo100hb300)/(vf100hb300-v0100hb300)'
+.meas tran gcl100hb300 param='(vf100hb300-v0100hb300)/10m'
+.meas tran v0100hc50 AVG v(x100hc50.src) FROM=150u TO=199u
+.meas tran vf100hc50 AVG v(x100hc50.src) FROM=350u TO=400u
+.meas tran mx100hc50 MAX v(x100hc50.src) FROM=200u TO=400u
+.meas tran hi100hc50 MAX v(x100hc50.src) FROM=230u TO=400u
+.meas tran lo100hc50 MIN v(x100hc50.src) FROM=230u TO=400u
+.meas tran os100hc50 param='100*(mx100hc50-vf100hc50)/(vf100hc50-v0100hc50)'
+.meas tran sh100hc50 param='100*(hi100hc50-vf100hc50)/(vf100hc50-v0100hc50)'
+.meas tran sl100hc50 param='100*(vf100hc50-lo100hc50)/(vf100hc50-v0100hc50)'
+.meas tran gcl100hc50 param='(vf100hc50-v0100hc50)/10m'
+.meas tran v0100hc300 AVG v(x100hc300.src) FROM=150u TO=199u
+.meas tran vf100hc300 AVG v(x100hc300.src) FROM=350u TO=400u
+.meas tran mx100hc300 MAX v(x100hc300.src) FROM=200u TO=400u
+.meas tran hi100hc300 MAX v(x100hc300.src) FROM=230u TO=400u
+.meas tran lo100hc300 MIN v(x100hc300.src) FROM=230u TO=400u
+.meas tran os100hc300 param='100*(mx100hc300-vf100hc300)/(vf100hc300-v0100hc300)'
+.meas tran sh100hc300 param='100*(hi100hc300-vf100hc300)/(vf100hc300-v0100hc300)'
+.meas tran sl100hc300 param='100*(vf100hc300-lo100hc300)/(vf100hc300-v0100hc300)'
+.meas tran gcl100hc300 param='(vf100hc300-v0100hc300)/10m'
+.meas tran v0100la50 AVG v(x100la50.src) FROM=150u TO=199u
+.meas tran vf100la50 AVG v(x100la50.src) FROM=350u TO=400u
+.meas tran mx100la50 MAX v(x100la50.src) FROM=200u TO=400u
+.meas tran hi100la50 MAX v(x100la50.src) FROM=230u TO=400u
+.meas tran lo100la50 MIN v(x100la50.src) FROM=230u TO=400u
+.meas tran os100la50 param='100*(mx100la50-vf100la50)/(vf100la50-v0100la50)'
+.meas tran sh100la50 param='100*(hi100la50-vf100la50)/(vf100la50-v0100la50)'
+.meas tran sl100la50 param='100*(vf100la50-lo100la50)/(vf100la50-v0100la50)'
+.meas tran gcl100la50 param='(vf100la50-v0100la50)/10m'
+.meas tran v0100la300 AVG v(x100la300.src) FROM=150u TO=199u
+.meas tran vf100la300 AVG v(x100la300.src) FROM=350u TO=400u
+.meas tran mx100la300 MAX v(x100la300.src) FROM=200u TO=400u
+.meas tran hi100la300 MAX v(x100la300.src) FROM=230u TO=400u
+.meas tran lo100la300 MIN v(x100la300.src) FROM=230u TO=400u
+.meas tran os100la300 param='100*(mx100la300-vf100la300)/(vf100la300-v0100la300)'
+.meas tran sh100la300 param='100*(hi100la300-vf100la300)/(vf100la300-v0100la300)'
+.meas tran sl100la300 param='100*(vf100la300-lo100la300)/(vf100la300-v0100la300)'
+.meas tran gcl100la300 param='(vf100la300-v0100la300)/10m'
+.meas tran v0100lb50 AVG v(x100lb50.src) FROM=150u TO=199u
+.meas tran vf100lb50 AVG v(x100lb50.src) FROM=350u TO=400u
+.meas tran mx100lb50 MAX v(x100lb50.src) FROM=200u TO=400u
+.meas tran hi100lb50 MAX v(x100lb50.src) FROM=230u TO=400u
+.meas tran lo100lb50 MIN v(x100lb50.src) FROM=230u TO=400u
+.meas tran os100lb50 param='100*(mx100lb50-vf100lb50)/(vf100lb50-v0100lb50)'
+.meas tran sh100lb50 param='100*(hi100lb50-vf100lb50)/(vf100lb50-v0100lb50)'
+.meas tran sl100lb50 param='100*(vf100lb50-lo100lb50)/(vf100lb50-v0100lb50)'
+.meas tran gcl100lb50 param='(vf100lb50-v0100lb50)/10m'
+.meas tran v0100lb300 AVG v(x100lb300.src) FROM=150u TO=199u
+.meas tran vf100lb300 AVG v(x100lb300.src) FROM=350u TO=400u
+.meas tran mx100lb300 MAX v(x100lb300.src) FROM=200u TO=400u
+.meas tran hi100lb300 MAX v(x100lb300.src) FROM=230u TO=400u
+.meas tran lo100lb300 MIN v(x100lb300.src) FROM=230u TO=400u
+.meas tran os100lb300 param='100*(mx100lb300-vf100lb300)/(vf100lb300-v0100lb300)'
+.meas tran sh100lb300 param='100*(hi100lb300-vf100lb300)/(vf100lb300-v0100lb300)'
+.meas tran sl100lb300 param='100*(vf100lb300-lo100lb300)/(vf100lb300-v0100lb300)'
+.meas tran gcl100lb300 param='(vf100lb300-v0100lb300)/10m'
+.meas tran v0100lc50 AVG v(x100lc50.src) FROM=150u TO=199u
+.meas tran vf100lc50 AVG v(x100lc50.src) FROM=350u TO=400u
+.meas tran mx100lc50 MAX v(x100lc50.src) FROM=200u TO=400u
+.meas tran hi100lc50 MAX v(x100lc50.src) FROM=230u TO=400u
+.meas tran lo100lc50 MIN v(x100lc50.src) FROM=230u TO=400u
+.meas tran os100lc50 param='100*(mx100lc50-vf100lc50)/(vf100lc50-v0100lc50)'
+.meas tran sh100lc50 param='100*(hi100lc50-vf100lc50)/(vf100lc50-v0100lc50)'
+.meas tran sl100lc50 param='100*(vf100lc50-lo100lc50)/(vf100lc50-v0100lc50)'
+.meas tran gcl100lc50 param='(vf100lc50-v0100lc50)/10m'
+.meas tran v0100lc300 AVG v(x100lc300.src) FROM=150u TO=199u
+.meas tran vf100lc300 AVG v(x100lc300.src) FROM=350u TO=400u
+.meas tran mx100lc300 MAX v(x100lc300.src) FROM=200u TO=400u
+.meas tran hi100lc300 MAX v(x100lc300.src) FROM=230u TO=400u
+.meas tran lo100lc300 MIN v(x100lc300.src) FROM=230u TO=400u
+.meas tran os100lc300 param='100*(mx100lc300-vf100lc300)/(vf100lc300-v0100lc300)'
+.meas tran sh100lc300 param='100*(hi100lc300-vf100lc300)/(vf100lc300-v0100lc300)'
+.meas tran sl100lc300 param='100*(vf100lc300-lo100lc300)/(vf100lc300-v0100lc300)'
+.meas tran gcl100lc300 param='(vf100lc300-v0100lc300)/10m'
+.meas tran v010ha50 AVG v(x10ha50.src) FROM=150u TO=199u
+.meas tran vf10ha50 AVG v(x10ha50.src) FROM=350u TO=400u
+.meas tran mx10ha50 MAX v(x10ha50.src) FROM=200u TO=400u
+.meas tran hi10ha50 MAX v(x10ha50.src) FROM=230u TO=400u
+.meas tran lo10ha50 MIN v(x10ha50.src) FROM=230u TO=400u
+.meas tran os10ha50 param='100*(mx10ha50-vf10ha50)/(vf10ha50-v010ha50)'
+.meas tran sh10ha50 param='100*(hi10ha50-vf10ha50)/(vf10ha50-v010ha50)'
+.meas tran sl10ha50 param='100*(vf10ha50-lo10ha50)/(vf10ha50-v010ha50)'
+.meas tran gcl10ha50 param='(vf10ha50-v010ha50)/1m'
+.meas tran v010ha300 AVG v(x10ha300.src) FROM=150u TO=199u
+.meas tran vf10ha300 AVG v(x10ha300.src) FROM=350u TO=400u
+.meas tran mx10ha300 MAX v(x10ha300.src) FROM=200u TO=400u
+.meas tran hi10ha300 MAX v(x10ha300.src) FROM=230u TO=400u
+.meas tran lo10ha300 MIN v(x10ha300.src) FROM=230u TO=400u
+.meas tran os10ha300 param='100*(mx10ha300-vf10ha300)/(vf10ha300-v010ha300)'
+.meas tran sh10ha300 param='100*(hi10ha300-vf10ha300)/(vf10ha300-v010ha300)'
+.meas tran sl10ha300 param='100*(vf10ha300-lo10ha300)/(vf10ha300-v010ha300)'
+.meas tran gcl10ha300 param='(vf10ha300-v010ha300)/1m'
+.meas tran v010hb50 AVG v(x10hb50.src) FROM=150u TO=199u
+.meas tran vf10hb50 AVG v(x10hb50.src) FROM=350u TO=400u
+.meas tran mx10hb50 MAX v(x10hb50.src) FROM=200u TO=400u
+.meas tran hi10hb50 MAX v(x10hb50.src) FROM=230u TO=400u
+.meas tran lo10hb50 MIN v(x10hb50.src) FROM=230u TO=400u
+.meas tran os10hb50 param='100*(mx10hb50-vf10hb50)/(vf10hb50-v010hb50)'
+.meas tran sh10hb50 param='100*(hi10hb50-vf10hb50)/(vf10hb50-v010hb50)'
+.meas tran sl10hb50 param='100*(vf10hb50-lo10hb50)/(vf10hb50-v010hb50)'
+.meas tran gcl10hb50 param='(vf10hb50-v010hb50)/1m'
+.meas tran v010hb300 AVG v(x10hb300.src) FROM=150u TO=199u
+.meas tran vf10hb300 AVG v(x10hb300.src) FROM=350u TO=400u
+.meas tran mx10hb300 MAX v(x10hb300.src) FROM=200u TO=400u
+.meas tran hi10hb300 MAX v(x10hb300.src) FROM=230u TO=400u
+.meas tran lo10hb300 MIN v(x10hb300.src) FROM=230u TO=400u
+.meas tran os10hb300 param='100*(mx10hb300-vf10hb300)/(vf10hb300-v010hb300)'
+.meas tran sh10hb300 param='100*(hi10hb300-vf10hb300)/(vf10hb300-v010hb300)'
+.meas tran sl10hb300 param='100*(vf10hb300-lo10hb300)/(vf10hb300-v010hb300)'
+.meas tran gcl10hb300 param='(vf10hb300-v010hb300)/1m'
+.meas tran v010hc50 AVG v(x10hc50.src) FROM=150u TO=199u
+.meas tran vf10hc50 AVG v(x10hc50.src) FROM=350u TO=400u
+.meas tran mx10hc50 MAX v(x10hc50.src) FROM=200u TO=400u
+.meas tran hi10hc50 MAX v(x10hc50.src) FROM=230u TO=400u
+.meas tran lo10hc50 MIN v(x10hc50.src) FROM=230u TO=400u
+.meas tran os10hc50 param='100*(mx10hc50-vf10hc50)/(vf10hc50-v010hc50)'
+.meas tran sh10hc50 param='100*(hi10hc50-vf10hc50)/(vf10hc50-v010hc50)'
+.meas tran sl10hc50 param='100*(vf10hc50-lo10hc50)/(vf10hc50-v010hc50)'
+.meas tran gcl10hc50 param='(vf10hc50-v010hc50)/1m'
+.meas tran v010hc300 AVG v(x10hc300.src) FROM=150u TO=199u
+.meas tran vf10hc300 AVG v(x10hc300.src) FROM=350u TO=400u
+.meas tran mx10hc300 MAX v(x10hc300.src) FROM=200u TO=400u
+.meas tran hi10hc300 MAX v(x10hc300.src) FROM=230u TO=400u
+.meas tran lo10hc300 MIN v(x10hc300.src) FROM=230u TO=400u
+.meas tran os10hc300 param='100*(mx10hc300-vf10hc300)/(vf10hc300-v010hc300)'
+.meas tran sh10hc300 param='100*(hi10hc300-vf10hc300)/(vf10hc300-v010hc300)'
+.meas tran sl10hc300 param='100*(vf10hc300-lo10hc300)/(vf10hc300-v010hc300)'
+.meas tran gcl10hc300 param='(vf10hc300-v010hc300)/1m'
+.meas tran v010la50 AVG v(x10la50.src) FROM=150u TO=199u
+.meas tran vf10la50 AVG v(x10la50.src) FROM=350u TO=400u
+.meas tran mx10la50 MAX v(x10la50.src) FROM=200u TO=400u
+.meas tran hi10la50 MAX v(x10la50.src) FROM=230u TO=400u
+.meas tran lo10la50 MIN v(x10la50.src) FROM=230u TO=400u
+.meas tran os10la50 param='100*(mx10la50-vf10la50)/(vf10la50-v010la50)'
+.meas tran sh10la50 param='100*(hi10la50-vf10la50)/(vf10la50-v010la50)'
+.meas tran sl10la50 param='100*(vf10la50-lo10la50)/(vf10la50-v010la50)'
+.meas tran gcl10la50 param='(vf10la50-v010la50)/1m'
+.meas tran v010la300 AVG v(x10la300.src) FROM=150u TO=199u
+.meas tran vf10la300 AVG v(x10la300.src) FROM=350u TO=400u
+.meas tran mx10la300 MAX v(x10la300.src) FROM=200u TO=400u
+.meas tran hi10la300 MAX v(x10la300.src) FROM=230u TO=400u
+.meas tran lo10la300 MIN v(x10la300.src) FROM=230u TO=400u
+.meas tran os10la300 param='100*(mx10la300-vf10la300)/(vf10la300-v010la300)'
+.meas tran sh10la300 param='100*(hi10la300-vf10la300)/(vf10la300-v010la300)'
+.meas tran sl10la300 param='100*(vf10la300-lo10la300)/(vf10la300-v010la300)'
+.meas tran gcl10la300 param='(vf10la300-v010la300)/1m'
+.meas tran v010lb50 AVG v(x10lb50.src) FROM=150u TO=199u
+.meas tran vf10lb50 AVG v(x10lb50.src) FROM=350u TO=400u
+.meas tran mx10lb50 MAX v(x10lb50.src) FROM=200u TO=400u
+.meas tran hi10lb50 MAX v(x10lb50.src) FROM=230u TO=400u
+.meas tran lo10lb50 MIN v(x10lb50.src) FROM=230u TO=400u
+.meas tran os10lb50 param='100*(mx10lb50-vf10lb50)/(vf10lb50-v010lb50)'
+.meas tran sh10lb50 param='100*(hi10lb50-vf10lb50)/(vf10lb50-v010lb50)'
+.meas tran sl10lb50 param='100*(vf10lb50-lo10lb50)/(vf10lb50-v010lb50)'
+.meas tran gcl10lb50 param='(vf10lb50-v010lb50)/1m'
+.meas tran v010lb300 AVG v(x10lb300.src) FROM=150u TO=199u
+.meas tran vf10lb300 AVG v(x10lb300.src) FROM=350u TO=400u
+.meas tran mx10lb300 MAX v(x10lb300.src) FROM=200u TO=400u
+.meas tran hi10lb300 MAX v(x10lb300.src) FROM=230u TO=400u
+.meas tran lo10lb300 MIN v(x10lb300.src) FROM=230u TO=400u
+.meas tran os10lb300 param='100*(mx10lb300-vf10lb300)/(vf10lb300-v010lb300)'
+.meas tran sh10lb300 param='100*(hi10lb300-vf10lb300)/(vf10lb300-v010lb300)'
+.meas tran sl10lb300 param='100*(vf10lb300-lo10lb300)/(vf10lb300-v010lb300)'
+.meas tran gcl10lb300 param='(vf10lb300-v010lb300)/1m'
+.meas tran v010lc50 AVG v(x10lc50.src) FROM=150u TO=199u
+.meas tran vf10lc50 AVG v(x10lc50.src) FROM=350u TO=400u
+.meas tran mx10lc50 MAX v(x10lc50.src) FROM=200u TO=400u
+.meas tran hi10lc50 MAX v(x10lc50.src) FROM=230u TO=400u
+.meas tran lo10lc50 MIN v(x10lc50.src) FROM=230u TO=400u
+.meas tran os10lc50 param='100*(mx10lc50-vf10lc50)/(vf10lc50-v010lc50)'
+.meas tran sh10lc50 param='100*(hi10lc50-vf10lc50)/(vf10lc50-v010lc50)'
+.meas tran sl10lc50 param='100*(vf10lc50-lo10lc50)/(vf10lc50-v010lc50)'
+.meas tran gcl10lc50 param='(vf10lc50-v010lc50)/1m'
+.meas tran v010lc300 AVG v(x10lc300.src) FROM=150u TO=199u
+.meas tran vf10lc300 AVG v(x10lc300.src) FROM=350u TO=400u
+.meas tran mx10lc300 MAX v(x10lc300.src) FROM=200u TO=400u
+.meas tran hi10lc300 MAX v(x10lc300.src) FROM=230u TO=400u
+.meas tran lo10lc300 MIN v(x10lc300.src) FROM=230u TO=400u
+.meas tran os10lc300 param='100*(mx10lc300-vf10lc300)/(vf10lc300-v010lc300)'
+.meas tran sh10lc300 param='100*(hi10lc300-vf10lc300)/(vf10lc300-v010lc300)'
+.meas tran sl10lc300 param='100*(vf10lc300-lo10lc300)/(vf10lc300-v010lc300)'
+.meas tran gcl10lc300 param='(vf10lc300-v010lc300)/1m'
+.meas tran v0100hg50 AVG v(x100hg50.src) FROM=150u TO=199u
+.meas tran vf100hg50 AVG v(x100hg50.src) FROM=350u TO=400u
+.meas tran mx100hg50 MAX v(x100hg50.src) FROM=200u TO=400u
+.meas tran hi100hg50 MAX v(x100hg50.src) FROM=230u TO=400u
+.meas tran lo100hg50 MIN v(x100hg50.src) FROM=230u TO=400u
+.meas tran os100hg50 param='100*(mx100hg50-vf100hg50)/(vf100hg50-v0100hg50)'
+.meas tran sh100hg50 param='100*(hi100hg50-vf100hg50)/(vf100hg50-v0100hg50)'
+.meas tran sl100hg50 param='100*(vf100hg50-lo100hg50)/(vf100hg50-v0100hg50)'
+.meas tran gcl100hg50 param='(vf100hg50-v0100hg50)/10m'
+.meas tran v0100hag00 AVG v(x100hag00.src) FROM=150u TO=199u
+.meas tran vf100hag00 AVG v(x100hag00.src) FROM=350u TO=400u
+.meas tran mx100hag00 MAX v(x100hag00.src) FROM=200u TO=400u
+.meas tran hi100hag00 MAX v(x100hag00.src) FROM=230u TO=400u
+.meas tran lo100hag00 MIN v(x100hag00.src) FROM=230u TO=400u
+.meas tran os100hag00 param='100*(mx100hag00-vf100hag00)/(vf100hag00-v0100hag00)'
+.meas tran sh100hag00 param='100*(hi100hag00-vf100hag00)/(vf100hag00-v0100hag00)'
+.meas tran sl100hag00 param='100*(vf100hag00-lo100hag00)/(vf100hag00-v0100hag00)'
+.meas tran gcl100hag00 param='(vf100hag00-v0100hag00)/10m'
+.meas tran v0100lg50 AVG v(x100lg50.src) FROM=150u TO=199u
+.meas tran vf100lg50 AVG v(x100lg50.src) FROM=350u TO=400u
+.meas tran mx100lg50 MAX v(x100lg50.src) FROM=200u TO=400u
+.meas tran hi100lg50 MAX v(x100lg50.src) FROM=230u TO=400u
+.meas tran lo100lg50 MIN v(x100lg50.src) FROM=230u TO=400u
+.meas tran os100lg50 param='100*(mx100lg50-vf100lg50)/(vf100lg50-v0100lg50)'
+.meas tran sh100lg50 param='100*(hi100lg50-vf100lg50)/(vf100lg50-v0100lg50)'
+.meas tran sl100lg50 param='100*(vf100lg50-lo100lg50)/(vf100lg50-v0100lg50)'
+.meas tran gcl100lg50 param='(vf100lg50-v0100lg50)/10m'
+.meas tran v0100lag00 AVG v(x100lag00.src) FROM=150u TO=199u
+.meas tran vf100lag00 AVG v(x100lag00.src) FROM=350u TO=400u
+.meas tran mx100lag00 MAX v(x100lag00.src) FROM=200u TO=400u
+.meas tran hi100lag00 MAX v(x100lag00.src) FROM=230u TO=400u
+.meas tran lo100lag00 MIN v(x100lag00.src) FROM=230u TO=400u
+.meas tran os100lag00 param='100*(mx100lag00-vf100lag00)/(vf100lag00-v0100lag00)'
+.meas tran sh100lag00 param='100*(hi100lag00-vf100lag00)/(vf100lag00-v0100lag00)'
+.meas tran sl100lag00 param='100*(vf100lag00-lo100lag00)/(vf100lag00-v0100lag00)'
+.meas tran gcl100lag00 param='(vf100lag00-v0100lag00)/10m'
+.meas tran v010hg50 AVG v(x10hg50.src) FROM=150u TO=199u
+.meas tran vf10hg50 AVG v(x10hg50.src) FROM=350u TO=400u
+.meas tran mx10hg50 MAX v(x10hg50.src) FROM=200u TO=400u
+.meas tran hi10hg50 MAX v(x10hg50.src) FROM=230u TO=400u
+.meas tran lo10hg50 MIN v(x10hg50.src) FROM=230u TO=400u
+.meas tran os10hg50 param='100*(mx10hg50-vf10hg50)/(vf10hg50-v010hg50)'
+.meas tran sh10hg50 param='100*(hi10hg50-vf10hg50)/(vf10hg50-v010hg50)'
+.meas tran sl10hg50 param='100*(vf10hg50-lo10hg50)/(vf10hg50-v010hg50)'
+.meas tran gcl10hg50 param='(vf10hg50-v010hg50)/1m'
+.meas tran v010hag00 AVG v(x10hag00.src) FROM=150u TO=199u
+.meas tran vf10hag00 AVG v(x10hag00.src) FROM=350u TO=400u
+.meas tran mx10hag00 MAX v(x10hag00.src) FROM=200u TO=400u
+.meas tran hi10hag00 MAX v(x10hag00.src) FROM=230u TO=400u
+.meas tran lo10hag00 MIN v(x10hag00.src) FROM=230u TO=400u
+.meas tran os10hag00 param='100*(mx10hag00-vf10hag00)/(vf10hag00-v010hag00)'
+.meas tran sh10hag00 param='100*(hi10hag00-vf10hag00)/(vf10hag00-v010hag00)'
+.meas tran sl10hag00 param='100*(vf10hag00-lo10hag00)/(vf10hag00-v010hag00)'
+.meas tran gcl10hag00 param='(vf10hag00-v010hag00)/1m'
+.meas tran v010lg50 AVG v(x10lg50.src) FROM=150u TO=199u
+.meas tran vf10lg50 AVG v(x10lg50.src) FROM=350u TO=400u
+.meas tran mx10lg50 MAX v(x10lg50.src) FROM=200u TO=400u
+.meas tran hi10lg50 MAX v(x10lg50.src) FROM=230u TO=400u
+.meas tran lo10lg50 MIN v(x10lg50.src) FROM=230u TO=400u
+.meas tran os10lg50 param='100*(mx10lg50-vf10lg50)/(vf10lg50-v010lg50)'
+.meas tran sh10lg50 param='100*(hi10lg50-vf10lg50)/(vf10lg50-v010lg50)'
+.meas tran sl10lg50 param='100*(vf10lg50-lo10lg50)/(vf10lg50-v010lg50)'
+.meas tran gcl10lg50 param='(vf10lg50-v010lg50)/1m'
+.meas tran v010lag00 AVG v(x10lag00.src) FROM=150u TO=199u
+.meas tran vf10lag00 AVG v(x10lag00.src) FROM=350u TO=400u
+.meas tran mx10lag00 MAX v(x10lag00.src) FROM=200u TO=400u
+.meas tran hi10lag00 MAX v(x10lag00.src) FROM=230u TO=400u
+.meas tran lo10lag00 MIN v(x10lag00.src) FROM=230u TO=400u
+.meas tran os10lag00 param='100*(mx10lag00-vf10lag00)/(vf10lag00-v010lag00)'
+.meas tran sh10lag00 param='100*(hi10lag00-vf10lag00)/(vf10lag00-v010lag00)'
+.meas tran sl10lag00 param='100*(vf10lag00-lo10lag00)/(vf10lag00-v010lag00)'
+.meas tran gcl10lag00 param='(vf10lag00-v010lag00)/1m'
+.meas tran v0100ha50t AVG v(x100ha50t.src) FROM=150u TO=199u
+.meas tran vf100ha50t AVG v(x100ha50t.src) FROM=350u TO=400u
+.meas tran mx100ha50t MAX v(x100ha50t.src) FROM=200u TO=400u
+.meas tran hi100ha50t MAX v(x100ha50t.src) FROM=230u TO=400u
+.meas tran lo100ha50t MIN v(x100ha50t.src) FROM=230u TO=400u
+.meas tran os100ha50t param='100*(mx100ha50t-vf100ha50t)/(vf100ha50t-v0100ha50t)'
+.meas tran sh100ha50t param='100*(hi100ha50t-vf100ha50t)/(vf100ha50t-v0100ha50t)'
+.meas tran sl100ha50t param='100*(vf100ha50t-lo100ha50t)/(vf100ha50t-v0100ha50t)'
+.meas tran gcl100ha50t param='(vf100ha50t-v0100ha50t)/10m'
+.meas tran v0100ha300t AVG v(x100ha300t.src) FROM=150u TO=199u
+.meas tran vf100ha300t AVG v(x100ha300t.src) FROM=350u TO=400u
+.meas tran mx100ha300t MAX v(x100ha300t.src) FROM=200u TO=400u
+.meas tran hi100ha300t MAX v(x100ha300t.src) FROM=230u TO=400u
+.meas tran lo100ha300t MIN v(x100ha300t.src) FROM=230u TO=400u
+.meas tran os100ha300t param='100*(mx100ha300t-vf100ha300t)/(vf100ha300t-v0100ha300t)'
+.meas tran sh100ha300t param='100*(hi100ha300t-vf100ha300t)/(vf100ha300t-v0100ha300t)'
+.meas tran sl100ha300t param='100*(vf100ha300t-lo100ha300t)/(vf100ha300t-v0100ha300t)'
+.meas tran gcl100ha300t param='(vf100ha300t-v0100ha300t)/10m'
+.meas tran v0100hb50t AVG v(x100hb50t.src) FROM=150u TO=199u
+.meas tran vf100hb50t AVG v(x100hb50t.src) FROM=350u TO=400u
+.meas tran mx100hb50t MAX v(x100hb50t.src) FROM=200u TO=400u
+.meas tran hi100hb50t MAX v(x100hb50t.src) FROM=230u TO=400u
+.meas tran lo100hb50t MIN v(x100hb50t.src) FROM=230u TO=400u
+.meas tran os100hb50t param='100*(mx100hb50t-vf100hb50t)/(vf100hb50t-v0100hb50t)'
+.meas tran sh100hb50t param='100*(hi100hb50t-vf100hb50t)/(vf100hb50t-v0100hb50t)'
+.meas tran sl100hb50t param='100*(vf100hb50t-lo100hb50t)/(vf100hb50t-v0100hb50t)'
+.meas tran gcl100hb50t param='(vf100hb50t-v0100hb50t)/10m'
+.meas tran v0100hb300t AVG v(x100hb300t.src) FROM=150u TO=199u
+.meas tran vf100hb300t AVG v(x100hb300t.src) FROM=350u TO=400u
+.meas tran mx100hb300t MAX v(x100hb300t.src) FROM=200u TO=400u
+.meas tran hi100hb300t MAX v(x100hb300t.src) FROM=230u TO=400u
+.meas tran lo100hb300t MIN v(x100hb300t.src) FROM=230u TO=400u
+.meas tran os100hb300t param='100*(mx100hb300t-vf100hb300t)/(vf100hb300t-v0100hb300t)'
+.meas tran sh100hb300t param='100*(hi100hb300t-vf100hb300t)/(vf100hb300t-v0100hb300t)'
+.meas tran sl100hb300t param='100*(vf100hb300t-lo100hb300t)/(vf100hb300t-v0100hb300t)'
+.meas tran gcl100hb300t param='(vf100hb300t-v0100hb300t)/10m'
+.meas tran v0100hc50t AVG v(x100hc50t.src) FROM=150u TO=199u
+.meas tran vf100hc50t AVG v(x100hc50t.src) FROM=350u TO=400u
+.meas tran mx100hc50t MAX v(x100hc50t.src) FROM=200u TO=400u
+.meas tran hi100hc50t MAX v(x100hc50t.src) FROM=230u TO=400u
+.meas tran lo100hc50t MIN v(x100hc50t.src) FROM=230u TO=400u
+.meas tran os100hc50t param='100*(mx100hc50t-vf100hc50t)/(vf100hc50t-v0100hc50t)'
+.meas tran sh100hc50t param='100*(hi100hc50t-vf100hc50t)/(vf100hc50t-v0100hc50t)'
+.meas tran sl100hc50t param='100*(vf100hc50t-lo100hc50t)/(vf100hc50t-v0100hc50t)'
+.meas tran gcl100hc50t param='(vf100hc50t-v0100hc50t)/10m'
+.meas tran v0100hc300t AVG v(x100hc300t.src) FROM=150u TO=199u
+.meas tran vf100hc300t AVG v(x100hc300t.src) FROM=350u TO=400u
+.meas tran mx100hc300t MAX v(x100hc300t.src) FROM=200u TO=400u
+.meas tran hi100hc300t MAX v(x100hc300t.src) FROM=230u TO=400u
+.meas tran lo100hc300t MIN v(x100hc300t.src) FROM=230u TO=400u
+.meas tran os100hc300t param='100*(mx100hc300t-vf100hc300t)/(vf100hc300t-v0100hc300t)'
+.meas tran sh100hc300t param='100*(hi100hc300t-vf100hc300t)/(vf100hc300t-v0100hc300t)'
+.meas tran sl100hc300t param='100*(vf100hc300t-lo100hc300t)/(vf100hc300t-v0100hc300t)'
+.meas tran gcl100hc300t param='(vf100hc300t-v0100hc300t)/10m'
+.meas tran v0100la50t AVG v(x100la50t.src) FROM=150u TO=199u
+.meas tran vf100la50t AVG v(x100la50t.src) FROM=350u TO=400u
+.meas tran mx100la50t MAX v(x100la50t.src) FROM=200u TO=400u
+.meas tran hi100la50t MAX v(x100la50t.src) FROM=230u TO=400u
+.meas tran lo100la50t MIN v(x100la50t.src) FROM=230u TO=400u
+.meas tran os100la50t param='100*(mx100la50t-vf100la50t)/(vf100la50t-v0100la50t)'
+.meas tran sh100la50t param='100*(hi100la50t-vf100la50t)/(vf100la50t-v0100la50t)'
+.meas tran sl100la50t param='100*(vf100la50t-lo100la50t)/(vf100la50t-v0100la50t)'
+.meas tran gcl100la50t param='(vf100la50t-v0100la50t)/10m'
+.meas tran v0100la300t AVG v(x100la300t.src) FROM=150u TO=199u
+.meas tran vf100la300t AVG v(x100la300t.src) FROM=350u TO=400u
+.meas tran mx100la300t MAX v(x100la300t.src) FROM=200u TO=400u
+.meas tran hi100la300t MAX v(x100la300t.src) FROM=230u TO=400u
+.meas tran lo100la300t MIN v(x100la300t.src) FROM=230u TO=400u
+.meas tran os100la300t param='100*(mx100la300t-vf100la300t)/(vf100la300t-v0100la300t)'
+.meas tran sh100la300t param='100*(hi100la300t-vf100la300t)/(vf100la300t-v0100la300t)'
+.meas tran sl100la300t param='100*(vf100la300t-lo100la300t)/(vf100la300t-v0100la300t)'
+.meas tran gcl100la300t param='(vf100la300t-v0100la300t)/10m'
+.meas tran v0100lb50t AVG v(x100lb50t.src) FROM=150u TO=199u
+.meas tran vf100lb50t AVG v(x100lb50t.src) FROM=350u TO=400u
+.meas tran mx100lb50t MAX v(x100lb50t.src) FROM=200u TO=400u
+.meas tran hi100lb50t MAX v(x100lb50t.src) FROM=230u TO=400u
+.meas tran lo100lb50t MIN v(x100lb50t.src) FROM=230u TO=400u
+.meas tran os100lb50t param='100*(mx100lb50t-vf100lb50t)/(vf100lb50t-v0100lb50t)'
+.meas tran sh100lb50t param='100*(hi100lb50t-vf100lb50t)/(vf100lb50t-v0100lb50t)'
+.meas tran sl100lb50t param='100*(vf100lb50t-lo100lb50t)/(vf100lb50t-v0100lb50t)'
+.meas tran gcl100lb50t param='(vf100lb50t-v0100lb50t)/10m'
+.meas tran v0100lb300t AVG v(x100lb300t.src) FROM=150u TO=199u
+.meas tran vf100lb300t AVG v(x100lb300t.src) FROM=350u TO=400u
+.meas tran mx100lb300t MAX v(x100lb300t.src) FROM=200u TO=400u
+.meas tran hi100lb300t MAX v(x100lb300t.src) FROM=230u TO=400u
+.meas tran lo100lb300t MIN v(x100lb300t.src) FROM=230u TO=400u
+.meas tran os100lb300t param='100*(mx100lb300t-vf100lb300t)/(vf100lb300t-v0100lb300t)'
+.meas tran sh100lb300t param='100*(hi100lb300t-vf100lb300t)/(vf100lb300t-v0100lb300t)'
+.meas tran sl100lb300t param='100*(vf100lb300t-lo100lb300t)/(vf100lb300t-v0100lb300t)'
+.meas tran gcl100lb300t param='(vf100lb300t-v0100lb300t)/10m'
+.meas tran v0100lc50t AVG v(x100lc50t.src) FROM=150u TO=199u
+.meas tran vf100lc50t AVG v(x100lc50t.src) FROM=350u TO=400u
+.meas tran mx100lc50t MAX v(x100lc50t.src) FROM=200u TO=400u
+.meas tran hi100lc50t MAX v(x100lc50t.src) FROM=230u TO=400u
+.meas tran lo100lc50t MIN v(x100lc50t.src) FROM=230u TO=400u
+.meas tran os100lc50t param='100*(mx100lc50t-vf100lc50t)/(vf100lc50t-v0100lc50t)'
+.meas tran sh100lc50t param='100*(hi100lc50t-vf100lc50t)/(vf100lc50t-v0100lc50t)'
+.meas tran sl100lc50t param='100*(vf100lc50t-lo100lc50t)/(vf100lc50t-v0100lc50t)'
+.meas tran gcl100lc50t param='(vf100lc50t-v0100lc50t)/10m'
+.meas tran v0100lc300t AVG v(x100lc300t.src) FROM=150u TO=199u
+.meas tran vf100lc300t AVG v(x100lc300t.src) FROM=350u TO=400u
+.meas tran mx100lc300t MAX v(x100lc300t.src) FROM=200u TO=400u
+.meas tran hi100lc300t MAX v(x100lc300t.src) FROM=230u TO=400u
+.meas tran lo100lc300t MIN v(x100lc300t.src) FROM=230u TO=400u
+.meas tran os100lc300t param='100*(mx100lc300t-vf100lc300t)/(vf100lc300t-v0100lc300t)'
+.meas tran sh100lc300t param='100*(hi100lc300t-vf100lc300t)/(vf100lc300t-v0100lc300t)'
+.meas tran sl100lc300t param='100*(vf100lc300t-lo100lc300t)/(vf100lc300t-v0100lc300t)'
+.meas tran gcl100lc300t param='(vf100lc300t-v0100lc300t)/10m'
+.meas tran v010ha50t AVG v(x10ha50t.src) FROM=150u TO=199u
+.meas tran vf10ha50t AVG v(x10ha50t.src) FROM=350u TO=400u
+.meas tran mx10ha50t MAX v(x10ha50t.src) FROM=200u TO=400u
+.meas tran hi10ha50t MAX v(x10ha50t.src) FROM=230u TO=400u
+.meas tran lo10ha50t MIN v(x10ha50t.src) FROM=230u TO=400u
+.meas tran os10ha50t param='100*(mx10ha50t-vf10ha50t)/(vf10ha50t-v010ha50t)'
+.meas tran sh10ha50t param='100*(hi10ha50t-vf10ha50t)/(vf10ha50t-v010ha50t)'
+.meas tran sl10ha50t param='100*(vf10ha50t-lo10ha50t)/(vf10ha50t-v010ha50t)'
+.meas tran gcl10ha50t param='(vf10ha50t-v010ha50t)/1m'
+.meas tran v010ha300t AVG v(x10ha300t.src) FROM=150u TO=199u
+.meas tran vf10ha300t AVG v(x10ha300t.src) FROM=350u TO=400u
+.meas tran mx10ha300t MAX v(x10ha300t.src) FROM=200u TO=400u
+.meas tran hi10ha300t MAX v(x10ha300t.src) FROM=230u TO=400u
+.meas tran lo10ha300t MIN v(x10ha300t.src) FROM=230u TO=400u
+.meas tran os10ha300t param='100*(mx10ha300t-vf10ha300t)/(vf10ha300t-v010ha300t)'
+.meas tran sh10ha300t param='100*(hi10ha300t-vf10ha300t)/(vf10ha300t-v010ha300t)'
+.meas tran sl10ha300t param='100*(vf10ha300t-lo10ha300t)/(vf10ha300t-v010ha300t)'
+.meas tran gcl10ha300t param='(vf10ha300t-v010ha300t)/1m'
+.meas tran v010hb50t AVG v(x10hb50t.src) FROM=150u TO=199u
+.meas tran vf10hb50t AVG v(x10hb50t.src) FROM=350u TO=400u
+.meas tran mx10hb50t MAX v(x10hb50t.src) FROM=200u TO=400u
+.meas tran hi10hb50t MAX v(x10hb50t.src) FROM=230u TO=400u
+.meas tran lo10hb50t MIN v(x10hb50t.src) FROM=230u TO=400u
+.meas tran os10hb50t param='100*(mx10hb50t-vf10hb50t)/(vf10hb50t-v010hb50t)'
+.meas tran sh10hb50t param='100*(hi10hb50t-vf10hb50t)/(vf10hb50t-v010hb50t)'
+.meas tran sl10hb50t param='100*(vf10hb50t-lo10hb50t)/(vf10hb50t-v010hb50t)'
+.meas tran gcl10hb50t param='(vf10hb50t-v010hb50t)/1m'
+.meas tran v010hb300t AVG v(x10hb300t.src) FROM=150u TO=199u
+.meas tran vf10hb300t AVG v(x10hb300t.src) FROM=350u TO=400u
+.meas tran mx10hb300t MAX v(x10hb300t.src) FROM=200u TO=400u
+.meas tran hi10hb300t MAX v(x10hb300t.src) FROM=230u TO=400u
+.meas tran lo10hb300t MIN v(x10hb300t.src) FROM=230u TO=400u
+.meas tran os10hb300t param='100*(mx10hb300t-vf10hb300t)/(vf10hb300t-v010hb300t)'
+.meas tran sh10hb300t param='100*(hi10hb300t-vf10hb300t)/(vf10hb300t-v010hb300t)'
+.meas tran sl10hb300t param='100*(vf10hb300t-lo10hb300t)/(vf10hb300t-v010hb300t)'
+.meas tran gcl10hb300t param='(vf10hb300t-v010hb300t)/1m'
+.meas tran v010hc50t AVG v(x10hc50t.src) FROM=150u TO=199u
+.meas tran vf10hc50t AVG v(x10hc50t.src) FROM=350u TO=400u
+.meas tran mx10hc50t MAX v(x10hc50t.src) FROM=200u TO=400u
+.meas tran hi10hc50t MAX v(x10hc50t.src) FROM=230u TO=400u
+.meas tran lo10hc50t MIN v(x10hc50t.src) FROM=230u TO=400u
+.meas tran os10hc50t param='100*(mx10hc50t-vf10hc50t)/(vf10hc50t-v010hc50t)'
+.meas tran sh10hc50t param='100*(hi10hc50t-vf10hc50t)/(vf10hc50t-v010hc50t)'
+.meas tran sl10hc50t param='100*(vf10hc50t-lo10hc50t)/(vf10hc50t-v010hc50t)'
+.meas tran gcl10hc50t param='(vf10hc50t-v010hc50t)/1m'
+.meas tran v010hc300t AVG v(x10hc300t.src) FROM=150u TO=199u
+.meas tran vf10hc300t AVG v(x10hc300t.src) FROM=350u TO=400u
+.meas tran mx10hc300t MAX v(x10hc300t.src) FROM=200u TO=400u
+.meas tran hi10hc300t MAX v(x10hc300t.src) FROM=230u TO=400u
+.meas tran lo10hc300t MIN v(x10hc300t.src) FROM=230u TO=400u
+.meas tran os10hc300t param='100*(mx10hc300t-vf10hc300t)/(vf10hc300t-v010hc300t)'
+.meas tran sh10hc300t param='100*(hi10hc300t-vf10hc300t)/(vf10hc300t-v010hc300t)'
+.meas tran sl10hc300t param='100*(vf10hc300t-lo10hc300t)/(vf10hc300t-v010hc300t)'
+.meas tran gcl10hc300t param='(vf10hc300t-v010hc300t)/1m'
+.meas tran v010la50t AVG v(x10la50t.src) FROM=150u TO=199u
+.meas tran vf10la50t AVG v(x10la50t.src) FROM=350u TO=400u
+.meas tran mx10la50t MAX v(x10la50t.src) FROM=200u TO=400u
+.meas tran hi10la50t MAX v(x10la50t.src) FROM=230u TO=400u
+.meas tran lo10la50t MIN v(x10la50t.src) FROM=230u TO=400u
+.meas tran os10la50t param='100*(mx10la50t-vf10la50t)/(vf10la50t-v010la50t)'
+.meas tran sh10la50t param='100*(hi10la50t-vf10la50t)/(vf10la50t-v010la50t)'
+.meas tran sl10la50t param='100*(vf10la50t-lo10la50t)/(vf10la50t-v010la50t)'
+.meas tran gcl10la50t param='(vf10la50t-v010la50t)/1m'
+.meas tran v010la300t AVG v(x10la300t.src) FROM=150u TO=199u
+.meas tran vf10la300t AVG v(x10la300t.src) FROM=350u TO=400u
+.meas tran mx10la300t MAX v(x10la300t.src) FROM=200u TO=400u
+.meas tran hi10la300t MAX v(x10la300t.src) FROM=230u TO=400u
+.meas tran lo10la300t MIN v(x10la300t.src) FROM=230u TO=400u
+.meas tran os10la300t param='100*(mx10la300t-vf10la300t)/(vf10la300t-v010la300t)'
+.meas tran sh10la300t param='100*(hi10la300t-vf10la300t)/(vf10la300t-v010la300t)'
+.meas tran sl10la300t param='100*(vf10la300t-lo10la300t)/(vf10la300t-v010la300t)'
+.meas tran gcl10la300t param='(vf10la300t-v010la300t)/1m'
+.meas tran v010lb50t AVG v(x10lb50t.src) FROM=150u TO=199u
+.meas tran vf10lb50t AVG v(x10lb50t.src) FROM=350u TO=400u
+.meas tran mx10lb50t MAX v(x10lb50t.src) FROM=200u TO=400u
+.meas tran hi10lb50t MAX v(x10lb50t.src) FROM=230u TO=400u
+.meas tran lo10lb50t MIN v(x10lb50t.src) FROM=230u TO=400u
+.meas tran os10lb50t param='100*(mx10lb50t-vf10lb50t)/(vf10lb50t-v010lb50t)'
+.meas tran sh10lb50t param='100*(hi10lb50t-vf10lb50t)/(vf10lb50t-v010lb50t)'
+.meas tran sl10lb50t param='100*(vf10lb50t-lo10lb50t)/(vf10lb50t-v010lb50t)'
+.meas tran gcl10lb50t param='(vf10lb50t-v010lb50t)/1m'
+.meas tran v010lb300t AVG v(x10lb300t.src) FROM=150u TO=199u
+.meas tran vf10lb300t AVG v(x10lb300t.src) FROM=350u TO=400u
+.meas tran mx10lb300t MAX v(x10lb300t.src) FROM=200u TO=400u
+.meas tran hi10lb300t MAX v(x10lb300t.src) FROM=230u TO=400u
+.meas tran lo10lb300t MIN v(x10lb300t.src) FROM=230u TO=400u
+.meas tran os10lb300t param='100*(mx10lb300t-vf10lb300t)/(vf10lb300t-v010lb300t)'
+.meas tran sh10lb300t param='100*(hi10lb300t-vf10lb300t)/(vf10lb300t-v010lb300t)'
+.meas tran sl10lb300t param='100*(vf10lb300t-lo10lb300t)/(vf10lb300t-v010lb300t)'
+.meas tran gcl10lb300t param='(vf10lb300t-v010lb300t)/1m'
+.meas tran v010lc50t AVG v(x10lc50t.src) FROM=150u TO=199u
+.meas tran vf10lc50t AVG v(x10lc50t.src) FROM=350u TO=400u
+.meas tran mx10lc50t MAX v(x10lc50t.src) FROM=200u TO=400u
+.meas tran hi10lc50t MAX v(x10lc50t.src) FROM=230u TO=400u
+.meas tran lo10lc50t MIN v(x10lc50t.src) FROM=230u TO=400u
+.meas tran os10lc50t param='100*(mx10lc50t-vf10lc50t)/(vf10lc50t-v010lc50t)'
+.meas tran sh10lc50t param='100*(hi10lc50t-vf10lc50t)/(vf10lc50t-v010lc50t)'
+.meas tran sl10lc50t param='100*(vf10lc50t-lo10lc50t)/(vf10lc50t-v010lc50t)'
+.meas tran gcl10lc50t param='(vf10lc50t-v010lc50t)/1m'
+.meas tran v010lc300t AVG v(x10lc300t.src) FROM=150u TO=199u
+.meas tran vf10lc300t AVG v(x10lc300t.src) FROM=350u TO=400u
+.meas tran mx10lc300t MAX v(x10lc300t.src) FROM=200u TO=400u
+.meas tran hi10lc300t MAX v(x10lc300t.src) FROM=230u TO=400u
+.meas tran lo10lc300t MIN v(x10lc300t.src) FROM=230u TO=400u
+.meas tran os10lc300t param='100*(mx10lc300t-vf10lc300t)/(vf10lc300t-v010lc300t)'
+.meas tran sh10lc300t param='100*(hi10lc300t-vf10lc300t)/(vf10lc300t-v010lc300t)'
+.meas tran sl10lc300t param='100*(vf10lc300t-lo10lc300t)/(vf10lc300t-v010lc300t)'
+.meas tran gcl10lc300t param='(vf10lc300t-v010lc300t)/1m'
+.meas tran v0100hg50t AVG v(x100hg50t.src) FROM=150u TO=199u
+.meas tran vf100hg50t AVG v(x100hg50t.src) FROM=350u TO=400u
+.meas tran mx100hg50t MAX v(x100hg50t.src) FROM=200u TO=400u
+.meas tran hi100hg50t MAX v(x100hg50t.src) FROM=230u TO=400u
+.meas tran lo100hg50t MIN v(x100hg50t.src) FROM=230u TO=400u
+.meas tran os100hg50t param='100*(mx100hg50t-vf100hg50t)/(vf100hg50t-v0100hg50t)'
+.meas tran sh100hg50t param='100*(hi100hg50t-vf100hg50t)/(vf100hg50t-v0100hg50t)'
+.meas tran sl100hg50t param='100*(vf100hg50t-lo100hg50t)/(vf100hg50t-v0100hg50t)'
+.meas tran gcl100hg50t param='(vf100hg50t-v0100hg50t)/10m'
+.meas tran v0100hag00t AVG v(x100hag00t.src) FROM=150u TO=199u
+.meas tran vf100hag00t AVG v(x100hag00t.src) FROM=350u TO=400u
+.meas tran mx100hag00t MAX v(x100hag00t.src) FROM=200u TO=400u
+.meas tran hi100hag00t MAX v(x100hag00t.src) FROM=230u TO=400u
+.meas tran lo100hag00t MIN v(x100hag00t.src) FROM=230u TO=400u
+.meas tran os100hag00t param='100*(mx100hag00t-vf100hag00t)/(vf100hag00t-v0100hag00t)'
+.meas tran sh100hag00t param='100*(hi100hag00t-vf100hag00t)/(vf100hag00t-v0100hag00t)'
+.meas tran sl100hag00t param='100*(vf100hag00t-lo100hag00t)/(vf100hag00t-v0100hag00t)'
+.meas tran gcl100hag00t param='(vf100hag00t-v0100hag00t)/10m'
+.meas tran v0100lg50t AVG v(x100lg50t.src) FROM=150u TO=199u
+.meas tran vf100lg50t AVG v(x100lg50t.src) FROM=350u TO=400u
+.meas tran mx100lg50t MAX v(x100lg50t.src) FROM=200u TO=400u
+.meas tran hi100lg50t MAX v(x100lg50t.src) FROM=230u TO=400u
+.meas tran lo100lg50t MIN v(x100lg50t.src) FROM=230u TO=400u
+.meas tran os100lg50t param='100*(mx100lg50t-vf100lg50t)/(vf100lg50t-v0100lg50t)'
+.meas tran sh100lg50t param='100*(hi100lg50t-vf100lg50t)/(vf100lg50t-v0100lg50t)'
+.meas tran sl100lg50t param='100*(vf100lg50t-lo100lg50t)/(vf100lg50t-v0100lg50t)'
+.meas tran gcl100lg50t param='(vf100lg50t-v0100lg50t)/10m'
+.meas tran v0100lag00t AVG v(x100lag00t.src) FROM=150u TO=199u
+.meas tran vf100lag00t AVG v(x100lag00t.src) FROM=350u TO=400u
+.meas tran mx100lag00t MAX v(x100lag00t.src) FROM=200u TO=400u
+.meas tran hi100lag00t MAX v(x100lag00t.src) FROM=230u TO=400u
+.meas tran lo100lag00t MIN v(x100lag00t.src) FROM=230u TO=400u
+.meas tran os100lag00t param='100*(mx100lag00t-vf100lag00t)/(vf100lag00t-v0100lag00t)'
+.meas tran sh100lag00t param='100*(hi100lag00t-vf100lag00t)/(vf100lag00t-v0100lag00t)'
+.meas tran sl100lag00t param='100*(vf100lag00t-lo100lag00t)/(vf100lag00t-v0100lag00t)'
+.meas tran gcl100lag00t param='(vf100lag00t-v0100lag00t)/10m'
+.meas tran v010hg50t AVG v(x10hg50t.src) FROM=150u TO=199u
+.meas tran vf10hg50t AVG v(x10hg50t.src) FROM=350u TO=400u
+.meas tran mx10hg50t MAX v(x10hg50t.src) FROM=200u TO=400u
+.meas tran hi10hg50t MAX v(x10hg50t.src) FROM=230u TO=400u
+.meas tran lo10hg50t MIN v(x10hg50t.src) FROM=230u TO=400u
+.meas tran os10hg50t param='100*(mx10hg50t-vf10hg50t)/(vf10hg50t-v010hg50t)'
+.meas tran sh10hg50t param='100*(hi10hg50t-vf10hg50t)/(vf10hg50t-v010hg50t)'
+.meas tran sl10hg50t param='100*(vf10hg50t-lo10hg50t)/(vf10hg50t-v010hg50t)'
+.meas tran gcl10hg50t param='(vf10hg50t-v010hg50t)/1m'
+.meas tran v010hag00t AVG v(x10hag00t.src) FROM=150u TO=199u
+.meas tran vf10hag00t AVG v(x10hag00t.src) FROM=350u TO=400u
+.meas tran mx10hag00t MAX v(x10hag00t.src) FROM=200u TO=400u
+.meas tran hi10hag00t MAX v(x10hag00t.src) FROM=230u TO=400u
+.meas tran lo10hag00t MIN v(x10hag00t.src) FROM=230u TO=400u
+.meas tran os10hag00t param='100*(mx10hag00t-vf10hag00t)/(vf10hag00t-v010hag00t)'
+.meas tran sh10hag00t param='100*(hi10hag00t-vf10hag00t)/(vf10hag00t-v010hag00t)'
+.meas tran sl10hag00t param='100*(vf10hag00t-lo10hag00t)/(vf10hag00t-v010hag00t)'
+.meas tran gcl10hag00t param='(vf10hag00t-v010hag00t)/1m'
+.meas tran v010lg50t AVG v(x10lg50t.src) FROM=150u TO=199u
+.meas tran vf10lg50t AVG v(x10lg50t.src) FROM=350u TO=400u
+.meas tran mx10lg50t MAX v(x10lg50t.src) FROM=200u TO=400u
+.meas tran hi10lg50t MAX v(x10lg50t.src) FROM=230u TO=400u
+.meas tran lo10lg50t MIN v(x10lg50t.src) FROM=230u TO=400u
+.meas tran os10lg50t param='100*(mx10lg50t-vf10lg50t)/(vf10lg50t-v010lg50t)'
+.meas tran sh10lg50t param='100*(hi10lg50t-vf10lg50t)/(vf10lg50t-v010lg50t)'
+.meas tran sl10lg50t param='100*(vf10lg50t-lo10lg50t)/(vf10lg50t-v010lg50t)'
+.meas tran gcl10lg50t param='(vf10lg50t-v010lg50t)/1m'
+.meas tran v010lag00t AVG v(x10lag00t.src) FROM=150u TO=199u
+.meas tran vf10lag00t AVG v(x10lag00t.src) FROM=350u TO=400u
+.meas tran mx10lag00t MAX v(x10lag00t.src) FROM=200u TO=400u
+.meas tran hi10lag00t MAX v(x10lag00t.src) FROM=230u TO=400u
+.meas tran lo10lag00t MIN v(x10lag00t.src) FROM=230u TO=400u
+.meas tran os10lag00t param='100*(mx10lag00t-vf10lag00t)/(vf10lag00t-v010lag00t)'
+.meas tran sh10lag00t param='100*(hi10lag00t-vf10lag00t)/(vf10lag00t-v010lag00t)'
+.meas tran sl10lag00t param='100*(vf10lag00t-lo10lag00t)/(vf10lag00t-v010lag00t)'
+.meas tran gcl10lag00t param='(vf10lag00t-v010lag00t)/1m'
+.end

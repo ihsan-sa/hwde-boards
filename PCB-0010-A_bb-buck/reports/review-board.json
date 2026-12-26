@@ -9,6 +9,7 @@
    "refs": ["J1", "J2"],
    "msg": "no polarity or function silk on either screw terminal - all 20 F.SilkS texts are refdes, there is no +/-/VIN/5V/OUT anywhere on F.SilkS or B.SilkS, and zero board-level text objects; the J1/J2 'Note' properties carrying that text are hide=yes and never plot; the only polarity indication is each footprint's 0.3 mm pin-1 dot at (26.370,48.300) and (43.690,59.180), both under the plastic body after assembly. J1 and J2 are the same part (KF128-5.08-2P, C474952), so nothing distinguishes the 24 V input from the 5 V output or + from - on either. requirements.md s2 requires '+/-' on J1 and distinct VIN vs 5V OUT labelling, and s8 states the silk 'is the only defense against a swapped supply' - the mode removed the protection, not the marking. Consequence: reversed leads destroy U1, and the supply can be landed on J2, putting 24-30 V across a 25 V-rated output bank through U1's low-side body diode",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "Silk now has VIN and '+' at J1 pin 1, '5V OUT' and '-' at J2 pin 2. Each two-pole terminal has one pole marked (J1 has no '-', J2 no '+'). Checked 2026-12-25: the order zip's F.Cu, B.Cu, F.Mask, F.Silkscreen and drill holes match the current board."},
    "kind": "terminal-polarity-silk-missing",
    "domain": "silk"
   },
@@ -21,6 +22,7 @@
    "refs": ["U1"],
    "msg": "only 9 thermal vias under U1's exposed pad (3x3 at 0.85 mm pitch, 0.30 mm drill) against the LMR33630 datasheet Sec 10.1.1 minimum of a 4x3 = 12 via array evenly distributed under the PAD; the pipeline's own '>=16 within 4.6 mm' rule is met (18) but counts vias out in the surrounding F.Cu island, a far longer heat path than in-pad vias. Barrel conductance is ~88% of the datasheet floor (9x0.30 vs 12x0.254); at the design's own 192 K/W per via that is 21.3 vs 16.0 K/W, ~5 K of extra junction rise at 0.92 W, which consumes most of the 2.06 C margin check_thermal reports - and check_thermal does not model the array at all. A 3x4 array at the existing 0.85 mm pitch spans 1.70x2.55 mm inside the 2.50x3.50 mm pad with 0.3 mm to every edge, so the fix is 3 more vias",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "U1's exposed pad now has 12 vias (3x4), the datasheet minimum. Checked 2026-12-25: the order zip's F.Cu, B.Cu, F.Mask, F.Silkscreen and drill holes match the current board."},
    "kind": "ep-thermal-vias-under-datasheet",
    "domain": "router"
   },

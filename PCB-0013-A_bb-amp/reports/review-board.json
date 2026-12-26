@@ -22,6 +22,7 @@
    "refs": ["J1", "J2", "J3"],
    "msg": "No connector pole legend anywhere on the silkscreen: the PCB contains exactly 14 pieces of F.SilkS text and all 14 are refdes. Three hand-soldered, hand-wired screw terminals expose 7 unmarked poles, and the only pole-1 indication is a 0.21 mm footprint dot that lands under the connector body (J1's at board 14.000,24.920) and disappears at assembly. The schematic itself states twice that this legend is required ('J1 POLE ORDER: IN- / IN+ / GND - the silk legend must read that way' and 'THE SILK MUST SAY IN- / IN+ / GND'), and requirements.md s2 promises 'silkscreened IN+ / IN- / GND / OUT / +3V3'. Consequence: J3 reversed puts -3.3 V on U1.8 and U2.8, past absolute maximum, destroying both ICs; J1 poles 1/2 reversed negates Vdiff and drives U1 below its guaranteed 0.10 V output floor for every positive input, so the board sits pinned near the bottom rail across the whole span and reads as a dead amplifier. Room exists for J1 (clear 0.95 mm strip at x 13.00..13.95, clear ~2.1 mm strip at x 24.80..26.90); J2 and J3 have only ~0.6 mm bands and realistically want 1.5-2 mm more board on their edges, which the canonical binding licenses.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "Silk now labels J1 IN- / IN+ / GND, J2 OUT / GND, J3 +3V3 / GND at each pole. Checked 2026-12-25: the order zip's F.Cu, B.Cu, F.Mask, F.Silkscreen and drill holes match the current board."},
    "kind": "no-connector-legend",
    "domain": "silk"
   },
@@ -34,6 +35,7 @@
    "refs": ["J1"],
    "msg": "Every human-facing document states the OPPOSITE J1 pole order to the board. The board is pole 1 = IN- (/IN_N -> U1.1 -IN), pole 2 = IN+ (/IN_P -> U1.4 +IN), pole 3 = GND - the deliberate and correct P6 swap. But architecture/blocks.md B1 says 'IN+ / IN- / GND', requirements.md s2 and 9a Q2 say '3 poles (IN+, IN-, GND)', and reports/design_doc/bb-amp-design-doc.tex/.pdf says it in four places. The design doc was generated 2026-08-16 21:28 (H1) and never regenerated after the 2026-08-17 swap, and it is the artifact H4 actually reads. Only the schematic text notes and log/P6-digest.md carry the truth. Combined with the missing silk legend this is a wiring error waiting to happen: the board has no legend, so the user consults the design doc, and the design doc is wrong. Fix: correct blocks.md B1 and requirements.md s2/9a Q2 to match the schematic, then regenerate the design doc.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "blocks.md and requirements.md 9a Q2 give IN- / IN+ / GND; requirements.md s2 and the design doc (.tex/.pdf) open with a note that 1 = IN-, 2 = IN+, 3 = GND and that older 'IN+ / IN- / GND' text below is superseded. Those older lines are kept."},
    "kind": "pole-order-doc-drift",
    "domain": "review"
   },

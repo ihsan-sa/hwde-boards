@@ -1,7 +1,7 @@
 version: 1
 board: PCB-0018-A_bldc-motor-driver
 source: LEARNINGS.md
-compiled: '2026-09-27'
+compiled: '2026-11-13'
 entries:
 - entry: 2026-09-27-research-task-block-gate-driver-bootstrap-1
   line: 8
@@ -15,7 +15,13 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-09-27-research-task-block-current-sense-shunt-1
   line: 25
   date: '2026-09-27'
@@ -28,7 +34,13 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-09-27-research-task-block-reverse-polarity-fet-1
   line: 45
   date: '2026-09-27'
@@ -41,7 +53,13 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-09-27-research-task-block-half-bridge-inverter-1
   line: 64
   date: '2026-09-27'
@@ -54,4 +72,40 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
+- entry: 2026-09-27-route-critical-false-pass-krt-power-timeouts
+  line: 81
+  date: '2026-09-27'
+  title: route_critical false pass, KRT power timeouts and stitch_vias rollback on a 10 A board
+  tags:
+  - P7
+  - routing
+  stage: P7
+  proposed_level: L0
+  targets: []
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Two lines added to agents/router.md under "Traps found on boards": route_critical''s diff
+      pass on net-tie Kelvin pairs, and the power-pass timeouts with the region-pour plus stitch_vias
+      foreign-pad workaround (pcb-flow #975).'
+    date: '2026-11-13'
+research_drafts:
+  drafts: 1
+  stalled: 1
+  unruled: 0
+  refuted: 1
+  orphaned: 0
+research_draft_records:
+- id: half-bridge-inverter-switch-node-damping
+  task: block-half-bridge-inverter-1
+  state: refuted
+  stalled: true

@@ -17,9 +17,10 @@ Grounded in parts/C529355.json (DS12589 Table 12). Chosen by the orchestrator at
 | 10 | PA2 | /VSENSE_A | ADC1_IN3 | |
 | 11 | PA3 | /VSENSE_B | ADC1_IN4 | |
 | 12 | PA4 | /VSENSE_C | ADC2_IN17 | |
-| 39 | PA15 | /HALL_A | TIM2_CH1 | TIM2 hall-sensor (XOR) mode needs CH1-3 of one timer |
+| 39 | PA15 | /HALL_A | GPIO in (TIM2_CH1) | Halls are read as plain inputs |
 | 40 | PB3 | /HALL_B | TIM2_CH2 | JTDO freed: SWD-only debug |
-| 22 | PB10 | /HALL_C | TIM2_CH3 | |
+| 33 | PA11 | /HALL_C | GPIO in | FT (5 V tolerant). PB10 (TIM2_CH3) is not, so TIM2 hall-sensor mode is given up |
+| 17 | PB1 | /NTC | ADC1_IN12 | 10 k pull-up to +3V3, NTC RT501 to GND between the FETs, 100 nF |
 | 41 | PB4 | /ENC_A | TIM3_CH1 | TIM3 encoder mode; JTRST freed |
 | 42 | PB5 | /ENC_B | TIM3_CH2 | |
 | 46 | PB9 | /ENC_Z | GPIO/EXTI9 | index pulse |
@@ -39,5 +40,5 @@ Grounded in parts/C529355.json (DS12589 Table 12). Chosen by the orchestrator at
 | 19 | VSSA | GND | | single GND net |
 | 1 | VBAT | +3V3 | | tied to VDD (no RTC battery) |
 
-Unused, no-connect: PC14, PC15, PF0, PF1 (HSI clock, no crystal), PA5, PA6, PA11, PA12, PB1, PB2.
+Unused, no-connect: PC14, PC15, PF0, PF1 (HSI clock, no crystal), PA5, PA6, PA12, PB2, PB10.
 SWO is not wired (PB3 is HALL_B). The D601 power LED sits on +3V3 directly via 1 k.

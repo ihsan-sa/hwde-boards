@@ -1,5 +1,7 @@
 # stackup (P2)
 
+## Chosen: JLC04162H-7628A
+
 **JLC04162H-7628A** - 4 layers, 1.6 mm, 2 oz outer / 0.5 oz inner, HASL (stackups.yaml, available: true).
 
 Class: 4L (the brief states 4 layers; the design also needs it).

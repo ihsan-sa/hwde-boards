@@ -1,0 +1,1200 @@
+{
+  "script": "gate",
+  "gate": "dfm",
+  "phase": "P9",
+  "tool": "dfm",
+  "input": "kicad/PCB-0018-A_bldc-motor-driver.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:324185efd83c8593f989d4045e6e863abc39922631de6f1501fad42e83d8f0ec",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 34,
+    "by_severity": {
+      "info": 10,
+      "warning": 24
+    },
+    "by_source": {
+      "check.dfm": 33,
+      "https://jlcpcb.com/capabilities/pcb-assembly-capabilities": 1
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 34,
+  "warnings": [
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        46.5,
+        17.95
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C705"
+      ],
+      "msg": "C705 (GND end 0.82 mm of copper leaving it, /ENC_B end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C705 (GND end 0.82 mm of copper leaving it, /ENC_B end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            46.5,
+            17.95
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "GND",
+      "light_net": "/ENC_B",
+      "heavy_mm": 0.82,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        66.75,
+        21.25
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "FB201"
+      ],
+      "msg": "FB201 (+3V3 end 0.71 mm of copper leaving it, /VDDA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "FB201 (+3V3 end 0.71 mm of copper leaving it, /VDDA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            66.75,
+            21.25
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "+3V3",
+      "light_net": "/VDDA",
+      "heavy_mm": 0.71,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        42.77,
+        69.2
+      ],
+      "layer": "F.Cu",
+      "net": "/ISNS_A_P",
+      "refs": [
+        "NT401"
+      ],
+      "msg": "NT401 (/ISNS_A_P end 0.98 mm of copper leaving it, /power_stage/LS_SRC_A end 0.26 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "NT401 (/ISNS_A_P end 0.98 mm of copper leaving it, /power_stage/LS_SRC_A end 0.26 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            42.77,
+            69.2
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/ISNS_A_P",
+      "light_net": "/power_stage/LS_SRC_A",
+      "heavy_mm": 0.98,
+      "light_mm": 0.26
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        46.23,
+        69.2
+      ],
+      "layer": "F.Cu",
+      "net": "/ISNS_A_N",
+      "refs": [
+        "NT402"
+      ],
+      "msg": "NT402 (/ISNS_A_N end 1.04 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "NT402 (/ISNS_A_N end 1.04 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            46.23,
+            69.2
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/ISNS_A_N",
+      "light_net": "GND",
+      "heavy_mm": 1.04,
+      "light_mm": 0.31
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        62.23,
+        69.2
+      ],
+      "layer": "F.Cu",
+      "net": "/ISNS_B_N",
+      "refs": [
+        "NT404"
+      ],
+      "msg": "NT404 (/ISNS_B_N end 0.98 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "NT404 (/ISNS_B_N end 0.98 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            62.23,
+            69.2
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/ISNS_B_N",
+      "light_net": "GND",
+      "heavy_mm": 0.98,
+      "light_mm": 0.31
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        78.23,
+        69.2
+      ],
+      "layer": "F.Cu",
+      "net": "/ISNS_C_N",
+      "refs": [
+        "NT406"
+      ],
+      "msg": "NT406 (/ISNS_C_N end 1.04 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "NT406 (/ISNS_C_N end 1.04 mm of copper leaving it, GND end 0.31 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            78.23,
+            69.2
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/ISNS_C_N",
+      "light_net": "GND",
+      "heavy_mm": 1.04,
+      "light_mm": 0.31
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        39.5,
+        64.56
+      ],
+      "layer": "F.Cu",
+      "net": "/power_stage/LS_SRC_A",
+      "refs": [
+        "R422"
+      ],
+      "msg": "R422 (/power_stage/LS_SRC_A end 1.57 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R422 (/power_stage/LS_SRC_A end 1.57 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            39.5,
+            64.56
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/power_stage/LS_SRC_A",
+      "light_net": "/power_stage/GATE_LA",
+      "heavy_mm": 1.57,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        64.25,
+        60.24
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_B",
+      "refs": [
+        "R423"
+      ],
+      "msg": "R423 (/PHASE_B end 3.65 mm of copper leaving it, /power_stage/GATE_HB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R423 (/PHASE_B end 3.65 mm of copper leaving it, /power_stage/GATE_HB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            64.25,
+            60.24
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "/PHASE_B",
+      "light_net": "/power_stage/GATE_HB",
+      "heavy_mm": 3.65,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        65.634,
+        61.366
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_B",
+      "refs": [
+        "R512"
+      ],
+      "msg": "R512 (/PHASE_B end 1.33 mm of copper leaving it, /VSENSE_B end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R512 (/PHASE_B end 1.33 mm of copper leaving it, /VSENSE_B end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            65.634,
+            61.366
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "/PHASE_B",
+      "light_net": "/VSENSE_B",
+      "heavy_mm": 1.33,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        40.75,
+        34.75
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "R708"
+      ],
+      "msg": "R708 (+3V3 end 0.87 mm of copper leaving it, /HALL_C end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R708 (+3V3 end 0.87 mm of copper leaving it, /HALL_C end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            40.75,
+            34.75
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "+3V3",
+      "light_net": "/HALL_C",
+      "heavy_mm": 0.87,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        49.75,
+        19.25
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R203"
+      ],
+      "msg": "the GND pour 'neck_GND_4' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R203): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R203 (GND end 0.79 mm of copper leaving it, /regulators/FB5V end 0.2 mm)",
+          "pos": [
+            49.75,
+            19.25
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_4",
+      "parts": [
+        {
+          "ref": "R203",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        28.25,
+        40.75
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R205"
+      ],
+      "msg": "the GND pour 'neck_GND_29' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R205): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R205 (GND end 0.79 mm of copper leaving it, /regulators/FB12V end 0.2 mm)",
+          "pos": [
+            28.25,
+            40.75
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_29",
+      "parts": [
+        {
+          "ref": "R205",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        66.5,
+        84.5
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_C",
+      "refs": [
+        "R514"
+      ],
+      "msg": "the /PHASE_C pour 'hopstub_PHASE_C' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R514): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R514 (/PHASE_C end 0.76 mm of copper leaving it, /VSENSE_C end 0.2 mm)",
+          "pos": [
+            66.5,
+            84.5
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "hopstub_PHASE_C",
+      "parts": [
+        {
+          "ref": "R514",
+          "pad": "1",
+          "heavy_mm": 0.76,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        64.25,
+        62.81
+      ],
+      "layer": "F.Cu",
+      "net": "/power_stage/LS_SRC_B",
+      "refs": [
+        "R424"
+      ],
+      "msg": "the /power_stage/LS_SRC_B pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R424): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R424 (/power_stage/LS_SRC_B end 3.46 mm of copper leaving it, /power_stage/GATE_LB end 0.4 mm)",
+          "pos": [
+            64.25,
+            62.81
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R424",
+          "pad": "2",
+          "heavy_mm": 3.46,
+          "light_mm": 0.4
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        68.25,
+        69.75
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R517"
+      ],
+      "msg": "the GND pour 'neck_GND_72' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R517): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R517 (GND end 0.79 mm of copper leaving it, /VBUS_SENSE end 0.2 mm)",
+          "pos": [
+            68.25,
+            69.75
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_72",
+      "parts": [
+        {
+          "ref": "R517",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        79.0,
+        79.5
+      ],
+      "layer": "F.Cu",
+      "net": "VM",
+      "refs": [
+        "R516"
+      ],
+      "msg": "the VM pour 'neck_VM_90' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R516): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R516 (VM end 0.79 mm of copper leaving it, /VBUS_SENSE end 0.2 mm)",
+          "pos": [
+            79.0,
+            79.5
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_VM_90",
+      "parts": [
+        {
+          "ref": "R516",
+          "pad": "1",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        80.5,
+        43.5
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R302"
+      ],
+      "msg": "the GND pour 'neck_GND_58' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R302): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R302 (GND end 0.79 mm of copper leaving it, /gate_driver/MODE end 0.2 mm)",
+          "pos": [
+            80.5,
+            43.5
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_58",
+      "parts": [
+        {
+          "ref": "R302",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        80.25,
+        60.24
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_C",
+      "refs": [
+        "R425"
+      ],
+      "msg": "the /PHASE_C pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R425): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R425 (/PHASE_C end 3.65 mm of copper leaving it, /power_stage/GATE_HC end 0.2 mm)",
+          "pos": [
+            80.25,
+            60.24
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R425",
+          "pad": "2",
+          "heavy_mm": 3.65,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        38.396,
+        59.886
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_A",
+      "refs": [
+        "R421",
+        "R510"
+      ],
+      "msg": "the /PHASE_A pour on F.Cu joins one end of 2 0603-or-smaller chip(s) with far more copper than their other end (R421, R510): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R421 (/PHASE_A end 3.27 mm of copper leaving it, /power_stage/GATE_HA end 0.26 mm)",
+          "pos": [
+            38.396,
+            59.886
+          ]
+        },
+        {
+          "msg": "R510 (/PHASE_A end 3.65 mm of copper leaving it, /VSENSE_A end 0.4 mm)",
+          "pos": [
+            37.5,
+            61.25
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R421",
+          "pad": "2",
+          "heavy_mm": 3.27,
+          "light_mm": 0.26
+        },
+        {
+          "ref": "R510",
+          "pad": "1",
+          "heavy_mm": 3.65,
+          "light_mm": 0.4
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        60.3,
+        27.5
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C502"
+      ],
+      "msg": "the GND pour 'neck_GND_23' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (C502): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C502 (GND end 1.39 mm of copper leaving it, /ISENSE_B end 0.2 mm)",
+          "pos": [
+            60.3,
+            27.5
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_23",
+      "parts": [
+        {
+          "ref": "C502",
+          "pad": "2",
+          "heavy_mm": 1.39,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        59.25,
+        24.75
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R601"
+      ],
+      "msg": "the GND pour 'neck_GND_17' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R601): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R601 (GND end 0.8 mm of copper leaving it, /mcu/BOOT0 end 0.26 mm)",
+          "pos": [
+            59.25,
+            24.75
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_17",
+      "parts": [
+        {
+          "ref": "R601",
+          "pad": "2",
+          "heavy_mm": 0.8,
+          "light_mm": 0.26
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        16.66,
+        71.17
+      ],
+      "layer": "F.Cu",
+      "net": "/power_in/VM_IN",
+      "refs": [
+        "C102"
+      ],
+      "msg": "the /power_in/VM_IN pour 'hopstub_VM_IN' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (C102): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C102 (/power_in/VM_IN end 0.83 mm of copper leaving it, /power_in/VCAP end 0.2 mm)",
+          "pos": [
+            16.66,
+            71.17
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "hopstub_VM_IN",
+      "parts": [
+        {
+          "ref": "C102",
+          "pad": "2",
+          "heavy_mm": 0.83,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        68.5,
+        35.75
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R301"
+      ],
+      "msg": "the GND pour 'neck_GND_63' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R301): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R301 (GND end 0.79 mm of copper leaving it, /gate_driver/DT end 0.2 mm)",
+          "pos": [
+            68.5,
+            35.75
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_63",
+      "parts": [
+        {
+          "ref": "R301",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        18.25,
+        78.45
+      ],
+      "layer": "F.Cu",
+      "net": "/power_in/VM_IN",
+      "refs": [
+        "C103"
+      ],
+      "msg": "the /power_in/VM_IN pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (C103): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C103 (/power_in/VM_IN end 1.71 mm of copper leaving it, GND end 0.43 mm)",
+          "pos": [
+            18.25,
+            78.45
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "C103",
+          "pad": "1",
+          "heavy_mm": 1.71,
+          "light_mm": 0.43
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        69.25,
+        60.25
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R513"
+      ],
+      "msg": "the GND pour 'neck_GND_67' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R513): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R513 (GND end 0.79 mm of copper leaving it, /VSENSE_B end 0.2 mm)",
+          "pos": [
+            69.25,
+            60.25
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_67",
+      "parts": [
+        {
+          "ref": "R513",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        32.75,
+        42.0
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R201"
+      ],
+      "msg": "the GND pour 'neck_GND_11' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R201): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R201 (GND end 0.79 mm of copper leaving it, /regulators/RON5V end 0.2 mm)",
+          "pos": [
+            32.75,
+            42.0
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": "neck_GND_11",
+      "parts": [
+        {
+          "ref": "R201",
+          "pad": "2",
+          "heavy_mm": 0.79,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        39.3244,
+        60.1652
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [],
+      "msg": "2 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here); also at (65.06, 68.02): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "2 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here); also at (65.06, 68.02): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+          "pos": [
+            39.3244,
+            60.1652
+          ]
+        }
+      ],
+      "kind": "acid_trap",
+      "what": "notch",
+      "count": 2,
+      "angle_deg": 0.0
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        75.0,
+        81.3
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [],
+      "msg": "20 silk strokes below JLC minimum width 0.15 mm (narrowest 0.1200 mm) on F.Silkscreen",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "20 silk strokes below JLC minimum width 0.15 mm (narrowest 0.1200 mm) on F.Silkscreen",
+          "pos": [
+            75.0,
+            81.3
+          ]
+        }
+      ],
+      "kind": "dfm_silk_width",
+      "width_mm": 0.12,
+      "min_mm": 0.15,
+      "count": 20
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        38.2,
+        55.08
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C402"
+      ],
+      "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C402 (sliver; fab auto-clips silk at mask openings)",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C402 (sliver; fab auto-clips silk at mask openings)",
+          "pos": [
+            38.2,
+            55.08
+          ]
+        }
+      ],
+      "kind": "dfm_silk_over_pad",
+      "overlap_mm2": 0.0162,
+      "at": [
+        39.5093,
+        55.7891
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        54.2,
+        55.08
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C406"
+      ],
+      "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C406 (sliver; fab auto-clips silk at mask openings)",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C406 (sliver; fab auto-clips silk at mask openings)",
+          "pos": [
+            54.2,
+            55.08
+          ]
+        }
+      ],
+      "kind": "dfm_silk_over_pad",
+      "overlap_mm2": 0.0162,
+      "at": [
+        55.5093,
+        55.7891
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        70.2,
+        55.08
+      ],
+      "layer": "F.Silkscreen",
+      "net": null,
+      "refs": [
+        "C410"
+      ],
+      "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C410 (sliver; fab auto-clips silk at mask openings)",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "silkscreen printed over a solder-mask opening (0.0162 mm2) on F.Silkscreen - pad of C410 (sliver; fab auto-clips silk at mask openings)",
+          "pos": [
+            70.2,
+            55.08
+          ]
+        }
+      ],
+      "kind": "dfm_silk_over_pad",
+      "overlap_mm2": 0.0162,
+      "at": [
+        71.5093,
+        55.7891
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        43.0,
+        48.72
+      ],
+      "layer": "F.Mask",
+      "net": null,
+      "refs": [],
+      "msg": "2 solder-mask dams below 0.2 mm (narrowest 0.1846 mm) on F.Mask",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "2 solder-mask dams below 0.2 mm (narrowest 0.1846 mm) on F.Mask",
+          "pos": [
+            43.0,
+            48.72
+          ]
+        }
+      ],
+      "kind": "dfm_mask_dam",
+      "dam_mm": 0.1846,
+      "min_mm": 0.2,
+      "count": 2
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "U202",
+        "U203"
+      ],
+      "msg": "2 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "2 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+          "pos": null
+        }
+      ],
+      "kind": "cpl_no_silk_mark"
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        9.0,
+        9.0
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "CPL places parts on both sides, no 5 mm edge rails; 0 fiducials, wants 3: JLC's Economic PCBA is single sided, and Standard PCBA needs rails, fiducials and 70 mm a side, so assembly needs a panel",
+      "source": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+      "items": [
+        {
+          "msg": "CPL places parts on both sides, no 5 mm edge rails; 0 fiducials, wants 3: JLC's Economic PCBA is single sided, and Standard PCBA needs rails, fiducials and 70 mm a side, so assembly needs a panel",
+          "pos": [
+            9.0,
+            9.0
+          ]
+        }
+      ],
+      "kind": "both_sides_needs_panel"
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "placement_visual",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "ran": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "passed": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:324185efd83c8593f989d4045e6e863abc39922631de6f1501fad42e83d8f0ec",
+    "sch": "sexpr_no_uuid:564bdd4032e4d7318e9d93eccb1d5018a518108f785821f4017e943e17b3b35b",
+    "parts": null
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "dfm",
+    "status": "pass",
+    "attempts": 10,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:324185efd83c8593f989d4045e6e863abc39922631de6f1501fad42e83d8f0ec",
+      "sch": "sexpr_no_uuid:564bdd4032e4d7318e9d93eccb1d5018a518108f785821f4017e943e17b3b35b",
+      "parts": null
+    }
+  }
+}

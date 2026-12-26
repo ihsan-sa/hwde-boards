@@ -9,6 +9,7 @@
    "refs": ["J1", "J2"],
    "msg": "Neither screw terminal carries any + / GND legend: the WJ500V footprint's only pin-1 cue is a 0.2 mm silk dot at the outline corner and its two silk arrows sit over BOTH pins, so a user must guess which screw is +5V on a board that by owner ruling has no reverse-polarity protection - a reversed input takes U1 outside an abs-max table that rates no negative input and reverse-biases the 10 uF tantalum C1 into a short with up to 2 A of source behind it.",
    "source": "review.schematic",
+   "answer": {"disposition": "fixed", "how": "Silk now labels IN / GND / +5V at J1 and OUT / +3V3 / GND at J2, each on its pole's side. Still no reverse protection, by owner ruling."},
    "kind": "connector-polarity-unmarked"
   },
   {

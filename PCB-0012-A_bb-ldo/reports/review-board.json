@@ -9,6 +9,7 @@
       "refs": ["U1", "C1", "C2"],
       "msg": "Three unfilled 0.3 mm vias sit INSIDE SMT solder pads on a JLCPCB economy PCBA board that does not fill or plug vias: (17.318,32.910) fully inside C2.2 (0.283 mm2), (24.820,37.310) inside C1.2 (0.209 mm2), (27.677,30.064) inside U1.1 with its centre 0.004 mm from the pad edge so 0.146 mm of the drill breaks the pad boundary. Paste apertures equal the pads (pad_to_mask_clearance 0), so paste prints over open barrels: solder wicks into the hole and flux volatiles are trapped by the tented back side, giving starved and voided joints; C1.2/C2.2 are polarised tantalum terminations where a void also tilts the part, and U1.1 is the regulator's ONLY ground connection. Root cause is systemic: stitch_vias.py measures RING_RADII (0.65,0.9,1.15) from the pad CENTRE despite documenting them as 'just past the pad edge', and via_check tests foreign copper only, so any pad with a half-extent over 0.65 mm gets a via inside it. Fix: push each via 0.4-0.6 mm further out onto the tool's existing add_track stub; each costs 2.01 mm2 of pour (~6 mm2 of 585 mm2 effective, about 0.1 C/W).",
       "source": "review.board",
+      "answer": {"disposition": "fixed", "how": "No via drill reaches any SMD pad now; check_wicking returns no findings. Checked 2026-12-25: the order zip's F.Cu, B.Cu, F.Mask, F.Silkscreen and drill holes match the current board."},
       "kind": "via-in-smd-pad",
       "domain": "router"
     },

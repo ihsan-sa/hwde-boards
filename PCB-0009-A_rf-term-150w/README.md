@@ -210,7 +210,9 @@ Both facts are load-bearing.
    >= 5 mm deep or through. C1's threaded case protrudes 4.75 mm below the PCB
    against only 1.0 mm of shim clearance. *Alternative:* let the J1/C1 end of
    the board overhang the heatsink edge - no machining, and it runs cooler.
-6. Fit J1 and C1. C1 is top-adjust and must stay reachable with a cable mated.
+6. Fit J1 and C1. **J1's pads fit it four ways round: point the threaded barrel
+   off the top edge (the edge 4 mm from J1).** C1 is top-adjust and must stay
+   reachable with a cable mated.
 
 ### Select-on-test (required to meet the DC spec)
 

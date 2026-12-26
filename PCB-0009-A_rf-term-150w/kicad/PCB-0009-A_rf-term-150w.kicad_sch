@@ -1,186 +1,75 @@
 (kicad_sch
-	(version 20250114)
-	(generator "eeschema")
-	(generator_version "9.0")
-	(uuid "fb7ae928-eb57-4a01-b20c-33b6c35302d3")
-	(paper "A4")
-	(title_block
-		(title "50 ohm / 150 W CW RF termination")
+(version 20250114)
+(generator "eeschema")
+(generator_version "9.0")
+(uuid "fb7ae928-eb57-4a01-b20c-33b6c35302d3")
+(paper "A4")
+(title_block
+		(title "50 ohm, 150 W RF load")
 		(rev "1")
 		(company "ai-ee")
 	)
-	(lib_symbols
-		(symbol "Connector:Conn_Coaxial"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "J"
-				(at 0.254 3.048 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_Coaxial"
-				(at 2.921 0 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "Conn_Coaxial_0_1"
-				(polyline
-					(pts
-						(xy -2.54 0) (xy -0.508 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 1.778 0)
-					(mid 0.222 -1.8079)
-					(end -1.778 -0.508)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -1.778 0.508)
-					(mid 0.2221 1.8084)
-					(end 1.778 0)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 0)
-					(radius 0.508)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -2.54) (xy 0 -1.778)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "Conn_Coaxial_1_1"
-				(pin passive line
-					(at -5.08 0 0)
-					(length 2.54)
-					(name "In"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -5.08 90)
-					(length 2.54)
-					(name "Ext"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:GND"
+(lib_symbols
+(symbol "drawn:5602"
+(pin_numbers (hide yes))
+(pin_names (offset 0.508) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "C" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Value" "5602" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "5602_1_1"
+(polyline (pts (xy -2.032 0.508) (xy 2.032 0.508)) (stroke (width 0.4) (type default)) (fill (type none)))
+(polyline (pts (xy -2.032 -0.508) (xy 2.032 -0.508)) (stroke (width 0.4) (type default)) (fill (type none)))
+(pin passive line (at 0 3.81 270) (length 3.302) (name "STATOR" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -3.81 90) (length 3.302) (name "ROTOR" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "drawn:MountingHole_Pad"
+(pin_numbers (hide yes))
+(pin_names (offset 0.508) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "H" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Value" "MountingHole_Pad" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "MountingHole_Pad_1_1"
+(circle (center 0 3.302) (radius 0.762) (stroke (width 0.2032) (type default)) (fill (type none)))
+(pin input line (at 0 0 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "drawn:Conn_Coaxial"
+(pin_names (offset 0.508))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "J" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Value" "Conn_Coaxial" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "Conn_Coaxial_1_1"
+(rectangle (start 0 0) (end 12.7 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin passive line (at 15.24 -1.27 180) (length 2.54) (name "In" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 15.24 -6.35 180) (length 2.54) (name "Ext" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "drawn:R_Flange"
+(pin_numbers (hide yes))
+(pin_names (offset 0.508) (hide yes))
+(exclude_from_sim no) (in_bom yes) (on_board yes)
+(property "Reference" "R" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Value" "R_Flange" (at 0 0 0) (effects (font (size 1.27 1.27))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(symbol "R_Flange_1_1"
+(polyline (pts (xy 0 2.54) (xy 1.016 2.1167) (xy -1.016 1.27) (xy 1.016 0.4233) (xy -1.016 -0.4233) (xy 1.016 -1.27) (xy -1.016 -2.1167) (xy 0 -2.54)) (stroke (width 0.2032) (type default)) (fill (type none)))
+(pin passive line (at 0 3.81 270) (length 1.27) (name "RF" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+(pin passive line (at 0 -3.81 90) (length 1.27) (name "GND" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+)
+(embedded_fonts no))
+(symbol "power:GND"
 			(power)
 			(pin_numbers
 				(hide yes)
@@ -281,478 +170,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "aiee:5602"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "C"
-				(id 0)
-				(at 0 7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "5602"
-				(id 1)
-				(at 0 -7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "aiee:CAP-ADJ-TH_2P-BD7.5_5602"
-				(id 2)
-				(at 0 -10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6592/KnowlesTrimmersCatalogueweb177409287.pdf"
-				(id 3)
-				(at 0 -12.7 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "Manufacturer" "Johanson Manufacturing Corp. (Knowles Precision Devices)"
-				(id 4)
-				(at 0 -15.24 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "MPN" "5602"
-				(id 5)
-				(at 0 -17.78 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "Distributor PN" "DigiKey 1956-1000-ND (not carried at LCSC - DigiKey-only sourcing)"
-				(id 6)
-				(at 0 -20.32 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "ki_keywords" "Trimmers, Variable Capacitors, air dielectric, panel mount"
-				(id 8)
-				(at 0 -22.86 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(property "ki_description" "NEW C1 PRIMARY (state.json P3 decision, 2026-08-09, supersedes BFC280811339): Johanson 5602 air-dielectric trimmer, 1-30pF 250VDC(500VDC test) -65/+125C, Q>800@100MHz, top screwdriver-slot adjust, panel/PCB-mount threaded case + separate lead. Chosen over BFC280811339 because -65/+125C clears this board's 74-88C flange-adjacent operating range under 150W CW where the retired PP-film part's -40/+70C category temperature does not. NET ASSIGNMENT IS PHYSICAL (state.json P3 decision, 2026-08-09), not a rotor/stator inference: Pin 1=STATOR (case/thread/hex-collar assembly) -> GND. Pin 2=ROTOR (separate insulated lead wire) -> RF. A panel-mount trimmer's case is engineered to pass through a grounded metal panel, so the case is the ground-compatible terminal by construction, and it is also the only terminal a hand or tool actually brushes during tuning - so it must be grounded whatever its internal (rotor/stator) role is. See parts/5602.json and the footprint's own descr for the full reasoning."
-				(id 9)
-				(at 0 -25.4 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					) hide
-					   (hide yes)
-   )
-			)
-			(symbol "5602_0_1"
-				(polyline
-					(pts
-						(xy 2.29 4.06) (xy 1.78 3.05)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.29 1.02) (xy 2.29 4.06) (xy 1.27 4.06)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.51 2.54) (xy 1.27 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.27 2.54) (xy -0.51 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.51 4.57) (xy 0.51 0.51)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.51 4.57) (xy -0.51 0.51)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at 3.81 2.54 180)
-					(length 2.54)
-					(name "ROTOR"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -3.81 2.54 0)
-					(length 2.54)
-					(name "STATOR"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
-		(symbol "rf-term-150w:R_Flange"
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "R"
-				(at 2.032 1.5 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "50R0"
-				(at 2.032 -1.5 90)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "aiee:R_LapPad_T50R0-250-12X"
-				(at -1.778 0 90)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "boards/rf-term-150w/research/T50R0-250-12X_Vishay-Barry_datasheet.pdf"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "50 ohm 250W BeO flanged RF termination (Vishay/Barry T50R0-250-12X). Off-board part: resistor body bolts to an external heatsink beside the PCB; only the RF tab and the flange's 2x GND ground-bond straps reach the PCB. This symbol is 2-PIN, matching the 3-pad footprint (pad 2 is duplicated x2 on the same pin/net, one strap land each side of the RF pad): pin 1 = RF (the tab lap pad), pin 2 = GND (the flange, reaching PCB GND ONLY through the two soldered copper straps - state.json decision 'Adopt architect B3'). The bolted flange-to-heatsink joint is explicitly NOT an electrical path (thermal/mechanical only) - see parts/T50R0-250-12X.json and the footprint's own descr for the full citation."
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "T50R0-250-12X"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "Vishay Intertechnology (Barry Industries)"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Distributor PN" "DigiKey 4353-T50R0-250-12X-ND (not stocked at LCSC)"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "RF termination flange BeO 50ohm off-board"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "R_LapPad_T50R0*"
-				(at 0 0 0)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "R_Flange_0_1"
-				(rectangle
-					(start -1.016 -2.54)
-					(end 1.016 2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "GND via 2x flange straps"
-					(at 1.6 -3.2 0)
-					(effects
-						(font
-							(size 0.8 0.8)
-						)
-						(justify left)
-					)
-				)
-			)
-			(symbol "R_Flange_1_1"
-				(pin passive line
-					(at 0 3.81 270)
-					(length 1.27)
-					(name "RF"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -3.81 90)
-					(length 1.27)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
-		(symbol "Mechanical:MountingHole_Pad"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom no)
-			(on_board yes)
-			(property "Reference" "H"
-				(at 0 6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "MountingHole_Pad"
-				(at 0 4.445 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Mounting Hole with connection"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "mounting hole"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "MountingHole*Pad*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "MountingHole_Pad_0_1"
-				(circle
-					(center 0 1.27)
-					(radius 1.27)
-					(stroke
-						(width 1.27)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "MountingHole_Pad_1_1"
-				(pin input line
-					(at 0 -2.54 90)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "power:PWR_FLAG"
+(symbol "power:PWR_FLAG"
 			(power)
 			(pin_numbers
 				(hide yes)
@@ -853,10 +271,24 @@
 			)
 			(embedded_fonts no)
 		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_Coaxial")
-		(at 63.5 76.2 0)
+)
+(rectangle (start 15.24 27.24) (end 281.76 78.4888) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "558052d5-f5ca-5ed6-beb1-04baf63b6a72"))
+(rectangle (start 15.24 27.24) (end 281.76 34.84) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "4ab9b208-77a9-57c3-bafd-568e67b3e30d"))
+(text "1  Input, trimmer and load" (exclude_from_sim no) (at 17.64 28.54 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "47a6cf6a-b994-5e26-ae41-f9f1c36b2054"))
+(text "The power comes in at J1 and ends in R1. C1 fine-tunes the match." (exclude_from_sim no) (at 17.64 31.84 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "7d5b0db7-4b46-59da-8631-5759b53215c2"))
+(text "How to use it" (exclude_from_sim no) (at 166.669 38.225 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "6c9f3a7b-719d-50b8-99ab-67206f53baf7"))
+(text "R1 bolts to a heatsink you supply.\nThe board does not carry its heat.\n\nThe wiring adds about 19.5 nH in series.\nCancelling that takes 7.8 pF. The board has\nabout 5.4 pF of its own, so C1 adds the\nother 2.4 pF. C1 goes from 1 to 30 pF.\n\nTurn C1 for the least reflection at 25 MHz.\nDo it at low power, 10 dBm or less,\nnever at 150 W." (exclude_from_sim no) (at 166.669 40.625 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "932b1550-2f84-5a93-b69a-dfbb03db4399"))
+(text "At full power" (exclude_from_sim no) (at 87.5538 66.869 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "3cfd74ec-20a8-5d35-9587-b3f92da01199"))
+(text "Voltage = sqrt(150 W x 50) = 86.6 V rms, 122.5 V peak\nCurrent = 86.6 / 50 = 1.73 A rms\nCopper gaps are 0.8 mm because of that peak voltage." (exclude_from_sim no) (at 87.5538 69.269 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "90f8bca3-a4b6-51d2-8d8f-63dcf87721c1"))
+(wire (pts (xy 102.87 43.18) (xy 110.49 43.18)) (stroke (width 0) (type default)) (uuid "89c4fe1e-89cb-546f-be23-96c7d34f8082"))
+(wire (pts (xy 102.87 48.26) (xy 105.41 48.26)) (stroke (width 0) (type default)) (uuid "7df4eae2-9d6e-553e-b6be-24605f46122b"))
+(wire (pts (xy 110.49 43.18) (xy 125.73 43.18)) (stroke (width 0) (type default)) (uuid "b5ce4c37-3d16-51c2-80bd-651658f5f7c2"))
+(wire (pts (xy 125.73 43.18) (xy 148.59 43.18)) (stroke (width 0) (type default)) (uuid "c8af0d63-b39a-5824-afd0-605ed75d2497"))
+(junction (at 125.73 43.18) (diameter 0) (color 0 0 0 0) (uuid "73ccafce-3008-595f-931b-58ee75c6f970"))
+(label "RF" (at 110.49 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "18e14282-0cfb-53ff-9797-1575c4a8746c"))
+(symbol
+		(lib_id "drawn:Conn_Coaxial")
+		(at 87.63 41.91 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -864,72 +296,13 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "b0c6c7a2-905f-45c5-b2df-d0203e213a93")
-		(property "Reference" "J1"
-			(at 62.5106 73.1216 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SMA"
-			(at 59.5134 82.55 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:SMA_BAT_Wireless_BWSMA-KWE-Z001"
-			(at 63.5 76.2 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SMA-KWE"
-			(at 66.04 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Manufacturer" "Lian Xin Technology"
-			(at 66.04 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "LCSC" "C7498154"
-			(at 66.04 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Datasheet" "boards/rf-term-150w/research/SMA-KWE_LianXin_datasheet.pdf"
-			(at 63.5 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "J1" (at 88.7186 38.86 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "SMA" (at 89.5048 40.76 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:SMA_BAT_Wireless_BWSMA-KWE-Z001" (at 87.63 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "SMA-KWE" (at 87.63 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Lian Xin Technology" (at 87.63 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "LCSC" "C7498154" (at 87.63 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "boards/rf-term-150w/research/SMA-KWE_LianXin_datasheet.pdf" (at 87.63 41.91 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1"
 			(uuid "4861fee8-a2d7-431c-9422-c89598f70502")
 		)
@@ -945,50 +318,9 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 63.5 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced no)
-		(uuid "04997cda-1dca-4492-ab8e-542c8306101d")
-		(property "Reference" "#PWR01"
-			(at 63.5 77.47 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 62.0534 87.63 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "a900e405-2396-4512-8880-d9df822cf4bc")
-		)
-		(instances
-			(project "PCB-0009-A_rf-term-150w"
-				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR01")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "aiee:5602")
-		(at 101.6 76.2 180)
+(symbol
+		(lib_id "drawn:5602")
+		(at 125.73 46.99 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -996,81 +328,14 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "bf61d8c7-3678-4440-8db7-e6bd689fd849")
-		(property "Reference" "C1"
-			(at 100.6106 75.44 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "1-30pF"
-			(at 98.7818 82.04 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:CAP-ADJ-TH_2P-BD7.5_5602"
-			(at 101.6 66.04 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "5602"
-			(at 104.14 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Manufacturer" "Johanson Manufacturing Corp. (Knowles Precision Devices)"
-			(at 104.14 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "DigiKey" "1956-1000-ND"
-			(at 104.14 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6592/KnowlesTrimmersCatalogueweb177409287.pdf"
-			(at 101.6 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Johanson 5602 air trimmer, 1-30pF 250VDC -65/+125C, top-adjust panel-mount. Pad 1=CASE/THREAD -> GND, Pad 2=LEAD -> RF (physical assignment, state.json P3 decision 2026-08-09)."
-			(at 101.6 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "C1" (at 129.9018 46.01 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "1-30pF" (at 132.3813 47.97 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:CAP-ADJ-TH_2P-BD7.5_5602" (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "5602" (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Johanson Manufacturing Corp. (Knowles Precision Devices)" (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "DigiKey" "1956-1000-ND" (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6592/KnowlesTrimmersCatalogueweb177409287.pdf" (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "Johanson 5602 air trimmer, 1-30pF 250VDC -65/+125C, top-adjust panel-mount. Pad 1=CASE/THREAD -> GND, Pad 2=LEAD -> RF (physical assignment, state.json P3 decision 2026-08-09)." (at 125.73 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "2"
 			(uuid "92fb7f26-56ba-4e27-a1f5-2df294a5b778")
 		)
@@ -1086,50 +351,9 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 107.95 78.74 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced no)
-		(uuid "d0c84417-228c-4e49-9558-d89497bbfab7")
-		(property "Reference" "#PWR02"
-			(at 107.95 72.39 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.5034 82.55 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "3c3ff04a-5e4d-432f-a3eb-07a7ae9effe1")
-		)
-		(instances
-			(project "PCB-0009-A_rf-term-150w"
-				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "rf-term-150w:R_Flange")
-		(at 139.7 76.2 0)
+(symbol
+		(lib_id "drawn:R_Flange")
+		(at 148.59 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1137,72 +361,13 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "cc431ed0-9ab0-4ed1-bff2-ce6388c2ba1d")
-		(property "Reference" "R1"
-			(at 156.544 74.93 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "50R 250W"
-			(at 156.544 77.47 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:R_LapPad_T50R0-250-12X"
-			(at 137.922 76.2 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "T50R0-250-12X"
-			(at 142.24 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Manufacturer" "Vishay Intertechnology (Barry Industries)"
-			(at 142.24 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "DigiKey" "4353-T50R0-250-12X-ND"
-			(at 142.24 81.2799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				  (hide yes)
-  )
-		)
-		(property "Datasheet" "boards/rf-term-150w/research/T50R0-250-12X_Vishay-Barry_datasheet.pdf"
-			(at 139.7 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "R1" (at 151.7458 46.01 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "50R 250W" (at 155.3744 47.97 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:R_LapPad_T50R0-250-12X" (at 148.59 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "MPN" "T50R0-250-12X" (at 148.59 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Manufacturer" "Vishay Intertechnology (Barry Industries)" (at 148.59 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "DigiKey" "4353-T50R0-250-12X-ND" (at 148.59 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "boards/rf-term-150w/research/T50R0-250-12X_Vishay-Barry_datasheet.pdf" (at 148.59 46.99 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1"
 			(uuid "82b7f15c-50c9-4fd9-9db9-c23245c797aa")
 		)
@@ -1218,50 +383,115 @@
 			)
 		)
 	)
-	(symbol
+(symbol
 		(lib_id "power:GND")
-		(at 139.7 82.55 0)
+		(at 105.41 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "2f25aeb4-570c-4985-b44f-1ebee8386f6a")
-		(property "Reference" "#PWR03"
-			(at 139.7 76.2 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 138.2534 86.36 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "5f9e9f29-96c8-5d28-a910-9b0c4aed9c85")
+		(property "Reference" "#PWR001" (at 105.41 48.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 105.41 52.01 0) (effects (font (size 1.27 1.27))))
 		(pin "1"
-			(uuid "a7cc6e49-4237-4bed-a744-88b3eafd1140")
+			(uuid "7b4b89ca-5681-59f8-b617-1f987bfb2159")
 		)
 		(instances
 			(project "PCB-0009-A_rf-term-150w"
 				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR03")
+					(reference "#PWR001")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 177.8 71.12 0)
+(symbol
+		(lib_id "power:GND")
+		(at 125.73 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "b89ee8b4-d4de-5b33-b299-571ae52834b1")
+		(property "Reference" "#PWR002" (at 125.73 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 125.73 54.55 0) (effects (font (size 1.27 1.27))))
+		(pin "1"
+			(uuid "c973089d-df90-5dca-9813-75764bd9ef6a")
+		)
+		(instances
+			(project "PCB-0009-A_rf-term-150w"
+				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 148.59 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "769e1e18-65bc-583b-aec3-bd80b3346de5")
+		(property "Reference" "#PWR003" (at 148.59 50.8 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 148.59 54.55 0) (effects (font (size 1.27 1.27))))
+		(pin "1"
+			(uuid "23cbef75-74fd-550c-98dc-a5e535d6f5d3")
+		)
+		(instances
+			(project "PCB-0009-A_rf-term-150w"
+				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
+					(reference "#PWR003")
+					(unit 1)
+				)
+			)
+		)
+	)
+(rectangle (start 15.24 82.2988) (end 178.3989 130.0488) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "2a8e00b3-907a-5f4b-a0ea-ef5b5db14dcd"))
+(rectangle (start 15.24 82.2988) (end 178.3989 89.8988) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "ca517140-f94d-5b34-80bc-27c8996e726c"))
+(text "2  Why R1 is measured before it is fitted" (exclude_from_sim no) (at 17.64 83.5988 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "a1e61bef-ecee-56e2-90e5-c495a7f31883"))
+(text "C1 can't fix a wrong resistance, only the wiring's reactance." (exclude_from_sim no) (at 17.64 86.8988 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "ecdf27bf-08d5-5bec-b958-3a15ad9cced9"))
+(polyline (pts (xy 23.0215 121.37) (xy 69.85 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "ef572747-4d8e-593d-b702-2590c1e0e6cc"))
+(polyline (pts (xy 23.0215 113.75) (xy 69.85 113.75)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "0becc80c-b810-58b3-98f2-fb82eaca1c50"))
+(polyline (pts (xy 23.0215 106.13) (xy 69.85 106.13)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "608a2dd4-6eee-55d1-b31a-58b24caec0d6"))
+(polyline (pts (xy 23.0215 98.51) (xy 69.85 98.51)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "b2594fb4-05a6-565e-a479-393b606b3a81"))
+(polyline (pts (xy 23.0215 98.51) (xy 23.0215 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "5c29f129-ed71-57a8-983b-2831aad08d15"))
+(polyline (pts (xy 38.631 98.51) (xy 38.631 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "f7ca79ea-180b-548a-8a8d-3ee5175048f3"))
+(polyline (pts (xy 54.2405 98.51) (xy 54.2405 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "bff96f23-aa6f-53f9-aee0-f238245c3ea3"))
+(polyline (pts (xy 69.85 98.51) (xy 69.85 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "78ec08e9-211c-5ecf-9377-b41127206c9c"))
+(polyline (pts (xy 23.0215 98.51) (xy 23.0215 121.37) (xy 69.85 121.37)) (stroke (width 0.15) (type solid) (color 92 104 122 1)) (fill (type none)) (uuid "a8c0738c-9066-5bdf-8dfa-b69a62dd4327"))
+(polyline (pts (xy 26.1434 100.039) (xy 26.9239 101.5093) (xy 27.7043 102.7094) (xy 28.4848 103.7231) (xy 29.2653 104.6004) (xy 30.0458 105.3734) (xy 30.8262 106.0641) (xy 31.6067 106.6884) (xy 32.3872 107.2578) (xy 33.1677 107.781) (xy 33.9481 108.265) (xy 34.7286 108.7151) (xy 35.5091 109.1357) (xy 36.2896 109.5305) (xy 37.07 109.9023) (xy 37.8505 110.2536) (xy 38.631 110.5866) (xy 39.4115 110.9031) (xy 40.1919 111.2045) (xy 40.9724 111.4922) (xy 41.7529 111.7674) (xy 42.5334 112.0312) (xy 43.3138 112.2843) (xy 44.0943 112.5277) (xy 44.8748 112.7619) (xy 45.6553 112.9877) (xy 46.4357 113.2057) (xy 47.2162 113.4163) (xy 47.9967 113.62) (xy 48.7772 113.8173) (xy 49.5576 114.0084) (xy 50.3381 114.1939) (xy 51.1186 114.374) (xy 51.8991 114.5489) (xy 52.6795 114.7191) (xy 53.46 114.8846) (xy 54.2405 115.0458) (xy 55.021 115.2029) (xy 55.8014 115.356) (xy 56.5819 115.5054) (xy 57.3624 115.6512) (xy 58.1429 115.7936) (xy 58.9233 115.9328) (xy 59.7038 116.0688) (xy 60.4843 116.2018) (xy 61.2648 116.332) (xy 62.0452 116.4594) (xy 62.8257 116.5841) (xy 63.6062 116.7064) (xy 64.3867 116.8262) (xy 65.1671 116.9436) (xy 65.9476 117.0588) (xy 66.7281 117.1717) (xy 67.5086 117.2826) (xy 68.289 117.3915) (xy 69.0695 117.4984) (xy 69.85 117.6034)) (stroke (width 0.3) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "2734853c-24c1-5c27-91e2-233a1604c339"))
+(circle (center 30.8262 106.0641) (radius 0.55) (stroke (width 0) (type solid) (color 200 80 30 1)) (fill (type color) (color 200 80 30 1)) (uuid "9873cfed-48f6-5fdc-851e-e81df766f1f9"))
+(circle (center 42.5334 112.0312) (radius 0.55) (stroke (width 0) (type solid) (color 200 80 30 1)) (fill (type color) (color 200 80 30 1)) (uuid "01a94de4-a034-501b-84b6-3483fbfe3534"))
+(text "Best case for each value of R1" (exclude_from_sim no) (at 19.05 92.71 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "7c5439c3-b4a9-5886-9ae4-ce454ec80d8a"))
+(text "Return loss, dB" (exclude_from_sim no) (at 19.05 95.71 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "58871352-2bec-5850-b2f9-774e43d526d7"))
+(text "20" (exclude_from_sim no) (at 22.1215 120.735 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "66881b03-bc3b-5adf-b0c0-6a5f738564ab"))
+(text "30" (exclude_from_sim no) (at 22.1215 113.115 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "69fc2ffb-7956-5cca-a833-95777b409939"))
+(text "40" (exclude_from_sim no) (at 22.1215 105.495 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "67fd1234-46d0-5afa-81bd-0d7749059c7b"))
+(text "50" (exclude_from_sim no) (at 22.1215 97.875 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "79c33458-ec42-5595-a551-68df8d5b0a09"))
+(text "50" (exclude_from_sim no) (at 23.0215 122.27 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "75cdc880-3f6e-5152-9098-1f4a578d48df"))
+(text "52" (exclude_from_sim no) (at 38.631 122.27 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "97df3016-ceab-5591-a1cd-1f7dc68d5476"))
+(text "54" (exclude_from_sim no) (at 54.2405 122.27 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "43db03ba-6524-5fbd-8301-edde10f2ee69"))
+(text "56" (exclude_from_sim no) (at 69.85 122.27 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "368b45be-2522-5eee-ae74-0dc1e2712809"))
+(text "R1, ohm" (exclude_from_sim no) (at 46.4357 124.37 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "92be5da6-892b-5021-a9c4-e26db3283c9b"))
+(text "51 ohm: 40 dB" (exclude_from_sim no) (at 32.0262 103.8641 0) (effects (font (size 1.27 1.27) (bold yes) (color 200 80 30 1)) (justify left top)) (uuid "81546abf-166d-516b-a2c8-8567a7777368"))
+(text "52.5 ohm: 32 dB" (exclude_from_sim no) (at 43.7334 109.8312 0) (effects (font (size 1.27 1.27) (bold yes) (color 200 80 30 1)) (justify left top)) (uuid "89a5909c-048a-5cd9-8172-6e6d2433f22e"))
+(text "Return loss = 20 log ((R1 + 50) / (R1 - 50))\nThe board has to reach 26 dB at 25 MHz,\nso R1 must stay under about 55 ohm." (exclude_from_sim no) (at 77.4857 92.71 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "e94a339c-3e94-582d-b372-996068556978"))
+(rectangle (start 182.2089 82.2988) (end 281.76 130.0488) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "f56986a2-256f-512e-a833-a798c00aeb23"))
+(rectangle (start 182.2089 82.2988) (end 281.76 89.8988) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "76f9dde1-b84c-5cbd-bac6-33880cd8a252"))
+(text "3  Mounting holes" (exclude_from_sim no) (at 184.6089 83.5988 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "1f6733f2-445d-504f-ba79-722a81de1329"))
+(text "M3 screws. All three are grounded." (exclude_from_sim no) (at 184.6089 86.8988 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "0010e23c-e0b5-5aab-9f9f-0d2696b4d1c4"))
+(symbol
+		(lib_id "drawn:MountingHole_Pad")
+		(at 213.36 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1269,51 +499,11 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "3bfbfe6d-19c7-4a64-964d-e5e30783a334")
-		(property "Reference" "H1"
-			(at 176.8106 67.31 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 174.2706 74.93 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm"
-			(at 177.8 71.12 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies."
-			(at 177.8 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]."
-			(at 177.8 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "H1" (at 216.292 93.508 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3" (at 216.3525 95.468 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm" (at 213.36 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies." (at 213.36 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]." (at 213.36 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1"
 			(uuid "f10057ad-82c1-44ce-b487-c26b8297ef59")
 		)
@@ -1326,50 +516,9 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 177.8 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced no)
-		(uuid "d748b2bf-e052-43e3-b64f-e793bed33689")
-		(property "Reference" "#PWR04"
-			(at 177.8 69.85 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 176.3534 80.01 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "46fa3649-f512-4873-af88-8559147f00b3")
-		)
-		(instances
-			(project "PCB-0009-A_rf-term-150w"
-				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 196.85 71.12 0)
+(symbol
+		(lib_id "drawn:MountingHole_Pad")
+		(at 231.14 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1377,51 +526,11 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "8ac2b1ad-b141-4abc-8278-c5915d4fd196")
-		(property "Reference" "H2"
-			(at 195.8606 67.31 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 193.3206 74.93 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm"
-			(at 196.85 71.12 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies."
-			(at 196.85 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]."
-			(at 196.85 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "H2" (at 234.072 93.508 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3" (at 234.1325 95.468 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm" (at 231.14 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies." (at 231.14 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]." (at 231.14 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1"
 			(uuid "05b71058-ed19-4be0-8ff2-83f4da6b9b38")
 		)
@@ -1434,50 +543,9 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 196.85 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced no)
-		(uuid "2906a2b2-1884-403e-a516-ef615757b769")
-		(property "Reference" "#PWR05"
-			(at 196.85 69.85 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 195.4034 80.01 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "6fed063f-a3d6-4478-b3b9-3ddfdcd5b617")
-		)
-		(instances
-			(project "PCB-0009-A_rf-term-150w"
-				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole_Pad")
-		(at 215.9 71.12 0)
+(symbol
+		(lib_id "drawn:MountingHole_Pad")
+		(at 248.92 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -1485,51 +553,11 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "2373d6f1-daa7-4bd9-b8a2-2cedca70a17f")
-		(property "Reference" "H3"
-			(at 214.9106 67.31 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M3"
-			(at 212.3706 74.93 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm"
-			(at 215.9 71.12 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies."
-			(at 215.9 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]."
-			(at 215.9 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
+		(property "Reference" "H3" (at 251.852 93.508 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "M3" (at 251.9125 95.468 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "aiee:MountingHole_3.2mm_M3_Pad_5.0mm" (at 248.92 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "N/A - generic M3 clearance hole (mechanical standard feature, not a sourced/purchased part); no manufacturer datasheet applies." (at 248.92 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "aiee local M3 clearance mounting hole, pad-diameter-reduced clone of stock MountingHole:MountingHole_3.2mm_M3_Pad (3.2mm drill unchanged, pad 6.4mm->5.0mm, 0.9mm annular ring) so H1-H3 can flank R1 on this board's 26x20mm outline - LEARNINGS 2026-08-09 [placement][geometry][python]." (at 248.92 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1"
 			(uuid "7881f42e-e30d-41c8-8913-465fa958a63c")
 		)
@@ -1542,91 +570,131 @@
 			)
 		)
 	)
-	(symbol
+(symbol
 		(lib_id "power:GND")
-		(at 215.9 76.2 0)
+		(at 213.36 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "7e7d5a21-dcb4-4993-8e64-323dc51b6690")
-		(property "Reference" "#PWR06"
-			(at 215.9 69.85 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 214.4534 80.01 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "76ee36aa-542e-54ac-aebf-a941cde42cf8")
+		(property "Reference" "#PWR004" (at 213.36 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 213.36 101.54 0) (effects (font (size 1.27 1.27))))
 		(pin "1"
-			(uuid "f79c3746-3151-47d1-84e5-d54128ab9c1c")
+			(uuid "4be8d87c-7219-5478-8171-2e7f1d98df69")
 		)
 		(instances
 			(project "PCB-0009-A_rf-term-150w"
 				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR06")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
+(symbol
 		(lib_id "power:GND")
-		(at 63.5 101.6 0)
+		(at 231.14 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "7994b99a-055c-4fb0-8f75-f90233a6b0b8")
-		(property "Reference" "#PWR07"
-			(at 63.5 95.25 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 62.0534 105.41 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(uuid "a25e09b7-c917-5bbf-b0f9-838a5da02e10")
+		(property "Reference" "#PWR005" (at 231.14 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 231.14 101.54 0) (effects (font (size 1.27 1.27))))
 		(pin "1"
-			(uuid "403f7fb0-2474-4fd9-ae3e-276c98202f26")
+			(uuid "5c0db49a-40c1-5cfe-b958-47dab8e2fa65")
 		)
 		(instances
 			(project "PCB-0009-A_rf-term-150w"
 				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
-					(reference "#PWR07")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(symbol
+(symbol
+		(lib_id "power:GND")
+		(at 248.92 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "cd44fac7-9d65-5376-8bc7-bb0057f0ee58")
+		(property "Reference" "#PWR006" (at 248.92 97.79 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 248.92 101.54 0) (effects (font (size 1.27 1.27))))
+		(pin "1"
+			(uuid "e5db5b17-f0d2-57b5-8769-ac5d0b93cc6f")
+		)
+		(instances
+			(project "PCB-0009-A_rf-term-150w"
+				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
+					(reference "#PWR006")
+					(unit 1)
+				)
+			)
+		)
+	)
+(rectangle (start 15.24 133.8588) (end 116.5084 157.8788) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "057a0ef4-a7a6-5d91-8ac5-ac425dbdd8ac"))
+(rectangle (start 15.24 133.8588) (end 116.5084 138.8588) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "6c241e92-b3db-57d3-ad1a-f62a283f3220"))
+(text "How it works" (exclude_from_sim no) (at 17.64 135.1588 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "7da78742-d7b4-5066-ba2e-f681d65cbfd3"))
+(rectangle (start 19.05 142.24) (end 34.9583 149.81) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "c0c97c26-35aa-560a-9d1d-23b640943432"))
+(polyline (pts (xy 34.9583 146.025) (xy 40.9583 146.025)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "72c96c2f-244a-58bf-be4e-ab61b502e95b"))
+(polyline (pts (xy 39.5583 145.225) (xy 40.9583 146.025) (xy 39.5583 146.825)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "0edf361d-4908-5f5f-8645-066ef79e2581"))
+(rectangle (start 40.9583 142.24) (end 60.5554 149.81) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "f3394f84-683f-508f-ab88-402f3c683cd1"))
+(polyline (pts (xy 60.5554 146.025) (xy 66.5554 146.025)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "b0492624-c07a-54e8-99bc-9bf0750475c2"))
+(polyline (pts (xy 65.1554 145.225) (xy 66.5554 146.025) (xy 65.1554 146.825)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "88667f05-a8a5-549b-aecd-d8c3816abe8a"))
+(rectangle (start 66.5554 142.24) (end 77.686 149.81) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "793c6779-49f6-5459-9d4f-16c224e84d30"))
+(polyline (pts (xy 77.686 146.025) (xy 83.686 146.025)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "53917740-214f-5255-82bc-3d772c1982d1"))
+(polyline (pts (xy 82.286 145.225) (xy 83.686 146.025) (xy 82.286 146.825)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "7e244a8a-6d7f-57c3-82c5-7fc40ffb3918"))
+(rectangle (start 83.686 142.24) (end 100.078 149.81) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "6686282f-0641-5911-960a-d4ae5a14664c"))
+(text "Power in" (exclude_from_sim no) (at 27.0042 143.84 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "5d3ecaba-6d69-5013-bfd9-714dd00128f6"))
+(text "up to 150 W" (exclude_from_sim no) (at 27.0042 146.74 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "bd58db38-1f25-593d-8472-63eb50b959da"))
+(text "C1" (exclude_from_sim no) (at 50.7569 143.84 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "43885197-210f-55c6-ad48-d65f74670693"))
+(text "tunes the match" (exclude_from_sim no) (at 50.7569 146.74 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "cfc16970-754e-5771-bc67-4210462e4a81"))
+(text "R1" (exclude_from_sim no) (at 72.1207 143.84 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "1e1d6c4d-16c9-5cc7-8479-ee27853f798b"))
+(text "50 ohm" (exclude_from_sim no) (at 72.1207 146.74 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "b46fb19c-4ed3-5c10-a14e-b91ed0860b49"))
+(text "Heatsink" (exclude_from_sim no) (at 91.882 143.84 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "8ffa5f7f-2315-5962-8e97-cca735b47f40"))
+(text "you supply it" (exclude_from_sim no) (at 91.882 146.74 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "fc86dea5-2a5f-5b9b-8a15-a623b5f3784b"))
+(rectangle (start 120.3184 133.8588) (end 166.19 157.8788) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "8f828f8e-9bb6-5cc1-b11b-7b2662e7575e"))
+(rectangle (start 120.3184 133.8588) (end 166.19 141.4588) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "a7bfc68f-c00b-5afe-9bbe-c1b867ab11d5"))
+(text "Power flags" (exclude_from_sim no) (at 122.7184 135.1588 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "af097440-b754-588d-ac0e-d34e5d026968"))
+(text "Tell the rule check where power enters" (exclude_from_sim no) (at 122.7184 138.4588 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "0e1ff217-00f6-579a-9392-955abba3aaa9"))
+(wire (pts (xy 125.73 149.86) (xy 138.43 149.86)) (stroke (width 0) (type default)) (uuid "8157e65f-f5c7-5e3a-bda3-c0191ad979f5"))
+(symbol
+		(lib_id "power:GND")
+		(at 125.73 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "34e952c5-ac1a-5fde-8a07-8a1bac67b657")
+		(property "Reference" "#PWR007" (at 125.73 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 125.73 153.61 0) (effects (font (size 1.27 1.27))))
+		(pin "1"
+			(uuid "cb0a71f1-9c7c-5572-baa1-7512e7f443ea")
+		)
+		(instances
+			(project "PCB-0009-A_rf-term-150w"
+				(path "/fb7ae928-eb57-4a01-b20c-33b6c35302d3"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 68.58 101.6 0)
+		(at 138.43 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1634,25 +702,8 @@
 		(dnp no)
 		(fields_autoplaced no)
 		(uuid "3845c5f6-5b94-4b40-b12b-c414c6e02f74")
-		(property "Reference" "#FLG01"
-			(at 68.58 103.505 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 64.8474 97.79 0.0000)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
+		(property "Reference" "#FLG01" (at 138.43 149.86 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 138.43 146.11 0) (effects (font (size 1.27 1.27))))
 		(pin "1"
 			(uuid "29bea02d-f99a-4def-826b-389a71cad41d")
 		)
@@ -1665,343 +716,12 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 58.42 76.2) (xy 55.88 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdd6237b-8815-4ede-93ad-6155cf9d56d9")
-	)
-	(wire
-		(pts
-			(xy 63.5 81.28) (xy 63.5 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "de606339-931f-44e3-aa14-6bedc767c206")
-	)
-	(wire
-		(pts
-			(xy 105.41 78.74) (xy 107.95 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cd1d0faa-581f-41b2-8cf5-b2091381254a")
-	)
-	(wire
-		(pts
-			(xy 97.79 78.74) (xy 95.25 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fd842ef-5922-434f-a915-a9c9c11d4a3f")
-	)
-	(wire
-		(pts
-			(xy 139.7 72.39) (xy 139.7 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0409984c-371b-4bcd-9902-f22a3295b7f9")
-	)
-	(wire
-		(pts
-			(xy 139.7 80.01) (xy 139.7 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e4c1ceaa-50f5-499b-b3c5-4531cf3a5e4b")
-	)
-	(wire
-		(pts
-			(xy 177.8 73.66) (xy 177.8 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1fbd759f-68cd-42b0-b530-e9a6f9601459")
-	)
-	(wire
-		(pts
-			(xy 196.85 73.66) (xy 196.85 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "91c5e776-d780-4cf1-9b1e-a00e1f32ee4e")
-	)
-	(wire
-		(pts
-			(xy 215.9 73.66) (xy 215.9 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1926d7c4-62ea-4efe-8296-41ac8eb033d5")
-	)
-	(wire
-		(pts
-			(xy 63.5 101.6) (xy 68.58 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "749eb79a-c5b4-4bd5-933f-4153a9033fe2")
-	)
-	(label "RF"
-		(at 55.88 76.2 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc0f2d7e-9fe6-4868-b034-e626f266865b")
-	)
-	(label "GND"
-		(at 63.5 83.82 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2099581f-be07-401a-9261-0abaea2314cb")
-	)
-	(label "GND"
-		(at 107.95 78.74 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "57f7dc2e-01b6-4daa-b60a-26b3d7bcf7c4")
-	)
-	(label "RF"
-		(at 95.25 78.74 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "76e61785-c2ce-4968-9978-b656d037dad6")
-	)
-	(label "RF"
-		(at 139.7 69.85 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fd63246b-08b4-47b9-8d22-93946e67111d")
-	)
-	(label "GND"
-		(at 139.7 82.55 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "0a5d72c4-707a-413c-aa4c-7c65388edba9")
-	)
-	(label "GND"
-		(at 177.8 76.2 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "55050abe-c4d4-4b4b-9ddf-168ab10dcd2c")
-	)
-	(label "GND"
-		(at 196.85 76.2 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d65c69ed-0e22-4dd1-93f0-278c3e31cb67")
-	)
-	(label "GND"
-		(at 215.9 76.2 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1176dfef-d188-4cc5-b976-d7bd3b7f40ad")
-	)
-	(label "GND"
-		(at 66.04 101.6 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2f1d15f0-0bf0-4e38-8650-e462846bf0a8")
-	)
-	(text "ASSEMBLY AND SAFETY NOTES - BUILD REQUIREMENTS, NOT COMMENTARY"
-		(exclude_from_sim no)
-		(at 25.4 111.76 0.0000)
-		(effects
-			(font
-				(size 1.6 1.6)
-				(bold yes)
-			)
-		(justify left)
-		)
-		(uuid "8de57cba-23ac-4102-9613-fa12d8ab95be")
-	)
-	(text "1. R1's cold end reaches GND ONLY via the two soldered flange straps (footprint pad 2, x2)."
-		(exclude_from_sim no)
-		(at 25.4 119.38 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "0a26413e-63c7-4654-becb-5d011287291e")
-	)
-	(text "   The bolted heatsink joint is NOT an electrical path: on an anodised finish it is 418 pF"
-		(exclude_from_sim no)
-		(at 25.4 123.825 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "dca719cf-56fc-40ae-b762-47d1a8924ed2")
-	)
-	(text "   = 15.2 ohm at 25 MHz. Solder both straps to the loose flange BEFORE bolting R1 down."
-		(exclude_from_sim no)
-		(at 25.4 128.27 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "203f9b0a-30e2-4463-b064-161450d28bf6")
-	)
-	(text "2. The PCB rides on three 1.0 mm shims so that top copper (2.635 mm above the heatsink"
-		(exclude_from_sim no)
-		(at 25.4 135.255 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "e58ba999-49fc-4d20-8035-6b51a68b4460")
-	)
-	(text "   mounting plane) meets R1's tab underside (2.667 mm). Nominal solder gap 0.032 mm."
-		(exclude_from_sim no)
-		(at 25.4 139.7 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "6e1f0d5b-367c-425b-8513-bdafe70f85e6")
-	)
-	(text "3. C1's threaded case is GND BY DESIGN - it is the metal a hand or a tuning tool touches."
-		(exclude_from_sim no)
-		(at 25.4 146.685 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "6b737303-a35d-457a-a851-8cf7c01d3007")
-	)
-	(text "   Tune at reduced drive or with a VNA. NEVER tune at 150 W. Tool: Johanson 8764."
-		(exclude_from_sim no)
-		(at 25.4 151.13 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "57fd0036-80bd-47ba-b15b-ef7c5f2377a0")
-	)
-	(text "4. R1 is a +/-5% catalogue part. The 50 ohm +/-2% requirement is met by SELECT ON TEST at"
-		(exclude_from_sim no)
-		(at 25.4 158.115 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "c1b98020-1e27-4b45-bcd0-92efbcf40d9d")
-	)
-	(text "   incoming inspection: measure each part, accept 49.00-51.00 ohm, reject outside."
-		(exclude_from_sim no)
-		(at 25.4 162.56 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "866c8807-b267-42c2-b52f-71bd0c5a2a15")
-	)
-	(text "5. R1's substrate is BeO (beryllium oxide). DO NOT machine, drill, grind or break the part."
-		(exclude_from_sim no)
-		(at 25.4 169.545 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "4d0f084e-40eb-4f1a-960c-642646b76cd6")
-	)
-	(text "   The dust is the hazard, not the intact part. Scrap it whole."
-		(exclude_from_sim no)
-		(at 25.4 173.99 0.0000)
-		(effects
-			(font
-				(size 1.4 1.4)
-			)
-		(justify left)
-		)
-		(uuid "e5368cf9-9b0e-4f7c-a6b1-c5d15909e8fd")
-	)
-	(sheet_instances
+(text "50 ohm, 150 W RF load" (exclude_from_sim no) (at 15.24 13.74 0) (effects (font (size 3.5 3.5) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "a3677e5e-8453-553d-959b-fb6f6d712802"))
+(text "PCB-0009-A.  Takes in up to 150 W of radio power, DC to 25 MHz, and turns it into heat." (exclude_from_sim no) (at 15.24 20.44 0) (effects (font (size 1.8 1.8) (color 92 104 122 1)) (justify left top)) (uuid "e83f51ae-66e3-5f13-9f3d-79ba695aca03"))
+(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
+(embedded_fonts no)
 )

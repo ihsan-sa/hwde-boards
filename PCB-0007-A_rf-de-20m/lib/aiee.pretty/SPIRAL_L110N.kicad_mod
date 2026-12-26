@@ -216,11 +216,6 @@
 		(size 2.8 8)
 		(layers "B.Cu")
 	)
-	(pad "2" smd rect
-		(at -4.95 0)
-		(size 28.97 5)
-		(layers "In1.Cu" "In2.Cu")
-	)
 	(pad "1" thru_hole circle
 		(at 17.285 -3.3)
 		(size 0.6 0.6)
@@ -423,6 +418,18 @@
 		(drill 0.3)
 		(layers "*.Cu")
 		(remove_unused_layers no)
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape rect)
+				(size 28.97 5)
+				(offset -5.085 0.6)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 0.6 0.6)
+			)
+		)
 	)
 	(pad "2" thru_hole circle
 		(at 0.135 0.6)

@@ -196,6 +196,8 @@ judged against this list.
 6. Quantity 5, prototype, no unit-cost target (owner: "it needs to be good").
 7. Single-sided SMD on top; THT only for the electrolytic/connectors if unavoidable.
 8. Four M3 corner holes. SWD on a 1.27 mm 2x5 (or Tag-Connect footprint) header; the architect chooses.
+9. Power-stage temperature (brief: "an NTC at the power stage"): RT501 (10 k, B3380) between the FETs, 10 k
+   pull-up to +3V3, read on PB1 / ADC1_IN12. Added 2026-12-25. The over-temperature trip is firmware work.
 
 ## High-voltage clearance scope (owner, 2026-09-28)
 The gate, boot, phase and VM nets keep 0.4 mm (up to 45-50 V) or 0.5 mm (57 V boot/gate) to other copper, with two exceptions,
@@ -206,4 +208,7 @@ written into the `.kicad_dru` as `hv_scope_*` rules:
    IPC-2221B A6 (external component terminations) allows 0.13 mm for 31-100 V, and the DRV8300 is rated for these pins at this pitch.
    The same rule covers the VM_IN ideal-diode controller's (U101, SOT-23-8, 0.65 mm pitch) courtyard: IPC-2221B Table 6-1 A6
    (component leads, up to 100 V) applies, VM_IN is a 60 V-class rail, and U101 is rated for it at this pitch.
+On the outer layers the floor is 0.15 mm, not 0.13 mm, since 2026-12-25: the board is 2 oz outside, and JLC's
+multilayer minimum for 2 oz is 0.15 mm (https://jlcpcb.com/capabilities/pcb-capabilities). The `.kicad_dru` holds it
+(`aiee_outer_clearance_floor` and the `hv_scope_*` rules). The 0.13 mm figures above are the IPC limits.
 The routers take one clearance per net, so they keep the full value; the gate-driver escapes are hand-routed.

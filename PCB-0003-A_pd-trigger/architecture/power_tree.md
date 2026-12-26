@@ -52,7 +52,7 @@ PDO; copper, connectors and the aux cap are sized at 5 A regardless of profile.
 |---|---|---|---|
 | R2 -> `/VDD` dropper | 17.7 mA | 1.1 mA | (V - 3.3) / 1 k |
 | D3 PWR LED (R10 3k3) | 5.8 mA | 0.76 mA | (V - 1.9) / 3k3 |
-| D6 green (R13 4k7) | 4.0 mA | 0 (Q1A off) | only conducts above the 6.7 V window |
+| D6 green (R13 4k7) | 4.0 mA | 0 (Q1A off) | only conducts above the 7.7 V window |
 | D5 red (R12 1k5) | 0 (Q1B off) | 1.7 mA | only conducts below the window |
 | R8 window pull-up | 2.1 mA | 0.07 mA | 21 V / 10 k into Q1A when it conducts |
 | R6 + D2 zener branch | 2.1 mA | ~0 | (V - 6.9) / 6k8 |

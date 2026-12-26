@@ -1,0 +1,107 @@
+* analog_inputs.cir - NTC guard comparators, NTC/BANK ADC fronts (P11, review F1)
+* guards sheet: RT1 (board NTC, 10k B3434 at the FET tabs) on NTC_B and the emitter NTC
+*   (J3.5, 10k B3434, off board) on NTC_E, each with 10k to +5V (R94 / R95) and 100 nF
+*   (C89 / C88). U23 LM2901 (open collector):
+*   1IN- NTC_E, 1IN+ TH_E -> HOT_E (R103 10k pull-up, R102 430k back to TH_E)
+*   3IN- NTC_B, 3IN+ TH_B -> HOT_B (R108 10k pull-up, R107 430k back to TH_B)
+*   TH_E = R96 100k from +5V over R97 6.8k + R101 10k; TH_B = R104 100k over R105 6.8k + R106 10k
+*   (R97/R105 5.6k -> 6.8k: review N2, the worst-case trip was ~86 C)
+*   2IN+ NTC_E, 2IN- TH_OPEN -> LED_ABSENT (R79 10k pull-up): open plug / below about -25 C
+*   4IN- NTC_B, 4IN+ TH_OPEN -> OUT4 on RUN (pull-up modelled as 10k): RUN low when RT1 open
+*   TH_OPEN = R98 100k / R99 1M = 4.545 V
+* MCU reads: NTC_E -> R113 100k -> C90 10 nF -> NTC_E_MCU (U5 PD3/A4);
+*   NTC_B -> R114 100k -> C91 10 nF -> NTC_B_MCU (U5 PC4/A2);
+*   BANK -> R38 100k / R39 10k || C36 100 nF -> BANK_ADC (U5 PD2/A3), scale 1/11.
+* hand calcs: design/calcs.d/guards.yaml g-ntc-*, g-th-*, g-th-open; data.yaml d-bank-adc;
+*   architecture/calcs.md (NTC trip 0.696 V ~81 C, release 0.855 V 72 C).
+* comparator: ideal open-collector switch; LM2901 input offset 7 mV max (vos param, 0 nominal).
+* instances:
+*   XE emitter front, XB board front: temperature ramp 25 -> 100 -> 25 -> -40 -> 25 C
+*   XO emitter front with the plug open (NTC at -150 C = 1e11 R)
+*   XW board front at the hot worst case: R96/R104 +1 %, R97+R101 / R105+R106 -1 %,
+*     R94/R95 -1 %, NTC R25 +1 % and B -1 %, Vos 7 mV toward a later trip (bound 85 C)
+*   XC the same front at the cold corner (all signs swapped): earliest trip, lowest release
+*   bank divider: BANK step 0 -> 28 V at 10 ms
+* covers: RT1 R94 R95 C88 C89 R96 R97 R101 R102 R103 R104 R105 R106 R107 R108 R98 R99 R79 U23
+* covers: R113 C90 R114 C91 R38 R39 C36 NTC_E NTC_B NTC_E_MCU NTC_B_MCU BANK_ADC TH_OPEN
+
+.model swc SW(VT=0 VH=0.5m RON=200 ROFF=1G)
+
+* one NTC front: tc = temperature in C as a voltage, v5 = +5V, thopen = TH_OPEN
+* nodes out: ntc (NTC node), mcu (ADC pin), hot (HOT_x), opn (open comparator output)
+.subckt FRONT tc v5 thopen ntc mcu hot opn params: pol=1 kt=1 kb=1 kbias=1 kr=1 bb=3434 vos=0
+* NTC 10k B3434 (RT1 / emitter NTC)
+Bntc ntc 0 I={V(ntc)/(10k*kr*exp(bb*(1/(V(tc)+273.15)-1/298.15)))}
+* bias R94 / R95, filter C89 / C88
+Rbias v5 ntc {10k*kbias}
+Cflt ntc 0 100n
+* MCU filter R114+C91 / R113+C90
+Rmcu ntc mcu 100k
+Cmcu mcu 0 10n
+* threshold R96 / R104 top, R97+R101 / R105+R106 bottom, R102 / R107 hysteresis
+Rtop v5 th {100k*kt}
+Rbot1 th thm {6.8k*kb}
+Rbot2 thm 0 {10k*kb}
+Rhys hot th 430k
+* hot comparator (1/3): output low while NTC node > TH (cold)
+Rpu v5 hot 10k
+* vos > 0 moves the trip below TH (hotter)
+Bcmp cmp 0 V={V(ntc)-V(th)+vos}
+Shot hot 0 cmp 0 swc
+* open comparator, pull-up R79 / RUN pull-up. pol=1 (U23D, IN- NTC_B): low while NTC node
+* > TH_OPEN (RUN held low). pol=-1 (U23B, IN+ NTC_E): low while NTC node < TH_OPEN,
+* so LED_ABSENT goes high when the plug is open or below about -25 C
+Bctl ctl 0 V={pol*(V(ntc)-V(thopen))}
+Rpo v5 opn 10k
+Sopn opn 0 ctl 0 swc
+.ends
+
+V5 v5 0 5
+* TH_OPEN R98 / R99
+R98 v5 thopen 100k
+R99 thopen 0 1meg
+Vt tc 0 PWL(0 25 1 100 2 25 3 -40 4 25)
+Vo tco 0 -150
+XE tc v5 thopen ntce mcue hote ledabs FRONT pol=-1
+XB tc v5 thopen ntcb mcub hotb runo FRONT
+XO tco v5 thopen ntco mcuo hoto ledabso FRONT pol=-1
+XW tc v5 thopen ntcw mcuw hotw runw FRONT kt=1.01 kb=0.99 kbias=0.99 kr=1.01 bb=3399.66 vos=15m
+XC tc v5 thopen ntcc mcuc hotc runc FRONT kt=0.99 kb=1.01 kbias=1.01 kr=0.99 bb=3468.34 vos=-15m
+
+* BANK_ADC divider R38 / R39 / C36
+Vbank bank 0 PULSE(0 28 10m 1u 1u 1 2)
+R38 bank bankadc 100k
+R39 bankadc 0 10k
+C36 bankadc 0 100n
+
+.tran 50u 4 0 50u
+.meas tran vthopen FIND v(thopen) AT=0.5
+* emitter hot trip / release
+.meas tran tre FIND v(tc) WHEN v(hote)=2.5 RISE=1
+.meas tran vtre FIND v(ntce) WHEN v(hote)=2.5 RISE=1
+.meas tran tle FIND v(tc) WHEN v(hote)=2.5 FALL=1
+.meas tran vtle FIND v(ntce) WHEN v(hote)=2.5 FALL=1
+* board hot trip / release
+.meas tran trb FIND v(tc) WHEN v(hotb)=2.5 RISE=1
+.meas tran tlb FIND v(tc) WHEN v(hotb)=2.5 FALL=1
+* worst-case corners: hot trip at the latest (XW), earliest trip and release (XC)
+.meas tran trw FIND v(tc) WHEN v(hotw)=2.5 RISE=1
+.meas tran tlw FIND v(tc) WHEN v(hotw)=2.5 FALL=1
+.meas tran trc FIND v(tc) WHEN v(hotc)=2.5 RISE=1
+.meas tran tlc FIND v(tc) WHEN v(hotc)=2.5 FALL=1
+* open / too cold: LED_ABSENT high (emitter), RUN low (board)
+.meas tran toe FIND v(tc) WHEN v(ledabs)=2.5 RISE=1
+.meas tran tob FIND v(tc) WHEN v(runo)=2.5 FALL=1
+* at 25 C nothing asserted
+.meas tran hot25 FIND v(hote) AT=0.1
+.meas tran abs25 FIND v(ledabs) AT=0.1
+.meas tran run25 FIND v(runo) AT=0.1
+* plug open: LED_ABSENT high, HOT_E low
+.meas tran absopen FIND v(ledabso) AT=0.5
+.meas tran hotopen FIND v(hoto) AT=0.5
+* MCU pin lag behind the NTC node on the 75 C/s ramp, in V
+.meas tran lage MAX par('abs(v(ntce)-v(mcue))') FROM=0.05 TO=1
+* BANK_ADC: 28 V -> 2.545 V, settled 10 ms after the step
+.meas tran vbadc FIND v(bankadc) AT=20m
+.meas tran ebadc param='abs(vbadc-28/11)/(28/11)'
+.end

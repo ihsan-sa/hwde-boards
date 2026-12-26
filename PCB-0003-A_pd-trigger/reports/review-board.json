@@ -28,6 +28,7 @@
    "refs": ["J1"],
    "msg": "5A return choke: GND contact pad A1-B12 (2 of 4 GND contacts, ~2.5A) reaches the B.Cu return pour only through a 0.2mm x 2.7mm F.Cu chain into shell pad 1's barrel (+1 via grazing the pad corner by ~0.05mm). 0.2mm at 2oz = 0.80A capacity at 10C rise; model gives ~133C at 2.5A. Architecture D7's structural substitute ('>=10 vias at J1 GND pads') not implemented; invisible to DRC (netclass-legal) and check_current (GND undeclared). Fix: F.Cu GND spandrel bonding pad to shell pad 1 + 4-5 vias (free strip above pour top edge y<39.7).",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "Checked on the board 2026-12-25: a full-connect F.Cu GND zone (x 11.9-18.45, y 36.1-39.5) holds pad A1-B12 and shell pads 1 and 2 in one filled outline, with 8 GND vias in it."},
    "kind": "current-return"
   },
   {
@@ -39,6 +40,7 @@
    "refs": ["J1"],
    "msg": "5A return choke: GND contact pad B1-A12 (~2.5A) ties to the pour through a 0.2mm x 1.3mm trace into ONE 0.6/0.3 via (board's own via_amps 0.5 budget demands 5). Shell pad 4 is 0.32mm away but unconnected on F.Cu. Same blind spot and same cheap fix as the top pad (bond to shell pad 4 + vias south of y46).",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "Checked on the board 2026-12-25: a full-connect F.Cu GND zone (x 11.9-18.35, y 45.3-47.6) holds pad B1-A12 and shell pads 3 and 4 in one filled outline, with 7 GND vias in it."},
    "kind": "current-return"
   },
   {
@@ -50,6 +52,7 @@
    "refs": ["J3", "J2", "J1"],
    "msg": "Safety/waiver silk absent (board has ZERO gr_text): 'AUX 1A MAX' + V+/GND at J3 (P0 answer 4 'silk-marked', V10); 'PD SOURCES ONLY' (ERC waiver W1's standing condition, promised on B.SilkS); J2 screw polarity unmarked (trunk lands on pad 1 = lower screw; reverse-wiring a 100W bench output is the easiest field mistake this board can cause). check_silk gates legibility of existing silk only; no check enforces content; constraints.json has no silk key.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "Silk has 'AUX 1A MAX' at J3, 'PD SRC ONLY' (F.SilkS, not B.SilkS) and +/- at J2. 'V+' and '-' at J3 added 2026-12-25 and the order gerber zip rebuilt."},
    "kind": "promised-artifact"
   },
   {
@@ -61,6 +64,7 @@
    "refs": ["SW1", "D3", "D5", "D6"],
    "msg": "User-interface silk absent: five-row profile table on B.SilkS (D3 calls silk 'the user interface'; B.Cu pour is clear and roomy); LED legends PWR / 5V ONLY / PROFILE OK (the whole P0-answer-6 fallback-indication scheme is mute labeled D3/D5/D6); e-marked-cable disclaimer (V10). Present: SW1 footprint's own ON + 1 2 3 compact marker. Without the table the ON/OFF-to-voltage map exists only off-board (bounded fail-safe: open/wrong resolves >= 5V).",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "B.SilkS has the five-row profile table; F.SilkS has LED legends 5V / OK / PWR (shortened). The e-marked cable and 100 W source note was added to B.SilkS 2026-12-25 and the order gerber zip rebuilt."},
    "kind": "promised-artifact"
   },
   {

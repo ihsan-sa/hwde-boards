@@ -1,0 +1,984 @@
+{
+  "_provenance": "P2 architect (inline), lumina-node, 2026-12-08. Sources: research/summary.md (power, reference designs, interfaces), requirements.md. Power nets are bare (power symbols).",
+  "power": [
+    {
+      "net": "VIN_RAW",
+      "current_a": 12,
+      "dt_c": 20,
+      "_notes": "J1 + -> F1. 15 A fuse.",
+      "pdn": false
+    },
+    {
+      "net": "VIN_FUSE",
+      "current_a": 12,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "current_a": 12,
+      "dt_c": 20,
+      "_notes": "V+ bus: channels + pixel V+ + buck, 12 A board total."
+    },
+    {
+      "net": "GND",
+      "current_a": 12,
+      "dt_c": 20,
+      "_notes": "Return of all channel and pixel current to J1 pin 2.",
+      "overrides": [
+        {
+          "near": [
+            46.2,
+            20.5
+          ],
+          "radius_mm": 1.0,
+          "current_a": 0.1,
+          "_why": "U3 compensation ground between C8 47 nF (Cc) and C9 100 pF (Chf): microamp signal return, listed before the U3 2 A region so it wins (first match)"
+        },
+        {
+          "near": [
+            80.0,
+            15.0
+          ],
+          "radius_mm": 5.5,
+          "current_a": 0.5,
+          "_why": "USB-C corner (J2 shield/GND, U5, C12, C23, R23-R27 CC/LED parts): USB VBUS return only (0.5 A default USB); every VIN load return runs from J3-J8 (y 67.5) and Q4-Q7 (y 58) to J1 (x 16), none within 5.5 mm"
+        },
+        {
+          "near": [
+            78.57,
+            28.0
+          ],
+          "radius_mm": 2.5,
+          "current_a": 0.5,
+          "_why": "B.Cu neck by U6 CH340C, north of every channel/pixel return path (J3-J8 at y 67.5 to J1 at x 16); carries USB/3V3 logic return"
+        },
+        {
+          "near": [
+            49.93,
+            17.6
+          ],
+          "radius_mm": 5,
+          "current_a": 2.0,
+          "_why": "U3 TPS54360 + D2 catch diode GND fragment: buck in 0.4 A avg, out 0.8 A, D2 peak ~1.2 A; 2 A bound -> 4 vias, 7 fitted"
+        },
+        {
+          "near": [
+            80.56,
+            58.58
+          ],
+          "radius_mm": 0.8,
+          "current_a": 0.1,
+          "_why": "F.Cu island under D35 PESD5V0S1BA (ESD clamp, no DC); no J7/J8 THT pin in the fragment (the count shows only 2 vias) (r 0.8 so it stays off the B.Cu plane that carries the J8/J7 pixel return; P8 review)"
+        },
+        {
+          "near": [
+            74.4,
+            59.5
+          ],
+          "radius_mm": 0.8,
+          "current_a": 0.1,
+          "_why": "F.Cu island under D5 power LED (mA) (r 0.8 so it stays off the B.Cu plane that carries the J8/J7 pixel return; P8 review)"
+        }
+      ]
+    },
+    {
+      "net": "/outputs/CH1_D",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/CH2_D",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/CH3_D",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/CH4_D",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/PIX1_V",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/PIX2_V",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/PIX1_VF",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/outputs/PIX2_VF",
+      "current_a": 5,
+      "dt_c": 20,
+      "pdn": false
+    },
+    {
+      "net": "/power/SW",
+      "current_a": 1.0,
+      "dt_c": 10,
+      "pdn": false
+    },
+    {
+      "net": "5V_BUCK",
+      "current_a": 0.8,
+      "dt_c": 10
+    },
+    {
+      "net": "+5V",
+      "current_a": 0.8,
+      "dt_c": 10
+    },
+    {
+      "net": "VBUS",
+      "current_a": 0.5,
+      "dt_c": 10
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.7,
+      "dt_c": 10
+    }
+  ],
+  "voltages": [
+    {
+      "net": "VIN_RAW",
+      "voltage": 26,
+      "_notes": "24 V supply + 8 % trim = 25.9 V; guide: do not trim the PSU above 26 V (D6 SMBJ26CA Vrwm)."
+    },
+    {
+      "net": "VIN_FUSE",
+      "voltage": 26,
+      "_notes": "24 V supply + 8 % trim = 25.9 V; guide: do not trim the PSU above 26 V (D6 SMBJ26CA Vrwm)."
+    },
+    {
+      "net": "VIN",
+      "voltage": 26,
+      "_notes": "24 V supply + 8 % trim = 25.9 V; guide: do not trim the PSU above 26 V (D6 SMBJ26CA Vrwm)."
+    },
+    {
+      "net": "5V_BUCK",
+      "voltage": 5.3
+    },
+    {
+      "net": "+5V",
+      "voltage": 5.0
+    },
+    {
+      "net": "VBUS",
+      "voltage": 5
+    },
+    {
+      "net": "+3V3",
+      "voltage": 3.3
+    }
+  ],
+  "high_speed": [
+    {
+      "net": "/main/USB_DP",
+      "reference": "GND",
+      "k": 3,
+      "t_rise_ns": 4.0,
+      "return_via_radius_mm": 2.0
+    },
+    {
+      "net": "/main/USB_DM",
+      "reference": "GND",
+      "k": 3,
+      "t_rise_ns": 4.0,
+      "return_via_radius_mm": 2.0
+    }
+  ],
+  "diff_pairs": [
+    {
+      "p": "/main/USB_DP",
+      "n": "/main/USB_DM",
+      "base": "USB",
+      "max_skew_mm": 5.0,
+      "max_uncoupled_mm": 5.0,
+      "impedance_ohm": 140,
+      "_impedance_notes": "Not a controlled target: USB FS over < 30 mm on 2L 1.6 mm (PCB-0020 precedent). 140 ohm is the natural 0.2/0.3 mm coupled pair.",
+      "impedance_tol_pct": 35,
+      "_impedance_tol_notes": "P8: USB full speed (12 Mb/s, 4-20 ns edges) over ~25 mm is electrically short (flight ~0.15 ns); the pair is not impedance controlled (see _impedance_notes). 35 % keeps the check on gross mistakes (an uncoupled or split pair) without forcing 1 mm traces into U5's 0.95 mm pitch pads. Listed for the person."
+    }
+  ],
+  "coating": "soldermask",
+  "thermal": [
+    {
+      "ref": "Q1",
+      "power_w": 0.65,
+      "net": "VIN",
+      "dt_c": 40,
+      "min_vias": 6,
+      "_notes": "Reverse FET BSC030N08NS5 (80 V): 12 A^2 x 3.0 mOhm x 1.5 hot. Drain tab to VIN pour both layers."
+    },
+    {
+      "ref": "Q4",
+      "power_w": 0.4,
+      "net": "/outputs/CH1_D",
+      "dt_c": 40,
+      "min_vias": 4
+    },
+    {
+      "ref": "Q5",
+      "power_w": 0.4,
+      "net": "/outputs/CH2_D",
+      "dt_c": 40,
+      "min_vias": 4
+    },
+    {
+      "ref": "Q6",
+      "power_w": 0.4,
+      "net": "/outputs/CH3_D",
+      "dt_c": 40,
+      "min_vias": 4
+    },
+    {
+      "ref": "Q7",
+      "power_w": 0.4,
+      "net": "/outputs/CH4_D",
+      "dt_c": 40,
+      "min_vias": 4
+    },
+    {
+      "ref": "U4",
+      "power_w": 0.4,
+      "net": "+3V3",
+      "dt_c": 50,
+      "min_vias": 3,
+      "_notes": "LDL1117 SOT-223 tab = VOUT."
+    },
+    {
+      "ref": "U3",
+      "power_w": 0.3,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 5,
+      "_notes": "TPS54360 HSOP-8 exposed pad to GND."
+    }
+  ],
+  "power_paths": [
+    {
+      "net": "VIN_RAW",
+      "from": "J1",
+      "to": "F1",
+      "current_a": 12,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN_FUSE",
+      "from": "F1",
+      "to": "Q1",
+      "current_a": 12,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "J3",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "J4",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "J5",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "J6",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "F2",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "VIN",
+      "from": "Q1",
+      "to": "F3",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "/outputs/CH1_D",
+      "from": "Q4",
+      "to": "J3",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "/outputs/CH2_D",
+      "from": "Q5",
+      "to": "J4",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "/outputs/CH3_D",
+      "from": "Q6",
+      "to": "J5",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "/outputs/CH4_D",
+      "from": "Q7",
+      "to": "J6",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "GND",
+      "from": "Q4",
+      "to": "J1",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "GND",
+      "from": "Q5",
+      "to": "J1",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "GND",
+      "from": "Q6",
+      "to": "J1",
+      "current_a": 5,
+      "dt_c": 20
+    },
+    {
+      "net": "GND",
+      "from": "Q7",
+      "to": "J1",
+      "current_a": 5,
+      "dt_c": 20
+    }
+  ],
+  "nets": [
+    {
+      "net": "VIN",
+      "voltage": 45
+    },
+    {
+      "net": "VIN_RAW",
+      "voltage": 45
+    },
+    {
+      "net": "VIN_FUSE",
+      "voltage": 45
+    }
+  ],
+  "placement": {
+    "edges": [
+      {
+        "ref": "U1",
+        "edge": "right",
+        "pos": 0.5
+      },
+      {
+        "ref": "J1",
+        "edge": "left",
+        "pos": 0.5
+      },
+      {
+        "ref": "F1",
+        "edge": "left"
+      },
+      {
+        "ref": "J3",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J4",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J5",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J6",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J7",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J8",
+        "edge": "bottom"
+      },
+      {
+        "ref": "J2",
+        "edge": "top"
+      }
+    ],
+    "_edges_notes": "Terminals J3-J8 along the bottom 80 mm edge (wires exit one side); input J1 + F1 on the left short edge; U1 antenna end AT the right short edge with the keep-out clear on every layer; USB-C J2 on the top edge near U1/U6.",
+    "groups": [
+      {
+        "name": "input",
+        "anchor": "Q1",
+        "members": [
+          "U2",
+          "C14",
+          "D1",
+          "C1",
+          "C2",
+          "C3",
+          "D6",
+          "C15"
+        ]
+      },
+      {
+        "name": "buck",
+        "anchor": "U3",
+        "members": [
+          "L1",
+          "D2",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9",
+          "C10",
+          "C11",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6"
+        ]
+      },
+      {
+        "name": "ldo",
+        "anchor": "U4",
+        "members": [
+          "C12",
+          "C13",
+          "D3",
+          "D4"
+        ]
+      },
+      {
+        "name": "module",
+        "anchor": "U1",
+        "members": [
+          "C20",
+          "C21",
+          "R20",
+          "C22",
+          "R21",
+          "SW1",
+          "SW2"
+        ]
+      },
+      {
+        "name": "usb",
+        "anchor": "J2",
+        "members": [
+          "R22",
+          "R23",
+          "U5",
+          "C23",
+          "U6",
+          "C24",
+          "Q2",
+          "Q3",
+          "R24",
+          "R25",
+          "R26",
+          "R27",
+          "C25"
+        ]
+      },
+      {
+        "name": "drivers_ch12",
+        "anchor": "U7",
+        "members": [
+          "C30",
+          "C32",
+          "R30",
+          "R31"
+        ]
+      },
+      {
+        "name": "drivers_ch34",
+        "anchor": "U9",
+        "members": [
+          "C33",
+          "C34",
+          "R32",
+          "R33"
+        ]
+      },
+      {
+        "name": "pixbuf",
+        "anchor": "U8",
+        "members": [
+          "C31",
+          "R34",
+          "R35"
+        ]
+      }
+    ],
+    "_groups_notes": "P6 2026-12-08: the P2 'buffers' group (U7+U9+U8 as one rigid cluster) was split per driver: the brief wants U7/U9 at their FETs and U8 at J7/J8, and the 14-part ring could not be legalized at ~92x64. Same members, three anchors.",
+    "keepouts": [
+      {
+        "name": "antenna",
+        "side": "both",
+        "copper": true,
+        "reason": "ESP32 antenna keep-out: the board is notched away under and beside the antenna (Edge.Cuts notch x 96.1-103.3, y 21.8-57.9). True module geometry (C701341 datasheet Fig. 12): module x 77.15-102.65, antenna area x 96.46-102.65, so the board ends 0.36 mm before the antenna area and the whole antenna overhangs air. This strip x 95.75-96.1 is the only board left beside the antenna-area start (the 0.3 mm copper-to-edge rule from U1 pads 1/38 at x 95.64 stops the notch there): no copper on either layer",
+        "poly": [
+          [
+            95.75,
+            30.45
+          ],
+          [
+            96.1,
+            30.45
+          ],
+          [
+            96.1,
+            51.15
+          ],
+          [
+            95.75,
+            51.15
+          ]
+        ]
+      },
+      {
+        "name": "antenna_side_top",
+        "side": "both",
+        "copper": true,
+        "reason": "ESP32 antenna side clearance (Espressif: 15 mm clear around the antenna): no copper on either layer in the board ear above the antenna notch, x 96.1-103.6, y 16.1-21.8 (stops 0.3 mm short of mounting hole H2's GND pad at y 15.8). Three H2 stitching vias in this strip were removed. The ear below the notch keeps F3 (VIN) and TP1 at about 7 mm; see log/P9-digest.md.",
+        "poly": [
+          [
+            96.1,
+            16.1
+          ],
+          [
+            103.6,
+            16.1
+          ],
+          [
+            103.6,
+            21.8
+          ],
+          [
+            96.1,
+            21.8
+          ]
+        ]
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "topology": "buck",
+      "block": "B2",
+      "name": "U3 TPS54360 buck VIN -> 5V_BUCK 5.3 V",
+      "ref": "U3",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 45,
+        "vout_v": 5.3,
+        "iout_a": 0.8,
+        "fsw_khz": 600,
+        "pdiss_w": 0.3,
+        "board_layers": 2,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "integrated-fet",
+        "source_kind": "dc-input",
+        "control_kind": "cmode",
+        "inductor_isat_a": 1.6,
+        "inductor": "L1"
+      }
+    },
+    {
+      "topology": "linear-regulator",
+      "block": "B3",
+      "name": "U4 LDL1117S33R +5V -> +3V3",
+      "ref": "U4",
+      "operating_point": {
+        "vin_v": 4.9,
+        "vout_v": 3.3,
+        "iout_a": 0.65,
+        "pdiss_w": 0.4,
+        "board_layers": 2,
+        "integration_kind": "integrated-fet",
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "mcu",
+      "block": "B4",
+      "name": "U1 ESP32-WROOM-32E-N4 module (PCB antenna)",
+      "operating_point": {
+        "vin_v": 3.3,
+        "iout_a": 0.5,
+        "pdiss_w": 0.8,
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "led-indicator",
+      "block": "B4b",
+      "name": "D5 power LED + D21 status LED (IO19)",
+      "operating_point": {
+        "vin_v": 3.3,
+        "iout_a": 0.002,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "ideal-diode",
+      "block": "B1",
+      "name": "U2 LM74700 + Q1 BSC030N08NS5 (80 V) reverse protection, F1 15 A, D6 SMBJ26CA input clamp, D1 SMCJ28A",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 45,
+        "iout_a": 12,
+        "pdiss_w": 0.6,
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "low-side-switch",
+      "block": "B5",
+      "name": "Q4-Q7 BSC028N06LS3 PWM channels, U7/U9 UCC27524 gate drive (10 R, 10k pull-down), SS210 flyback",
+      "operating_point": {
+        "vin_v": 24,
+        "iout_a": 5,
+        "fsw_khz": 20,
+        "pdiss_w": 0.4,
+        "board_layers": 2,
+        "switching_kind": "hard"
+      }
+    },
+    {
+      "topology": "level-shifter",
+      "block": "B5b",
+      "name": "U8 AHCT125 pixel data 3.3 -> 5 V, 330 R series",
+      "operating_point": {
+        "vin_v": 5,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "usbc-sink",
+      "block": "B4c",
+      "name": "J2 USB-C default sink, USBLC6, CH340C",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 5,
+        "iout_a": 0.5,
+        "board_layers": 2
+      }
+    }
+  ],
+  "planes": [
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "priority": 0,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "priority": 0,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN_RAW",
+      "layer": "F.Cu",
+      "region": [
+        9.3,
+        23.6,
+        18.85,
+        39.3
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN_FUSE",
+      "layer": "F.Cu",
+      "region": [
+        18.95,
+        23.3,
+        30.6,
+        28.0
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        30.9,
+        23.3,
+        36.4,
+        29.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        19.3,
+        29.6,
+        43.4,
+        37.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        17.0,
+        37.6,
+        22.4,
+        46.5
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        12.1,
+        46.5,
+        21.7,
+        54.2
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        12.1,
+        54.2,
+        20.3,
+        57.5
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        12.1,
+        57.5,
+        17.2,
+        62.0
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        12.1,
+        61.65,
+        62.0,
+        72.8
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        27.3,
+        54.4,
+        31.4,
+        57.0
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        27.3,
+        57.0,
+        28.83,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        38.72,
+        54.4,
+        42.82,
+        57.0
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        38.72,
+        57.0,
+        40.25,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        50.14,
+        54.4,
+        54.24,
+        57.0
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        50.14,
+        57.0,
+        51.67,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        62.0,
+        61.65,
+        103.0,
+        65.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        62.0,
+        57.0,
+        65.6,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        92.9,
+        58.0,
+        96.6,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        101.2,
+        53.0,
+        103.0,
+        61.65
+      ],
+      "priority": 2,
+      "connect": "solid"
+    }
+  ],
+  "_notes_planes": "P7: 2-layer power scheme. B.Cu solid GND (return Q4-Q7 sources -> J1.2 kept unsliced). F.Cu: VIN_RAW pour J1.1->F1, VIN_FUSE pour F1->Q1, VIN pour Q1 tab -> trunk through C1/C2 -> left column -> bottom band y 61.65-72.8 under J3-J6 -> strip y 61.65-65.6 to F2/F3/TP1; fingers to D30-D33 pin 1; rest of F.Cu GND fill. CHn_D carried by zone_patch pairs (F.Cu drain patch + via row + B.Cu patch to the J pin 2).",
+  "package_ratings": [
+    {
+      "ref": "U2",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM74700-Q1 DBV (SOT-23-6, 0.95 mm pitch): TI rates ANODE/VS/GATE/CAP to 65 V abs max at the package's own pin pitch; the board's 45 V HV land rule (0.4 mm) cannot apply between its own pads (0.35 mm gap)"
+    }
+  ],
+  "esd": {
+    "clamps": [
+      "D30",
+      "D31",
+      "D32",
+      "D33"
+    ],
+    "exempt_nets": [
+      "/main/CC1",
+      "/main/CC2",
+      "/outputs/PIX1_V",
+      "/outputs/PIX2_V"
+    ],
+    "_notes": "CHn_D: the SS210 flyback diodes clamp each channel drain to the VIN bulk + D1 SMCJ28A. CC1/CC2 carry only the 5.1k Rd (no IC pin). PIX1_V/PIX2_V are the fused V+ power lines (VIN bulk + D1), not signals."
+  }
+}

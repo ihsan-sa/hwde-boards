@@ -272,7 +272,7 @@ Common LUMINA footprint (ICD s7.1) - **inherited, not chosen by this board**:
 | Board outline | **100.0 x 80.0 mm** |
 | Corner radius | **3.0 mm**, all four corners |
 | Board thickness | **1.6 mm** |
-| Mounting holes | **4x M3 (3.2 mm) at 5 mm inset** (a 90 x 70 mm hole rectangle) **plus a 5th M3 at (46, 74)** |
+| Mounting holes | **4x M3 (3.2 mm) at 3 mm inset** (a 94 x 74 mm hole rectangle) **plus a 5th M3 at (46, 74)** |
 | Coordinate origin | board top-left corner, x right, y down |
 | Stack arrangement | **Stacked mezzanine, daughter above the carrier** |
 | Mated board-to-board height | **11.0 mm** hard-seated, against a positive mechanical stop |

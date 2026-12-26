@@ -269,3 +269,18 @@ default is fine, just say "default".
   protection, the response is "waived, owner-acknowledged at P0" - not a new part.
 - **Outline stays soft** through P5 `board_init`; do not pass a hard `--outline` cap that would
   foreclose a PCB spiral inductor.
+
+## 11. AMENDMENT - bus voltage limit (written 2026-12-26 from the owner's rulings of 2026-08-08)
+
+This replaces the "Bus Vdd 40 V" and "200 W" rows of s3 for the parts fitted now. The rulings
+are in `state.json` under `decisions` (phase P8).
+
+| Param | Value | Source |
+|---|---|---|
+| Bench supply, intended | 25-30 V, 100-150 W out by the owner's target | owner, 2026-08-08T22:19 |
+| Bench supply, **maximum** | **36 V** | owner's H4 ruling, 2026-08-08T21:18 |
+| Drain peak at the maximum | <= 155 V on the 200 V EPC2019 | architecture SIM-1 |
+
+At 40 V the simulated drain peak is 172.5 V, over the 155 V limit, because the shunt capacitors
+are tuned for 30 V. To run 40 V, re-solve the C_shunt bank and re-run
+`kicad/sims/bus_derating.cir` first.

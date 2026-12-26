@@ -36,7 +36,7 @@ regions. **Skipping it leaves the ESP32-S3 antenna over a solid GND plane.**
 
 ## Three pipeline traps carried forward
 
-1. `rules_gen` never reads `voltages` (grep-verified) - nothing makes the P7 router
+1. (Fixed since: checked 2026-12-22, `rules_gen` now reads `voltages`.) `rules_gen` never reads `voltages` (grep-verified) - nothing makes the P7 router
    honour 0.60 mm 48 V clearance. Add a named `.kicad_dru` rule keyed on
    `A.NetName` (`A.Net` silently matches nothing) at P5.
 2. `planes_gen` has no keepout key - the magjack plane void must be built from

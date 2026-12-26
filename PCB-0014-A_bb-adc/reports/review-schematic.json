@@ -9,6 +9,7 @@
       "refs": ["U1", "R5"],
       "msg": "The -IN Kelvin sense is drawn correctly in the schematic (U1 pin 3 has no GND symbol and no GND label; a dedicated 5-segment wire runs it to R5's bottom pad, the sheet's only power:GND instance) but nothing downstream can enforce it: on the netlist U1.3 is one of 16 nodes on GND, so the B.Cu GND pour will thermal-connect pin 3 to local ground copper exactly like pin 4, silently deleting the board's largest error-cancellation mechanism (a divider passes ground offset at unity while dividing signal by K=0.400, so the offset returns to the terminal x2.5, up to 2.5 mV = half the 25 C budget) while ERC, DRC, netlist_audit, check_return_path and check_pdn all stay green - the R5->U1 corridor is a keep-clear swath, not a 'pin 3 connects only to R5 pad 2' rule; it does not stop the board converting, it voids the spec the board exists to make.",
       "source": "review.schematic",
+      "answer": {"disposition": "fixed", "how": "On the current board U1.3 is on its own net /AGND_SENSE, with R5 pad 2 (49.8,41.6) and R8 pad 1, and R8 (0 ohm, in BOM.csv and CPL.csv) is its only tie to GND, so the pour cannot connect pin 3 to local ground. A refill DRC on a copy of the board reports 0 violations and 0 unconnected items."},
       "kind": "kelvin-sense-not-enforceable"
     },
     {

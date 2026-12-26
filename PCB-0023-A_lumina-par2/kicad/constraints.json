@@ -1,0 +1,1233 @@
+{
+  "_provenance": "P2 architect (inline), lumina-par2, 2026-12-10. Sources: research/summary.md, requirements.md, architecture/*.md. Power nets are bare (power symbols); sheet nets /power, /data, /drivers, /thermal.",
+  "power": [
+    {
+      "net": "V+",
+      "current_a": 8,
+      "dt_c": 20,
+      "_notes": "Pass-through J1.1 -> J2.1, upstream fuse <= 8 A, plus own-draw tap to F1. P9 (review M-5): the F.Cu V+ pour and the In2 V+ island are joined by 14 vias 0.6/0.3 along the J1.1-J2.1 channel (x 30.6-47.0, y 15.0-19.5), not only at the THT barrels. Each via sits inside the F.Cu pour as eroded for 8 A, so none lands in a thin strip. A first set of vias landed in thin strips: check_current counted them as attachments and then failed the F.Cu neck (1.48 mm vs 4.40 mm). Before M-5 the V+ neck 'pass' was vacuous: check_current skips the neck test when a pour has fewer than 2 via attachments. With the vias in place, F.Cu neck and the F.Cu-In2 transition pass at 8 A. The In2 V+ island necks at 4.29 mm vs 10.1 mm needed at 8 A. check_current judges each layer alone at the full current, while F.Cu alone carries 8 A by IPC-2152; this is listed OPEN in log/P9-digest.md, not waived (owner may waive). No B.Cu strip: B.Cu there is the 8 A GND return and DOUT_RAW crosses it. KF128 terminal rating and derating in setup-notes.md.",
+      "pdn": false
+    },
+    {
+      "net": "GND",
+      "current_a": 8,
+      "dt_c": 20,
+      "_notes": "Pass-through J1.3 -> J2.3 plus own-draw return. P8: plane_fed true - In1 is a solid GND plane and B.Cu a GND fill, so every GND via is a leaf tap into the plane, not a series transition carrying the 8 A (the pass-through J1.3->J2.3 runs through THT pins on all four layers). Pour necks stay errors at the full 8 A. P8: override 2 A within 8 mm of (46,14.5) - east of J2.3 (x>35.9) no pass-through current flows: the 8 A return enters J1.3 (x 18.9) and leaves J2.3 (x 35.9). Copper east of J2.3 carries only the board's own return, <= 2 A (VIN own-draw budget). P8 (16:15, rescoped 16:20): LED return. The LM3409 channels are PFET bucks with LED- on GND (J3.2/4/6/8 at y 78.2), so up to 4 x 1 A of LED return (requirements say 0.7 A per channel; constraints carry 1 A per LED_A, so 4 A is conservative) enters the lower board and splits between the freewheel diodes D11-D14 (anodes y 44.5) and the input return to J1.3. The two pour necks the 8 A full budget flags are therefore re-judged at what crosses them: 4 A within 1 mm of the In1 neck at (39.22,55.3) (LED return area), and 2 A within 2 mm of the B.Cu neck at (54.29,71.5) (east of J3, x>50, only the D11/D12 freewheel returns, <=1 A each). Radii are kept tight on purpose: under plane_fed every GND via cluster whose centroid sits in an override region becomes an error at the override current, and a 22 mm / 8 mm region turned ~30 one-via leaf taps (IC and cap GND pins into the In1 plane, mA each) into 4 A transitions needing 8 vias. No GND via lies within 1.1 mm of the In1 point or 2.9 mm of the B.Cu point. Re-test of the whole fill at the override current is the checker's approximation: P8 probe showed B.Cu and In1 pass at 2 A, and In1 at 4 A necks only at (55.2,65.7), east of J3 where <=2 A flows (see reports/verify-waivers.json). P9 (review M-4): the 4 A r1 override at (39.22,55.3) is removed, and so is the verify waiver for the In1 neck at (55.23,65.73). Both were tuned so the check would pass. The global 8 A rule now runs on the lower board. That rule fails, and the failure is listed OPEN in log/P9-digest.md, not waived. A probe that erodes the fills the way check_current does (scripts in $TMPDIR, numbers copied into the digest) found that at 8 A (In1 10.1 mm, B.Cu 4.4 mm) 160 and 145 of the 197 GND vias land off the main plane. At 4 A (In1 4.06 mm, B.Cu 1.76 mm) 15 and 21 still do: the U13 EP field, plus the dense signal-via field at x 50-62, y 60-75. Closing this needs a rework of the signal vias in the driver area (next spin), or an owner decision to restate the GND budget by region: 8 A only on the J1.3-J2.3 strip, and at most 4 A LED return below it. Radii were not tuned in P9. P9b (owner decision, review M-4): GND current map by physics, not tuning. The P8 2 A overrides at (46,14.5) r8 and (54.29,71.5) r2 are removed: 2 A was below the 4 A own-draw bound and r2 was sized to pass. First matching circle wins, so the order below matters. (1) J1.3-J2.3 strip, (27.4,14.4) r9.5, 8 A: the pass-through return enters J1.3 (18.9,14.4) and leaves J2.3 (35.9,14.4); the circle covers both pins and all copper between them with 1 mm margin (setup-notes.md, Power pass-through: 8 A chain). (2) J3 LED-return field, (37,72) r11, 4 A: the four LED- returns J3.2/4/6/8 (x 28.2-43.2, y 78.2) and the Q21-Q24 shunt sources (y 70.55) meet here. Sum of 4 channels at the worst ILED 0.738 A x 1.105 = 0.82 A (architecture/calcs.md, LED channels, worst case +10.5 %) = 3.3 A, held at 4 A = the own-draw bound. (3) ch1+ch2 corridor east of J3, (55,70) r9, 2 A: only channels 1 and 2 (U11, U12) return through x 46-64, 2 x 0.82 = 1.64 A, held at 2 A. (4) per-channel cells, two circles per U1n/Q1n/D1n cell at (Ux-3.25, 43.9) and (Ux-3.25, 56.6), r9.7, Ux = 67/52/37/22 (U11-U14 EP x), 1.5 A: the cell spans x Ux-10.5..Ux+4, y 37.5-63 (D1n anode y 44.5, U1n EP y 55.5); the two circles cover it all. Current = one channel's LED return 0.82 A + its input-current share 9.8 W / (0.85 x 20 V) = 0.58 A (0.82 A x Vo 12 V max, calcs.md table; efficiency 0.85 assumed, architecture/calcs.md LED channels; 20 V minimum bus) = 1.40 A, held at 1.5 A. (5) input band F1 -> D1 -> U1/C1n0 -> drivers, (64,26) r13, (44,27) r13, (22,31) r11, 4 A: everything the board draws goes through F1 (0451004.MRL, 4 A rated, LCSC C27515, since P8 POWER-2; P9c corrected the stale 0451003 3 A text); the owner set the bound at 4 A. Worst own draw is 4 x 0.58 + 0.18 (5 V rail 0.6 A) = 2.5 A at 20 V. Result at these currents (P9b, board after the Q2n via fix): the GND In1 neck at (39.22,55.3) passes (re-tested at 1.5 A in cell 3). 56 GND transitions fail as errors: 46 one-via, 6 two-via, 4 three-via, judged at 1.5 A (27), 2 A (5), 4 A (24). Nearly all are IC, cap and resistor GND leaf taps into the In1/B.Cu plane that carry mA. check_current charges the full region current to every via cluster inside an override; the plane_fed leaf and stub rescue runs only outside overrides. These stay OPEN in log/P9-digest.md, not waived, and the proper fix is a pcb-flow change (leaf-tap rescue inside overrides). Copper fixed where the current is real: a second GND via (0.6/0.3) at each Q21-Q24 source, which carries the 0.82 A shunt current when a channel is dark. P9f (2026-12-10, agent a5977): `loads` declares the real DC GND current of each part whose GND pad sits on a 1-via cluster that the checker could not attribute (flags #11, #18-#30 in the P9f flags table). From each part's role: D2 and D7: see the P9g sentence below; U1 LMR16006 GND pin 10 mA (quiescent and logic; the switch current returns through catch diode D3, bounded on its own); D4 red PWR LED 3 mA; D6 1N4148WS DIN clamp, U2 SN74LVC2G17, U3 WS2814C, U7 LM2903 and R61 47k NTC shunt, mA each (10-20 mA declared); RT1 10k NTC, uA (0.1 mA declared); U11-U14 LM3409HV pin 5 (GND; not the exposed pad, pin 11, which has its own 5-6 vias), quiescent current only, mA (10 mA declared each; the gate driver is referenced between VIN and VCC, so gate-drive current does not return through pin 5). The switched LED current of each channel returns through its freewheel diode and shunt FET, not through these pads. Q21-Q24 (#12-#15) and the C1/C10 ripple stubs (#16-#17) are checker gaps and are waived in reports/verify-waivers.json, not declared here. The 'stay OPEN, not waived' wording above is superseded for #12-#17 by that P9f decision. P9g (2026-12-10, review p9f-recheck M-1 and m-1, agent a5977): D2 is now declared at 4.0 A, not 1 mA. D2 SMBJ30A is the input crowbar (V+ -> F1 0451004 4 A -> D1 -> VIN -> D2 -> GND). On a sustained overvoltage it conducts until F1 clears, and 4 A, the F1 rating, is the highest current F1 may pass without a defined clear time. D2 pad 2 now has 8 GND vias 0.6/0.3 on its copper: (52.5, 19.95) from before, 6 added at P9g ((51.8/53.2, 20.8/21.9) inside the pad and (51.4/53.6, 19.95) on its top edge) and 1 added at P9h ((52.5, 21.35) inside the pad). That count does not include the GND plane stitch via at (49.986, 20.007), which check_current also pulls into this cluster by distance but which is not on the pad. 8 vias carry 4.0 A at the 0.5 A per via rule. 4 A is F1's 100% hold rating (0451 holds 100% for 4 h or more), so a shorted or conducting D2 can carry it continuously; the continuous figure is the basis. The 5 in-pad vias need the board-wide via fill in fab/VIA-FILL.md. D7 is now declared at 0.64 A, the 28 V miswire on J2.2 into D7 through R18 33 ohm until F2 trips: (28 - about 7) V / 33 ohm = 0.64 A. architecture/calcs.md gives about 0.57 A with F2's 3.6 ohm included, so 0.64 A is the upper figure. 2 vias carry 1.0 A.",
+      "plane_fed": true,
+      "overrides": [
+        {
+          "near": [
+            64.75,
+            78.2
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.1,
+          "_why": "J4.2 is the thermistor return, milliamps: its thermal spokes carry no rail current (k4802). First so it wins over the 2 A region around it"
+        },
+        {
+          "near": [
+            27.4,
+            14.4
+          ],
+          "radius_mm": 9.5,
+          "current_a": 8
+        },
+        {
+          "near": [
+            37,
+            72
+          ],
+          "radius_mm": 11,
+          "current_a": 4
+        },
+        {
+          "near": [
+            55,
+            70
+          ],
+          "radius_mm": 9,
+          "current_a": 2
+        },
+        {
+          "near": [
+            63.75,
+            43.9
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            63.75,
+            56.6
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            48.75,
+            43.9
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            48.75,
+            56.6
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            33.75,
+            43.9
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            33.75,
+            56.6
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            18.75,
+            43.9
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            18.75,
+            56.6
+          ],
+          "radius_mm": 9.7,
+          "current_a": 1.5
+        },
+        {
+          "near": [
+            64,
+            26
+          ],
+          "radius_mm": 13,
+          "current_a": 4
+        },
+        {
+          "near": [
+            44,
+            27
+          ],
+          "radius_mm": 13,
+          "current_a": 4
+        },
+        {
+          "near": [
+            22,
+            31
+          ],
+          "radius_mm": 11,
+          "current_a": 4
+        }
+      ],
+      "loads": {
+        "D2": 4.0,
+        "D7": 0.64,
+        "U1": 0.01,
+        "D4": 0.003,
+        "D6": 0.01,
+        "U2": 0.02,
+        "U3": 0.02,
+        "U7": 0.01,
+        "R61": 0.01,
+        "RT1": 0.0001,
+        "U11": 0.01,
+        "U12": 0.01,
+        "U13": 0.01,
+        "U14": 0.01
+      }
+    },
+    {
+      "net": "/power/VIN_F",
+      "current_a": 2,
+      "dt_c": 20,
+      "_notes": "F1 4 A -> D1. P8: pdn false - raw input stub between F1 and the reverse diode D1; its bulk/HF caps sit on VIN after D1 (C1, C2, C3, D2) by design.",
+      "pdn": false
+    },
+    {
+      "net": "VIN",
+      "current_a": 2,
+      "dt_c": 20,
+      "_notes": "Own draw: 0.44 A typ, 1.9 A worst (12 V strings at 20 V). P8: plane_fed true - In2 is a whole-board VIN plane fed by D1 through 4+ vias at D1; every other VIN via is a leaf tap from the plane to one load. Overrides at 0.5 A keep each tap an error at its own draw: the four LM3409 channels share the 1.9 A worst case (0.48 A each), and the U1 5 V buck draws <0.1 A. Pour necks stay errors at the full 2 A.",
+      "plane_fed": true,
+      "overrides": [
+        {
+          "near": [
+            37,
+            51.02
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            50.53,
+            52.03
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            66.53,
+            51.52
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            34.65,
+            51.5
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            21.1,
+            51.8
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        },
+        {
+          "near": [
+            19.4,
+            26.35
+          ],
+          "radius_mm": 1.5,
+          "current_a": 0.5
+        }
+      ]
+    },
+    {
+      "net": "+5V",
+      "current_a": 0.1,
+      "dt_c": 20
+    },
+    {
+      "net": "/drivers/SW1",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "LM3409 P-FET drain / SS210 / inductor node, Ipk 0.8 A. P8: pdn false - switch node, width-only entry; never decoupled.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/LED1_A",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "Inductor -> J3 anode + shunt FET drain, 700 mA. P8: pdn false - LM3409 constant-current output (no output cap in this design, shunt-FET PWM), not a voltage rail; width-only entry.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/SW2",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "LM3409 P-FET drain / SS210 / inductor node, Ipk 0.8 A. P8: pdn false - switch node, width-only entry; never decoupled.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/LED2_A",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "Inductor -> J3 anode + shunt FET drain, 700 mA. P8: pdn false - LM3409 constant-current output (no output cap in this design, shunt-FET PWM), not a voltage rail; width-only entry.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/SW3",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "LM3409 P-FET drain / SS210 / inductor node, Ipk 0.8 A. P8: pdn false - switch node, width-only entry; never decoupled.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/LED3_A",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "Inductor -> J3 anode + shunt FET drain, 700 mA. P8: pdn false - LM3409 constant-current output (no output cap in this design, shunt-FET PWM), not a voltage rail; width-only entry.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/SW4",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "LM3409 P-FET drain / SS210 / inductor node, Ipk 0.8 A. P8: pdn false - switch node, width-only entry; never decoupled.",
+      "pdn": false
+    },
+    {
+      "net": "/drivers/LED4_A",
+      "current_a": 1,
+      "dt_c": 20,
+      "_notes": "Inductor -> J3 anode + shunt FET drain, 700 mA. P8: pdn false - LM3409 constant-current output (no output cap in this design, shunt-FET PWM), not a voltage rail; width-only entry.",
+      "pdn": false
+    },
+    {
+      "net": "/power/SW",
+      "current_a": 0.5,
+      "dt_c": 20,
+      "switch_node": true,
+      "_notes": "U1 LMR16006X SW pin / L1 / D3, Ipk ~0.4 A (P5). P8: pdn false - switch node, width-only entry; decoupling a switch node is wrong.",
+      "pdn": false
+    }
+  ],
+  "voltages": [
+    {
+      "net": "V+",
+      "voltage": 26,
+      "_notes": "24 V +8 % trim; SMBJ30A Vrwm 30 V."
+    },
+    {
+      "net": "/power/VIN_F",
+      "voltage": 26
+    },
+    {
+      "net": "VIN",
+      "voltage": 26
+    },
+    {
+      "net": "+5V",
+      "voltage": 4.94
+    },
+    {
+      "net": "/drivers/SW1",
+      "voltage": 26
+    },
+    {
+      "net": "/drivers/SW2",
+      "voltage": 26
+    },
+    {
+      "net": "/drivers/SW3",
+      "voltage": 26
+    },
+    {
+      "net": "/drivers/SW4",
+      "voltage": 26
+    },
+    {
+      "net": "/drivers/LED1_A",
+      "voltage": 12
+    },
+    {
+      "net": "/drivers/LED2_A",
+      "voltage": 12
+    },
+    {
+      "net": "/drivers/LED3_A",
+      "voltage": 12
+    },
+    {
+      "net": "/drivers/LED4_A",
+      "voltage": 12
+    }
+  ],
+  "high_speed": [],
+  "thermal": [
+    {
+      "ref": "U11",
+      "power_w": 0.3,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 4,
+      "_notes": "LM3409 MSOP-10 PowerPAD. P8: net was VIN, corrected to GND - the exposed pad is pad 11 = GND on the board and the datasheet pin table (research/sources/lm3409hv.pdf, 'Thermal pad - Connect to GND pin. Place 4 to 6 vias from thermal pad to GND plane.'); min_vias 3 -> 4 from that same line. P8: power_w 0.15 -> 0.3 - the P7 review puts LM3409 dissipation at 0.2-0.45 W (about 0.28 W at the reduced fsw, research/benches thermal2); 0.3 W still passes the screen."
+    },
+    {
+      "ref": "U12",
+      "power_w": 0.3,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 4,
+      "_notes": "LM3409 MSOP-10 PowerPAD. P8: net was VIN, corrected to GND - the exposed pad is pad 11 = GND on the board and the datasheet pin table (research/sources/lm3409hv.pdf, 'Thermal pad - Connect to GND pin. Place 4 to 6 vias from thermal pad to GND plane.'); min_vias 3 -> 4 from that same line. P8: power_w 0.15 -> 0.3 - the P7 review puts LM3409 dissipation at 0.2-0.45 W (about 0.28 W at the reduced fsw, research/benches thermal2); 0.3 W still passes the screen."
+    },
+    {
+      "ref": "U13",
+      "power_w": 0.3,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 4,
+      "_notes": "LM3409 MSOP-10 PowerPAD. P8: net was VIN, corrected to GND - the exposed pad is pad 11 = GND on the board and the datasheet pin table (research/sources/lm3409hv.pdf, 'Thermal pad - Connect to GND pin. Place 4 to 6 vias from thermal pad to GND plane.'); min_vias 3 -> 4 from that same line. P8: power_w 0.15 -> 0.3 - the P7 review puts LM3409 dissipation at 0.2-0.45 W (about 0.28 W at the reduced fsw, research/benches thermal2); 0.3 W still passes the screen."
+    },
+    {
+      "ref": "U14",
+      "power_w": 0.3,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 4,
+      "_notes": "LM3409 MSOP-10 PowerPAD. P8: net was VIN, corrected to GND - the exposed pad is pad 11 = GND on the board and the datasheet pin table (research/sources/lm3409hv.pdf, 'Thermal pad - Connect to GND pin. Place 4 to 6 vias from thermal pad to GND plane.'); min_vias 3 -> 4 from that same line. P8: power_w 0.15 -> 0.3 - the P7 review puts LM3409 dissipation at 0.2-0.45 W (about 0.28 W at the reduced fsw, research/benches thermal2); 0.3 W still passes the screen."
+    },
+    {
+      "ref": "Q11",
+      "power_w": 0.35,
+      "net": "/drivers/SW1",
+      "dt_c": 40,
+      "_notes": "FDN5618P SOT-23 high-side P-FET; drain = switch node /drivers/SW1. P9 (review M-2): power_w 0.25 -> 0.35 W, the worst case from the thermal2 bench (0.17 ohm hot x 0.7 A^2 x D + switching), so the screen judges the worst case instead of a value between typ and worst. min_vias 4 restored: the FDN5618P datasheet gives no via floor (it is rated on FR-4 pad copper), so 4 is not a datasheet number - it is the count check_thermal needs before it credits the inner/bottom planes, and the drain pour now has 4 x 0.6/0.3 vias into a B.Cu SW1 pour (zone SW1_B). Note check_thermal counts every via in a window around the part, not only drain-pour vias. The extra switch-node copper on B.Cu sits over the In1 GND plane; it is inside the 0.6 mm HV clearance rule.",
+      "min_vias": 4
+    },
+    {
+      "ref": "Q12",
+      "power_w": 0.35,
+      "net": "/drivers/SW2",
+      "dt_c": 40,
+      "_notes": "FDN5618P SOT-23 high-side P-FET; drain = switch node /drivers/SW2. P9 (review M-2): power_w 0.25 -> 0.35 W, the worst case from the thermal2 bench (0.17 ohm hot x 0.7 A^2 x D + switching), so the screen judges the worst case instead of a value between typ and worst. min_vias 4 restored: the FDN5618P datasheet gives no via floor (it is rated on FR-4 pad copper), so 4 is not a datasheet number - it is the count check_thermal needs before it credits the inner/bottom planes, and the drain pour now has 4 x 0.6/0.3 vias into a B.Cu SW2 pour (zone SW2_B). Note check_thermal counts every via in a window around the part, not only drain-pour vias. The extra switch-node copper on B.Cu sits over the In1 GND plane; it is inside the 0.6 mm HV clearance rule.",
+      "min_vias": 4
+    },
+    {
+      "ref": "Q13",
+      "power_w": 0.35,
+      "net": "/drivers/SW3",
+      "dt_c": 40,
+      "_notes": "FDN5618P SOT-23 high-side P-FET; drain = switch node /drivers/SW3. P9 (review M-2): power_w 0.25 -> 0.35 W, the worst case from the thermal2 bench (0.17 ohm hot x 0.7 A^2 x D + switching), so the screen judges the worst case instead of a value between typ and worst. min_vias 4 restored: the FDN5618P datasheet gives no via floor (it is rated on FR-4 pad copper), so 4 is not a datasheet number - it is the count check_thermal needs before it credits the inner/bottom planes, and the drain pour now has 4 x 0.6/0.3 vias into a B.Cu SW3 pour (zone SW3_B). Note check_thermal counts every via in a window around the part, not only drain-pour vias. The extra switch-node copper on B.Cu sits over the In1 GND plane; it is inside the 0.6 mm HV clearance rule.",
+      "min_vias": 4
+    },
+    {
+      "ref": "Q14",
+      "power_w": 0.35,
+      "net": "/drivers/SW4",
+      "dt_c": 40,
+      "_notes": "FDN5618P SOT-23 high-side P-FET; drain = switch node /drivers/SW4. P9 (review M-2): power_w 0.25 -> 0.35 W, the worst case from the thermal2 bench (0.17 ohm hot x 0.7 A^2 x D + switching), so the screen judges the worst case instead of a value between typ and worst. min_vias 4 restored: the FDN5618P datasheet gives no via floor (it is rated on FR-4 pad copper), so 4 is not a datasheet number - it is the count check_thermal needs before it credits the inner/bottom planes, and the drain pour now has 4 x 0.6/0.3 vias into a B.Cu SW4 pour (zone SW4_B). Note check_thermal counts every via in a window around the part, not only drain-pour vias. The extra switch-node copper on B.Cu sits over the In1 GND plane; it is inside the 0.6 mm HV clearance rule.",
+      "min_vias": 4
+    },
+    {
+      "ref": "D11",
+      "power_w": 0.15,
+      "net": "/drivers/SW1",
+      "dt_c": 40,
+      "_notes": "SS210 catch diode, 0.5 V x 0.7 A x (1-D). P8: min_vias 2 removed - min_vias is the datasheet's via floor, and the SS210 datasheet gives none (it is rated on its FR-4 pad copper). The net is a switch node with no copper on any other layer, so vias would only add switch-node area over the GND plane. The copper screen still judges the part's rise."
+    },
+    {
+      "ref": "D12",
+      "power_w": 0.15,
+      "net": "/drivers/SW2",
+      "dt_c": 40,
+      "_notes": "SS210 catch diode, 0.5 V x 0.7 A x (1-D). P8: min_vias 2 removed - min_vias is the datasheet's via floor, and the SS210 datasheet gives none (it is rated on its FR-4 pad copper). The net is a switch node with no copper on any other layer, so vias would only add switch-node area over the GND plane. The copper screen still judges the part's rise."
+    },
+    {
+      "ref": "D13",
+      "power_w": 0.15,
+      "net": "/drivers/SW3",
+      "dt_c": 40,
+      "_notes": "SS210 catch diode, 0.5 V x 0.7 A x (1-D). P8: min_vias 2 removed - min_vias is the datasheet's via floor, and the SS210 datasheet gives none (it is rated on its FR-4 pad copper). The net is a switch node with no copper on any other layer, so vias would only add switch-node area over the GND plane. The copper screen still judges the part's rise."
+    },
+    {
+      "ref": "D14",
+      "power_w": 0.15,
+      "net": "/drivers/SW4",
+      "dt_c": 40,
+      "_notes": "SS210 catch diode, 0.5 V x 0.7 A x (1-D). P8: min_vias 2 removed - min_vias is the datasheet's via floor, and the SS210 datasheet gives none (it is rated on its FR-4 pad copper). The net is a switch node with no copper on any other layer, so vias would only add switch-node area over the GND plane. The copper screen still judges the part's rise."
+    },
+    {
+      "ref": "D1",
+      "power_w": 0.9,
+      "net": "VIN",
+      "dt_c": 40,
+      "min_vias": 4,
+      "_notes": "SS56B reverse diode at worst 1.9 A; 0.25 W typ. P8: theta_ja_c_w 50 from the datasheet (the copper screen's 58 C/W ignores the In2 VIN plane under it). tj_max_c 125 is a 25 K derating of the 150 C TJ max. 60 C + 0.9 W x 50 = 105 C.",
+      "theta_ja_c_w": 50,
+      "theta_source": "MDD SS52B-SS5200B datasheet Rev 2024A3 p1, RthJA 50 C/W (note 2: on 5x5 mm copper pads); TJ max 150 C",
+      "tj_max_c": 125
+    },
+    {
+      "ref": "U1",
+      "power_w": 0.05,
+      "net": "GND",
+      "dt_c": 40,
+      "min_vias": 2
+    }
+  ],
+  "power_paths": [
+    {
+      "net": "V+",
+      "from": "J1",
+      "to": "J2",
+      "current_a": 8,
+      "dt_c": 20
+    },
+    {
+      "net": "GND",
+      "from": "J1",
+      "to": "J2",
+      "current_a": 8,
+      "dt_c": 20
+    },
+    {
+      "net": "V+",
+      "from": "J1",
+      "to": "F1",
+      "current_a": 2,
+      "dt_c": 20
+    },
+    {
+      "net": "/power/VIN_F",
+      "from": "F1",
+      "to": "D1",
+      "current_a": 2,
+      "dt_c": 20
+    },
+    {
+      "net": "/drivers/LED1_A",
+      "from": "L11",
+      "to": "J3",
+      "current_a": 0.8,
+      "dt_c": 20
+    },
+    {
+      "net": "/drivers/LED2_A",
+      "from": "L12",
+      "to": "J3",
+      "current_a": 0.8,
+      "dt_c": 20
+    },
+    {
+      "net": "/drivers/LED3_A",
+      "from": "L13",
+      "to": "J3",
+      "current_a": 0.8,
+      "dt_c": 20
+    },
+    {
+      "net": "/drivers/LED4_A",
+      "from": "L14",
+      "to": "J3",
+      "current_a": 0.8,
+      "dt_c": 20
+    }
+  ],
+  "nets": [
+    {
+      "net": "V+",
+      "voltage": 48.4
+    },
+    {
+      "net": "/power/VIN_F",
+      "voltage": 48.4
+    },
+    {
+      "net": "VIN",
+      "voltage": 48.4
+    },
+    {
+      "net": "/drivers/SW1",
+      "voltage": 48.4
+    },
+    {
+      "net": "/drivers/SW2",
+      "voltage": 48.4
+    },
+    {
+      "net": "/drivers/SW3",
+      "voltage": 48.4
+    },
+    {
+      "net": "/drivers/SW4",
+      "voltage": 48.4
+    }
+  ],
+  "blocks": [
+    {
+      "topology": "ideal-diode",
+      "block": "B1",
+      "name": "F1 4 A, D1 SS56B series reverse diode, D2 SMBJ30A, C1 47 uF 63 V (own draw only; 8 A pass-through)",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "iout_a": 1.9,
+        "pdiss_w": 0.9,
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "buck",
+      "block": "B2",
+      "name": "U1 LMR16006X buck VIN -> +5V 4.94 V",
+      "ref": "U1",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "vout_v": 4.94,
+        "iout_a": 0.1,
+        "fsw_khz": 700,
+        "pdiss_w": 0.05,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "integrated-fet",
+        "control_kind": "cmode",
+        "inductor_isat_a": 1.4,
+        "inductor": "L1",
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "level-shifter",
+      "block": "B3",
+      "name": "U2 SN74LVC2G17 DIN/DOUT Schmitt buffers, U3 WS2814C decoder, U6 RS-485 DNP",
+      "operating_point": {
+        "vin_v": 4.94,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "low-side-switch",
+      "block": "B4",
+      "name": "Q21-Q24 DMN6075S shunt FETs across each LED, gated by U4/U5 LVC2G17 fail-safe (off = shunted)",
+      "operating_point": {
+        "vin_v": 12,
+        "iout_a": 0.8,
+        "fsw_khz": 4,
+        "pdiss_w": 0.05,
+        "board_layers": 2,
+        "switching_kind": "hard"
+      }
+    },
+    {
+      "topology": "buck",
+      "block": "B5.1",
+      "name": "U11 LM3409HV P-FET hysteretic LED buck VIN -> LED1 700 mA (Q11 FDN5618P, D11 SS210, L11 47 uH)",
+      "ref": "U11",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "vout_v": 12,
+        "iout_a": 0.7,
+        "fsw_khz": 260,
+        "pdiss_w": 0.5,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "controller",
+        "control_kind": "cot",
+        "inductor_isat_a": 1.4,
+        "inductor": "L11",
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "buck",
+      "block": "B5.2",
+      "name": "U12 LM3409HV P-FET hysteretic LED buck VIN -> LED2 700 mA (Q12 FDN5618P, D12 SS210, L12 47 uH)",
+      "ref": "U12",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "vout_v": 12,
+        "iout_a": 0.7,
+        "fsw_khz": 260,
+        "pdiss_w": 0.5,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "controller",
+        "control_kind": "cot",
+        "inductor_isat_a": 1.4,
+        "inductor": "L12",
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "buck",
+      "block": "B5.3",
+      "name": "U13 LM3409HV P-FET hysteretic LED buck VIN -> LED3 700 mA (Q13 FDN5618P, D13 SS210, L13 47 uH)",
+      "ref": "U13",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "vout_v": 12,
+        "iout_a": 0.7,
+        "fsw_khz": 260,
+        "pdiss_w": 0.5,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "controller",
+        "control_kind": "cot",
+        "inductor_isat_a": 1.4,
+        "inductor": "L13",
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "buck",
+      "block": "B5.4",
+      "name": "U14 LM3409HV P-FET hysteretic LED buck VIN -> LED4 700 mA (Q14 FDN5618P, D14 SS210, L14 47 uH)",
+      "ref": "U14",
+      "operating_point": {
+        "vin_v": 24,
+        "vin_max_v": 30,
+        "vout_v": 12,
+        "iout_a": 0.7,
+        "fsw_khz": 260,
+        "pdiss_w": 0.5,
+        "switching_kind": "hard",
+        "rectifier_kind": "async",
+        "integration_kind": "controller",
+        "control_kind": "cot",
+        "inductor_isat_a": 1.4,
+        "inductor": "L14",
+        "board_layers": 2,
+        "source_kind": "dc-input"
+      }
+    },
+    {
+      "topology": "comparator",
+      "block": "B6",
+      "name": "U7/U8 LM2903 OT: emitter + board NTC, hot/open/short -> /EN_DRV low, hysteresis by positive feedback",
+      "operating_point": {
+        "vin_v": 4.94,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "led-indicator",
+      "block": "B2b",
+      "name": "D4 power LED on +5V",
+      "operating_point": {
+        "vin_v": 4.94,
+        "iout_a": 0.002,
+        "board_layers": 2
+      }
+    }
+  ],
+  "planes": [
+    {
+      "net": "GND",
+      "layer": "In1.Cu",
+      "priority": 0,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "priority": 0,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "In2.Cu",
+      "priority": 0,
+      "connect": "solid"
+    },
+    {
+      "net": "V+",
+      "layer": "In2.Cu",
+      "region": [
+        27.3,
+        10.3,
+        54.5,
+        20.3
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "V+",
+      "layer": "F.Cu",
+      "region": [
+        27.3,
+        12.3,
+        54.5,
+        20.3
+      ],
+      "priority": 3,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        54.6,
+        14.3,
+        66.2,
+        20.3
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        50.5,
+        20.3,
+        62.5,
+        35.3
+      ],
+      "priority": 2,
+      "connect": "solid"
+    },
+    {
+      "net": "VIN",
+      "layer": "F.Cu",
+      "region": [
+        10.8,
+        35.3,
+        69.6,
+        37.6
+      ],
+      "priority": 2,
+      "connect": "solid"
+    }
+  ],
+  "esd": {
+    "clamps": [
+      "D2",
+      "D5",
+      "D6",
+      "D7"
+    ],
+    "_notes": "V+ / VIN clamped by D2 SMBJ30A + C1. Data lines into U2 via 100 R series; LVC2G17 inputs have Ioff and clamp diodes. P5 revisits per-connector ESD. P8: D5/D6 (1N4148WS to +5V/GND behind R10, 10k at the time, 5.6k after the P8 DIGITAL-2 swap) clamp DIN_RAW and D7 (BZT52C5V6 behind R18 1k) clamps DOUT_RAW - the data-pin protection designed in architecture/calcs.md 'Data pin protection'; they were missing from clamps. J3 (LED emitter, B8B-XH) and J4 (emitter NTC, B2B-XH) are in-housing harness connectors to the emitter on the fixture's own heatsink (architecture/decisions.md D9, requirements.md emitter connectors); no user touches them once built. P9 (review B-1): D7 is now SMF5.0A (C193402) on DOUT_CL behind R18 33R and F2 PTC JK-nSMD005-60 (C2830235) at J2.2. P9 (review m-5): J3/J4 stay internal; if the emitter cable ever leaves the can they need clamps (requirements.md section 8). P9 (review waiver 3): V+ on J1.1/J2.1 has no clamp of its own; D2 SMBJ30A sits on VIN behind F1 (4 A) and D1, so a V+ surge reaches D2 through F1 and D1 only for its own-draw path.",
+    "internal": [
+      "J3",
+      "J4"
+    ]
+  },
+  "package_ratings": [
+    {
+      "ref": "U11",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM3409HV HVSSOP-10 0.5 mm pitch: VIN/CSN/VCC pads are 0.2 mm apart; TI rates VIN/CSP/CSN to 76 V abs max at the package's own pitch, the 48.4 V 0.6 mm IPC land rule cannot apply between its own pins"
+    },
+    {
+      "ref": "U12",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM3409HV HVSSOP-10 0.5 mm pitch: VIN/CSN/VCC pads are 0.2 mm apart; TI rates VIN/CSP/CSN to 76 V abs max at the package's own pitch, the 48.4 V 0.6 mm IPC land rule cannot apply between its own pins"
+    },
+    {
+      "ref": "U13",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM3409HV HVSSOP-10 0.5 mm pitch: VIN/CSN/VCC pads are 0.2 mm apart; TI rates VIN/CSP/CSN to 76 V abs max at the package's own pitch, the 48.4 V 0.6 mm IPC land rule cannot apply between its own pins"
+    },
+    {
+      "ref": "U14",
+      "clearance_mm": 0.2,
+      "layer": "F.Cu",
+      "why": "LM3409HV HVSSOP-10 0.5 mm pitch: VIN/CSN/VCC pads are 0.2 mm apart; TI rates VIN/CSP/CSN to 76 V abs max at the package's own pitch, the 48.4 V 0.6 mm IPC land rule cannot apply between its own pins"
+    },
+    {
+      "ref": "U1",
+      "clearance_mm": 0.3,
+      "layer": "F.Cu",
+      "why": "LMR16006X SOT-23-6 (0.95 mm pitch): VIN pin 5 is 0.35 mm from EN and SW; TI rates VIN to 65 V abs max at its own pitch"
+    },
+    {
+      "ref": "C3",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    },
+    {
+      "ref": "C5",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    },
+    {
+      "ref": "C101",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    },
+    {
+      "ref": "C111",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    },
+    {
+      "ref": "C121",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    },
+    {
+      "ref": "C131",
+      "clearance_mm": 0.5,
+      "layer": "F.Cu",
+      "pads_only": true,
+      "why": "100 V-rated 0805 MLCC: its own pad gap is 0.59 mm, 0.01 under the 0.6 mm 48.4 V land rule; the part is rated for 100 V across those pads"
+    }
+  ],
+  "placement": {
+    "edges": [
+      {
+        "ref": "J1",
+        "edge": "top",
+        "pos": 0.25
+      },
+      {
+        "ref": "J2",
+        "edge": "top",
+        "pos": 0.72
+      },
+      {
+        "ref": "J3",
+        "edge": "bottom",
+        "pos": 0.4
+      },
+      {
+        "ref": "J4",
+        "edge": "bottom",
+        "pos": 0.85
+      }
+    ],
+    "_edges_notes": "P5: IN J1 and OUT J2 side by side on the top edge (stackup.md: 8 A path ~15 mm straight), emitter J3 and NTC J4 on the bottom edge; wire entry outward (KF128 rot 180 on top).",
+    "groups": [
+      {
+        "name": "ch1",
+        "anchor": "U11",
+        "members": [
+          "Q11",
+          "D11",
+          "L11",
+          "C100",
+          "C101",
+          "C102",
+          "C103",
+          "C104",
+          "R100",
+          "R101",
+          "R102",
+          "R103",
+          "R104",
+          "R105",
+          "R108",
+          "R109",
+          "R110",
+          "R111",
+          "D19",
+          "D15"
+        ]
+      },
+      {
+        "name": "shunt1",
+        "anchor": "Q21",
+        "members": [
+          "R106",
+          "R107",
+          "R112",
+          "C105"
+        ]
+      },
+      {
+        "name": "ch2",
+        "anchor": "U12",
+        "members": [
+          "Q12",
+          "D12",
+          "L12",
+          "C110",
+          "C111",
+          "C112",
+          "C113",
+          "C114",
+          "R120",
+          "R121",
+          "R122",
+          "R123",
+          "R124",
+          "R125",
+          "R128",
+          "R129",
+          "R130",
+          "R131",
+          "D20",
+          "D16"
+        ]
+      },
+      {
+        "name": "shunt2",
+        "anchor": "Q22",
+        "members": [
+          "R126",
+          "R127",
+          "R132",
+          "C115"
+        ]
+      },
+      {
+        "name": "ch3",
+        "anchor": "U13",
+        "members": [
+          "Q13",
+          "D13",
+          "L13",
+          "C120",
+          "C121",
+          "C122",
+          "C123",
+          "C124",
+          "R140",
+          "R141",
+          "R142",
+          "R143",
+          "R144",
+          "R145",
+          "R148",
+          "R149",
+          "R150",
+          "R151",
+          "D21",
+          "D17"
+        ]
+      },
+      {
+        "name": "shunt3",
+        "anchor": "Q23",
+        "members": [
+          "R146",
+          "R147",
+          "R152",
+          "C125"
+        ]
+      },
+      {
+        "name": "ch4",
+        "anchor": "U14",
+        "members": [
+          "Q14",
+          "D14",
+          "L14",
+          "C130",
+          "C131",
+          "C132",
+          "C133",
+          "C134",
+          "R160",
+          "R161",
+          "R162",
+          "R163",
+          "R164",
+          "R165",
+          "R168",
+          "R169",
+          "R170",
+          "R171",
+          "D22",
+          "D18"
+        ]
+      },
+      {
+        "name": "shunt4",
+        "anchor": "Q24",
+        "members": [
+          "R166",
+          "R167",
+          "R172",
+          "C135"
+        ]
+      },
+      {
+        "name": "input",
+        "anchor": "F1",
+        "members": [
+          "D1",
+          "D2",
+          "C1",
+          "C2",
+          "C3",
+          "TP1"
+        ]
+      },
+      {
+        "name": "buck5v",
+        "anchor": "U1",
+        "members": [
+          "L1",
+          "D3",
+          "C4",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "D4",
+          "R5",
+          "TP2"
+        ]
+      },
+      {
+        "name": "data",
+        "anchor": "U3",
+        "members": [
+          "U2",
+          "C10",
+          "C11",
+          "R10",
+          "R12",
+          "D5",
+          "D6",
+          "JP1",
+          "TP3"
+        ]
+      },
+      {
+        "name": "pwmbuf",
+        "anchor": "U4",
+        "members": [
+          "U5",
+          "C12",
+          "C13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "TP5",
+          "TP6",
+          "TP7",
+          "TP8"
+        ]
+      },
+      {
+        "name": "dout",
+        "anchor": "R18",
+        "members": [
+          "R11",
+          "D7",
+          "TP4"
+        ]
+      },
+      {
+        "name": "rs485",
+        "anchor": "U6",
+        "members": [
+          "J5",
+          "R13",
+          "C14"
+        ]
+      },
+      {
+        "name": "thermal",
+        "anchor": "U7",
+        "members": [
+          "U8",
+          "R60",
+          "R61",
+          "R62",
+          "R63",
+          "R64",
+          "R65",
+          "R66",
+          "R67",
+          "R68",
+          "R69",
+          "R70",
+          "R71",
+          "R72",
+          "R73",
+          "C60",
+          "C61",
+          "C62",
+          "C63",
+          "C64"
+        ]
+      }
+    ],
+    "_groups_notes": "P5: one group per LM3409 channel (controller, P-FET, catch diode, inductor, input cap, sense resistors, COFF/ROFF, UVLO, IADJ); shunt FET + snubber + gate resistors per channel to sit at J3."
+  },
+  "_notes_planes": "P5 4L redo (2026-12-10): stackup JLC04161H-1080B (1 oz outer / 0.5 oz inner). In1 = solid GND plane (carries the 8 A J1.3-J2.3 return together with the B.Cu GND fill). In2 = VIN plane over the whole board with a V+ island J1.1-J2.1-F1.1 (priority 3) in parallel with the F.Cu V+ pour; F.Cu keeps the VIN feed D1.1/C1/C3/C2/D2 down to the channel input bus y 35.3-37.6. B.Cu = signals + GND fill.",
+  "voltage_pairs": [
+    {
+      "a": "VIN",
+      "b": "/drivers/CSN1",
+      "voltage": 0.3,
+      "why": "LM3409 CSN sits one sense-resistor drop (<=0.25 V at 700 mA) below VIN/CSP (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/VCC1",
+      "voltage": 8.0,
+      "why": "LM3409 VCC is the VIN-referenced gate-drive rail, VIN-VCC = 7 V typ (datasheet), so the pair never sees more than ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/PGATE1",
+      "voltage": 8.0,
+      "why": "LM3409 PGATE swings between VIN and VCC (VIN-7 V), so its difference to VIN is <= ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/CSN2",
+      "voltage": 0.3,
+      "why": "LM3409 CSN sits one sense-resistor drop (<=0.25 V at 700 mA) below VIN/CSP (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/VCC2",
+      "voltage": 8.0,
+      "why": "LM3409 VCC is the VIN-referenced gate-drive rail, VIN-VCC = 7 V typ (datasheet), so the pair never sees more than ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/PGATE2",
+      "voltage": 8.0,
+      "why": "LM3409 PGATE swings between VIN and VCC (VIN-7 V), so its difference to VIN is <= ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/CSN3",
+      "voltage": 0.3,
+      "why": "LM3409 CSN sits one sense-resistor drop (<=0.25 V at 700 mA) below VIN/CSP (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/VCC3",
+      "voltage": 8.0,
+      "why": "LM3409 VCC is the VIN-referenced gate-drive rail, VIN-VCC = 7 V typ (datasheet), so the pair never sees more than ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/PGATE3",
+      "voltage": 8.0,
+      "why": "LM3409 PGATE swings between VIN and VCC (VIN-7 V), so its difference to VIN is <= ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/CSN4",
+      "voltage": 0.3,
+      "why": "LM3409 CSN sits one sense-resistor drop (<=0.25 V at 700 mA) below VIN/CSP (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/VCC4",
+      "voltage": 8.0,
+      "why": "LM3409 VCC is the VIN-referenced gate-drive rail, VIN-VCC = 7 V typ (datasheet), so the pair never sees more than ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    },
+    {
+      "a": "VIN",
+      "b": "/drivers/PGATE4",
+      "voltage": 8.0,
+      "why": "LM3409 PGATE swings between VIN and VCC (VIN-7 V), so its difference to VIN is <= ~8 V (P7: the 0.6 mm 48.4 V net-wide rule walled LM3409 pins 8-10 in; IPC-2221 spacing is per pair difference)"
+    }
+  ],
+  "ambient_c": 60,
+  "_ambient_notes": "P8: ambient_c 60 = requirements.md s4 assumed 40 C room ambient + 20 K inside the par can / printed shell (the emitter heatsink sits in the same can)."
+}

@@ -15,6 +15,7 @@
    ],
    "msg": "LM5164 is constant-on-time and its datasheet (sec 6.3.1, Table 6-1) requires >=20 mV of in-phase ripple at FB, but FB5V is a bare 33.2k/10k divider off an all-ceramic output (22uF+10uF+1uF, ~1-2 mV at FB) with no Type-1 RESR, Type-2 CFF or Type-3 RA/CA/CB network, so the +5V rail that feeds every other rail will switch erratically/jitter and may not regulate.",
    "source": "review.schematic",
+   "answer": {"disposition": "fixed", "how": "Type 3 ripple network is on the board: R206 100k from BUCK_SW to RIPPLE_INJ, C210 2.2 nF from RIPPLE_INJ to +5V, C211 100 nF from RIPPLE_INJ to FB5V; all three are in fab/BOM.csv and CPL.csv (checked 2026-12-25). Ripple and regulation still to be measured at bring-up. The gerber zip in fab/ is older than the board and must be re-exported before any order."},
    "kind": "buck-cot-no-ripple-injection"
   },
   {
@@ -29,6 +30,7 @@
    ],
    "msg": "The only VM and GND supply entries are TestPoint_THTPad 2.0x2.0 mm / 1.0 mm drill pads, while they carry the whole bus current (constraints.json: 13 A continuous on VM_IN, ~25 A at 20 A peak) and the phase pads that each carry less are 4.0 mm / 2.0 mm; a 1.0 mm hole takes at most ~20 AWG wire and the joint will overheat at rated current.",
    "source": "review.schematic",
+   "answer": {"disposition": "fixed", "how": "TP101 and TP102 are now TestPoint_THTPad_4.0x4.0mm_Drill2.0mm on the board, the same as the phase pads (checked 2026-12-25). The gerber zip in fab/ is older than the board and must be re-exported before any order."},
    "kind": "power-input-pad-undersized"
   },
   {

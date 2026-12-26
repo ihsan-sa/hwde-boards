@@ -1,9 +1,10 @@
 \input{preamble-template.tex}
-\hsslug{pd-trigger-lite}
-\fancyfoot[L]{\hsrunlabel{\textcopyright{} 2026 Ihsan Salari. MIT License.}}
+\usepackage{pdfpages}
+\hsslug{PCB-0016-A pd-trigger-lite}
+\fancyfoot[L]{\hsrunlabel{PCB-0016-A \textperiodcentered\ \textcopyright{} 2026 Ihsan Salari. MIT License.}}
 \begin{document}
 
-\hstitleblock{Board guide \textperiodcentered\ September 2026}{pd-trigger-lite}%
+\hstitleblock{PCB-0016-A rev A \textperiodcentered\ Board guide \textperiodcentered\ September 2026}{pd-trigger-lite}%
 {A 25 by 15 mm USB-C PD trigger: plug in a PD charger and get 9, 12, 15 or 20 V at up to 3 A on two solder pads.}
 
 This board asks a USB-C Power Delivery charger for one fixed voltage and passes the charger's
@@ -31,9 +32,10 @@ voltage: 6.8k gives 9 V, 24k gives 12 V, 56k gives 15 V and 120k gives 20 V. Eac
 resistors (R1 to R4) reaches ground only through its own link, so the one closed link decides the
 voltage. R6 and D1 light the LED from VBUS.
 
-\hsplate{schematic.png}{Schematic}{kicad/pd-trigger-lite.kicad\_sch}{ERC 0 errors, 0 warnings}%
-{Nets join by label name. JP1 to JP3 are empty 0603 lands; R5 is the 0 ohm resistor fitted in the
-12 V position.}
+JP1 to JP3 are empty 0603 lands, and R5 is the 0 ohm resistor fitted in the 12 V position. The drawing is
+on the next page. Wires with the same name are connected.
+
+\includepdf[pages=-,fitpaper=true]{../schematic.pdf}
 
 \newpage
 \section{Using it}
@@ -125,7 +127,7 @@ kicad/parts.json prices, read 2026-09-24.}
 
 \begin{enumerate}
 \item Open the JLC quote page (link above) and upload the gerber zip,
-\texttt{fab/pd-trigger-lite\_gerbers.zip}.
+\texttt{fab/PCB-0016-A\_pd-trigger-lite\_gerbers.zip}.
 \item Check that the viewer reads 2 layers, 25 x 15 mm. Keep 1.6 mm, 1 oz, HASL, green, quantity 5.
 \item Turn on PCB Assembly: Economic, top side, 5 boards.
 \item Upload \texttt{fab/BOM.csv} and \texttt{fab/CPL.csv}. Confirm all eleven parts matched their

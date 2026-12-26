@@ -170,7 +170,7 @@ Inherited from ICD s7.1, not chosen by this board. Origin: board top-left, x rig
 | Outline | **100.0 x 80.0 mm** |
 | Corner radius | **3.0 mm**, all four corners |
 | Thickness | **1.6 mm** |
-| Mounting holes | **4x M3 (3.2 mm) at 5 mm inset** (a 90 x 70 mm rectangle) **plus a 5th M3 at (46, 74)** |
+| Mounting holes | **4x M3 (3.2 mm) at 3 mm inset** (a 94 x 74 mm rectangle) **plus a 5th M3 at (46, 74)** |
 | Stack | Stacked mezzanine, daughter above the carrier, **11.0 mm** hard-seated |
 | Standoffs | 5x M3 female-female, 11.0 mm |
 | Socket orientation | **Faces downward** |

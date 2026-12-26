@@ -1,0 +1,22 @@
+[
+ {"measure": "vthopen", "min": 4.5, "max": 4.59, "severity": "error", "msg": "TH_OPEN off 5 V x 1M/1.1M = 4.545 V (R98/R99)"},
+ {"measure": "tre", "min": 78.0, "max": 84.0, "severity": "error", "msg": "emitter NTC hot trip (HOT_E high) not at ~81 C (g-th-e-trip)"},
+ {"measure": "vtre", "min": 0.67, "max": 0.72, "severity": "error", "msg": "NTC_E at the hot trip off 0.696 V"},
+ {"measure": "tle", "min": 69.0, "max": 75.0, "severity": "error", "msg": "emitter hot release not at ~72 C (R102 hysteresis, g-th-e-release)"},
+ {"measure": "vtle", "min": 0.83, "max": 0.88, "severity": "error", "msg": "NTC_E at release off 0.855 V"},
+ {"measure": "trb", "min": 78.0, "max": 84.0, "severity": "error", "msg": "board NTC RT1 hot trip (HOT_B high) not at ~81 C (g-th-b-trip)"},
+ {"measure": "tlb", "min": 69.0, "max": 75.0, "severity": "error", "msg": "board hot release not at ~72 C (R107 hysteresis)"},
+ {"measure": "trw", "max": 85.0, "severity": "error", "msg": "worst-case hot trip (1 % R, NTC R25/B 1 %, Vos 7 mV) above 85 C (review N2, requirements thermal)"},
+ {"measure": "tlw", "min": 65.0, "max": 80.0, "severity": "error", "msg": "worst-case-hot corner release outside 65-80 C"},
+ {"measure": "trc", "min": 75.0, "severity": "error", "msg": "cold-corner hot trip below 75 C (nuisance trips)"},
+ {"measure": "tlc", "min": 65.0, "severity": "error", "msg": "cold-corner release below 65 C (long lockout)"},
+ {"measure": "toe", "min": -32.0, "max": -18.0, "severity": "error", "msg": "LED_ABSENT (open/too cold emitter NTC) not at about -25 C"},
+ {"measure": "tob", "min": -32.0, "max": -18.0, "severity": "error", "msg": "U23D RUN hold (open/too cold RT1) not at about -25 C"},
+ {"measure": "hot25", "max": 0.5, "severity": "error", "msg": "HOT_E asserted at 25 C"},
+ {"measure": "abs25", "max": 0.5, "severity": "error", "msg": "LED_ABSENT asserted at 25 C with the emitter NTC fitted"},
+ {"measure": "run25", "min": 4.5, "severity": "error", "msg": "U23D pulls RUN low at 25 C"},
+ {"measure": "absopen", "min": 4.5, "severity": "error", "msg": "open emitter plug does not raise LED_ABSENT"},
+ {"measure": "hotopen", "max": 0.5, "severity": "error", "msg": "open emitter plug reads hot (should read absent, not hot)"},
+ {"measure": "lage", "max": 0.015, "severity": "error", "msg": "MCU NTC pin lags the NTC node by over 15 mV (~1 C) on a 75 C/s ramp (R113/C90)"},
+ {"measure": "ebadc", "max": 0.002, "severity": "error", "msg": "BANK_ADC 10 ms after a 28 V step off BANK/11 by more than 0.2 % (R38/R39/C36)"}
+]

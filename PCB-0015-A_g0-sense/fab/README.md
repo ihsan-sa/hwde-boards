@@ -65,10 +65,15 @@ angles for the polarized parts:
 | D1 | SMF5.0A TVS, SOD-123 | 0 |
 | D2 | Red LED (power) | 180 |
 | D10 | Green LED (user) | 180 |
-| U3 | SHT40, DFN-4 | 0 |
+| U3 | SHT40, DFN-4 | 90 |
 | J1 | USB-C receptacle | 270 |
-| U1 | AMS1117-3.3, SOT-223 | 0 |
-| U2 | STM32G030F6P6, TSSOP-20 | 180 |
+| U1 | AMS1117-3.3, SOT-223 | 180 |
+| U2 | STM32G030F6P6, TSSOP-20 | 270 |
+
+**Changed 2026-12-25:** U1, U2 and U3 were wrong in CPL.csv until then, so the
+`dfm_check` result above had missed them. The table shows the corrected angles,
+checked against each part's LCSC footprint model. `attestation.json` was made
+for the old CPL.csv and no longer matches it.
 
 That proves the CPL agrees with the schematic for every part. It does **not**
 replace your own check: at upload, **eyeball JLC's rendered part preview** for

@@ -1,5 +1,11 @@
 # rf-de-20m P8 - the SPICE bench, and what it says about ZVS
 
+> **2026-12-26: this gate now passes.** The owner had already lowered the bus limit to 36 V at H4
+> (2026-08-08), so `requirements.md` s11 states it and the 155 V drain limit is now checked at 36 V
+> as an error (152 V measured, passes). The 40 V reading (172.5 V) stays as a warning, because 40 V
+> is outside the allowed range. The limit, the parts and the netlist are unchanged. The text below
+> is as written in August.
+
 Authored 2026-08-08 by the sim-analyst. Six testbenches in `kicad/sims/`,
 run by `scripts/gate.py --gate sim kicad/sims`.
 

@@ -8,6 +8,11 @@
 (rule "aiee_clearance_floor"
 	(constraint clearance (min 0.1016mm))
 )
+# JLC 2 oz multilayer: 0.15 mm on outer layers (capabilities page)
+(rule "aiee_outer_clearance_floor"
+	(layer outer)
+	(constraint clearance (min 0.1500mm))
+)
 (rule "aiee_via_drill_floor"
 	(constraint hole_size (min 0.2000mm))
 	(condition "A.Type == 'via'")
@@ -177,30 +182,30 @@
 # HV clearance scope (owner answer, planning 2026-09-28). Hand-written, below the
 # generated rules so it wins; re-add if rules_gen rewrites this file.
 # (1) Same-phase nets of one leg sit within ~15 V of each other: normal clearance
-#     (IPC-2221B B4, mask-coated external conductors, 0.13 mm up to 100 V).
+#     (IPC-2221B B4, mask-coated external conductors, 0.13 mm up to 100 V; 0.15 is JLC's 2 oz floor).
 (rule "hv_scope_same_phase_A"
-	(constraint clearance (min 0.1300mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "(A.NetName == '/GHA' || A.NetName == '/gate_driver/BSTA' || A.NetName == '/PHASE_A' || A.NetName == '/GLA' || A.NetName == '/power_stage/LS_SRC_A' || A.NetName == '/power_stage/GATE_HA' || A.NetName == '/power_stage/GATE_LA') && (B.NetName == '/GHA' || B.NetName == '/gate_driver/BSTA' || B.NetName == '/PHASE_A' || B.NetName == '/GLA' || B.NetName == '/power_stage/LS_SRC_A' || B.NetName == '/power_stage/GATE_HA' || B.NetName == '/power_stage/GATE_LA')")
 )
 (rule "hv_scope_same_phase_B"
-	(constraint clearance (min 0.1300mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "(A.NetName == '/GHB' || A.NetName == '/gate_driver/BSTB' || A.NetName == '/PHASE_B' || A.NetName == '/GLB' || A.NetName == '/power_stage/LS_SRC_B' || A.NetName == '/power_stage/GATE_HB' || A.NetName == '/power_stage/GATE_LB') && (B.NetName == '/GHB' || B.NetName == '/gate_driver/BSTB' || B.NetName == '/PHASE_B' || B.NetName == '/GLB' || B.NetName == '/power_stage/LS_SRC_B' || B.NetName == '/power_stage/GATE_HB' || B.NetName == '/power_stage/GATE_LB')")
 )
 (rule "hv_scope_same_phase_C"
-	(constraint clearance (min 0.1300mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "(A.NetName == '/GHC' || A.NetName == '/gate_driver/BSTC' || A.NetName == '/PHASE_C' || A.NetName == '/GLC' || A.NetName == '/power_stage/LS_SRC_C' || A.NetName == '/power_stage/GATE_HC' || A.NetName == '/power_stage/GATE_LC') && (B.NetName == '/GHC' || B.NetName == '/gate_driver/BSTC' || B.NetName == '/PHASE_C' || B.NetName == '/GLC' || B.NetName == '/power_stage/LS_SRC_C' || B.NetName == '/power_stage/GATE_HC' || B.NetName == '/power_stage/GATE_LC')")
 )
 # (2) Inside the gate driver's (U301, DRV8300 WQFN-24, 0.5 mm pitch) courtyard, pad-to-pad
-#     and pad-to-track drop to the package's own pitch, floor 0.13 mm (IPC-2221B A6,
+#     and pad-to-track drop to the package's own pitch, floor 0.15 mm (JLC 2 oz; IPC-2221B A6 asks 0.13,
 #     external component leads, 31-100 V). The package is rated for these nets.
 (rule "hv_scope_u301_courtyard"
-	(constraint clearance (min 0.1300mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.intersectsCourtyard('U301') && B.intersectsCourtyard('U301')")
 )
 # (2b) Same for the VM_IN ideal-diode controller (U101, SOT-23-8, 0.65 mm pitch, 0.29 mm pad gap):
 #      IPC-2221B A6, component leads up to 100 V; VM_IN is a <=60 V rail and U101 is rated for it.
 (rule "hv_scope_u101_courtyard"
-	(constraint clearance (min 0.1300mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.intersectsCourtyard('U101') && B.intersectsCourtyard('U101')")
 )
 # (3) Everywhere else the aiee_hv_* rules above keep 0.4/0.5 mm.

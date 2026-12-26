@@ -25,7 +25,8 @@
    ],
    "msg": "R1 (the 50 ohm 250 W termination, the whole function of the board) is absent from the delivered BOM.csv and CPL.csv - bom_cpl.py run on the committed .kicad_pcb emits only C1 and J1 (n_parts 2, bom_complete false) because lib/aiee.pretty/R_LapPad_T50R0-250-12X.kicad_mod carries (attr smd exclude_from_pos_files) and bom_cpl derives BOTH files from the pos export, so a builder ordering from the delivered BOM gets no load resistor and acceptance criteria 8/13/16 are evaluated on an incomplete BOM.",
    "source": "review.schematic",
-   "kind": "bom-missing-part"
+   "kind": "bom-missing-part",
+   "answer": {"disposition": "fixed", "how": "fab/BOM.csv lists R1 (T50R0-250-12X, DigiKey 4353-T50R0-250-12X-ND, hand fitted off board); CPL.csv leaves it out on purpose. The current bom_cpl.py, run on this board on 2026-12-25, also keeps it, in BOM-full.csv as hand_install."}
   },
   {
    "check": "schematic-review",

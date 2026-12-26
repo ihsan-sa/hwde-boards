@@ -3,8 +3,8 @@
   "gate": "verify",
   "phase": "P8",
   "tool": "verify",
-  "input": "boards\\bb-buck\\kicad\\bb-buck.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:f952682de1b38bd322bbc604bb5db067f003210d81f72d553f0434fbd1329456",
+  "input": "kicad/PCB-0010-A_bb-buck.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -13,70 +13,961 @@
     "max_count": 0
   },
   "counts": {
-    "total": 27,
+    "total": 28,
     "by_severity": {
-      "warning": 25,
-      "error": 2
+      "warning": 24,
+      "info": 4
     },
     "by_source": {
       "check_return_path": 1,
-      "check_current": 20,
+      "check_current": 3,
+      "check_thermal": 1,
       "check_silk": 4,
-      "check_pdn": 2
+      "check_route_style": 2,
+      "check_ratings": 3,
+      "check_body_clash": 1,
+      "check_fp_geometry": 1,
+      "check_mate_pins": 2,
+      "check_mounting": 5,
+      "pinouts": 1,
+      "check_power_path": 1,
+      "mlcc_dcbias": 3
     },
     "by_check": {
       "check_return_path": 1,
-      "check_current": 20,
+      "check_current": 3,
       "check_decoupling": 0,
       "check_diffpair": 0,
       "check_creepage": 0,
-      "check_thermal": 0,
+      "check_thermal": 1,
       "check_silk": 4,
-      "check_pdn": 2
+      "check_route_style": 2,
+      "check_mating": 0,
+      "check_pdn": 0,
+      "check_ratings": 3,
+      "check_amp_input": 0,
+      "check_antenna": 0,
+      "check_backfeed": 0,
+      "check_body_clash": 1,
+      "check_bom_sync": 0,
+      "check_brief": 0,
+      "check_calcs": 0,
+      "check_cap_load": 0,
+      "check_connector_fit": 0,
+      "check_converter": 0,
+      "check_courtyard": 0,
+      "check_crystal": 0,
+      "check_ddr_timing": 0,
+      "check_detours": 0,
+      "check_dru_probe": 0,
+      "check_ep_paste": 0,
+      "check_esd": 0,
+      "check_fp_attr": 0,
+      "check_fp_geometry": 1,
+      "check_fp_package": 0,
+      "check_fw": 0,
+      "check_isolation": 0,
+      "check_keepout": 0,
+      "check_kelvin": 0,
+      "check_ldo_esr": 0,
+      "check_length_groups": 0,
+      "check_mate_pins": 2,
+      "check_model_fit": 0,
+      "check_model_paths": 0,
+      "check_mounting": 5,
+      "check_net_tie": 0,
+      "check_pin_caps": 0,
+      "check_pinouts": 1,
+      "check_power_path": 1,
+      "check_rail_budget": 0,
+      "check_reset_drive": 0,
+      "check_rf_match": 0,
+      "check_si": 0,
+      "check_stackup": 0,
+      "check_straps": 0,
+      "check_surge": 0,
+      "check_testpoints": 0,
+      "check_transformer": 0,
+      "check_usb_phy": 0,
+      "check_via_stubs": 0,
+      "check_vias": 0,
+      "check_wicking": 0,
+      "fp_verify": 0,
+      "mlcc_dcbias": 3,
+      "netlist_audit": 0
     }
   },
   "failing_count": 0,
   "failing": [],
-  "waived_count": 2,
-  "waived": [
+  "warnings_count": 28,
+  "warnings": [
     {
-      "check": "check_pdn",
-      "severity": "error",
+      "check": "check_return_path",
+      "severity": "warning",
+      "pos": [
+        43.8691,
+        34.8948
+      ],
+      "layer": "B.Cu",
+      "net": "/SW",
+      "refs": [],
+      "msg": "return corridor of /SW (F.Cu) leaves continuous GND copper on B.Cu: 0.62 mm2 deficit, 0.00 mm of trace crossing",
+      "source": "check_return_path",
+      "items": [
+        {
+          "msg": "return corridor of /SW (F.Cu) leaves continuous GND copper on B.Cu: 0.62 mm2 deficit, 0.00 mm of trace crossing",
+          "pos": [
+            43.8691,
+            34.8948
+          ]
+        }
+      ],
+      "kind": "corridor_void",
+      "signal_layer": "F.Cu",
+      "reference_net": "GND",
+      "crossing_len_mm": 0.0,
+      "area_mm2": 0.6231,
+      "polygon": [
+        [
+          45.847,
+          34.862
+        ],
+        [
+          45.4,
+          34.84
+        ],
+        [
+          41.67,
+          34.84
+        ],
+        [
+          41.67,
+          34.98
+        ],
+        [
+          44.89,
+          34.98
+        ],
+        [
+          46.499,
+          34.98
+        ],
+        [
+          46.29,
+          34.928
+        ],
+        [
+          45.847,
+          34.862
+        ]
+      ]
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        45.8,
+        39.8
+      ],
+      "layer": "F.Cu",
+      "net": "/SW",
+      "refs": [],
+      "msg": "/SW track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 5 such tracks on F.Cu) - widen it by the tolerance",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "/SW track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 5 such tracks on F.Cu) - widen it by the tolerance",
+          "pos": [
+            45.8,
+            39.8
+          ]
+        }
+      ],
+      "kind": "etch_derated_track",
+      "width_mm": 1.52,
+      "etched_mm": 1.47,
+      "required_mm": 1.52,
+      "current_a": 2.6,
+      "etch_tolerance_mm": 0.05,
+      "tracks": 5,
+      "segment": {
+        "start": [
+          45.4,
+          39.4
+        ],
+        "end": [
+          46.2,
+          40.2
+        ]
+      }
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        40.37,
+        47.45
+      ],
+      "layer": "F.Cu",
+      "net": "+5V",
+      "refs": [],
+      "msg": "+5V track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 2 such tracks on F.Cu) - widen it by the tolerance",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "+5V track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 2 such tracks on F.Cu) - widen it by the tolerance",
+          "pos": [
+            40.37,
+            47.45
+          ]
+        }
+      ],
+      "kind": "etch_derated_track",
+      "width_mm": 1.52,
+      "etched_mm": 1.47,
+      "required_mm": 1.52,
+      "current_a": 2.6,
+      "etch_tolerance_mm": 0.05,
+      "tracks": 2,
+      "segment": {
+        "start": [
+          40.37,
+          47.1
+        ],
+        "end": [
+          40.37,
+          47.8
+        ]
+      }
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        42.6575,
+        45.425
+      ],
+      "layer": "F.Cu",
+      "net": "/SW",
+      "refs": [],
+      "msg": "switch node /SW copper is 1.84 mm from /FB on F.Cu (keep 2 mm): the node's edges couple into a feedback or gate-drive net - route /FB away or shield it with ground",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "switch node /SW copper is 1.84 mm from /FB on F.Cu (keep 2 mm): the node's edges couple into a feedback or gate-drive net - route /FB away or shield it with ground",
+          "pos": [
+            42.6575,
+            45.425
+          ]
+        }
+      ],
+      "kind": "switch_node_proximity",
+      "victim": "/FB",
+      "gap_mm": 1.8359,
+      "min_mm": 2.0
+    },
+    {
+      "check": "check_thermal",
+      "severity": "warning",
+      "pos": [
+        38.97,
+        41.48
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 runs at ~72 C on the bench (25 C air + ~47 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+      "source": "check_thermal",
+      "items": [
+        {
+          "msg": "U1 runs at ~72 C on the bench (25 C air + ~47 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+          "pos": [
+            38.97,
+            41.48
+          ]
+        }
+      ],
+      "kind": "thermal_hot_unmarked",
+      "surface_c": 72.4899
+    },
+    {
+      "check": "check_silk",
+      "severity": "warning",
+      "pos": [
+        47.5825,
+        36.78
+      ],
+      "layer": "F.SilkS",
+      "net": null,
+      "refs": [
+        "C3"
+      ],
+      "msg": "refdes \"C3\" sits 2.30 mm beyond its own pads and 0.67 mm from L1 - reads as L1's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+      "source": "check_silk",
+      "items": [
+        {
+          "msg": "refdes \"C3\" sits 2.30 mm beyond its own pads and 0.67 mm from L1 - reads as L1's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+          "pos": [
+            47.5825,
+            36.78
+          ]
+        }
+      ],
+      "kind": "silk_misattributed",
+      "ref": "C3",
+      "offset_mm": 2.3,
+      "nearest_ref": "L1",
+      "nearest_mm": 0.675
+    },
+    {
+      "check": "check_silk",
+      "severity": "warning",
+      "pos": [
+        55.525,
+        52.33
+      ],
+      "layer": "F.SilkS",
+      "net": null,
+      "refs": [
+        "J2"
+      ],
+      "msg": "refdes \"J2\" sits 2.14 mm beyond its own pads and 0.52 mm from C4 - reads as C4's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+      "source": "check_silk",
+      "items": [
+        {
+          "msg": "refdes \"J2\" sits 2.14 mm beyond its own pads and 0.52 mm from C4 - reads as C4's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+          "pos": [
+            55.525,
+            52.33
+          ]
+        }
+      ],
+      "kind": "silk_misattributed",
+      "ref": "J2",
+      "offset_mm": 2.14,
+      "nearest_ref": "C4",
+      "nearest_mm": 0.525
+    },
+    {
+      "check": "check_silk",
+      "severity": "warning",
+      "pos": [
+        45.698,
+        46.91
+      ],
+      "layer": "F.SilkS",
+      "net": null,
+      "refs": [
+        "R1"
+      ],
+      "msg": "refdes \"R1\" sits 2.55 mm beyond its own pads and 0.10 mm from TP2 - reads as TP2's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+      "source": "check_silk",
+      "items": [
+        {
+          "msg": "refdes \"R1\" sits 2.55 mm beyond its own pads and 0.10 mm from TP2 - reads as TP2's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+          "pos": [
+            45.698,
+            46.91
+          ]
+        }
+      ],
+      "kind": "silk_misattributed",
+      "ref": "R1",
+      "offset_mm": 2.55,
+      "nearest_ref": "TP2",
+      "nearest_mm": 0.103
+    },
+    {
+      "check": "check_silk",
+      "severity": "warning",
+      "pos": [
+        45.695,
+        45.03
+      ],
+      "layer": "F.SilkS",
+      "net": null,
+      "refs": [
+        "C7"
+      ],
+      "msg": "refdes \"C7\" sits 2.55 mm beyond its own pads and 0.02 mm from L1 - reads as L1's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+      "source": "check_silk",
+      "items": [
+        {
+          "msg": "refdes \"C7\" sits 2.55 mm beyond its own pads and 0.02 mm from L1 - reads as L1's label; scripted fix: place_edit.py move_text, or set_text (hide / shrink) when no spot near its own pads passes",
+          "pos": [
+            45.695,
+            45.03
+          ]
+        }
+      ],
+      "kind": "silk_misattributed",
+      "ref": "C7",
+      "offset_mm": 2.55,
+      "nearest_ref": "L1",
+      "nearest_mm": 0.025
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        46.8,
+        49.2
+      ],
+      "layer": "F.Cu",
+      "net": "+5V",
+      "refs": [],
+      "msg": "2 place(s) where one straight trace is chopped into pieces on +5V F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "a 0.81 mm piece",
+          "pos": [
+            46.8,
+            49.2
+          ],
+          "uuid": "6bcf4d50-ea7a-4290-a72b-331b62b3e337"
+        },
+        {
+          "msg": "a 3.82 mm piece",
+          "pos": [
+            50.5,
+            45.6
+          ],
+          "uuid": "ee86d483-7e6f-4fb1-80f5-63fce39be7e4"
+        }
+      ],
+      "kind": "route_style",
+      "style": "split"
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        37.735,
+        44.465
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [],
+      "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on GND F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "sidestep 0.930 mm",
+          "pos": [
+            37.735,
+            44.465
+          ],
+          "uuid": "64e18c2d-bd25-4c51-a7b6-be135fcbc607"
+        },
+        {
+          "msg": "sidestep 0.141 mm",
+          "pos": [
+            38.2,
+            43.9
+          ],
+          "uuid": "bb4377bd-f715-4ee2-97d4-bbb6a2a43222"
+        }
+      ],
+      "kind": "route_style",
+      "style": "jog"
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
       "pos": null,
       "layer": null,
       "net": "+5V",
-      "refs": [],
-      "msg": "power rail +5V (2.6 A) has no decoupling capacitors",
-      "source": "check_pdn",
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 (LMR33630ADDAR) sets its output with R1 102k 0.1% 25ppm / R2 25.5k 0.1% 25ppm on /FB, but its Vref isn't in reference/regulator_vref.yaml, so the output wasn't judged. Add a row with the datasheet's VFB",
+      "source": "check_ratings",
       "items": [
         {
-          "msg": "power rail +5V (2.6 A) has no decoupling capacitors",
+          "msg": "U1 (LMR33630ADDAR) sets its output with R1 102k 0.1% 25ppm / R2 25.5k 0.1% 25ppm on /FB, but its Vref isn't in reference/regulator_vref.yaml, so the output wasn't judged. Add a row with the datasheet's VFB",
           "pos": null
         }
       ],
-      "kind": "pdn_undecoupled",
-      "rail": "+5V",
-      "cap_count": 0
+      "kind": "rating_regulator_output_unjudged"
     },
     {
-      "check": "check_pdn",
-      "severity": "error",
+      "check": "check_ratings",
+      "severity": "warning",
       "pos": null,
       "layer": null,
-      "net": "GND",
-      "refs": [],
-      "msg": "power rail GND (2.6 A) has no decoupling capacitors",
-      "source": "check_pdn",
+      "net": null,
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 (LMR33630ADDAR): 5 connected pin(s) could not be checked - 2 VIN: no rating names it; 3 EN: no rating names it; 5 FB: no rating names it; 6 VCC: no rating names it; 8 SW: no rating names it",
+      "source": "check_ratings",
       "items": [
         {
-          "msg": "power rail GND (2.6 A) has no decoupling capacitors",
+          "msg": "U1 (LMR33630ADDAR): 5 connected pin(s) could not be checked - 2 VIN: no rating names it; 3 EN: no rating names it; 5 FB: no rating names it; 6 VCC: no rating names it; 8 SW: no rating names it",
           "pos": null
         }
       ],
-      "kind": "pdn_undecoupled",
-      "rail": "GND",
-      "cap_count": 0
+      "kind": "rating_unrated",
+      "pins": [
+        "2 VIN: no rating names it",
+        "3 EN: no rating names it",
+        "5 FB: no rating names it",
+        "6 VCC: no rating names it",
+        "8 SW: no rating names it"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "C1",
+        "C10",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C8",
+        "C9",
+        "J1",
+        "J2"
+      ],
+      "msg": "10 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C1, C10, C2, C3, C4, C5, C8, C9, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "10 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C1, C10, C2, C3, C4, C5, C8, C9, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+          "pos": null
+        }
+      ],
+      "kind": "rating_no_datasheet_read",
+      "pins": [
+        "C1",
+        "C10",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C8",
+        "C9",
+        "J1",
+        "J2"
+      ]
+    },
+    {
+      "check": "check_body_clash",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J1",
+        "J2"
+      ],
+      "msg": "J1 J2: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+      "source": "check_body_clash",
+      "items": [
+        {
+          "msg": "J1 J2: no readable 3D model, so these connectors' bodies were checked against nothing, and a connector is where a body clash costs most. Fix: add the models",
+          "pos": null
+        }
+      ],
+      "kind": "body_unjudged"
+    },
+    {
+      "check": "check_fp_geometry",
+      "severity": "info",
+      "pos": [
+        38.97,
+        41.48
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 (aiee:ESOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP): against its part record LMR33630ADDAR (boards\\bb-buck\\parts\\lmr33630.pdf): pad size(s) [[0.6, 1.3]] mm != datasheet [0.6, 1.55] mm (tol 0.1; min/max of 1 distinct sizes)",
+      "source": "check_fp_geometry",
+      "items": [
+        {
+          "msg": "U1 (aiee:ESOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP): against its part record LMR33630ADDAR (boards\\bb-buck\\parts\\lmr33630.pdf): pad size(s) [[0.6, 1.3]] mm != datasheet [0.6, 1.55] mm (tol 0.1; min/max of 1 distinct sizes)",
+          "pos": [
+            38.97,
+            41.48
+          ]
+        }
+      ],
+      "kind": "fp_pad_size_vs_record",
+      "footprint": "aiee:ESOP-8_L4.9-W3.9-P1.27-LS6.0-TL-EP",
+      "record": "C841384.json",
+      "drawing": "boards\\bb-buck\\parts\\lmr33630.pdf",
+      "expected_mm": [
+        0.6,
+        1.55
+      ],
+      "measured_mm": [
+        [
+          0.6,
+          1.3
+        ]
+      ],
+      "basis": "sorted"
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        31.72,
+        53.38
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J1",
+        "J2"
+      ],
+      "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+          "pos": [
+            31.72,
+            53.38
+          ]
+        }
+      ],
+      "kind": "terminal_rail_unlabelled",
+      "connector": "J1",
+      "twins": [
+        "J2"
+      ],
+      "rails": [
+        "+VIN"
+      ]
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        48.77,
+        53.83
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J1",
+        "J2"
+      ],
+      "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+          "pos": [
+            48.77,
+            53.83
+          ]
+        }
+      ],
+      "kind": "terminal_rail_unlabelled",
+      "connector": "J2",
+      "twins": [
+        "J1"
+      ],
+      "rails": [
+        "+5V"
+      ]
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        35.9675,
+        35.43
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C2"
+      ],
+      "msg": "C2, a ceramic capacitor (1210), has a pad 0.9 mm from the board edge and 3.2 mm from the wall of mounting hole H1, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C2, a ceramic capacitor (1210), has a pad 0.9 mm from the board edge and 3.2 mm from the wall of mounting hole H1, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+          "pos": [
+            35.9675,
+            35.43
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 0.95,
+      "hole_mm": 3.162,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        41.3675,
+        35.43
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C3"
+      ],
+      "msg": "C3, a ceramic capacitor (1210), has a pad 0.9 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C3, a ceramic capacitor (1210), has a pad 0.9 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+          "pos": [
+            41.3675,
+            35.43
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 0.95,
+      "hole_mm": 8.562,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        59.6075,
+        48.03
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C4"
+      ],
+      "msg": "C4, a ceramic capacitor (1210), has a pad 1.5 mm from the board edge and 3.7 mm from the wall of mounting hole H2, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C4, a ceramic capacitor (1210), has a pad 1.5 mm from the board edge and 3.7 mm from the wall of mounting hole H2, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+          "pos": [
+            59.6075,
+            48.03
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 1.462,
+      "hole_mm": 3.665,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        39.5675,
+        54.93
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C8"
+      ],
+      "msg": "C8, a ceramic capacitor (1210), has a pad 4.5 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C8, a ceramic capacitor (1210), has a pad 4.5 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+          "pos": [
+            39.5675,
+            54.93
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 4.55,
+      "hole_mm": 13.399,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        39.5675,
+        58.43
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C9"
+      ],
+      "msg": "C9, a ceramic capacitor (1210), has a pad 1.1 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C9, a ceramic capacitor (1210), has a pad 1.1 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+          "pos": [
+            39.5675,
+            58.43
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 1.05,
+      "hole_mm": 13.362,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_pinouts",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "+5V",
+      "refs": [
+        "J2"
+      ],
+      "msg": "J2 is asked for 2.6 A on +5V and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+      "source": "pinouts",
+      "items": [
+        {
+          "msg": "J2 is asked for 2.6 A on +5V and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+          "pos": null
+        }
+      ],
+      "kind": "connector_unrated",
+      "current_a": 2.6
+    },
+    {
+      "check": "check_power_path",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "+VIN",
+      "refs": [
+        "J1",
+        "U1"
+      ],
+      "msg": "J1 (power input, +VIN) reaches U1 with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J1, or waive it with the limit the source has",
+      "source": "check_power_path",
+      "items": [
+        {
+          "msg": "J1 (power input, +VIN) reaches U1 with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J1, or waive it with the limit the source has",
+          "pos": null
+        }
+      ],
+      "kind": "input_unfused",
+      "why": "supply net",
+      "unprotected": [
+        "U1"
+      ],
+      "protectors": []
+    },
+    {
+      "check": "mlcc_dcbias",
+      "severity": "info",
+      "pos": null,
+      "layer": null,
+      "net": "+VIN",
+      "refs": [
+        "C2"
+      ],
+      "msg": "C2 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+      "source": "mlcc_dcbias",
+      "items": [
+        {
+          "msg": "C2 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+          "pos": null
+        }
+      ],
+      "kind": "cap_dc_bias_low",
+      "c_nom": 9.999999999999999e-06,
+      "c_eff": 4.564531315664462e-06,
+      "c_eff_low": 3.3195448516387237e-06,
+      "vdc": 30.0
+    },
+    {
+      "check": "mlcc_dcbias",
+      "severity": "info",
+      "pos": null,
+      "layer": null,
+      "net": "+VIN",
+      "refs": [
+        "C3"
+      ],
+      "msg": "C3 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+      "source": "mlcc_dcbias",
+      "items": [
+        {
+          "msg": "C3 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+          "pos": null
+        }
+      ],
+      "kind": "cap_dc_bias_low",
+      "c_nom": 9.999999999999999e-06,
+      "c_eff": 4.564531315664462e-06,
+      "c_eff_low": 3.3195448516387237e-06,
+      "vdc": 30.0
+    },
+    {
+      "check": "mlcc_dcbias",
+      "severity": "info",
+      "pos": null,
+      "layer": null,
+      "net": "+VIN",
+      "refs": [
+        "C10"
+      ],
+      "msg": "C10 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+      "source": "mlcc_dcbias",
+      "items": [
+        {
+          "msg": "C10 (10uF 50V X7R, 1210 X7R) at 30 V keeps about 46%: 4.56 uF typical, 3.32 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+          "pos": null
+        }
+      ],
+      "kind": "cap_dc_bias_low",
+      "c_nom": 9.999999999999999e-06,
+      "c_eff": 4.564531315664462e-06,
+      "c_eff_low": 3.3195448516387237e-06,
+      "vdc": 30.0
     }
+  ],
+  "waived_count": 0,
+  "waived": [],
+  "waivers_unmatched": [
+    {
+      "index": 0,
+      "waiver": {
+        "check": "check_pdn",
+        "kind": "pdn_undecoupled",
+        "net": "GND",
+        "refs": null,
+        "pos": null
+      },
+      "problem": "waiver 0 [check=check_pdn kind=pdn_undecoupled net=GND] matches no finding; the report has no finding of that check/kind"
+    },
+    {
+      "index": 1,
+      "waiver": {
+        "check": "check_pdn",
+        "kind": "pdn_undecoupled",
+        "net": "+5V",
+        "refs": null,
+        "pos": null
+      },
+      "problem": "waiver 1 [check=check_pdn kind=pdn_undecoupled net=+5V] matches no finding; the report has no finding of that check/kind"
+    }
+  ],
+  "waivers_not_release_ready": [
+    0,
+    1
   ],
   "coverage": {
     "strict": false,
@@ -88,7 +979,60 @@
       "check_creepage",
       "check_thermal",
       "check_silk",
-      "check_pdn"
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_amp_input",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_brief",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_crystal",
+      "check_ddr_timing",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_keepout",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pin_caps",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
     ],
     "ran": [
       "check_return_path",
@@ -98,22 +1042,253 @@
       "check_creepage",
       "check_thermal",
       "check_silk",
-      "check_pdn"
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_amp_input",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_brief",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_crystal",
+      "check_ddr_timing",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_keepout",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pin_caps",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
     ],
     "passed": [
       "check_return_path",
       "check_current",
       "check_decoupling",
-      "check_diffpair",
-      "check_creepage",
       "check_thermal",
-      "check_silk"
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_bom_sync",
+      "check_brief",
+      "check_converter",
+      "check_courtyard",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_mate_pins",
+      "check_mounting",
+      "check_pin_caps",
+      "check_power_path",
+      "check_stackup",
+      "check_testpoints",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
     ],
     "failed": [],
-    "waived": [
-      "check_pdn"
-    ],
+    "waived": [],
     "not_applicable": {},
-    "skipped_error": {}
+    "skipped_error": {},
+    "nothing_to_judge": {
+      "check_diffpair": "no routed differential pair",
+      "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+      "check_amp_input": "no amplifier with a reference/amp_inputs.yaml row",
+      "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+      "check_backfeed": "no two rails whose sources are known can be on and off apart",
+      "check_body_clash": "no 3D model could be read",
+      "check_calcs": "no design ledger at kicad/design, and 11 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+      "check_cap_load": "no op-amp found",
+      "check_connector_fit": "2 connector(s) on the board, none with an extraction or a stock lead to check against",
+      "check_crystal": "no crystal with both lines on one chip",
+      "check_ddr_timing": "no ddr block in constraints",
+      "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+      "check_isolation": "no isolation block in constraints",
+      "check_keepout": "no placement.keepouts entry keeps copper out",
+      "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+      "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+      "check_length_groups": "no length_groups in constraints",
+      "check_model_fit": "no 3D model could be read",
+      "check_model_paths": "no 3D model on the board",
+      "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
+      "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+      "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
+      "check_reset_drive": "no MCU on the board",
+      "check_rf_match": "no rf_match in constraints",
+      "check_si": "no net matches a signal class by name or si.nets",
+      "check_straps": "no MCU on the board",
+      "check_surge": "no surge.ports or surge.regen in constraints",
+      "check_transformer": "no transformer with a row in reference/transformers.yaml",
+      "check_usb_phy": "no connector with USB-named pins",
+      "check_via_stubs": "no via on a declared fast net"
+    },
+    "not_judged": {
+      "check_creepage": [
+        "/VCC: a supply with no stated voltage, read as 0 V"
+      ],
+      "check_ratings": [
+        "/VCC: looks like a supply, and nothing states its voltage, so 1 rated part(s) on it were not compared (C7 25 V); state it in constraints `voltages`",
+        "1 other line(s) with no known voltage kept 1 rated part(s) from being compared: /BST (C6 50 V)",
+        "U1 (C841384, LMR33630ADDAR): no ratings row - its extraction has no pin_ratings or abs_max voltage row it can read, so its 5 connected pin(s) were not judged"
+      ],
+      "check_body_clash": [
+        "C1",
+        "C10",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "J1",
+        "J2",
+        "L1",
+        "R1",
+        "R2",
+        "U1"
+      ],
+      "check_brief": [
+        "requirements.md:18: names outline in words this check can't read: \"The mode's defaults are applied below (quantity 5, JLC PCBA single-sided, bench 0-50 C indoor, no enclosure, fewest honest layers, smallest honest outline, stop\"",
+        "requirements.md:30: names mounting holes in words this check can't read: \"ASSUMED: through-hole 2-pole terminal block, 5.08 mm pitch, rated = 300 V and >= 10 A so it is never the limiting element against the ~0.7 A worst-case input cu\"",
+        "requirements.md:44: names thermocouple input in words this check can't read: \"- Measurement access ANSWERED (A4): exactly one switch-node probe pad with an adjacent ground pad.\"",
+        "requirements.md:103: names outline in words this check can't read: \"The mode governs instead: the smallest outline that keeps the layout HONEST - never so tight that the power loop, the copper thermal area or the terminal spacin\"",
+        "requirements.md:108: names outline in words this check can't read: \"- Non-binding expectation for planning only (NOT a cap): roughly 30-40 mm x 20-28 mm, dominated by the two screw terminals plus the converter, inductor and capa\"",
+        "requirements.md:113: names outline in words this check can't read: \"If the P2/P4 thermal work shows 2 layers cannot carry ~1.2-1.8 W at 50 C ambient inside the honest outline, 4 layers is allowed under the same rule.\"",
+        "requirements.md:116: 4 mounting holes is no plain demand, and the board has 2: \"- Mounting: ASSUMED 4 x M3 clearance holes (3.2 mm) inset from the corners, so the board can sit on standoffs at the bench.\"",
+        "requirements.md:118: names outline in words this check can't read: \"If the honest outline turns out too small for four, two on opposite corners is acceptable.\"",
+        "requirements.md:120: names outline in words this check can't read: \"The board is open on a bench with no enclosure, and the screw terminals themselves stand ~10-12 mm tall with wire fitted, so a height cap would be arbitrary.\"",
+        "requirements.md:13: Scope is that block plus exactly the support parts its datasheet requires at the stated operating point, one input and one output interface, and what the fab needs to build the board and the bench needs to hold it.",
+        "requirements.md:30: ASSUMED: through-hole 2-pole terminal block, 5.08 mm pitch, rated = 300 V and >= 10 A so it is never the limiting element against the ~0.7 A worst-case input current.",
+        "requirements.md:52: ASSUMED: the load range is 0 to 2 A, i.e. the board must also be stable and safe with NO load connected (the realistic bench case of powering up before the resistor is attached).",
+        "requirements.md:98: Tight power-loop layout is still required because it is what makes the block correct, not because a test demands it.",
+        "requirements.md:102: - Outline: no HARD cap.",
+        "requirements.md:103: The mode governs instead: the smallest outline that keeps the layout HONEST - never so tight that the power loop, the copper thermal area or the terminal spacing stop being representative of a real 24 V -> 5 V / 2 A buck, and never padded for features this board does not have.",
+        "requirements.md:130: - Cost: minimal, with no hard per-unit cap.",
+        "requirements.md:149: The mode grants no silence here - it simply happens that the brief states the two facts that would otherwise have to be asked.",
+        "requirements.md:155: This is the one question that has no default and must never be guessed, and the brief answers it explicitly, so it is not asked.",
+        "requirements.md:156: No battery on the board, no charging function, no pack chemistry, no deep-discharge or UVLO behavior required.",
+        "requirements.md:158: If the owner ever runs this board from a battery instead, that is a new requirement and this section must be re-opened.",
+        "requirements.md:188: - What WAS genuinely ambiguous - whether 30 V is the operating or the survival ceiling, and what the input does on a live connection - is now ANSWERED (A1, A2): 30 V is a hard maximum OPERATING input, and there is no live hot-plug.",
+        "requirements.md:211: 30 V is a HARD maximum operating input.",
+        "requirements.md:217: The input is never connected while the supply is live: wires land first, then the supply ramps from zero.",
+        "requirements.md:220: The datasheet-required bulk input capacitance stays fitted and damps the incidental case;",
+        "requirements.md:254: That moved the stacked 0 A worst case from 5.161 V to 5.144 V - inside the original window even though it no longer has to be.",
+        "requirements.md:278: DEFAULT: 30 V is a hard maximum operating input, and the converter is chosen with an absolute-maximum input rating at least ~20 % above it (36 V class or better) purely as selection headroom.",
+        "requirements.md:296: How tight does the 5 V output need to be?"
+      ],
+      "check_connector_fit": [
+        "J1: no extraction",
+        "J2: no extraction"
+      ],
+      "check_converter": [
+        "L1 (buck, U1, 30 V to 5 V, 15 uH at 400 kHz): L1 states no saturation current: no buck block for 5 V gives inductor_isat_a and no part number on it has a row in reference/inductor_ratings.yaml, so Isat can't be judged against the switch limit or the ripple peak",
+        "L1 (buck, U1, 30 V to 5 V, 15 uH at 400 kHz): no buck block for 5 V states vin_max_v, so its on-time at the highest input can't be read"
+      ],
+      "check_fp_geometry": {
+        "a connector: LCSC's models number connectors by their own convention": [
+          "J2",
+          "J1"
+        ]
+      },
+      "check_fp_package": {
+        "the package names give only a mount": 3
+      },
+      "check_power_path": [
+        {
+          "net": "GND",
+          "why": "ground: check_current judges it"
+        }
+      ],
+      "mlcc_dcbias": [
+        "/VCC: U1 LMR33630 CVCC: SNVSAN3F Pin Functions VCC and 9.2.2.8: VCC requires a 1 uF ceramic capacitor to GND asks for 1 uF, but its DC is unknown so C7 cannot be derated (name it: --rail NET=V or constraints voltages[])",
+        "+5V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+      ]
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
+    "sch": "sexpr_no_uuid:4a43cba5ce548d95efb63506dc8d2ff9f22d2ddb4148c94aa3e163979b020f6e",
+    "pro": "json_canonical:e708580c255df05a7070614fa638666a116b4a0cf22255655bd39ceb1467ef3b",
+    "dru": "text_eol:3cc1b487a41ab0010cc2a5db59774129fbaf9fd2b1f17a133dc51a793e88236d",
+    "netlist": "netlist_canonical:013167b182a3270b83ebcd06dae8efda41ef8a832a4a8944436b9fc97ce96b17",
+    "constraints": "json_canonical:e49164c0edd11d6fd02c1cca9e857526652202114e893a72eac90945a82064d3",
+    "decoupling": "json_canonical:4a85905c25cce31d4a0c66df2f741defc0a338e6069c66c915118a7a69c26e89",
+    "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59",
+    "parts_dir": "dir_text:36b5245addf434dcd77268d76399e054d568433efea24ac14422303a8fe1d073",
+    "power_tree": "text_eol:6161bc629a1936834b0bbabeac1bcfb418822ff3cf90a0c26921118d145f4335",
+    "waivers": "json_canonical:951eb88d9c6d355f73d80100aedde7e99dd1ec6c8845b7676aba3960113cf10e",
+    "bom": "text_eol:2fa3d971a45eba133ac1836d3e38864424aa4c0a544bb6a0658d4cf864663c52",
+    "bom_full": "text_eol:6f40fb2f875e235286a08329a6efff029bbad4726aafb3cc723bef019ea9fbf2",
+    "cpl": "text_eol:2b86d18e92358ea9dbfc6c076ecc43e63ff9aca695f64562b8a79978a4db8092"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "PCB-0010-A_bb-buck",
+    "gate": "verify",
+    "status": "pass",
+    "attempts": 6,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
+      "sch": "sexpr_no_uuid:4a43cba5ce548d95efb63506dc8d2ff9f22d2ddb4148c94aa3e163979b020f6e",
+      "pro": "json_canonical:e708580c255df05a7070614fa638666a116b4a0cf22255655bd39ceb1467ef3b",
+      "dru": "text_eol:3cc1b487a41ab0010cc2a5db59774129fbaf9fd2b1f17a133dc51a793e88236d",
+      "netlist": "netlist_canonical:013167b182a3270b83ebcd06dae8efda41ef8a832a4a8944436b9fc97ce96b17",
+      "constraints": "json_canonical:e49164c0edd11d6fd02c1cca9e857526652202114e893a72eac90945a82064d3",
+      "decoupling": "json_canonical:4a85905c25cce31d4a0c66df2f741defc0a338e6069c66c915118a7a69c26e89",
+      "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59",
+      "parts_dir": "dir_text:36b5245addf434dcd77268d76399e054d568433efea24ac14422303a8fe1d073",
+      "power_tree": "text_eol:6161bc629a1936834b0bbabeac1bcfb418822ff3cf90a0c26921118d145f4335",
+      "waivers": "json_canonical:951eb88d9c6d355f73d80100aedde7e99dd1ec6c8845b7676aba3960113cf10e",
+      "bom": "text_eol:2fa3d971a45eba133ac1836d3e38864424aa4c0a544bb6a0658d4cf864663c52",
+      "bom_full": "text_eol:6f40fb2f875e235286a08329a6efff029bbad4726aafb3cc723bef019ea9fbf2",
+      "cpl": "text_eol:2b86d18e92358ea9dbfc6c076ecc43e63ff9aca695f64562b8a79978a4db8092"
+    }
   }
 }

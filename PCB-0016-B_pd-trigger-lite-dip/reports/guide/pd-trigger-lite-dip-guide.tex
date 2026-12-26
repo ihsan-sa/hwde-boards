@@ -1,9 +1,10 @@
 \input{preamble-template.tex}
-\hsslug{pd-trigger-lite-dip}
-\fancyfoot[L]{\hsrunlabel{\textcopyright{} 2026 Ihsan Salari. MIT License.}}
+\usepackage{pdfpages}
+\hsslug{PCB-0016-B pd-trigger-lite-dip}
+\fancyfoot[L]{\hsrunlabel{PCB-0016-B \textperiodcentered\ \textcopyright{} 2026 Ihsan Salari. MIT License.}}
 \begin{document}
 
-\hstitleblock{Board guide \textperiodcentered\ September 2026}{pd-trigger-lite-dip}%
+\hstitleblock{PCB-0016-B rev B \textperiodcentered\ Board guide \textperiodcentered\ September 2026}{pd-trigger-lite-dip}%
 {A 25 by 21 mm USB-C PD trigger: flip one DIP switch to get 5, 9, 12, 15 or 20 V at up to 3 A on two solder pads.}
 
 This board asks a USB-C Power Delivery charger for one fixed voltage and passes the charger's
@@ -33,8 +34,10 @@ manual lists as the way to request 5 V. Positions 2 to 5 tie CFG1 to ground thro
 (6.8k, 24k, 56k, 120k), the manual's single-resistor settings for 9, 12, 15 and 20 V. CFG2 and
 CFG3 are left open; the chip pulls them up inside. R6 and D1 light the LED from VBUS.
 
-\hsplate{schematic.png}{Schematic}{kicad/pd-trigger-lite-dip.kicad\_sch}{ERC 0 errors, 0 warnings}%
-{Nets join by label name. SEL5 to SEL20 are the nodes between each resistor and its switch.}
+The drawing is
+on the next page. Wires with the same name are connected.
+
+\includepdf[pages=-,fitpaper=true]{../schematic.pdf}
 
 \newpage
 \section{Setting the voltage}
@@ -82,7 +85,6 @@ fuse and no TVS diode, because the controller's datasheet asks for neither. A ho
 20 V is the one plausible way to damage it, so at 20 V plug the charger into the wall first and the
 cable into the board last.
 
-\newpage
 \section{What is on it}
 \hslead{Twelve parts placed by JLC, three of them Extended. Everything else is bare copper.}
 
@@ -110,6 +112,7 @@ D1 & red LED 0603 & C2286 & Basic & 1 \\
 Not assembled: J2, the pair of output holes. The three Extended parts each add JLC's per-part
 feeder fee; no Basic part can replace any of them.
 
+\newpage
 \section{What it costs}
 \hslead{About 33 USD for five assembled boards before shipping, as an estimate.}
 
@@ -127,7 +130,6 @@ at \hsurl{https://cart.jlcpcb.com/quote} is the only real price.
 \hsprovenance{Estimate from fab/quote.json (order\_quote.py, qty 5, HASL, economic assembly) and
 kicad/parts.json prices, read 2026-09-24.}
 
-\clearpage
 \section{Ordering at JLCPCB}
 \hslead{Three files go up: the gerber zip, then BOM.csv and CPL.csv for assembly.}
 
@@ -152,7 +154,7 @@ C42459160 & CH224A PD sink controller & U1 & 5 \\
 
 \begin{enumerate}
 \item Open the JLC quote page (link above) and upload the gerber zip,
-\texttt{fab/pd-trigger-lite-dip\_gerbers.zip}.
+\texttt{fab/PCB-0016-B\_pd-trigger-lite-dip\_gerbers.zip}.
 \item Check that the viewer reads 2 layers, 25 x 21 mm. Keep 1.6 mm, 1 oz, HASL, green, quantity 5.
 \item Turn on PCB Assembly: Economic, top side, 5 boards.
 \item Upload \texttt{fab/BOM.csv} and \texttt{fab/CPL.csv}. Confirm all twelve parts matched their
@@ -167,6 +169,7 @@ rotation correction was applied to the CPL, because every footprint comes from J
 \end{enumerate}
 
 \hsprovenance{Gates on 2026-09-24: ERC 0/0, DRC 0 errors 0 unconnected, place, verify and DFM pass.}
+\newpage
 \section{What it cost to design}
 \hslead{About 6 USD of model spend went into designing this board. It is not part of the board's price.}
 

@@ -58,6 +58,15 @@ JLC cart.
 
 ## Assembly-time cautions
 
+- **Hand-fit a capacitor at U21 before first power.** Solder a 100 nF, 50 V, X7R
+  0805 across U21 pin 1 (GND) and pin 3 (VIN). The two pads are 1.9 mm apart on
+  centre. The middle of the capacitor passes over pin 2 (the switch node), so no
+  solder may touch pin 2. The board's only input capacitor, C55, is 9 mm away
+  (reports/open-items.md OI-1). This rework has not been tried on a real board:
+  check VIN ringing on the first one. Rev B puts the capacitor on the board.
+- **Ask for filled and capped vias.** 107 vias sit inside SMD pads and are not
+  filled in the board files (fab_export's VIA-FILL.md, 2026-12-25).
+
 - **Polarity preview is mandatory, not optional.** `bom_cpl.py` applied **5 rotation
   corrections**. Rotation is the classic JLC failure mode, so the rendered part
   preview must be eyeballed for every polarized part (LEDs D30/D31/D32/D40/D41/D42,

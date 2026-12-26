@@ -1211,7 +1211,7 @@
     }
    ],
    "alternates": [],
-   "role": "R6, from VBUS through D2 (6.2V zener) into Q1A's base - sets the ~6.7V window-detector trip point (decisions.md D4). Delivers 243uA base drive at the 9V profile's 8.55V floor, 1.93mA/25mW at 20V."
+   "role": "R6, from VBUS through D2 (6.2V zener) into Q1A's base - sets the ~7.7V window-detector trip point (decisions.md D4). Delivers 243uA base drive at the 9V profile's 8.55V floor, 1.93mA/25mW at 20V."
   },
   {
    "ref_prefix_hint": "R",
@@ -1443,7 +1443,7 @@
     }
    ],
    "alternates": [],
-   "role": "R12, D5 '5V ONLY' (red) LED series resistor, off /VIND (decisions.md D4/A1). Conducts ONLY below the ~6.7V window trip (bus 4.4-5.25V) since D5 is reverse/off above that - so despite the task's blanket 'check P=V^2/R at 21V' instruction, R12 never actually sees 21V across it with current flowing (D6 conducts instead at high bus, D5 sits open). Real worst case is at the top of D5's conduction window (~5.25V): P ~= 7mW per decisions.md A1's own math, against this 0603's 100mW rating - over 10x margin. A naive full-21V assumption would wrongly read as a 294%-of-rating violation; noted here so a future check does not misread it."
+   "role": "R12, D5 '5V ONLY' (red) LED series resistor, off /VIND (decisions.md D4/A1). Conducts ONLY below the ~7.7V window trip (bus 4.4-5.25V) since D5 is reverse/off above that - so despite the task's blanket 'check P=V^2/R at 21V' instruction, R12 never actually sees 21V across it with current flowing (D6 conducts instead at high bus, D5 sits open). Real worst case is at the top of D5's conduction window (~5.25V): P ~= 7mW per decisions.md A1's own math, against this 0603's 100mW rating - over 10x margin. A naive full-21V assumption would wrongly read as a 294%-of-rating violation; noted here so a future check does not misread it."
   },
   {
    "ref_prefix_hint": "R",
@@ -1501,7 +1501,7 @@
     }
    ],
    "alternates": [],
-   "role": "R13, D6 'PROFILE OK' (green) LED series resistor, off /VIND (decisions.md D4/A1). Conducts ONLY above the ~6.7V window trip (bus 8.55-21V). Power check (task-specified naive worst case, V^2/R at 21V): 441/4700 = 0.094W against this 0805's 125mW rating = 75%, ~1.33x derating. Realistic figure accounting for the LED's Vf drop (decisions.md A1's own math): 0.08W, ~1.56x derating - matches decisions.md's stated figure exactly. This is the tightest margin of the three LED resistors (R10/R12/R13) but still positive and it is the architecture's own settled value, not a P3 substitution."
+   "role": "R13, D6 'PROFILE OK' (green) LED series resistor, off /VIND (decisions.md D4/A1). Conducts ONLY above the ~7.7V window trip (bus 8.55-21V). Power check (task-specified naive worst case, V^2/R at 21V): 441/4700 = 0.094W against this 0805's 125mW rating = 75%, ~1.33x derating. Realistic figure accounting for the LED's Vf drop (decisions.md A1's own math): 0.08W, ~1.56x derating - matches decisions.md's stated figure exactly. This is the tightest margin of the three LED resistors (R10/R12/R13) but still positive and it is the architecture's own settled value, not a P3 substitution."
   },
   {
    "ref_prefix_hint": "R",

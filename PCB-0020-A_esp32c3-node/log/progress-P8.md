@@ -40,3 +40,8 @@ Gates not re-run (board unchanged): drc_routed PASS, dfm PASS, verify FAIL 72 er
 - Verify after: 20 errors left = 18 USB corridor_void + 2 GND pour_neckdown (separate pour islands, each via-tied to the other layer; extra vias did not merge them). check_return_path missing_return_via and check_diffpair no longer errors.
 - reports/verify-waivers.json written: [owner-visible] USB_DP and USB_DM corridor_void (FS 12 Mb/s, ~25 mm, keep route, owner decision); [owner-visible] GND pour_neckdown (island artefact, via-tied to opposite plane). GND pdn/plane_fed via constraints.
 - Final: drc_routed pass (0), dfm pass (0 err, 1 warn), verify pass with 20 waived (needs --waivers reports/verify-waivers.json; gate default path did not pick it up). H4 recorded approved-by-delegate (state human.4); verify-reviewer subagent NOT run (spend). Fab (gerbers zip, BOM, CPL unchanged) and renders top/bottom/iso regenerated. Tool env: scratch venv /tmp/hvx/v (sexpdata, shapely, gerbonara) + kicad10.
+
+## Open before ordering (2026-12-24, found while checking the schematic)
+- The "+" silk mark at J2 pin 1 that reports/erc-waivers.md item 3 requires was never added: the board file's only top-silk
+  text is "PCB-0020 REV A", and pin 1 has only the footprint's small dot. J2 has no reverse-battery protection.
+  Add the mark (and re-export the gerbers) before this board is ordered. Nothing on the board was changed for this note.

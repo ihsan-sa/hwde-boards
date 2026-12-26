@@ -9,8 +9,8 @@
     "U301"
    ],
    "pos": [
-    60.135,
-    41.6875
+    60.2677,
+    41.7051
    ],
    "reason": "place_metrics grows each pad 0.25 mm; C301 pad 1 (BSTA, bottom y 41.575) sits 0.225 mm from U301 pad 19 (GHA, top y 41.8). KiCad courtyard DRC is clean and the copper gap is legal under the owner's scoped U301 gate-driver rule hv_scope_u301_courtyard (0.13 mm, IPC-2221B A6); GHA swings inside the BSTA domain (<= ~12 V apart). Moving C301 up 0.3 mm would put its BSTA pad 0.22 mm from the ENC_A via (0.5 mm HV57 needed).",
    "approved": "coordinator brief 2026-09-28 (track bldc-motor-driver): place hits accepted in earlier iterations, recorded as a documented waiver"
@@ -24,8 +24,8 @@
     "C303"
    ],
    "pos": [
-    64.7025,
-    45.115
+    64.7135,
+    45.1147
    ],
    "reason": "place_metrics grows each pad 0.25 mm; C302 pad 2 (PHASE_B) and C303 pad 2 (PHASE_C) are 0.42 mm apart, above the 0.4 mm HV clearance of those classes, KiCad courtyard DRC clean. Moving C303 down 0.12 mm to clear the margin cuts the PHASE_C F.Cu strip from U301 pin 12 (DRC unconnected), so it stays.",
    "approved": "coordinator brief 2026-09-28 (track bldc-motor-driver): place hits accepted in earlier iterations, recorded as a documented waiver"
@@ -197,6 +197,36 @@
    ],
    "reason": "'sig_branch_PHASE_B' is not a keepout: it is a track-width scope rule area (keepout flags: tracks/vias/pads/copperpour/footprints all 'allowed'; .kicad_dru sig_branch_* lowers the min width to 0.2 mm for that net's 0.25 mm branch tracks, see routing/rules-added.md). place_metrics treats every copper rule area as forbidden regardless of its flags, so R434 touching it (1.65 mm2) is not a placement fault.",
    "approved": "coordinator brief 2026-09-28 (track bldc-motor-driver): place hits accepted in earlier iterations, recorded as a documented waiver"
+  },
+  {
+   "check": "place",
+   "kind": "courtyard_overlap",
+   "net": null,
+   "refs": [
+    "C404",
+    "Q401"
+   ],
+   "pos": [
+    43.0,
+    49.7098
+   ],
+   "reason": "Both parts sit where they sat before. C404 pad 1 and Q401 drain pad 5 are both VM and 0.10 mm apart. C404's courtyard is 0.05 mm past its pads so the two courtyards do not overlap (KiCad DRC clean), so the place gate grows its pads 0.25 mm into Q401's courtyard. A solder bridge here joins one net to itself; it could still pull solder from one joint, so inspect both joints on the first board.",
+   "approved": "ac80e 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "place",
+   "kind": "courtyard_overlap",
+   "net": null,
+   "refs": [
+    "C412",
+    "Q405"
+   ],
+   "pos": [
+    75.0,
+    49.7098
+   ],
+   "reason": "Both parts sit where they sat before. C412 pad 1 and Q405 drain pad 5 are both VM and 0.10 mm apart. C412's courtyard is 0.05 mm past its pads so the two courtyards do not overlap (KiCad DRC clean), so the place gate grows its pads 0.25 mm into Q405's courtyard. A solder bridge here joins one net to itself; it could still pull solder from one joint, so inspect both joints on the first board.",
+   "approved": "ac80e 2026-12-25, engineering call (not owner-approved)"
   }
  ]
 }

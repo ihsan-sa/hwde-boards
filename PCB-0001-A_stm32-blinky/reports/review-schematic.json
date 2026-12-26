@@ -9,7 +9,8 @@
    "refs": ["U2", "C5"],
    "msg": "AMS1117 output cap C5 is 10uF X5R ceramic (~6-8uF effective at 3.3V bias, ESR ~5 mOhm) but the C6186 datasheet makes COUT part of the frequency compensation and states stability only for 22uF solid tantalum, so the board's only rail can oscillate and cause erratic resets/SWD flakiness at bring-up.",
    "source": "review.schematic",
-   "kind": "ldo-cout-stability"
+   "kind": "ldo-cout-stability",
+   "answer": {"disposition": "fixed", "how": "C5 is now a 22uF 16V solid tantalum (C8020, CASE-B) from +3V3 to GND, the capacitor the AMS1117 datasheet states stability for. fab/BOM.csv orders that part (checked 2026-12-25)."}
   },
   {
    "check": "schematic-review",

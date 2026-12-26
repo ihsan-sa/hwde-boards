@@ -1,227 +1,271 @@
 \input{preamble-template.tex}
+\usepackage{longtable}
 \hsslug{PCB-0018-A bldc-motor-driver}
 \fancyfoot[L]{\hsrunlabel{PCB-0018-A bldc-motor-driver}}
 \setlength{\tabcolsep}{4pt}
 \begin{document}
 
-\hstitleblock{PCB-0018 Rev A \textperiodcentered\ bldc-motor-driver \textperiodcentered\ September 2026}%
+\hstitleblock{PCB-0018-A \textperiodcentered\ Rev A \textperiodcentered\ December 2026}%
 {Owner's guide: 3-phase BLDC motor driver}%
-{What the board does, why its gate drive, current sensing, power loop and
-copper are built the way they are, how to wire it up, what is on it, and what
-still has to happen before anyone orders it.}
+{What the board does, how to wire it up and switch it on, what goes on it, what
+it costs and how to order it.}
 
-PCB-0018-A is a 4-layer, 78 x 78 mm driver for a three-phase brushless
-(BLDC or PMSM) motor. It runs from a 10--28 V bus (12--24 V nominal) and is
-meant for 10 A RMS per phase continuous and 20 A peak, without a heatsink. Six
-60 V N-channel FETs form three half-bridges, a DRV8300D gate driver switches
-them, three 3 mOhm shunts with INA240 amplifiers measure the phase currents, and
-an STM32G431 runs the control loop (sensored or sensorless field-oriented
-control). It is a 3-phase BLDC driver designed from a general spec. The only
-reference was a published demo board seen in one frame of a short video, and
-nobody published that board's spec or parts, so the spec here is ours.
+PCB-0018-A drives a three-phase brushless motor (BLDC or PMSM) from a 10 to
+28 V supply. It is meant for 10 A RMS per phase continuous and 20 A peak, without
+a heatsink. Six MOSFETs switch the three phases, three shunts measure the phase
+currents, and an STM32G431 runs the control. It takes commands over a serial port.
+The board has inputs for Hall sensors and for an encoder. The firmware in this folder
+needs a motor with Hall sensors.
 
-All five build gates pass: ERC, placement, routed DRC, the design checks and
-DFM. The design checks pass with 390 waivers, explained below. Nothing has been
-built or measured, and nothing has been ordered. The 10 A RMS rating is a design
-target, not a proven one.
+Nobody has built this board yet. The design checks pass. Some of their findings were
+accepted with a written reason, in \texttt{reports/verify-waivers.json}. No measurement
+backs the 10 A rating, so treat it as a target. \nameref{sec:limits} lists what to watch
+on the first board.
 
-\begin{hsplate}{top.png}{Top side, as routed}{78 x 78 mm, 4 layers, 2 oz outer}{render}%
-{The three half-bridges and their shunts sit in a row with the phase pads
-(TP401--TP403) on one edge and the power pads (TP101 VM, TP102 GND) beside them.
-The gate driver U301 sits just above the FET row, and the MCU, regulators and
-connectors fill the rest of the board.}
-\end{hsplate}
-
-\section{Schematic}
-\hslead{Eight sheets: power in, regulators, gate driver, power stage, sensing,
-MCU and I/O. The power stage is shown here.}
-
-\begin{hsfigure}{Figure 1 / power stage sheet}%
-{Three legs, each a high-side and a low-side NTMFS5C628NL, a 3 mOhm shunt
-from the low-side source to ground, per-leg ceramics and gate resistors. The
-other seven sheets are in \texttt{reports/schematic.pdf}.}
-\hsdiagram[page=5]{../schematic.pdf}
+\begin{hsfigure}{Figure 1 / top side, with every part drawn}%
+{Bottom edge, left to right: supply (TP101, TP102), then motor (TP401 to TP403). Top edge:
+serial (J701), sensors (J702), programming (J601). The board is 78 x 78 mm.}
+\includegraphics[width=0.37\linewidth]{top.png}
 \end{hsfigure}
 
-Power comes in on TP101 (VM) and TP102 (GND) and passes a reverse-polarity FET
-(Q101, controlled by U101, an LM74500) before it reaches the bus, the SMCJ28A
-TVS and two 470 uF electrolytics. An LM5164 buck makes +5 V from the bus; a
-TPS61040 boost makes the +12 V gate supply from +5 V, and a TLV75733 LDO makes
-+3.3 V for the MCU and the current-sense amplifiers. The MCU drives the gate
-driver with six PWM lines. Phase and bus voltages come back to the MCU through
-150 k / 10 k dividers (1:16), so the 45 V clamp reads 2.8 V at the ADC.
+\section{Schematic}
+\hslead{Eight pages. One phase is shown here. All eight are in
+\texttt{reports/schematic.pdf}.}
 
-\section{How it works, and why it is built this way}
-\hslead{Correctness came first, then size. These are the parts of the design
-that decide whether the board works.}
+Supply current enters at TP101 and passes Q101, which blocks a reversed supply.
+U101 controls Q101. Behind it sit the surge clamp D101 and two 470 uF capacitors.
+U201 makes +5 V from the supply, U202 raises that to +12 V for the gate driver, and
+U203 makes +3.3 V for the processor and the current amplifiers.
 
-\input{design-notes.tex}
+The processor sends six PWM signals to the gate driver U301, which switches the six
+MOSFETs. Each phase current runs through a 3 mOhm shunt to ground, and U501 to
+U503 amplify what the shunts measure. The processor also reads the supply voltage,
+the three phase voltages and the temperature sensor RT501 beside the power stage.
 
+\begin{hsfigure}{Figure 2 / phase A of the power stage}%
+{Phases B and C are the same circuit. The crossed-out parts are not fitted.}
+\includegraphics[page=5,width=0.66\linewidth,trim=42 515 785 76,clip]{../schematic.pdf}
+\end{hsfigure}
+
+\needspace{24\baselineskip}
 \section{Using it}
 \label{sec:using}
-\hslead{Five wire pads for power and motor, two connectors, SWD, two buttons,
-three LEDs.}
+\hslead{Five solder pads, three connectors, two buttons and three LEDs. There are
+no jumpers to set.}
 
 \begin{hsblock}
 \hslabel{Table 1 / connections}\par\vspace{8pt}
 {\small
-\begin{tabular}{L{0.16\linewidth} L{0.30\linewidth} L{0.44\linewidth}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{0.15\linewidth} L{0.34\linewidth} L{0.43\linewidth}}
 \hstoprule
-\hshead{Ref} & \hshead{Carries} & \hsaccenthead{Notes} \\
+\hshead{Ref} & \hshead{Pins} & \hsaccenthead{Notes} \\
 \hline
-TP101, TP102 & VM, GND & 10--28 V DC. Fit an external 20 A slow fuse: the board has none. Reverse polarity is blocked by Q101. \\
-TP401--TP403 & Phase A, B, C & Motor windings, wire soldered or screw lug. \\
-J701 & GND, +5 V, UART TX, RX & JST-GH 4-pin. 3.3 V logic; +5 V out through a 0.2 A PTC. \\
-J702 & +5 V, GND, HA, HB, HC, ENC A/B/Z & 8-pin sensor connector for Hall sensors or an ABZ encoder, 4.7 k pull-ups, +5 V through a 0.2 A PTC. \\
-J601 & SWD & 2x5, 1.27 mm, the standard ST-Link / J-Link cable. \\
-SW601, SW602 & reset, user & \\
-D601--D603 & power, status, fault LEDs & \\
+TP101, TP102 & Supply +, ground & 10 to 28 V DC. Fit a 20 A slow fuse in the supply lead: the board has none. \\
+TP401 to TP403 & Phase A, B, C & Motor windings. \\
+J701 & 1 GND, 2 +5 V out, 3 TX, 4 RX & Serial, 115200 8N1, 3.3 V logic. TX is the board's output. JST-GH. \\
+J702 & 1 +5 V out, 2 GND, 3 to 5 Hall A, B, C, 6 to 8 encoder A, B, Z & JST-GH. The Hall inputs have 4.7k pull-ups. The encoder inputs have none, so use an encoder with push-pull outputs. \\
+J601 & SWD, 2x5 at 1.27 mm & ST-Link or J-Link. The board needs its own supply while you program it. \\
+SW601, SW602 & Reset, user & The firmware does not use the user button yet. \\
+D601, D602, D603 & Green, yellow, red & Power, status, fault. \\
 \hline
 \end{tabular}}
 \end{hsblock}
 
-The board ships with no firmware. First power-up should be from a
-current-limited bench supply at 12 V with no motor connected: check +5 V,
-+12 V and +3.3 V, then program the MCU over SWD. The firmware must hold all six
-driver inputs low until +12 V is up, cap the PWM duty near 95\% so the bootstrap
-capacitors recharge, and pulse the low sides before the first high-side turn-on.
-Set the comparator trip on the current-sense outputs before a motor is ever
-connected, since that is the only overcurrent protection. Then connect the motor
-and raise the current limit in steps while watching the FET and capacitor
-temperatures.
+Each +5 V output has its own 0.2 A resettable fuse.
+
+\subsection{Firmware}
+A first version is in \texttt{firmware/}. It builds and passes its tests in a
+simulator, and it has never run on a board. It turns a motor in six steps. Field-oriented
+control is not in it yet. Boards arrive unprogrammed and the folder holds source code
+only. Build it with CMake and the toolchain file \texttt{firmware/cmake/arm-gcc.cmake},
+then load it over J601.
+
+It switches at 20 kHz. In six-step drive it stops at 10 A and limits the duty to 50\,\%.
+It also turns the outputs off at 15 A (software), above 30 V or below 9 V on the supply.
+A 20 A trip in hardware is set up but untested, and it sees current in one direction
+only. Do not rely on it until you have tested it. After any trip the outputs stay off
+until you send \texttt{clear}. The firmware does not use the temperature sensor yet, so
+it does not stop on heat.
+
+\subsection{First power-up}
+\begin{enumerate}
+\item Fit U101 first (see \nameref{sec:parts}). Leave the motor and every cable off.
+\item With a meter, measure from each point to TP102 (ground). TP101, the + lead of C101
+and TP401 to TP403: at least 1000 ohm. The right-hand ends of C206 (+12 V), C202 (+5 V)
+and C208 (+3.3 V): at least 100 ohm.
+\item Set a bench supply to 12 V with a 0.2 A limit. Connect + to TP101 and -- to TP102,
+then switch it on. Expect less than 0.18 A.
+\item Measure to TP102 again. C101 +: 11.4 to 12.12 V. C206: 11.04 to 12.96 V. C202: 4.75
+to 5.25 V. C208: 3.135 to 3.465 V. If C101 reads low, stop and check the joints of U101.
+\item Load the firmware over J601. Connect GND, TX and RX of a 3.3 V USB-serial adapter to
+J701, its RX to pin 3 and its TX to pin 4. Leave the +5 V pin open, because it is an
+output. Send \texttt{version}, then \texttt{selftest}.
+\item Motor still off. Send \texttt{arm}, then \texttt{duty 0.5 0 0}. On a scope, compare
+the two gates of phase A at the upper ends of R411 (high side) and R412 (low side). Use a
+differential probe from R411 to TP401 for the high side. The two must never be on
+together. Send \texttt{disarm}.
+\item Switch the supply off, connect the motor and its Hall sensors, and switch it on
+again. Send \texttt{arm}, then \texttt{six 0.1 fwd}. \texttt{six stop} stops the motor.
+The Hall order has never been tried on a real motor, so if it jerks or stalls, send
+\texttt{six stop}.
+\item Raise the current limit in steps. Watch the temperature of the MOSFETs and of C101
+and C104.
+\end{enumerate}
+
+\texttt{bringup/procedure.md} has the full list of checks up to connecting the motor,
+with a limit for each. It was written in September, before the temperature sensor was
+added.
+
+\section{Known limits}
+\label{sec:limits}
+\hslead{Four things to check on the first board.}
+
+\begin{itemize}
+\item \textbf{Continuous current.} At 10 A per phase, 5 to 6 A of ripple reaches the
+supply capacitors. C101 and C104 are listed at 2 A each. Expect the continuous rating to come out below 10 A.
+\item \textbf{Dead time.} The gate driver waits 150 to 260 ns between switching one
+MOSFET off and the other on. Switch-off takes an estimated 150 to 190 ns. If the
+scope shows them overlapping, change R301 from 40.2k to 100k.
+\item \textbf{Connector +5 V pins.} The signal pins have surge clamps. The two +5 V
+pins have only their fuses, so plug sensors in with the power off.
+\item \textbf{Two tight joints.} C404 to Q401 and C412 to Q405 have pads 0.10 mm
+apart. They are on the same net, so a bridge there does no electrical harm. Look at
+the joints for missing solder.
+\end{itemize}
 
 \section{What's on it}
-\hslead{148 machine-placed parts on 45 BOM lines: 17 Basic and 28 Extended
-unique parts. The power and phase pads and the four M3 holes are bare board
-features.}
+\label{sec:parts}
+\hslead{JLC fits 150 parts of 44 kinds: 17 Basic and 27 Extended. You fit one more by
+hand.}
 
-\begin{hsblock}
-\hslabel{Table 2 / bill of materials}\par\vspace{8pt}
-{\scriptsize
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{L{0.26\linewidth} L{0.28\linewidth} L{0.14\linewidth} L{0.12\linewidth} L{0.06\linewidth}}
+JLC charges a loading fee for each kind of Extended part. The last column
+is how many of each Extended part to buy into your JLC parts inventory for five
+boards, with no spares.
+
+\needspace{8\baselineskip}
+{\hsfull
+\hslabel{Table 2 / parts JLC fits}\par\vspace{4pt}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{longtable}{L{0.37\linewidth} L{0.265\linewidth} L{0.10\linewidth} L{0.06\linewidth} L{0.04\linewidth} L{0.05\linewidth}}
 \hstoprule
-\hshead{Designators} & \hshead{Value} & \hshead{LCSC} & \hsaccenthead{Class} & \hshead{Qty} \\
+\hshead{Designators} & \hshead{Part} & \hshead{LCSC} & \hsaccenthead{Class} & \hshead{Qty} & \hshead{Buy} \\
 \hline
-C101,C104 & 470uF 63V & C106675 & Extended & 2 \\
-C102, \ldots, C610 & 100nF 50V X7R & C14663 & Basic & 16 \\
-C201, \ldots, C706 & 2.2nF 50V X7R & C1604 & Basic & 14 \\
-C202 & 22uF 25V X5R & C45783 & Basic & 1 \\
-C204, \ldots, C411 & 10uF 50V X7R & C2918502 & Extended & 11 \\
-C205 & 10uF 25V X5R & C15850 & Basic & 1 \\
-C206, \ldots, C607 & 1uF 50V X7R & C28323 & Basic & 9 \\
-C212 & 1nF 50V X7R & C1588 & Basic & 1 \\
-C404,C408,C412 & 100nF 50V X7R & C76567 & Extended & 3 \\
-C604 & 4.7uF 25V X5R & C1779 & Basic & 1 \\
-C606 & 10nF 50V X7R & C57112 & Basic & 1 \\
-D101 & SMCJ28A & C2943858 & Extended & 1 \\
-D201 & MBR0520L & C5563735 & Extended & 1 \\
-D601 & LED green (power) & C12624 & Extended & 1 \\
-D602 & LED yellow (status) & C2287 & Extended & 1 \\
-D603 & LED red (fault) & C2286 & Basic & 1 \\
-D701, \ldots, D711 & PESD5V0S1BA-ES & C5180216 & Extended & 8 \\
-F701,F702 & PTC 0.2A hold 30V & C69680 & Extended & 2 \\
-FB201 & 600ohm@100MHz ferrite & C1002 & Basic & 1 \\
-J601 & SWD 2x5 1.27mm & C2935458 & Extended & 1 \\
-J701 & JST-GH 4p SMD & C189895 & Extended & 1 \\
-J702 & JST-GH 8p SMD & C42376901 & Extended & 1 \\
-L201 & 22uH shielded & C2849539 & Extended & 1 \\
-L202 & 22uH shielded & C135264 & Extended & 1 \\
-Q101, \ldots, Q406 & NTMFS5C628NL & C145537 & Extended & 7 \\
-R201 & 31.6k 1\% & C25967 & Extended & 1 \\
-R202 & 33.2k 1\% & C23003 & Extended & 1 \\
-R203, \ldots, R601 & 10k & C25804 & Basic & 14 \\
-R204 & 86.6k 1\% & C23121 & Extended & 1 \\
-R206 & 100k & C25803 & Basic & 1 \\
-R301 & 40.2k 1\% & C12447 & Extended & 1 \\
-R401,R402,R403 & 3mR 2512 3W 1\% & C5375459 & Extended & 3 \\
-R411, \ldots, R416 & 10R & C22859 & Basic & 6 \\
-R501, \ldots, R711 & 100 ohm & C22775 & Basic & 11 \\
-R510,R512,R514,R516 & 150k & C22807 & Basic & 4 \\
-R602,R603,R604 & 1k 1\% & C21190 & Basic & 3 \\
-R706,R707,R708 & 4.7k & C23162 & Basic & 3 \\
-SW601,SW602 & Reset switch SMD & C720477 & Extended & 2 \\
-U101 & LM74500-Q1 & C5219210 & Extended & 1 \\
-U201 & LM5164 & C477928 & Extended & 1 \\
-U202 & TPS61040 & C7722 & Extended & 1 \\
-U203 & TLV75733 & C485517 & Extended & 1 \\
-U301 & DRV8300DRGER & C3655801 & Extended & 1 \\
-U501,U502,U503 & INA240A1 & C2060769 & Extended & 3 \\
-U601 & STM32G431CBT6 & C529355 & Extended & 1 \\
+\endhead
+C102, C103, C203, C209, C211, C213, C511, C512, C513, C524, C525, C601, C602, C603, C608, C609, C610 & 100nF 50V X7R & C14663 & Basic & 17 & -- \\
+C201, C210, C501, C502, C503, C521, C522, C523, C701, C702, C703, C704, C705, C706 & 2.2nF 50V X7R & C1604 & Basic & 14 & -- \\
+C202 & 22uF 25V X5R & C45783 & Basic & 1 & -- \\
+C204, C304, C401, C402, C403, C405, C406, C407, C409, C410, C411 & 10uF 50V X7R & C432929 & Ext. & 11 & 55 \\
+C205 & 10uF 25V X5R & C15850 & Basic & 1 & -- \\
+C206, C207, C208, C301, C302, C303, C305, C605, C607 & 1uF 50V X7R & C28323 & Basic & 9 & -- \\
+C212 & 1nF 50V X7R & C1588 & Basic & 1 & -- \\
+C404, C408, C412 & 100nF 50V X7R & C76567 & Ext. & 3 & 15 \\
+C604 & 4.7uF 25V X5R & C1779 & Basic & 1 & -- \\
+C606 & 10nF 50V X7R & C57112 & Basic & 1 & -- \\
+D101 & SMCJ28A & C2943858 & Ext. & 1 & 5 \\
+D201 & MBR0520L & C5563735 & Ext. & 1 & 5 \\
+D601 & LED green (power) & C12624 & Ext. & 1 & 5 \\
+D602 & LED yellow (status) & C2287 & Ext. & 1 & 5 \\
+D603 & LED red (fault) & C2286 & Basic & 1 & -- \\
+D701, D702, D703, D704, D705, D709, D710, D711 & PESD5V0S1BA-ES & C5180216 & Ext. & 8 & 40 \\
+F701, F702 & PTC 0.2A hold 30V & C69680 & Ext. & 2 & 10 \\
+FB201 & 600 ohm at 100 MHz ferrite & C1002 & Basic & 1 & -- \\
+J601 & SWD 2x5 1.27mm & C2935458 & Ext. & 1 & 5 \\
+J701 & JST-GH 4p SMD & C189895 & Ext. & 1 & 5 \\
+J702 & JST-GH 8p SMD & C42376901 & Ext. & 1 & 5 \\
+L201 & 22uH shielded & C2849539 & Ext. & 1 & 5 \\
+L202 & 22uH shielded & C135264 & Ext. & 1 & 5 \\
+Q101, Q401, Q402, Q403, Q404, Q405, Q406 & NTMFS5C628NL & C145537 & Ext. & 7 & 35 \\
+R201, R202 & 31.6k 1\% & C25967 & Ext. & 2 & 10 \\
+R203, R205, R302, R421, R422, R423, R424, R425, R426, R511, R513, R515, R517, R518 & 10k & C25804 & Basic & 14 & -- \\
+R204 & 86.6k 1\% & C23121 & Ext. & 1 & 5 \\
+R206 & 100k & C25803 & Basic & 1 & -- \\
+R301 & 40.2k 1\% & C12447 & Ext. & 1 & 5 \\
+R401, R402, R403 & 3mR 2512 3W 1\% & C5375459 & Ext. & 3 & 15 \\
+R411, R412, R413, R414, R415, R416 & 10R & C22859 & Basic & 6 & -- \\
+R501, R502, R503, R701, R702, R703, R704, R705, R709, R710, R711 & 100 ohm & C22775 & Basic & 11 & -- \\
+R510, R512, R514, R516 & 150k & C22807 & Basic & 4 & -- \\
+R601 & 10k 1\% & C25804 & Basic & 1 & -- \\
+R602, R603, R604 & 1k 1\% & C21190 & Basic & 3 & -- \\
+R706, R707, R708 & 4.7k & C23162 & Basic & 3 & -- \\
+RT501 & NTC 10k NCP18XH103F03RB & C13564 & Ext. & 1 & 5 \\
+SW601 & Reset button & C720477 & Ext. & 1 & 10 \\
+SW602 & User button & C720477 & Ext. & 1 & above \\
+U201 & LM5164 & C477928 & Ext. & 1 & 5 \\
+U202 & TPS61040 & C7722 & Ext. & 1 & 5 \\
+U203 & TLV75733 & C485517 & Ext. & 1 & 5 \\
+U301 & DRV8300DRGER & C3655801 & Ext. & 1 & 5 \\
+U501, U502, U503 & INA240A1 & C2060769 & Ext. & 3 & 15 \\
+U601 & STM32G431CBT6 & C529355 & Ext. & 1 & 5 \\
+C101, C104 & 470uF 63V & C106675 & Ext. & 2 & 10 \\
 \hline
-\end{tabular}}
-\end{hsblock}
+\end{longtable}}
 
-Class here follows the pre-buy list: every part on it is an Extended part and
-the rest are Basic. The full BOM, with MPNs and the do-not-place snubber
-footprints, is \texttt{fab/BOM-full.csv}.
+\needspace{9\baselineskip}
+\begin{hscallout}{U101 is yours to solder}
+JLC had no LM74500-Q1 (LM74500QDDFRQ1) to fit on 25 December 2026. Mouser had 576
+that day at US\$2.60. Buy one per board and solder it on before first power. It is a small
+8-pin part with 0.65 mm between pins. It goes just left of Q101, seen as in Figure 1, with
+pin 1 at the lower right. Without it Q101 stays off, and the motor current overheats the diode inside Q101.
+\end{hscallout}
+
+Twelve footprints stay empty on purpose: C431 to C436 and R431 to R436. They are for
+snubbers, in case the phase outputs ring. The pictures show them filled.
 
 \section{What it costs}
-\hslead{Not estimated yet.}
-
-No cost estimate was made for this board: the quote step was not run, so
-there is no \texttt{fab/quote.json}. With 28 unique Extended parts, JLC's
-per-part feeder fees will be a large share of a 5-board assembly order. Get the
-real number in JLC's own cart (\hsurl{https://cart.jlcpcb.com/quote}) before
-ordering, or run \texttt{order\_quote.py} first. The model spend of generating
-the board was not recorded either.
-
-\section{Ordering at JLCPCB}
-\hslead{Written for a later day. Nothing here has been done, and nothing is
-ordered.}
-
-Before uploading anything, buy the Extended parts into JLC's inventory for 5
-boards. JLC's BOM review can otherwise show one as idle stock, unselected at
-qty 0, until it has been bought in and the review re-run.
+\hslead{About US\$193 for five boards before the parts, and probably more.}
 
 \begin{hsblock}
-\hslabel{Table 3 / pre-buy list, 5 boards}\par\vspace{8pt}
-{\scriptsize
-\renewcommand{\arraystretch}{1.12}
-\begin{tabular}{L{0.14\linewidth} L{0.30\linewidth} L{0.24\linewidth} L{0.08\linewidth} L{0.08\linewidth}}
+\hslabel{Table 3 / estimate in US dollars, without parts or shipping}\par\vspace{8pt}
+{\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{L{0.12\linewidth} L{0.14\linewidth} L{0.18\linewidth} L{0.14\linewidth} L{0.14\linewidth}}
 \hstoprule
-\hshead{LCSC} & \hshead{Part} & \hsaccenthead{Designators} & \hshead{Per bd} & \hshead{Buy} \\
+\hshead{Boards} & \hshead{Bare boards} & \hshead{Assembly} & \hsaccenthead{Total} & \hshead{Per board} \\
 \hline
-C106675 & 470uF 63V & C101,C104 & 2 & 10 \\
-C2918502 & 10uF 50V X7R & C204, \ldots, C411 & 11 & 55 \\
-C76567 & 100nF 50V X7R & C404,C408,C412 & 3 & 15 \\
-C2943858 & SMCJ28A & D101 & 1 & 5 \\
-C5563735 & MBR0520L & D201 & 1 & 5 \\
-C12624 & LED green (power) & D601 & 1 & 5 \\
-C2287 & LED yellow (status) & D602 & 1 & 5 \\
-C5180216 & PESD5V0S1BA-ES & D701, \ldots, D711 & 8 & 40 \\
-C69680 & PTC 0.2A hold 30V & F701,F702 & 2 & 10 \\
-C2935458 & SWD 2x5 1.27mm & J601 & 1 & 5 \\
-C189895 & JST-GH 4p SMD & J701 & 1 & 5 \\
-C42376901 & JST-GH 8p SMD & J702 & 1 & 5 \\
-C2849539 & 22uH shielded & L201 & 1 & 5 \\
-C135264 & 22uH shielded & L202 & 1 & 5 \\
-C145537 & NTMFS5C628NL & Q101, \ldots, Q406 & 7 & 35 \\
-C25967 & 31.6k 1\% & R201 & 1 & 5 \\
-C23003 & 33.2k 1\% & R202 & 1 & 5 \\
-C23121 & 86.6k 1\% & R204 & 1 & 5 \\
-C12447 & 40.2k 1\% & R301 & 1 & 5 \\
-C5375459 & 3mR 2512 3W 1\% & R401,R402,R403 & 3 & 15 \\
-C720477 & Reset switch SMD & SW601,SW602 & 2 & 10 \\
-C5219210 & LM74500-Q1 & U101 & 1 & 5 \\
-C477928 & LM5164 & U201 & 1 & 5 \\
-C7722 & TPS61040 & U202 & 1 & 5 \\
-C485517 & TLV75733 & U203 & 1 & 5 \\
-C3655801 & DRV8300DRGER & U301 & 1 & 5 \\
-C2060769 & INA240A1 & U501,U502,U503 & 3 & 15 \\
-C529355 & STM32G431CBT6 & U601 & 1 & 5 \\
+5 & 5.00 & 188.29 & 193.29 & 38.66 \\
+10 & 9.90 & 198.40 & 208.30 & 20.83 \\
+30 & 27.90 & 261.46 & 289.36 & 9.65 \\
 \hline
 \end{tabular}}
 \end{hsblock}
 
-Then, in order: (1) upload \texttt{PCB-0018-A\_bldc-motor-driver\_gerbers.zip};
-(2) check the quote shows 4 layers, 78 x 78 mm, 1.6 mm and the
-JLC04162H-7628A stack-up with 2 oz outer copper; (3) enable PCB Assembly, top
-side; (4) upload \texttt{BOM.csv} and \texttt{CPL.csv}; (5) confirm every part
-matched its LCSC number, especially the Extended ones just bought in; (6) in the
-placement preview check by eye: the TVS D101 and the Schottky D201, the three
-LEDs, the two electrolytics C101 and C104, pin 1 of every IC, and the tab
-orientation of all seven FETs; (7) run JLCDFM as a second opinion; (8) pay.
-Payment is the owner's step, not a session's.
+Bare board prices were last checked on 24 July 2026. Assembly is worked out from JLC's price
+page of 22 October 2026. JLC's real totals have come out higher than our estimates before. They leave out any extra for 2 oz copper and filled vias. Parts add about
+US\$22 a board. That leaves out U101 (US\$2.60). JLC's cart
+gives the real price: \hsurl{https://cart.jlcpcb.com/quote}.
+
+\needspace{12\baselineskip}
+\section{Ordering at JLCPCB}
+\hslead{All files are in \texttt{fab/}. Nothing has been ordered.}
+
+\begin{enumerate}
+\item Buy the parts listed in \texttt{prebuy.csv} into your JLC parts inventory. They are
+the Extended parts of Table 2. Until you do,
+JLC's parts review may show one as idle stock, unselected, at quantity 0. Run the
+review again after buying.
+\item Upload \texttt{PCB-0018-A\_bldc-motor-driver\_gerbers.zip}. Check that the page
+shows 4 layers, 78 x 78 mm and 1.6 mm.
+\item Set outer copper to \textbf{2 oz}. The site starts at 1 oz. Set inner copper to
+0.5 oz, pick stack-up JLC04162H-7628A and choose HASL as the surface finish.
+\item Choose vias that are \textbf{epoxy filled and capped}. 175 vias sit inside solder
+pads and would drain the solder otherwise.
+\item Switch on PCB Assembly, choose \textbf{Standard} and \textbf{both sides}. C408 is on the
+bottom, and JLC's cheaper Economic service fits one side only. If you solder C408 yourself and
+order the top side only, you save about US\$34.
+\item JLC says Standard assembly needs edge rails and fiducials (alignment dots). This board
+has neither. Ask JLC to add both before you pay.
+\item Upload \texttt{BOM.csv} and \texttt{CPL.csv}. Check that every line matched its
+LCSC number.
+\item In the placement preview, check the direction of D101, D201, D601, D602, D603,
+C101 and C104, pin 1 of every chip, and all seven MOSFETs. Check that C408 is on the
+bottom. U202 and U203 have no pin-1 mark printed on the board, so JLC may email to ask.
+On both, pin 1 is at the lower left, seen as in Figure 1.
+\item Run JLCDFM as a second check, then pay. Paying is the owner's step.
+\end{enumerate}
+
+\section{What it cost to design}
+The cost of the AI model time for this board was not recorded.
 
 \end{document}

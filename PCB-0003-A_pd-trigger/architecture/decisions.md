@@ -181,7 +181,8 @@ discriminator is therefore built from a **voltage window on VBUS**, with the LED
 fed from `/VIND`:
 
 - **D2 (6.2 V zener) + R6 (6k8) into Q1A's base, with R7 (4k7) base-emitter
-  shunt.** Trips at Vz + Vbe ~= **6.7 V**: hard off at the 5 V profile's 5.25 V
+  shunt.** Trips at Vz + Vbe x (1 + R6/R7) ~= **7.7 V** (corrected 2026-12-25: 6.7 V left out the drop
+  across R6; 7.2 to 8.3 V over the parts' spread): hard off at the 5 V profile's 5.25 V
   ceiling, hard on at the 9 V profile's 8.55 V floor. R7 is what makes it robust
   - it sinks zener knee leakage (needs > 149 uA to reach 0.7 V, versus a few uA
   of real leakage at 5.25 V) so a soft knee cannot fake a high profile. R6 at
@@ -195,7 +196,7 @@ fed from `/VIND`:
 - **D3 "PWR"** (R10 3k3, 1206) off `/VIND` is the mandatory power-present LED.
 
 **Why losing the regulated rail did not damage this scheme:** each window LED
-conducts in exactly one voltage regime - D5 only *below* the 6.7 V trip (bus at
+conducts in exactly one voltage regime - D5 only *below* the 7.7 V trip (bus at
 4.4-5.25 V, so 1.6-2.2 mA through a fixed 1k5) and D6 only *above* it (8.55-21 V,
 1.4-4.0 mA through a fixed 4k7). Only the always-on D3 sees the full 4.8:1 range,
 at 0.76 mA (4.4 V) to 5.8 mA (21 V) - visible at both ends with a >= 50 mcd-at-
@@ -500,7 +501,7 @@ or run them off the bus. **Dropped, for five reasons:**
 3. **Its 6 mA max quiescent current is comparable to the load it serves** and
    burns 0.12 W at 20 V - more than the LEDs themselves.
 4. **The window LEDs never needed a stable rail.** D5 conducts only below the
-   6.7 V trip and D6 only above it, so each has a fixed resistor sized for one
+   7.7 V trip and D6 only above it, so each has a fixed resistor sized for one
    regime. Only D3 (always on) sees the 4.8:1 range, at 0.76-5.8 mA - visible at
    both ends with the LED criterion now imposed on P3.
 5. **It removes a single point of failure in the indication path** (a dead LDO

@@ -2,7 +2,7 @@
   "board": "PCB-0018-A",
   "workspace": "PCB-0018-A_bldc-motor-driver",
   "netlist": "kicad/PCB-0018-A_bldc-motor-driver.net",
-  "netlist_sha256": "31d0f8db9afdf43fd3d7fb257b848f2352fb8ab753055de13cf5ccaa2cdd9446",
+  "netlist_sha256": "3217f3966c55f072ec1e0a045152ea90c55c6f810c19e6b2ee3a7e226486e9e8",
   "mcu": {
     "ref": "U601",
     "part": "STM32G431CBT6",
@@ -150,8 +150,14 @@
     {
       "pin": "PB1",
       "number": 17,
-      "net": null,
-      "role": "unused"
+      "net": "NTC",
+      "role": "adc",
+      "tag": "NTC",
+      "function": {
+        "name": "ADC1_IN12",
+        "af": null,
+        "peripheral": "ADC1"
+      }
     },
     {
       "pin": "PB2",
@@ -162,14 +168,8 @@
     {
       "pin": "PB10",
       "number": 22,
-      "net": "HALL_C",
-      "role": "hall",
-      "tag": "C",
-      "function": {
-        "name": "TIM2_CH3",
-        "af": 1,
-        "peripheral": "TIM2"
-      }
+      "net": null,
+      "role": "unused"
     },
     {
       "pin": "PB11",
@@ -260,8 +260,9 @@
     {
       "pin": "PA11",
       "number": 33,
-      "net": null,
-      "role": "unused"
+      "net": "HALL_C",
+      "role": "hall",
+      "tag": "C"
     },
     {
       "pin": "PA12",

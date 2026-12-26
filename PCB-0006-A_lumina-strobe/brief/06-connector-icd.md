@@ -369,7 +369,7 @@ be inverted about the connector's long axis, which a board-to-board mating canno
 |---|---|
 | **Board outline** | **100.0 x 80.0 mm** (derivation: `stackup.md` s4.1) |
 | **Corner radius** | **3.0 mm**, all four corners |
-| **Mounting holes** | **4x M3 (3.2 mm) at 5 mm inset** = a 90 x 70 mm hole rectangle, **plus a 5th M3 at (46, 74)** |
+| **Mounting holes** | **4x M3 (3.2 mm) at 3 mm inset** = a 94 x 74 mm hole rectangle, **plus a 5th M3 at (46, 74)** |
 | **Board thickness** | 1.6 mm |
 | Coordinate origin for this ICD | board top-left corner, x right, y down |
 | **RJ45 position on the carrier** | **top edge**, body (10, 0) - (32, 22) |

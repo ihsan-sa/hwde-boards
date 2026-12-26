@@ -1,0 +1,584 @@
+[
+ {
+  "measure": "rise10",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % (code 26) rise, RUN 50 % to 90 % current, over 100 us at Vth 4 V"
+ },
+ {
+  "measure": "rise25",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % (code 64) rise over 100 us at Vth 4 V"
+ },
+ {
+  "measure": "rise100",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % (code 255) rise over 100 us at Vth 4 V"
+ },
+ {
+  "measure": "riselo100",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % rise over 100 us at Vth 2 V"
+ },
+ {
+  "measure": "fall10",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % fall, RUN 50 % to 10 % current, over 100 us"
+ },
+ {
+  "measure": "fall25",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % fall over 100 us"
+ },
+ {
+  "measure": "fall100",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % fall over 100 us"
+ },
+ {
+  "measure": "vf10",
+  "min": 0.0094,
+  "max": 0.0113,
+  "severity": "error",
+  "msg": "10 % settled SRC off the 10.3 mV target (loop not settling; was 7.7 mV before R28 2M)"
+ },
+ {
+  "measure": "vf25",
+  "min": 0.03,
+  "max": 0.0332,
+  "severity": "error",
+  "msg": "25 % settled SRC off the 31.6 mV target (was 29 mV before R28 2M)"
+ },
+ {
+  "measure": "vf100",
+  "min": 0.13,
+  "max": 0.142,
+  "severity": "error",
+  "msg": "100 % settled SRC off the 136 mV target"
+ },
+ {
+  "measure": "pk100",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 4 V"
+ },
+ {
+  "measure": "pkl100",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 2 V"
+ },
+ {
+  "measure": "pkl10",
+  "max": 0.0113,
+  "severity": "warning",
+  "msg": "10 % overshoot above 10 % at Vth 2 V (1.10 x vs10 10.3 mV, R28 2M)"
+ },
+ {
+  "measure": "idle100",
+  "max": 0.0002,
+  "severity": "error",
+  "msg": "idle current above 10 mA after RUN falls (gate not held off)"
+ },
+ {
+  "measure": "pre100",
+  "max": 0.0002,
+  "severity": "error",
+  "msg": "idle current above 10 mA before RUN (gate not held off)"
+ },
+ {
+  "measure": "ilf10",
+  "min": 0.465,
+  "max": 0.565,
+  "severity": "error",
+  "msg": "10 % settled LED current off 0.515 A (snubber or harness stealing current; target moved from 0.385 A with R28 2M, P11 margin retune)"
+ },
+ {
+  "measure": "ilf100",
+  "min": 6.5,
+  "max": 7.1,
+  "severity": "error",
+  "msg": "100 % settled LED current off 6.8 A"
+ },
+ {
+  "measure": "ilr100",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current rise (RUN 50 % to 90 % at the array) over 100 us, C78 1.1 uF"
+ },
+ {
+  "measure": "ilr25",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % LED current rise over 100 us, C78 1.1 uF"
+ },
+ {
+  "measure": "ilr10",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (1.5 uH, C78 1.1 uF)"
+ },
+ {
+  "measure": "ilr10a",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (0.3 uH, C78 1.1 uF)"
+ },
+ {
+  "measure": "ilfall10",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current fall (RUN 50 % to 10 % at the array) over 100 us"
+ },
+ {
+  "measure": "ilfall100",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current fall over 100 us"
+ },
+ {
+  "measure": "esn100",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 % over 250 uJ (nominal ~60 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us)"
+ },
+ {
+  "measure": "esn100l",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 %, Vth 2 V, over 250 uJ"
+ },
+ {
+  "measure": "esn100p",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per flash with the drain pinned (1 M drain-BANK leak) over 250 uJ (was 181 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us)"
+ },
+ {
+  "measure": "psnpk",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W (half the CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us)"
+ },
+ {
+  "measure": "psnpkl",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W at Vth 2 V"
+ },
+ {
+  "measure": "psnpkp",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W with the drain pinned (was 46.7 W)"
+ },
+ {
+  "measure": "wsn100",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width (E/Ppk) over 5 us; the 60 W bound assumes a pulse of 5 us or less"
+ },
+ {
+  "measure": "wsn100p",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width with the drain pinned over 5 us"
+ },
+ {
+  "measure": "rise10g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % (code 26) rise, RUN 50 % to 90 % current, over 100 us at Vth 4 V, harness 0.5uH"
+ },
+ {
+  "measure": "rise100g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % (code 255) rise over 100 us at Vth 4 V, harness 0.5uH"
+ },
+ {
+  "measure": "fall10g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % fall, RUN 50 % to 10 % current, over 100 us, harness 0.5uH"
+ },
+ {
+  "measure": "fall100g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % fall over 100 us, harness 0.5uH"
+ },
+ {
+  "measure": "vf10g",
+  "min": 0.0094,
+  "max": 0.0113,
+  "severity": "error",
+  "msg": "10 % settled SRC off the 10.3 mV target (loop not settling; was 7.7 mV before R28 2M), harness 0.5uH"
+ },
+ {
+  "measure": "vf100g",
+  "min": 0.13,
+  "max": 0.142,
+  "severity": "error",
+  "msg": "100 % settled SRC off the 136 mV target, harness 0.5uH"
+ },
+ {
+  "measure": "pk100g",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 4 V, harness 0.5uH"
+ },
+ {
+  "measure": "ilf10g",
+  "min": 0.465,
+  "max": 0.565,
+  "severity": "error",
+  "msg": "10 % settled LED current off 0.515 A (snubber or harness stealing current; target moved from 0.385 A with R28 2M, P11 margin retune), harness 0.5uH"
+ },
+ {
+  "measure": "ilf100g",
+  "min": 6.5,
+  "max": 7.1,
+  "severity": "error",
+  "msg": "100 % settled LED current off 6.8 A, harness 0.5uH"
+ },
+ {
+  "measure": "ilr100g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current rise (RUN 50 % to 90 % at the array) over 100 us, C78 1.1 uF, harness 0.5uH"
+ },
+ {
+  "measure": "ilr10g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (1.5 uH, C78 1.1 uF), harness 0.5uH"
+ },
+ {
+  "measure": "ilfall10g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current fall (RUN 50 % to 10 % at the array) over 100 us, harness 0.5uH"
+ },
+ {
+  "measure": "ilfall100g",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current fall over 100 us, harness 0.5uH"
+ },
+ {
+  "measure": "esn100g",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 % over 250 uJ (nominal ~60 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), harness 0.5uH"
+ },
+ {
+  "measure": "psnpkg",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W (half the CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), harness 0.5uH"
+ },
+ {
+  "measure": "wsn100g",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width (E/Ppk) over 5 us; the 60 W bound assumes a pulse of 5 us or less, harness 0.5uH"
+ },
+ {
+  "measure": "rise10t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % (code 26) rise, RUN 50 % to 90 % current, over 100 us at Vth 4 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "rise25t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % (code 64) rise over 100 us at Vth 4 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "rise100t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % (code 255) rise over 100 us at Vth 4 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "riselo100t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % rise over 100 us at Vth 2 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "fall10t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % fall, RUN 50 % to 10 % current, over 100 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "fall25t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % fall over 100 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "fall100t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % fall over 100 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "vf10t",
+  "min": 0.0094,
+  "max": 0.0113,
+  "severity": "error",
+  "msg": "10 % settled SRC off the 10.3 mV target (loop not settling; was 7.7 mV before R28 2M), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "vf25t",
+  "min": 0.03,
+  "max": 0.0332,
+  "severity": "error",
+  "msg": "25 % settled SRC off the 31.6 mV target (was 29 mV before R28 2M), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "vf100t",
+  "min": 0.13,
+  "max": 0.142,
+  "severity": "error",
+  "msg": "100 % settled SRC off the 136 mV target, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "pk100t",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 4 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "pkl100t",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 2 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "pkl10t",
+  "max": 0.0113,
+  "severity": "warning",
+  "msg": "10 % overshoot above 10 % at Vth 2 V (1.10 x vs10 10.3 mV, R28 2M), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "idle100t",
+  "max": 0.0002,
+  "severity": "error",
+  "msg": "idle current above 10 mA after RUN falls (gate not held off), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "pre100t",
+  "max": 0.0002,
+  "severity": "error",
+  "msg": "idle current above 10 mA before RUN (gate not held off), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilf10t",
+  "min": 0.465,
+  "max": 0.565,
+  "severity": "error",
+  "msg": "10 % settled LED current off 0.515 A (snubber or harness stealing current; target moved from 0.385 A with R28 2M, P11 margin retune), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilf100t",
+  "min": 6.5,
+  "max": 7.1,
+  "severity": "error",
+  "msg": "100 % settled LED current off 6.8 A, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr100t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current rise (RUN 50 % to 90 % at the array) over 100 us, C78 1.1 uF, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr25t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "25 % LED current rise over 100 us, C78 1.1 uF, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr10t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (1.5 uH, C78 1.1 uF), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr10at",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (0.3 uH, C78 1.1 uF), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilfall10t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current fall (RUN 50 % to 10 % at the array) over 100 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilfall100t",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current fall over 100 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "esn100t",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 % over 250 uJ (nominal ~60 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "esn100lt",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 %, Vth 2 V, over 250 uJ, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "esn100pt",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per flash with the drain pinned (1 M drain-BANK leak) over 250 uJ (was 181 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "psnpkt",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W (half the CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "psnpklt",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W at Vth 2 V, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "psnpkpt",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W with the drain pinned (was 46.7 W), FET kp 28 (typical part)"
+ },
+ {
+  "measure": "wsn100t",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width (E/Ppk) over 5 us; the 60 W bound assumes a pulse of 5 us or less, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "wsn100pt",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width with the drain pinned over 5 us, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "rise10gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % (code 26) rise, RUN 50 % to 90 % current, over 100 us at Vth 4 V, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "rise100gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % (code 255) rise over 100 us at Vth 4 V, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "fall10gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % fall, RUN 50 % to 10 % current, over 100 us, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "fall100gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % fall over 100 us, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "vf10gt",
+  "min": 0.0094,
+  "max": 0.0113,
+  "severity": "error",
+  "msg": "10 % settled SRC off the 10.3 mV target (loop not settling; was 7.7 mV before R28 2M), harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "vf100gt",
+  "min": 0.13,
+  "max": 0.142,
+  "severity": "error",
+  "msg": "100 % settled SRC off the 136 mV target, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "pk100gt",
+  "max": 0.15,
+  "severity": "warning",
+  "msg": "100 % overshoot above 10 % at Vth 4 V, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilf10gt",
+  "min": 0.465,
+  "max": 0.565,
+  "severity": "error",
+  "msg": "10 % settled LED current off 0.515 A (snubber or harness stealing current; target moved from 0.385 A with R28 2M, P11 margin retune), harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilf100gt",
+  "min": 6.5,
+  "max": 7.1,
+  "severity": "error",
+  "msg": "100 % settled LED current off 6.8 A, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr100gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current rise (RUN 50 % to 90 % at the array) over 100 us, C78 1.1 uF, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilr10gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current rise over 100 us at the array (1.5 uH, C78 1.1 uF), harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilfall10gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "10 % LED current fall (RUN 50 % to 10 % at the array) over 100 us, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "ilfall100gt",
+  "max": 0.0001,
+  "severity": "error",
+  "msg": "100 % LED current fall over 100 us, harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "esn100gt",
+  "max": 0.00025,
+  "severity": "error",
+  "msg": "R76 energy per 1 ms flash at 100 % over 250 uJ (nominal ~60 uJ; CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "psnpkgt",
+  "max": 60,
+  "severity": "error",
+  "msg": "R76 peak power over 60 W (half the CRCW08053R30FKEAHP 0805 continuous-pulse curve ~125 W at 4 us), harness 0.5uH, FET kp 28 (typical part)"
+ },
+ {
+  "measure": "wsn100gt",
+  "max": 5e-06,
+  "severity": "error",
+  "msg": "R76 pulse equivalent width (E/Ppk) over 5 us; the 60 W bound assumes a pulse of 5 us or less, harness 0.5uH, FET kp 28 (typical part)"
+ }
+]

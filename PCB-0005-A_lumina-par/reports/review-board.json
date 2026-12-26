@@ -24,6 +24,7 @@
    "refs": ["H1"],
    "msg": "H1 (3.2 mm M3 hole, board-local 5.000,5.000) is only 1.000 mm from the RJ45 notch wall at board-local x=6.000: 1.04 of 8.04 mm2 of the hole lies off-board and it opens into the notch as a 2.50 mm wide slot. H1 is not a usable mounting point - an M3 screw has no retention on the notch side, and an 11 mm standoff body overhangs by 4.95 mm2 (pan head 6.50, washer 8.25). The corner nearest the magjack loses its standoff, the 74 mm connector span loses 1 of 5 supports, and the 6 mm finger is left with 1.4 mm of FR4 beside a routed slot. Root cause is ICD-01 itself: s7.1 puts corner holes at a 5 mm inset while s7.6 starts the relief at x=6, and a 3.2 mm hole at x=5 needs material to x=6.6 - every LUMINA daughter inherits it. Invisible to DRC because edge_clearance applies to copper and H1 is NPTH.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "2026-12-25: corner holes moved to the carrier's 3 mm inset, H1 (3,3) H2 (97,3) H3 (97,77) H4 (3,77), H5 (46,74) unchanged. H1 ends at x=4.6, clear of the notch at x=6. DRC with schematic parity: 0 violations, 0 unconnected, 0 parity."},
    "kind": "mounting-hole-breaches-outline",
    "domain": "placement"
   },
@@ -36,6 +37,7 @@
    "refs": ["TP103", "TP101", "TP102", "TP501", "TP502"],
    "msg": "The ICD s9 bench-hazard silkscreen does not exist. The design doc states twice that it is fitted ('TP103 carries the ICD s9 bench-hazard silkscreen'; 'TP501, TP502 ... ICD s9 bench-hazard silkscreen') and requirements.md s2.5 makes it mandatory, but the board carries ZERO silkscreen text other than reference designators - no gr_text at all, and every non-refdes fp_text is on F.Fab/B.Fab, which is not fabricated. TP103 is a bare 1.5 mm pad on +48V_SW (57 V) on a fixture that floats at PoE potential with no chassis earth; ICD s9 says an earthed probe there breaks PD signature detection outright, not merely risks damage. A marking the design record asserts and the board will not have is worse than one never promised.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "F.Silkscreen now carries the four-line 'WARNING - FLOATS AT PoE POTENTIAL ... ISOLATED PROBE ON EVERY TEST POINT' text (1.0 mm high, 0.16 mm stroke) beside the test points, plus 'PoE HV' and 'PoE HAZARD' marks. No text overlaps a mask opening by pad bounding-box check."},
    "kind": "missing-hazard-silkscreen",
    "domain": "silk"
   },
@@ -48,6 +50,7 @@
    "refs": ["U341", "U301", "U321", "U361"],
    "msg": "U341 has 6 thermal vias in its exposed pad where U301/U321/U361 each have 8 - a 25% conduction deficit against three parts of identical footprint, identical declared power (0.15 W) and identical channel topology, with no recorded reason. On a fixture whose purpose is colour consistency (PAR-REQ-06, already at reduced confidence since AMD-01) a thermally asymmetric channel is a chromatically asymmetric one. No gate can see it: check_thermal only emits its thermal_vias violation when need_vias is true (copper area alone cannot reach dt_c), which at 0.15 W it is not - so all eight declared min_vias floors in constraints.json are never evaluated and the check reports pass truthfully about something else.",
    "source": "review.board",
+   "answer": {"disposition": "justified", "how": "In-pad vias are now U301/U321/U361 8 and U341 7 (was 6). state.json 2026-08-08T12:29 records that an 8th seat misses hole clearance by 12.6 um because of PWM1 on B.Cu, and that check_thermal gave a 7.7 C rise against a 30 C allowance at 0.15 W."},
    "kind": "thermal-via-asymmetry",
    "domain": "router"
   },
@@ -60,6 +63,7 @@
    "refs": ["J3", "J4"],
    "msg": "The J3/J4 pin-1 marker fails three ways at once. (a) It is an fp_circle of radius 0.03 mm stroked at 0.06 mm with fill:no - a 0.12 mm outside diameter, roughly a third of JLC's ~0.153 mm silkscreen minimum, so it will not print; systemically 89 silk graphics on this board are at 0.06 mm and 43 at 0.12 mm, and the DRU's aiee_silk_width_floor is scoped to A.Type=='text' so no rule tests graphic silk. (b) It is a circle, where ICD s3 and s7.4 mechanism 5 both specify a triangle. (c) It marks the wrong row: footprint pad 1 is at board-local (15.379,74.730) on J3 and (57.029,74.730) on J4, while the carrier's position 1 is at (15.380,77.270)/(57.030,77.270) per ICD s7.2 rev A7 - so the daughter's mark is 2.54 mm from the carrier's and identifies the contact that mates carrier position 2. ICD s7.4's fifth anti-mis-mate mechanism does not just fail, it reads as a one-row offset on a correctly seated pair.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "2026-12-25: removed the silk box lines and the 0.06 mm dot around pad 1 of J3 and J4 (board and lib footprints). The board's triangle text at pad 2 (carrier position 1) stays."},
    "kind": "pin1-mark-unprintable-and-wrong-row",
    "domain": "silk"
   },
@@ -72,6 +76,7 @@
    "refs": ["J3", "J4"],
    "msg": "Board pad numbering on J3/J4 is the mirror of the ICD position numbering that requirements.md prints as authoritative. MATING GEOMETRY IS CORRECT - I checked all 38 positions against ICD s7.2 rev A7 and every net lands on the carrier pin carrying the same net (J3 +48V_SW on daughter pads 2/4/6 at y=77.269 where the carrier's 1/3/5 sit; J4 PWM0 on pad 2, ENABLE on 24, FAULT on 23, ID_ADC on 21, ADC0 on 19, I2C_SCL on 17, all matching). The defect is documentation: board pad n carries ICD position n+1 for odd n and n-1 for even n, while requirements.md s2.1 still prints '1/3/5 +48V_SW; 2/4/6/7/8/10/13 GND' and s2.2 'PWM0..7 at positions 1,2,5,6,7,8,11,12'. Anyone metering this board against requirements.md reads a 57 V rail on the wrong pin. Needs a daughter-side pad table published before the board is handled powered.",
    "source": "review.board",
+   "answer": {"disposition": "fixed", "how": "2026-12-25: requirements.md s2.1 now has the daughter pad table for J3 and J4, read from the board's pad nets, and its probing warning names pad 2 as the 48 V pad."},
    "kind": "pad-numbering-vs-icd-drift",
    "domain": "review"
   },

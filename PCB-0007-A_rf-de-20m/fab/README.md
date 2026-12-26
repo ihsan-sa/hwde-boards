@@ -12,6 +12,11 @@ waiver classes, `reports/route-notes.md` s13), `verify` **PASS** (0 failing /
 
 # 1. DO NOT ORDER YET
 
+**These gerbers are older than the board file.** On 2026-12-26 the board
+changed to clear the 55 `drc_routed` findings (`reports/route-notes.md` s18).
+Export them again before ordering. `verify` also has to pass first: it has 138
+findings with today's checks.
+
 **EPC2019 (LCSC `C2836675`, Q201/Q202) is OUT OF STOCK at LCSC.** The order is
 deliberately held. This package exists so that the moment stock returns the
 order is a transcription, not a rebuild. Ordering is P10's job, not P9's.
@@ -174,7 +179,7 @@ nevertheless still required, for two reasons that ARE built:
 | Unique BOM lines | **25** |
 | THT | **1** - J101 (KF128-5.08-2P screw terminal), a pre-approved exception |
 | Files | **UPLOAD** `BOM.csv` (Comment / Designator / Footprint / LCSC) + `CPL.csv` (Designator / Mid X / Mid Y / Layer / Rotation, mm). **DO NOT UPLOAD** `BOM-full.csv` - it is the BOM of record and deliberately includes the nine DNP sites and the board features |
-| Rotation corrections applied | **1**: U101 `SOIC-8-EP_LM5017_TI-MRA08B`, matched `^SOIC-`, base 0 -> **+270 -> final 270 deg** (`reference/jlc_rotations.csv`) |
+| Rotation corrections applied | **1**: U101 `SOIC-8-EP_LM5017_TI-MRA08B`, matched `^SOIC-`, final **0 deg**, from the part's LCSC footprint model (corrected 2026-12-25; it was 270 from `reference/jlc_rotations.csv`) |
 | Missing LCSC numbers | **none** |
 | Polarity | **70 refs checked pad-by-pad against the schematic, 0 mismatches** - no part is mounted backwards |
 
@@ -365,7 +370,7 @@ The local engine covers the big classes so that this step finds nothing new -
 4. Upload `BOM.csv` + `CPL.csv` and step through JLC's placement preview.
    **Count the parts: it must say 59.** Check the polarized/oriented parts
    visually: C101/C102 (electrolytic, "+" on the chamfered end - see
-   workspace LEARNINGS 2026-08-08), U101 (270 deg after correction), U201,
+   workspace LEARNINGS 2026-08-08), U101 (0 deg), U201,
    Q201/Q202, J201/J301.
 5. **Confirm C203, C205, C206, C308, C309, C318, C321, C322, C323 are NOT in
    the preview.**
@@ -379,9 +384,10 @@ The local engine covers the big classes so that this step finds nothing new -
 **25-30 V bus, 100-150 W out, with fans.** The populate in these files is tuned
 for that operating point.
 
-**A 40 V bus is not a free upgrade, and the simulation says so.** The `sim`
-gate's one failing item is exactly this (`reports/gate-sim.json`,
-`sims/bus_derating.cir`):
+**36 V is the highest bus these parts may run at** (`requirements.md` s11). The
+simulated drain peak there is 152 V against the 155 V limit, so the `sim` gate
+passes. **A 40 V bus is not a free upgrade.** The gate still prints this
+warning (`reports/gate-sim.json`, `sims/bus_derating.cir`):
 
     vds_pk_40v_v = 172.547 V  against SIM-1's <= 155 V
     (1.29x derate on the EPC2019's 200 V BVDSS)

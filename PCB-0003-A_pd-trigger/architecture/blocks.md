@@ -23,7 +23,7 @@ graph LR
   VDD["/VDD 3.3V shunt node<br/>C5 1uF"]
   U1["U1 CH224K ESSOP-10<br/>PD sink controller<br/>Rd integrated, PG left NC"]
   SW1["SW1 DIP-3 + R3..R5 100k to /VDD<br/>CFG1/2/3 level select"]
-  IND["Q1 dual NPN + D2 6.2V zener<br/>window detect, trip 6.7V"]
+  IND["Q1 dual NPN + D2 6.2V zener<br/>window detect, trip 7.7V"]
   LEDS["D3 PWR<br/>D5 5V ONLY / D6 PROFILE OK"]
   F1["F1 PPTC 1A / 30V 1206"]
   J2["J2 screw terminal 5.08mm 2P<br/>8A min, 18AWG - PRIMARY 5A OUT"]
@@ -182,14 +182,14 @@ still clearly visible.
 The window: **D2, 6.2 V zener + R6 6k8** from `/VIND` into the base of **Q1A**
 (dual NPN, SOT-363, BC847BS class, Vceo >= 30 V), with **R7 4k7 base-emitter
 shunt** so zener knee leakage at 5.25 V cannot forward-bias it. Q1A turns on at
-Vz + Vbe ~= **6.7 V**: hard off at the 5 V profile's 5.25 V ceiling, hard on at
+Vz + Vbe x (1 + R6/R7) ~= **7.7 V**: hard off at the 5 V profile's 5.25 V ceiling, hard on at
 the 9 V profile's 8.55 V floor, ~1.5 V of margin either way. Q1A's collector node
 `/HV_OK` carries **R8 10 k to `/VIND`** plus the D6 leg (`/VIND -> R13 4k7 -> D6
 -> /HV_OK`), and drives **Q1B** through **R9 47 k** as an inverter for the D5 leg
 (`/VIND -> R12 1k5 -> D5 -> Q1B collector`). Exactly one of D5/D6 is lit.
 
 The scheme survived the loss of the regulated rail intact, because **each window
-LED only ever conducts in one voltage regime**: D5 only below the 6.7 V trip
+LED only ever conducts in one voltage regime**: D5 only below the 7.7 V trip
 (4.4-5.25 V, so 1.6-2.2 mA through a fixed 1k5) and D6 only above it
 (8.55-21 V, so 1.4-4.0 mA through a fixed 4k7). Neither needs a stabilised
 supply; only the always-on D3 sees the full 4.8:1 range.

@@ -129,17 +129,15 @@ for name, net, ref, num, xs, ys in LANDS:
 # the 0.8 mm aiee_hv_143v_SW rule - the same die geometry as the 12 approved
 # pad-to-pad findings.  A zone cannot do it either (a .kicad_dru rule beats a
 # zone's local clearance during fill, measured on this board), so the escape
-# is two 0.25 mm tracks down the drain columns plus one 0.45 mm rung that
-# ties them into the /SW pour.
+# is two 0.25 mm tracks down the drain columns.  Each crosses the /SW pour
+# between the dies; it is cut in two there because check_power_path joins a
+# track to a pour only at the track's ends.
 for x in (30.90, 32.10):
-    ops.append({"op": "add_track",
-                "start": [round(x + OX, 4), round(22.90 + OY, 4)],
-                "end":   [round(x + OX, 4), round(27.10 + OY, 4)],
-                "width": 0.25, "layer": "F.Cu", "net": "/SW"})
-ops.append({"op": "add_track",
-            "start": [round(31.00 + OX, 4), round(25.00 + OY, 4)],
-            "end":   [round(32.10 + OX, 4), round(25.00 + OY, 4)],
-            "width": 0.45, "layer": "F.Cu", "net": "/SW"})
+    for y0, y1 in ((22.90, 25.00), (25.00, 27.10)):
+        ops.append({"op": "add_track",
+                    "start": [round(x + OX, 4), round(y0 + OY, 4)],
+                    "end":   [round(x + OX, 4), round(y1 + OY, 4)],
+                    "width": 0.25, "layer": "F.Cu", "net": "/SW"})
 
 json.dump({"version": 1, "ops": ops}, open(OPS, 'w'), indent=1)
 print(f'\nwrote {len(ops)} ops -> {OPS}')

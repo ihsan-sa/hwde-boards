@@ -74,6 +74,13 @@ Recorded so a later reviewer does not reopen it.
 - Polarity confirmed correct: pin 1 = cathode, and the silkscreen cathode band
   (`fp_line` at x = -0.95, width 0.15 mm, printable) sits on the pad-1 side.
 
+### Pin-1 silk box and dot removed from J3 and J4 (2026-12-25)
+
+- Both footprints drew a box and a 0.06 mm dot around the pad in the row that is NOT ICD
+  position 1. Board pad 1 is ICD position 2, so the mark pointed at the wrong row.
+- Removed the two inner silk lines and the dot from both `.kicad_mod` files and from the
+  board. The pad table in `requirements.md` s2.1/s2.2 says which pad is which.
+
 ## Not edited - flagged instead
 
 - **Q102 `SOT-23-3_L2.9-W1.5-P1.90-LS2.6-BR` (C427379 BSS123).** All three pads carry

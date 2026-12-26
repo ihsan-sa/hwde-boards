@@ -26,9 +26,9 @@ LEARNINGS.md):
   * footprint-level rule areas `(zone ... (keepout ...))` ARE supported and
     round-trip through pcbnew, so "no plane under a spiral" travels with the
     part instead of relying on P6/P7 remembering it.
-  * an SMD pad whose layer set has no outer layer (the In1+In2 bridge) raises
-    ONE `padstack` DRC *warning* per part - "Padstack is questionable (SMD pad
-    has no outer layers)".  That is intentional and must be waived at P7.
+  * an SMD pad whose layer set has no outer layer raises a `padstack` DRC
+    warning.  So the In1+In2 bridge is the inner shape of the first inner-land
+    via (`padstack`, front_inner_back): the same copper, one pad, no warning.
 """
 from __future__ import annotations
 
@@ -152,10 +152,20 @@ def sx_pad_rect(num, x, y, sx_, sy_, layers):
             f"\t\t(size {f(sx_)} {f(sy_)})\n\t\t(layers {lay})\n\t)")
 
 
-def sx_pad_via(num, x, y):
+def sx_pad_via(num, x, y, inner=None):
+    """`inner` (cx, cy, w, h): the rectangle this pad has on In1 and In2."""
+    stack = ""
+    if inner:
+        cx, cy, w, h = inner
+        stack = (f"\t\t(padstack\n\t\t\t(mode front_inner_back)\n"
+                 f"\t\t\t(layer \"Inner\"\n\t\t\t\t(shape rect)\n"
+                 f"\t\t\t\t(size {f(w)} {f(h)})\n"
+                 f"\t\t\t\t(offset {f(cx - x)} {f(cy - y)})\n\t\t\t)\n"
+                 f"\t\t\t(layer \"B.Cu\"\n\t\t\t\t(shape circle)\n"
+                 f"\t\t\t\t(size {f(VIA_D)} {f(VIA_D)})\n\t\t\t)\n\t\t)\n")
     return (f"\t(pad \"{num}\" thru_hole circle\n\t\t(at {f(x)} {f(y)})\n"
             f"\t\t(size {f(VIA_D)} {f(VIA_D)})\n\t\t(drill {f(VIA_H)})\n"
-            f"\t\t(layers \"*.Cu\")\n\t\t(remove_unused_layers no)\n\t)")
+            f"\t\t(layers \"*.Cu\")\n\t\t(remove_unused_layers no)\n{stack}\t)")
 
 
 def sx_line(x0, y0, x1, y1, layer, width):
@@ -246,10 +256,9 @@ def build(part) -> str:
         items.append(sx_pad_rect("2", (xa + xb) / 2.0, 0.0, xb - xa, W,
                                  (layer,)))
         items.append(sx_pad_rect("2", -xt_mid, 0.0, LAND_W, LAND_H, (layer,)))
-    # the bridge: narrow, radial, NEVER a slab (SPIRAL-4).  Inner-layer-only
-    # pad -> one benign `padstack` DRC warning, waived at P7.
-    items.append(sx_pad_rect("2", (xb - xt_out) / 2.0, 0.0, xb + xt_out,
-                             BRIDGE_W, ("In1.Cu", "In2.Cu")))
+    # the bridge: narrow, radial, NEVER a slab (SPIRAL-4).  It is the inner
+    # shape of the first inner-land via below.
+    bridge = ((xb - xt_out) / 2.0, 0.0, xb + xt_out, BRIDGE_W)
 
     # --- via clusters: 14 per crossing at the declared 0.5 A/via (SPIRAL-4)
     cols = (xt_in + 0.65, xt_out - 0.65)
@@ -260,7 +269,8 @@ def build(part) -> str:
             items.append(sx_pad_via("2", -cx, cy))
     for i in range(ncol):
         for cy in (-0.6, 0.6):
-            items.append(sx_pad_via("2", via_x_lo + i * dx, cy))
+            items.append(sx_pad_via("2", via_x_lo + i * dx, cy,
+                                    bridge if (i, cy) == (0, -0.6) else None))
 
     # --- rule areas: the shorted-turn rules travel with the part
     keep = circle_poly(r_edge + NO_POUR_M)

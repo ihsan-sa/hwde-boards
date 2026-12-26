@@ -1,0 +1,269 @@
+* pulse_edge: U20 OPA2171 + Q20 IRFP260N linear sink, rise/fall at 10 %, 25 %, 100 %
+* source netlist: reports/top.net (kicad/gen/pulse_sheet.py, guards/data sheets)
+* rename map: run=/RUN  clampg=/CLAMP_G  xN.ref=/REF_G  xN.fb=/FB1  xN.gate_o=/GATE1_O
+*   xN.gate=/GATE1  xN.src=/SRC1 (TP31)  xN.drn=/LED_K1  xN.fbb=/FB2 (channel B load on the clamp)
+* models (agent-authored, generic, no vendor files):
+*   OPA2171B behavioural macro: GBW 3 MHz, slew 1.5 V/us, Aol 1e6, rail-to-rail out
+*     (0.02..11.95 V on 12 V), Rout 50 R, second pole 5 MHz (~60 deg unity PM), Vos param (OPA2171 datasheet: GBW 3 MHz,
+*     SR 1.5 V/us, Vos 1.8 mV max). Gate pole (Rout + R22 into Ciss) is in the circuit.
+*   IRFP260N VDMOS: vto = Vth param (datasheet VGS(th) 2.0-4.0 V; 4.0 = slow corner),
+*     kp 13 (datasheet gfs 27 S min) or 28 (about typical, names ending T), Ciss ~4 nF (cgs 3.5n, cgd 1.5n..0.1n).
+*   LED string: D(IS=1e-20 N=14 RS=0.3) -> ~17 V at 0.7 A, ~19.7 V at 7 A from BANK 23 V.
+*   1N4148WS: D(IS=2.52n N=1.752 RS=0.568 CJO=4p). Q22 2N7002 as a switch, Vt 2.1 V, Ron 2 R.
+* design intent: RUN high -> current to 90 % in < 100 us, RUN low -> current to 10 % in < 100 us
+*   at 10 % (code 26), 25 % (code 64) and 100 % (code 255), at FET Vth 4.0 V (slowest)
+*   and with Vos 1.8 mV against the edge; the 100 % / Vth 2.0 V copy checks overshoot.
+*   Idle: CLAMP_G (R71 5.6k from +12V) drives FB1/FB2 through D70/R72 and D71/R73 3.3k,
+*   so FB sits ~0.7 V above REF_G and the gate is held off; REF_G is never loaded.
+*   Kick: R74 33k + C73 820p (CLAMP_G to FB1) push charge into the integrator when RUN rises (and the other way when it falls).
+*   Integrator: C71 + C75 1.2n C0G in series (600 pF) from GATE1_O to FB1, with R26 1k to the shunt.
+* drain side (P11, review N2): harness Lh in series with the LED string (1.5 uH, and 0.3 uH
+*   on X10A), BANK feed 10 nH + 5 mR, FET source 10 nH, shunt ESL 1.5 nH; snubber
+*   R76 3.3 R (CRCW08053R30FKEAHP, pulse-proof 0805) + C78 1 uF 50 V X7R 1206 (+3 nH) from LED_K1 to BANK. C78 is 0.5 uF (20 V,
+*   85 C, low tolerance) on the loop corners and 1.1 uF (17 V, 25 C, high tolerance) on X10,
+*   X10A, X25, X100: the snubber charge C x dV delays the LED current behind SRC, most at 10 %.
+*   xN.la = LED string cathode (array side of the harness); xN.il = LED current (A);
+*   xN.is = snubber current (A); xN.pw = R76 power (W).
+* gate buffer (P11 loop trade): U20 out (OA1/OA2) -> MMBT3904/MMBT3906 emitter follower
+*   (Q27/Q28, Q29/Q30; QN/QP 2N3904/2N3906-like models) -> RX R115/R116 47R -> GATEk_O;
+*   RBB R117/R118 2.2k emitter to GND. Kick R74/R75 33k + C73/C74 820p.
+* covers: U20 Q20 Q21 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 C71 C72 R70 R71 R72 R73 R74 R75 C73 C74 C75 C76 D70 D71 Q22 R76 R77 C78 C79 Q27 Q28 Q29 Q30 R115 R116 R117 R118
+* rshunt (pinned 2026-12-14): 1 G from every node to ground, the same value pcb-flow's sim gate
+*   injects when a bench does not set it, so the gate and plain ngspice run the same circuit.
+*   It stands in for FET/board leakage: with the FET off and the LED string at IS 1e-20 the
+*   drain (LED_K1) has no other DC path, and without it the drain idles at BANK (23 V), C78
+*   must swing ~17 V at turn-on and ilr10 is 123-126 us; with it the drain idles ~12 V (ilr10 96 us).
+*   The loop benches also need it to find the on-state operating point.
+.options savecurrents rshunt=1e9
+.param vref_k=0.028621
+.param vosx=1.8m
+* settled SRC voltage the loop aims at: FB = REF_G - Vos, FB = SRC + 5 V x 1k/2001k
+.param vs10={(5*26/256*vref_k-vosx-2.5m)*1.001}
+.param vs25={(5*64/256*vref_k-vosx-2.5m)*1.001}
+.param vs100={(5*255/256*vref_k-vosx-2.5m)*1.001}
+
+* IRFP260N model is inside CH (vto per instance)
+.model QN NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model QP PNP(IS=1.41f XTI=3 EG=1.11 VAF=18.7 BF=180.7 NE=1.5 ISE=0 IKF=80m XTB=1.5 BR=4.977 NC=2 ISC=0 IKR=0 RC=2.5 CJC=9.728p MJC=.5776 VJC=.75 FC=.5 CJE=8.063p MJE=.3677 VJE=.75 TR=33.42n TF=179.3p ITF=.4 VTF=4 XTF=6 RB=10)
+.model DLED D(IS=1e-20 N=14 RS=0.3)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p)
+.model DCL D(IS=1e-14 N=0.05)
+.model SWQ22 SW(VT=2.1 VH=0.05 RON=2 ROFF=1e9)
+
+.subckt OPA2171B inp inn out vcc vee params: vos=0
+Vos inp inp2 DC {vos}
+B1 vee int I = max(min(0.01885*v(inp2,inn), 1.5m), -1.5m)
+C1 int vee 1n
+R1 int vee 53meg
+D1 int hi DCL
+Vhi hi vee 11.95
+D2 lo int DCL
+Vlo lo vee 0.02
+E1 o0 vee int vee 1
+Rp o0 o2 1k
+Cp o2 vee 32p
+E2 o1 vee o2 vee 1
+Ro o1 out 50
+.ends
+
+* one sink channel + the idle clamp network (shared R71/Q22, two FB branches)
+.subckt CH run params: vth=4 code=255 lh=1.5u csn=0.5u rpu=1e12 kp=13
+Vp12 p12 0 12
+Vp5 p5 0 5
+Vbank bank0 0 23
+Rbk bank0 bk1 5m
+Lbk bk1 bank 10n
+Vpwm pwmref 0 {5*code/256*vref_k}
+R70 pwmref ref 1k
+R71 p12 clampg 5.6k
+S22 clampg 0 run 0 SWQ22
+Cq22 clampg 0 30p
+D70 clampg ca D4148
+R72 ca fb 3.3k
+D71 clampg cb D4148
+R73 cb fbb 3.3k
+R27 fbb 0 1k
+R74 clampg ka 33k
+C73 ka fb 820p
+R75 clampg kb 33k
+C74 kb fbb 820p
+XU20 ref fb oa p12 0 OPA2171B vos={vosx}
+QB1 p12 oa eb QN
+QB2 0 oa eb QP
+RX eb gate_o 47
+RBB eb 0 2.2k
+R22 gate_o gate 22
+R24 gate 0 10k
+M20 drn gate s0 IRFP260N
+Lsrc s0 src 10n
+R20 src s1 20m
+Lsh s1 0 1.5n
+R26 src fb 1k
+C71 gate_o cm 1.2n
+C75 cm fb 1.2n
+R28 p5 fb 2meg
+DL bank la DLED
+Vil la lb 0
+Lh lb drn {lh}
+R76 drn sn 3.3
+Visn sn sn1 0
+C78 sn1 sn2 {csn}
+Lsn sn2 bank 3n
+* Rlsn: numerical aid only (19 mR of 3 nH at 1 MHz is 5000x lower);  the snubber C without it stops at t = 0
+Rlsn sn2 bank 100
+* Rpu: drain pull-up to BANK. 1e12 (off) by default; X100P sets 1 M to pin the idle drain at
+*   BANK (a dark string with no leakage path), the worst case for C78's swing and R76's energy.
+Rpu drn bank {rpu}
+Bil il 0 V = i(Vil)
+Bis is 0 V = i(Visn)
+Bpw pw 0 V = i(Visn)*i(Visn)*3.3
+.model IRFP260N VDMOS(vto={vth} kp={kp} rd=10m rs=5m cgs=3.5n cgdmax=1.5n cgdmin=0.1n a=0.3 is=1e-9 cjo=2n)
+.ends
+
+Vrun run 0 PULSE(0 5 20u 1u 1u 1000u 2000u)
+X10 run CH vth=4 code=26 csn=1.1u
+X10A run CH vth=4 code=26 lh=0.3u csn=1.1u
+X25 run CH vth=4 code=64 csn=1.1u
+X100 run CH vth=4 code=255 csn=1.1u
+X100L run CH vth=2 code=255
+X10L run CH vth=2 code=26
+* X100P: 100 %, drain pinned at BANK through 1 M (P11 review F2 case)
+X100P run CH vth=4 code=255 csn=1.1u rpu=1meg
+
+X10G run CH vth=4 code=26 csn=1.1u lh=0.5u
+X100G run CH vth=4 code=255 csn=1.1u lh=0.5u
+
+X10T run CH vth=4 code=26 csn=1.1u kp=28
+X10AT run CH vth=4 code=26 lh=0.3u csn=1.1u kp=28
+X25T run CH vth=4 code=64 csn=1.1u kp=28
+X100T run CH vth=4 code=255 csn=1.1u kp=28
+X100LT run CH vth=2 code=255 kp=28
+X10LT run CH vth=2 code=26 kp=28
+X100PT run CH vth=4 code=255 csn=1.1u rpu=1meg kp=28
+X10GT run CH vth=4 code=26 csn=1.1u lh=0.5u kp=28
+X100GT run CH vth=4 code=255 csn=1.1u lh=0.5u kp=28
+
+.tran 0.1u 1300u 0 0.2u
+* settled source voltage (I x 20 mOhm) just before RUN falls
+.meas tran vf10 FIND v(x10.src) AT=1000u
+.meas tran vf25 FIND v(x25.src) AT=1000u
+.meas tran vf100 FIND v(x100.src) AT=1000u
+.meas tran vfl100 FIND v(x100l.src) AT=1000u
+* rise: RUN 50 % to 90 % of the settled current
+.meas tran rise10 TRIG v(run) VAL=2.5 RISE=1 TARG v(x10.src) VAL={0.9*vs10} RISE=1
+.meas tran rise25 TRIG v(run) VAL=2.5 RISE=1 TARG v(x25.src) VAL={0.9*vs25} RISE=1
+.meas tran rise100 TRIG v(run) VAL=2.5 RISE=1 TARG v(x100.src) VAL={0.9*vs100} RISE=1
+.meas tran riselo100 TRIG v(run) VAL=2.5 RISE=1 TARG v(x100l.src) VAL={0.9*vs100} RISE=1
+* fall: RUN 50 % down to 10 % of the settled current
+.meas tran fall10 TRIG v(run) VAL=2.5 FALL=1 TARG v(x10.src) VAL={0.1*vs10} FALL=1
+.meas tran fall25 TRIG v(run) VAL=2.5 FALL=1 TARG v(x25.src) VAL={0.1*vs25} FALL=1
+.meas tran fall100 TRIG v(run) VAL=2.5 FALL=1 TARG v(x100.src) VAL={0.1*vs100} FALL=1
+* overshoot peak and idle leak (before RUN, after RUN low)
+.meas tran pk10 MAX v(x10.src) FROM=20u TO=1000u
+.meas tran pk25 MAX v(x25.src) FROM=20u TO=1000u
+.meas tran pk100 MAX v(x100.src) FROM=20u TO=1000u
+.meas tran pkl100 MAX v(x100l.src) FROM=20u TO=1000u
+.meas tran pkl10 MAX v(x10l.src) FROM=20u TO=1000u
+.meas tran idle100 MAX v(x100l.src) FROM=1200u TO=1300u
+.meas tran pre100 MAX v(x100l.src) FROM=0u TO=19u
+* LED current (array side of the harness): RUN 50 % to 90 % / 10 % of the settled current
+.meas tran ilf10 FIND v(x10.il) AT=1000u
+.meas tran ilf25 FIND v(x25.il) AT=1000u
+.meas tran ilf100 FIND v(x100.il) AT=1000u
+.meas tran ilr10 TRIG v(run) VAL=2.5 RISE=1 TARG v(x10.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr10a TRIG v(run) VAL=2.5 RISE=1 TARG v(x10a.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr25 TRIG v(run) VAL=2.5 RISE=1 TARG v(x25.il) VAL={0.9*vs25/20m} RISE=1
+.meas tran ilr100 TRIG v(run) VAL=2.5 RISE=1 TARG v(x100.il) VAL={0.9*vs100/20m} RISE=1
+.meas tran ilfall10 TRIG v(run) VAL=2.5 FALL=1 TARG v(x10.il) VAL={0.1*vs10/20m} FALL=1
+.meas tran ilfall100 TRIG v(run) VAL=2.5 FALL=1 TARG v(x100.il) VAL={0.1*vs100/20m} FALL=1
+* drain swing and the snubber resistor's duty (energy per flash edge pair, peak power)
+.meas tran vdpk MAX v(x100l.drn) FROM=1020u TO=1300u
+.meas tran isnpk MAX v(x100.is) FROM=20u TO=1300u
+.meas tran isnmn MIN v(x100.is) FROM=20u TO=1300u
+.meas tran esn100 INTEG v(x100.pw) FROM=0 TO=1300u
+.meas tran esn100l INTEG v(x100l.pw) FROM=0 TO=1300u
+.meas tran psnpk MAX v(x100.pw) FROM=0 TO=1300u
+.meas tran psnpkl MAX v(x100l.pw) FROM=0 TO=1300u
+.meas tran esn100p INTEG v(x100p.pw) FROM=0 TO=1300u
+.meas tran psnpkp MAX v(x100p.pw) FROM=0 TO=1300u
+* equivalent pulse width E/Ppk (both edges summed, so it overstates one pulse: conservative
+*   against the CRCW0805-HP continuous-pulse curve, ~125 W at 4 us, ~85 W at 10 us)
+.meas tran wsn100 PARAM='esn100/psnpk'
+.meas tran wsn100p PARAM='esn100p/psnpkp'
+.meas tran vf10g FIND v(x10g.src) AT=1000u
+.meas tran vf100g FIND v(x100g.src) AT=1000u
+.meas tran rise10g TRIG v(run) VAL=2.5 RISE=1 TARG v(x10g.src) VAL={0.9*vs10} RISE=1
+.meas tran rise100g TRIG v(run) VAL=2.5 RISE=1 TARG v(x100g.src) VAL={0.9*vs100} RISE=1
+.meas tran fall10g TRIG v(run) VAL=2.5 FALL=1 TARG v(x10g.src) VAL={0.1*vs10} FALL=1
+.meas tran fall100g TRIG v(run) VAL=2.5 FALL=1 TARG v(x100g.src) VAL={0.1*vs100} FALL=1
+.meas tran pk10g MAX v(x10g.src) FROM=20u TO=1000u
+.meas tran pk100g MAX v(x100g.src) FROM=20u TO=1000u
+.meas tran ilf10g FIND v(x10g.il) AT=1000u
+.meas tran ilf100g FIND v(x100g.il) AT=1000u
+.meas tran ilr10g TRIG v(run) VAL=2.5 RISE=1 TARG v(x10g.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr100g TRIG v(run) VAL=2.5 RISE=1 TARG v(x100g.il) VAL={0.9*vs100/20m} RISE=1
+.meas tran ilfall10g TRIG v(run) VAL=2.5 FALL=1 TARG v(x10g.il) VAL={0.1*vs10/20m} FALL=1
+.meas tran ilfall100g TRIG v(run) VAL=2.5 FALL=1 TARG v(x100g.il) VAL={0.1*vs100/20m} FALL=1
+.meas tran isnpkg MAX v(x100g.is) FROM=20u TO=1300u
+.meas tran isnmng MIN v(x100g.is) FROM=20u TO=1300u
+.meas tran esn100g INTEG v(x100g.pw) FROM=0 TO=1300u
+.meas tran psnpkg MAX v(x100g.pw) FROM=0 TO=1300u
+.meas tran wsn100g PARAM='esn100g/psnpkg'
+.meas tran vf10t FIND v(x10t.src) AT=1000u
+.meas tran vf25t FIND v(x25t.src) AT=1000u
+.meas tran vf100t FIND v(x100t.src) AT=1000u
+.meas tran vfl100t FIND v(x100lt.src) AT=1000u
+.meas tran rise10t TRIG v(run) VAL=2.5 RISE=1 TARG v(x10t.src) VAL={0.9*vs10} RISE=1
+.meas tran rise25t TRIG v(run) VAL=2.5 RISE=1 TARG v(x25t.src) VAL={0.9*vs25} RISE=1
+.meas tran rise100t TRIG v(run) VAL=2.5 RISE=1 TARG v(x100t.src) VAL={0.9*vs100} RISE=1
+.meas tran riselo100t TRIG v(run) VAL=2.5 RISE=1 TARG v(x100lt.src) VAL={0.9*vs100} RISE=1
+.meas tran fall10t TRIG v(run) VAL=2.5 FALL=1 TARG v(x10t.src) VAL={0.1*vs10} FALL=1
+.meas tran fall25t TRIG v(run) VAL=2.5 FALL=1 TARG v(x25t.src) VAL={0.1*vs25} FALL=1
+.meas tran fall100t TRIG v(run) VAL=2.5 FALL=1 TARG v(x100t.src) VAL={0.1*vs100} FALL=1
+.meas tran pk10t MAX v(x10t.src) FROM=20u TO=1000u
+.meas tran pk25t MAX v(x25t.src) FROM=20u TO=1000u
+.meas tran pk100t MAX v(x100t.src) FROM=20u TO=1000u
+.meas tran pkl100t MAX v(x100lt.src) FROM=20u TO=1000u
+.meas tran pkl10t MAX v(x10lt.src) FROM=20u TO=1000u
+.meas tran idle100t MAX v(x100lt.src) FROM=1200u TO=1300u
+.meas tran pre100t MAX v(x100lt.src) FROM=0u TO=19u
+.meas tran ilf10t FIND v(x10t.il) AT=1000u
+.meas tran ilf25t FIND v(x25t.il) AT=1000u
+.meas tran ilf100t FIND v(x100t.il) AT=1000u
+.meas tran ilr10t TRIG v(run) VAL=2.5 RISE=1 TARG v(x10t.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr10at TRIG v(run) VAL=2.5 RISE=1 TARG v(x10at.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr25t TRIG v(run) VAL=2.5 RISE=1 TARG v(x25t.il) VAL={0.9*vs25/20m} RISE=1
+.meas tran ilr100t TRIG v(run) VAL=2.5 RISE=1 TARG v(x100t.il) VAL={0.9*vs100/20m} RISE=1
+.meas tran ilfall10t TRIG v(run) VAL=2.5 FALL=1 TARG v(x10t.il) VAL={0.1*vs10/20m} FALL=1
+.meas tran ilfall100t TRIG v(run) VAL=2.5 FALL=1 TARG v(x100t.il) VAL={0.1*vs100/20m} FALL=1
+.meas tran vdpkt MAX v(x100lt.drn) FROM=1020u TO=1300u
+.meas tran isnpkt MAX v(x100t.is) FROM=20u TO=1300u
+.meas tran isnmnt MIN v(x100t.is) FROM=20u TO=1300u
+.meas tran esn100t INTEG v(x100t.pw) FROM=0 TO=1300u
+.meas tran esn100lt INTEG v(x100lt.pw) FROM=0 TO=1300u
+.meas tran psnpkt MAX v(x100t.pw) FROM=0 TO=1300u
+.meas tran psnpklt MAX v(x100lt.pw) FROM=0 TO=1300u
+.meas tran esn100pt INTEG v(x100pt.pw) FROM=0 TO=1300u
+.meas tran psnpkpt MAX v(x100pt.pw) FROM=0 TO=1300u
+.meas tran wsn100t PARAM='esn100t/psnpkt'
+.meas tran wsn100pt PARAM='esn100pt/psnpkpt'
+.meas tran vf10gt FIND v(x10gt.src) AT=1000u
+.meas tran vf100gt FIND v(x100gt.src) AT=1000u
+.meas tran rise10gt TRIG v(run) VAL=2.5 RISE=1 TARG v(x10gt.src) VAL={0.9*vs10} RISE=1
+.meas tran rise100gt TRIG v(run) VAL=2.5 RISE=1 TARG v(x100gt.src) VAL={0.9*vs100} RISE=1
+.meas tran fall10gt TRIG v(run) VAL=2.5 FALL=1 TARG v(x10gt.src) VAL={0.1*vs10} FALL=1
+.meas tran fall100gt TRIG v(run) VAL=2.5 FALL=1 TARG v(x100gt.src) VAL={0.1*vs100} FALL=1
+.meas tran pk10gt MAX v(x10gt.src) FROM=20u TO=1000u
+.meas tran pk100gt MAX v(x100gt.src) FROM=20u TO=1000u
+.meas tran ilf10gt FIND v(x10gt.il) AT=1000u
+.meas tran ilf100gt FIND v(x100gt.il) AT=1000u
+.meas tran ilr10gt TRIG v(run) VAL=2.5 RISE=1 TARG v(x10gt.il) VAL={0.9*vs10/20m} RISE=1
+.meas tran ilr100gt TRIG v(run) VAL=2.5 RISE=1 TARG v(x100gt.il) VAL={0.9*vs100/20m} RISE=1
+.meas tran ilfall10gt TRIG v(run) VAL=2.5 FALL=1 TARG v(x10gt.il) VAL={0.1*vs10/20m} FALL=1
+.meas tran ilfall100gt TRIG v(run) VAL=2.5 FALL=1 TARG v(x100gt.il) VAL={0.1*vs100/20m} FALL=1
+.meas tran isnpkgt MAX v(x100gt.is) FROM=20u TO=1300u
+.meas tran isnmngt MIN v(x100gt.is) FROM=20u TO=1300u
+.meas tran esn100gt INTEG v(x100gt.pw) FROM=0 TO=1300u
+.meas tran psnpkgt MAX v(x100gt.pw) FROM=0 TO=1300u
+.meas tran wsn100gt PARAM='esn100gt/psnpkgt'
+.end

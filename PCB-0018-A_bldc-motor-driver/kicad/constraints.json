@@ -1,14 +1,14 @@
 {
   "power": [
     {"net": "/power_in/VM_IN", "current_a": 13, "dt_c": 20, "via_amps": 1.0, "pdn": false},
-    {"net": "VM", "current_a": 13, "dt_c": 20, "via_amps": 1.0},
+    {"net": "VM", "current_a": 13, "dt_c": 20, "via_amps": 1.0, "loads": {"U201": 0.5}},
     {"net": "GND", "current_a": 13, "dt_c": 20, "via_amps": 1.0},
     {"net": "/PHASE_A", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
     {"net": "/PHASE_B", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
     {"net": "/PHASE_C", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
-    {"net": "/power_stage/LS_SRC_A", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
-    {"net": "/power_stage/LS_SRC_B", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
-    {"net": "/power_stage/LS_SRC_C", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false},
+    {"net": "/power_stage/LS_SRC_A", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false, "loads": {"NT401": 0.01}},
+    {"net": "/power_stage/LS_SRC_B", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false, "loads": {"NT402": 0.01}},
+    {"net": "/power_stage/LS_SRC_C", "current_a": 10, "dt_c": 20, "via_amps": 1.0, "pdn": false, "loads": {"NT403": 0.01}},
     {"net": "+5V", "current_a": 0.65, "dt_c": 10, "via_amps": 0.5},
     {"net": "/regulators/BUCK_SW", "current_a": 0.9, "dt_c": 10, "pdn": false},
     {"net": "+12V", "current_a": 0.1, "dt_c": 10, "via_amps": 0.5},
@@ -22,6 +22,7 @@
     {"p": "/ISNS_B_P", "n": "/ISNS_B_N", "base": "ISNS_B", "gap_mm": 0.2, "max_skew_mm": 3, "max_uncoupled_mm": 3},
     {"p": "/ISNS_C_P", "n": "/ISNS_C_N", "base": "ISNS_C", "gap_mm": 0.2, "max_skew_mm": 3, "max_uncoupled_mm": 3}
   ],
+  "esd": {"internal": ["J601"]},
   "voltages": [
     {"net": "/power_in/VM_IN", "voltage": 45},
     {"net": "VM", "voltage": 45},

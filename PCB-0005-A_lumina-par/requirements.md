@@ -125,16 +125,47 @@ non-isolated PoE topology compliant.
 > contacts crossed - so the MATED pair is correct. But it means:
 >
 > * **ICD position 1 = this board's pad 2.** Probing "pin 1" by the map above
->   on the daughter reads `GND`, not `+48V_SW`; probing pad 1 reads 57 V while
->   the map says GND. Both mistakes are available and one of them is dangerous.
+>   on the daughter reads `GND`, not `+48V_SW`; probing pad 2 reads up to 57 V
+>   while the map says `GND`. Both mistakes are available and one is dangerous.
 > * The silkscreen triangle added at P8 marks the pad that mates **carrier
 >   position 1** - i.e. it marks pad 2, deliberately. It is a MATED-VIEW mark.
->   A stale, unprintable circle from the footprint still sits on pad 1; ignore it.
+>   The footprint's old box and dot around pad 1 are removed.
 >
 > Before this was found, both boards transcribed the ICD map literally by pin
 > number, which crossed 12 of 14 J3 contacts and **shorted +48V_SW to GND at six
 > of them**. That is why this note exists. When probing this board, use the pad
-> numbers in `boards/lumina-par/work/board.net`, never the position map above.
+> numbers in the table below, never the position map above.
+
+**Daughter pad table** (the numbers to probe by; read from the board's pad nets).
+
+J3:
+
+| board pad | ICD position | net | board pad | ICD position | net |
+|---|---|---|---|---|---|
+| 1 | 2 | GND | 2 | 1 | +48V_SW |
+| 3 | 4 | GND | 4 | 3 | +48V_SW |
+| 5 | 6 | GND | 6 | 5 | +48V_SW |
+| 7 | 8 | GND | 8 | 7 | GND |
+| 9 | 10 | GND | 10 | 9 | +12V |
+| 11 | 12 | +3V3 | 12 | 11 | +12V |
+| 13 | 14 | +3V3 | 14 | 13 | GND |
+
+J4:
+
+| board pad | ICD position | net | board pad | ICD position | net |
+|---|---|---|---|---|---|
+| 1 | 2 | PWM1 | 2 | 1 | PWM0 |
+| 3 | 4 | GND | 4 | 3 | GND |
+| 5 | 6 | PWM3 | 6 | 5 | PWM2 |
+| 7 | 8 | PWM5 | 8 | 7 | PWM4 |
+| 9 | 10 | GND | 10 | 9 | GND |
+| 11 | 12 | PWM7 | 12 | 11 | PWM6 |
+| 13 | 14 | n/c (DSPI_SCK) | 14 | 13 | GND |
+| 15 | 16 | n/c (MISO) | 16 | 15 | n/c (MOSI) |
+| 17 | 18 | I2C_SCL | 18 | 17 | n/c (CSn) |
+| 19 | 20 | ADC0 | 20 | 19 | I2C_SDA |
+| 21 | 22 | ID_ADC | 22 | 21 | ADC1 |
+| 23 | 24 | FAULT | 24 | 23 | ENABLE |
 
 ### 2.2 J4 - SIGNAL block, 2x12, daughter side
 
@@ -316,11 +347,11 @@ step. See question 12.
 |---|---|
 | Outline | **100.0 x 80.0 mm** |
 | Corner radius | **3.0 mm**, all four corners |
-| Mounting holes | **4x M3 (3.2 mm) at 5 mm inset** (a 90 x 70 mm rectangle) **plus a 5th M3 at (46, 74)** |
+| Mounting holes | **4x M3 (3.2 mm) at 3 mm inset** (a 94 x 74 mm rectangle: (3,3) (97,3) (97,77) (3,77)) **plus a 5th M3 at (46, 74)** (carrier ICD s7.1 rev A7: `PCB-0004-A_lumina-carrier/architecture/connector-icd.md`) |
 | Thickness | 1.6 mm |
 | Coordinate origin | board top-left, x right, y down |
 | Mated board-to-board height | **11.0 mm** hard-seated |
-| Standoffs | 5x M3 female-female, 11.0 mm |
+| Standoffs | 5x M3 female-female, 11.0 mm; at the four corners use standoffs of 5.0 mm OD or less and washers of 5.0-5.5 mm OD, or none |
 
 ### 5.1 The RJ45 notch - hard requirement from P2 onward
 
@@ -358,8 +389,8 @@ must be checked in the mated view, not assumed from the footprint.
 ### 5.4 Pipeline facts that constrain P5 (verified in this repo, not assumed)
 
 - `board_init.py --mounting-holes N` places holes at **inset = margin / 2**
-  (confirmed in the script). The ICD's 5 mm inset therefore requires
-  **`--margin 10`**, not the default 6. The corner radius is separately clamped
+  (confirmed in the script). The ICD's 3 mm inset is the default
+  **`--margin 6`**. The corner radius is separately clamped
   in the worker; read the report's `corner_radius` field and `worker_notes`
   rather than assuming the requested 3.0 mm was honoured.
 - **`board_init.py` has NO notch/cutout option** (`--outline` takes only `auto`
@@ -641,7 +672,7 @@ batch of 6-8 fixtures (they will then be same-reel and closely matched anyway)
 
 **12. Confirm the board outline - MECH-02, needed before P5.** The ICD proposes
 the common footprint: **100.0 x 80.0 mm, 3.0 mm corner radius, 1.6 mm thick,
-4x M3 at 5 mm inset plus a 5th M3 at (46, 74), and the mandatory 30 x 26 mm
+4x M3 at 3 mm inset (was 5 mm until carrier rev A7) plus a 5th M3 at (46, 74), and the mandatory 30 x 26 mm
 notch at (6, 0)-(36, 26)**. ai-ee has **no outline-shrink step** - whatever is
 passed to `board_init` at P5 is permanent, so this must be confirmed, not
 inherited silently.

@@ -61,7 +61,7 @@ INTO `VBUS`; do not emit two power entries for one net.
 | `/BC12_DIS` | U1 pin 4 (DP) + pin 5 (DM) tied together | PD-only operation - **one net, deliberately shorted** (see V12) |
 | `/ZBIAS` | D2 anode, R6 pin 1 | window detector bias chain from `/VIND` |
 | `/HV_B` | R6 pin 2, Q1A base, R7 | R7 4k7 to GND kills zener knee leakage |
-| `/HV_OK` | Q1A collector, R8, D6 cathode, R9 | high above ~6.7 V on the bus = profile achieved |
+| `/HV_OK` | Q1A collector, R8, D6 cathode, R9 | high above ~7.7 V on the bus = profile achieved |
 | `/FB_B` | R9 pin 2, Q1B base | inverter drive |
 | `/FB_K` | Q1B collector, D5 cathode | red "5V ONLY" leg |
 

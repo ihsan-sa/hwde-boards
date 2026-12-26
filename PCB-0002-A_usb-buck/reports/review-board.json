@@ -19,7 +19,8 @@
    "refs": ["J2"],
    "msg": "SWD header has zero silkscreen pin labels (board's only silk text is refdes). requirements.md s2 and architecture blocks.md ('Silkscreen every pin') promise labeled pins; pin 1 is a +3V3 REFERENCE OUTPUT and an unlabeled header invites a reversed ST-Link hookup that back-drives the buck output and kills debug. Pin-1 square pad is invisible after the header is soldered. Add 3V3/SWCLK/GND/SWDIO labels + pin-1 tick.",
    "source": "review.board",
-   "kind": "silk-missing-pin-labels"
+   "kind": "silk-missing-pin-labels",
+   "answer": {"disposition": "fixed", "how": "J2 now has 3V3, CLK, GND and IO printed by pins 1 to 4, plus 'SWD'. Each label's x matches its pad, so pin 1 can be told apart by its 3V3 label. The F.Silkscreen gerber in the order zip draws the same points as a fresh export of the board (checked 2026-12-25)."}
   },
   {
    "check": "board-review",

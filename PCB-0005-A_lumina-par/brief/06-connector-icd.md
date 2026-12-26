@@ -510,7 +510,7 @@ Why this is binding, with the arithmetic:
 |---|---|
 | **Board outline** | **100.0 x 80.0 mm** (derivation: `stackup.md` s4.1) |
 | **Corner radius** | **3.0 mm**, all four corners |
-| **Mounting holes** | **3x M3 (3.2 mm) at 5 mm inset** (top-right, bottom-right, bottom-left) **plus a 4th M3 at (46, 74)**. **The top-left corner hole is DELETED - see the rev A8 note below.** |
+| **Mounting holes** | **4x M3 (3.2 mm) at 3 mm inset** **plus a 5th M3 at (46, 74)** - see the 2026-12-25 amendment in s7.3. |
 | **Board thickness** | 1.6 mm |
 | Coordinate origin for this ICD | board top-left corner, x right, y down |
 | **RJ45 position on the carrier** | **top edge**, body (10, 0) - (32, 22) |
@@ -556,12 +556,18 @@ Why this is binding, with the arithmetic:
 
 ### 7.3 Stack height and standoffs
 
+> **Amendment 2026-12-25 (carrier ICD s7.1 rev A7 is binding).** The corner holes are
+> at **3 mm inset**: (3,3) (97,3) (97,77) (3,77), plus H5 at (46,74). The carrier was
+> built that way. All five standoffs are used again, because a hole at (3,3) is clear of
+> the notch at x = 6. At the four corners use standoffs of 5.0 mm OD or less and washers
+> of 5.0-5.5 mm OD, or none. The rev A8 text about 5 mm inset below is history.
+
 | Item | Value |
 |---|---|
 | Arrangement | **Stacked mezzanine, daughter above the carrier** (Q4 option a) |
 | **Mated board-to-board height** | **11.0 mm** hard-seated (2.5 mm male insulator + 8.5 mm socket body), against a positive mechanical stop |
 | Male mating pin length | 6.0 mm |
-| **Standoffs** | **4x M3 female-female, 11.0 mm** - three corners plus H5. **NOT the top-left corner** (rev A8). |
+| **Standoffs** | **5x M3 female-female, 11.0 mm** - four corners plus H5 (amendment 2026-12-25). |
 
 > **REV A8, 2026-08-08 - THE TOP-LEFT CORNER STANDOFF IS DELETED. This section previously
 > specified 5.** Found at LUM-PAR-A's P8 board review and verified geometrically: **s7.1's

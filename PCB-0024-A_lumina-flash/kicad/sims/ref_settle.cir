@@ -1,0 +1,56 @@
+* ref_settle.cir - PWM_RAW -> REF_G settle and ripple (P11, review N1)
+* chain (data sheet + pulse sheet): PWM_RAW (TIM1 CH3, 187.5 kHz, 8-bit, 5 V push-pull,
+*   firmware/src/main.c) -> R34 5.6k -> C34 10 nF -> R35 5.6k -> C35 100 nF || R36 330 R
+*   (PWM_REF, scale vref_k = 330/11530) -> R70 1k -> C77 10 nF (REF_G, U20 pins 3/5,
+*   high-Z op-amp inputs). C77 was 100 nF (tau 100 us); 10 nF gives tau 10 us.
+* requirement: firmware/src/strobe.h STROBE_SETTLE_US = 400 us from a PWM code write to RUN;
+*   REF_G must be inside 0.5 LSB (0.5 x 5/256 x vref_k = 0.279 mV) of its final value by then.
+* instances: the PWM averaged as a step (the 187.5 kHz carrier is checked apart):
+*   XF  0 -> 255 full-scale step, nominal parts
+*   XL  0 -> 26 (10 %) step, nominal parts
+*   XT  0 -> 255 step, C34/C35/C77 +20 % and R +1 % (slow corner)
+*   XD  255 -> 0 step down, slow corner
+*   XP  real 187.5 kHz PWM at code 128 (50 %) from t = 0: ripple at REF_G after 3 ms
+* covers: R34 R35 C34 C35 R36 R70 C77
+
+.subckt RCH raw refg params: kc=1 kr=1
+R34 raw f1 {5.6k*kr}
+C34 f1 0 {10n*kc}
+R35 f1 pwmref {5.6k*kr}
+C35 pwmref 0 {100n*kc}
+R36 pwmref 0 {330*kr}
+R70 pwmref refg {1k*kr}
+C77 refg 0 {10n*kc}
+.ends
+
+.param lsb={5/256*330/11530}
+Vf rf 0 PULSE(0 {5*255/256} 100u 10n 10n 10m 20m)
+Vl rl 0 PULSE(0 {5*26/256} 100u 10n 10n 10m 20m)
+Vd rd 0 PULSE({5*255/256} 0 100u 10n 10n 10m 20m)
+Vp rp 0 PULSE(0 5 0 5n 5n {0.5/187.5k-5n} {1/187.5k})
+XF rf gf RCH
+XL rl gl RCH
+XT rf gt RCH kc=1.2 kr=1.01
+XD rd gd RCH kc=1.2 kr=1.01
+XP rp gp RCH
+
+.tran 20n 4m 0 20n
+* error at RUN (code write at 100 us + 400 us), in LSB, against the final value at 4 ms
+.meas tran fF FIND v(gf) AT=4m
+.meas tran aF FIND v(gf) AT=500u
+.meas tran eF param='abs(fF-aF)/lsb'
+.meas tran fL FIND v(gl) AT=4m
+.meas tran aL FIND v(gl) AT=500u
+.meas tran eL param='abs(fL-aL)/lsb'
+.meas tran fT FIND v(gt) AT=4m
+.meas tran aT FIND v(gt) AT=500u
+.meas tran eT param='abs(fT-aT)/lsb'
+.meas tran fD FIND v(gd) AT=4m
+.meas tran aD FIND v(gd) AT=500u
+.meas tran eD param='abs(fD-aD)/lsb'
+* PWM carrier ripple at REF_G, peak-to-peak over the last 0.5 ms, in LSB
+.meas tran pmx MAX v(gp) FROM=3.5m TO=4m
+.meas tran pmn MIN v(gp) FROM=3.5m TO=4m
+.meas tran rpp param='(pmx-pmn)/lsb'
+.meas tran pav AVG v(gp) FROM=3.5m TO=4m
+.end

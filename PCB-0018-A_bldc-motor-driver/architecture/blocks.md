@@ -80,7 +80,7 @@ cable the owner may not have).
 
 **io.** Control: JST-GH 4-pin (GND, +5V out through a 0.2 A PTC, UART TX, RX) with series 100 ohm + ESD.
 Sensor: 8-pin (5V via 0.2 A PTC, GND, HA, HB, HC, ENC_A, ENC_B, ENC_Z) with 4.7 k pull-ups to +3V3 (Halls are
-open-drain; 5 V push-pull encoders land on FT pins) and 100 ohm / 1 nF filters. Four M3 corner holes.
+open-drain; 5 V push-pull encoders land on FT pins) and 100 ohm / 2.2 nF filters. Four M3 corner holes.
 
 ## Conflicts resolved (which source lost, and why)
 

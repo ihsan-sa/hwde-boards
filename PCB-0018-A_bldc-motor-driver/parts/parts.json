@@ -12,9 +12,63 @@
       "price": 5.3818,
       "datasheet": "https://www.lcsc.com/product-detail/microcontrollers-mcu-mpu-soc_stmicroelectron",
       "alternates": [
-        {"mpn": "STM32G474CBT6", "lcsc": "C730123"}
+        {
+          "mpn": "STM32G474CBT6",
+          "lcsc": "C730123"
+        }
       ],
-      "role": "MCU: FOC control, 2x ADC, TIM1 BKIN comparators, HRTIM-class G4 family, pin/package-compatible alternate"
+      "role": "MCU: FOC control, 2x ADC, TIM1 BKIN comparators, HRTIM-class G4 family, pin/package-compatible alternate",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "CPU Maximum Speed",
+          "value": "170MHz"
+        },
+        {
+          "name": "DAC (Bit)",
+          "value": "12bit"
+        },
+        {
+          "name": "Program Memory Type",
+          "value": "FLASH"
+        },
+        {
+          "name": "Program Storage Size",
+          "value": "128KB"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "1.71V~3.6V"
+        },
+        {
+          "name": "Core Size",
+          "value": "32 Bit"
+        },
+        {
+          "name": "RAM Size",
+          "value": "32KB"
+        },
+        {
+          "name": "CPU Core",
+          "value": "ARM Cortex-M4F"
+        },
+        {
+          "name": "Number of I/O",
+          "value": "38"
+        },
+        {
+          "name": "ADC (Bit)",
+          "value": "12bit"
+        },
+        {
+          "name": "Oscillator Type",
+          "value": "Built-in"
+        }
+      ],
+      "description": "-40℃~+85℃ 1.71V~3.6V 128KB 12bit 12bit 170MHz 32 Bit 32KB 38 ARM Cortex-M4F Built-in FLASH LQFP-48(7x7) Microcontrollers (MCU/MPU/SOC) ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -28,9 +82,43 @@
       "price": 0.5879,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2302220130_Texas-Instruments-DRV8300DRGER_C3655801.pdf",
       "alternates": [
-        {"mpn": "DRV8300NRGER", "lcsc": "C3655266"}
+        {
+          "mpn": "DRV8300NRGER",
+          "lcsc": "C3655266"
+        }
       ],
-      "role": "3-phase 6-PWM gate driver. Verified: LCSC/datasheet feature line lists 'Built-in bootstrap diode' for the D suffix only; the N suffix (alternate, no integrated bootstrap diode, needs external boot diode per phase) omits it. D suffix confirmed correct per blocks.md 'integrated bootstrap diodes' decision."
+      "role": "3-phase 6-PWM gate driver. Verified: LCSC/datasheet feature line lists 'Built-in bootstrap diode' for the D suffix only; the N suffix (alternate, no integrated bootstrap diode, needs external boot diode per phase) omits it. D suffix confirmed correct per blocks.md 'integrated bootstrap diodes' decision.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Integrated FETs",
+          "value": "No"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "5V~20V"
+        },
+        {
+          "name": "Drive Type",
+          "value": "Three Phase"
+        },
+        {
+          "name": "Quiescent Current(Iq)",
+          "value": "800uA"
+        },
+        {
+          "name": "Peak Current",
+          "value": "1.5A"
+        },
+        {
+          "name": "Interface",
+          "value": "PWM"
+        }
+      ],
+      "description": "-40℃~+125℃ 1.5A 10ns 3 5V~20V 5ns 750mA 800uA Interleaved conduction protection、Dead-time control、Built-in bootstrap diode Low Side、High Side MOSFET VQFN-24(4x4) Brushless DC (BLDC) Motor Driver ROHS"
     },
     {
       "ref_prefix_hint": "Q",
@@ -43,15 +131,95 @@
       "stock": 12128,
       "price": 0.7714,
       "price_breaks": [
-        {"qty": 1, "price": 0.7714}, {"qty": 10, "price": 0.6171}, {"qty": 30, "price": 0.5392},
-        {"qty": 100, "price": 0.4629}, {"qty": 500, "price": 0.4174}, {"qty": 1500, "price": 0.393}
+        {
+          "qty": 1,
+          "price": 0.7714
+        },
+        {
+          "qty": 10,
+          "price": 0.6171
+        },
+        {
+          "qty": 30,
+          "price": 0.5392
+        },
+        {
+          "qty": 100,
+          "price": 0.4629
+        },
+        {
+          "qty": 500,
+          "price": 0.4174
+        },
+        {
+          "qty": 1500,
+          "price": 0.393
+        }
       ],
       "brand": "onsemi",
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2410010303_onsemi-NTMFS5C628NLT1G_C145537.pdf",
       "alternates": [
-        {"mpn": "BSC028N06NS", "lcsc": ""}
+        {
+          "mpn": "BSC028N06NS",
+          "lcsc": ""
+        }
       ],
-      "role": "60V power-stage FET, x6 per board (3 legs, HS+LS) plus x1 as the RP FET (Q101) = 7 per board. Datasheet-verified: Rds(on) 2.4 mOhm @ Vgs=10V (blocks.md claimed ~2 mOhm, confirmed), 60V, package SO-8FL confirmed. Qg not independently re-verified from the datasheet text extraction (illegible in fetch) but LCSC attribute states 52 nC@10V matching blocks.md; treat Qg as LCSC-sourced, not datasheet-page-confirmed. Alternate BSC028N06NS (blocks.md rejected-list alt) not found in parts_search live catalog under that exact string - flagged as unverified alternate, no LCSC id."
+      "role": "60V power-stage FET, x6 per board (3 legs, HS+LS) plus x1 as the RP FET (Q101) = 7 per board. Datasheet-verified: Rds(on) 2.4 mOhm @ Vgs=10V (blocks.md claimed ~2 mOhm, confirmed), 60V, package SO-8FL confirmed. Qg not independently re-verified from the datasheet text extraction (illegible in fetch) but LCSC attribute states 52 nC@10V matching blocks.md; treat Qg as LCSC-sourced, not datasheet-page-confirmed. Alternate BSC028N06NS (blocks.md rejected-list alt) not found in parts_search live catalog under that exact string - flagged as unverified alternate, no LCSC id.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+175℃"
+        },
+        {
+          "name": "Vgs",
+          "value": "±20V"
+        },
+        {
+          "name": "Gate Charge(Qg)",
+          "value": "52nC@10V"
+        },
+        {
+          "name": "Reverse Transfer Capacitance (Crss@Vds)",
+          "value": "28pF"
+        },
+        {
+          "name": "Current - Continuous Drain(Id)",
+          "value": "150A"
+        },
+        {
+          "name": "Drain to Source Voltage",
+          "value": "60V"
+        },
+        {
+          "name": "Output Capacitance(Coss)",
+          "value": "1.7nF"
+        },
+        {
+          "name": "RDS(on)",
+          "value": "3.3mΩ@4.5V"
+        },
+        {
+          "name": "Input Capacitance(Ciss)",
+          "value": "3.6nF"
+        },
+        {
+          "name": "Type",
+          "value": "N-Channel"
+        },
+        {
+          "name": "Gate Threshold Voltage (Vgs(th))",
+          "value": "2V"
+        },
+        {
+          "name": "Number",
+          "value": "1 N-channel"
+        },
+        {
+          "name": "Pd - Power Dissipation",
+          "value": "110W"
+        }
+      ],
+      "description": "-55℃~+175℃ 1 N-channel 1.7nF 110W 150A 28pF 2V 3.3mΩ@4.5V 3.6nF 52nC@10V 60V N-Channel SO-8FL MOSFETs ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -65,9 +233,75 @@
       "price": 0.9013,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2309191425_Texas-Instruments-INA240A1DR_C2060769.pdf",
       "alternates": [
-        {"mpn": "INA240A1D", "lcsc": "C1346458"}
+        {
+          "mpn": "INA240A1D",
+          "lcsc": "C1346458"
+        }
       ],
-      "role": "Current-sense amp, gain 20V/V, x3 per board. Re-searched per task: LCSC/stock reconfirmed live (27297 in stock, well over 5x*3legs*5boards=75). Package SOIC-8 pin-compatible alternate same family, different tube/reel code, lower stock (2049) but still >5x."
+      "role": "Current-sense amp, gain 20V/V, x3 per board. Re-searched per task: LCSC/stock reconfirmed live (27297 in stock, well over 5x*3legs*5boards=75). Package SOIC-8 pin-compatible alternate same family, different tube/reel code, lower stock (2049) but still >5x.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Vos - Input Offset Voltage",
+          "value": "5uV"
+        },
+        {
+          "name": "Input Offset Voltage Drift(Vos TC)",
+          "value": "250nV/℃"
+        },
+        {
+          "name": "Single Supply",
+          "value": "2.7V~5.5V"
+        },
+        {
+          "name": "Slew Rate",
+          "value": "2V/us"
+        },
+        {
+          "name": "Common Mode Rejection Ratio (CMRR)",
+          "value": "132dB"
+        },
+        {
+          "name": "Differential Voltage",
+          "value": "±80V"
+        },
+        {
+          "name": "Number of Channels",
+          "value": "1"
+        },
+        {
+          "name": "Vcm - Common Mode Voltage",
+          "value": "-4V~80V"
+        },
+        {
+          "name": "Bandwidth",
+          "value": "400kHz"
+        },
+        {
+          "name": "Noise density(eN)",
+          "value": "40nV/√Hz@1kHz"
+        },
+        {
+          "name": "Quiescent Current",
+          "value": "1.8mA"
+        },
+        {
+          "name": "Features",
+          "value": "Zero drift / auto-zero、Programmable output reference level、Analog output interface、External shunt"
+        },
+        {
+          "name": "Ib - Input Bias Current",
+          "value": "90uA"
+        },
+        {
+          "name": "Gain",
+          "value": "20V/V"
+        }
+      ],
+      "description": "-40℃~+125℃ -4V~80V 1 1.8mA 132dB 2.7V~5.5V 20V/V 250nV/℃ 2V/us 400kHz 40nV/√Hz@1kHz 5uV 90uA Bidirectional detection、Zero drift / auto-zero、Programmable output reference level、Analog output interface ±80V SOIC-8 Current Sense Amplifiers ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -75,13 +309,41 @@
       "mpn": "LM74500QDDFRQ1",
       "lcsc": "C5219210",
       "value": "LM74500-Q1",
+      "refdes": [
+        "U101"
+      ],
+      "assembly_class": "hand_install",
+      "assembly_notes": "JLC has none to place (checked 2026-12-25). Buy it at Mouser and hand-solder it after the boards arrive; without it Q101 stays off and the supply current runs through its body diode, which overheats at motor current. If JLC has stock again, remove assembly_class and rerun bom_cpl.py.",
       "package": "SOT-23-8-THIN",
       "basic": false,
       "stock": 23,
       "price": 3.7871,
       "datasheet": "https://www.ti.com/cn/lit/gpn/lm74500-q1",
       "alternates": [],
-      "role": "Reverse-polarity N-FET gate controller, non-blocking (regen-current-capable) per blocks.md decision #1/#6 (reverse-polarity-fet-no-blocking-for-regen-load knowledge record) - an ideal-diode/blocking part (LM5050/LM74700/LTC4357/LT4320 families, all searched) is functionally wrong here because it would block regen current and pump VBUS. LM74500-Q1 is TI's only non-blocking bidirectional-conduction RP controller on LCSC (single SKU, single source). RISK: stock is only 23 units against qty 5 boards x 1/board = 5 needed, but the skill's 5x rule (25) is not met - 23 < 25. No alternate exists that preserves the non-blocking function, so alternates is empty per rule 4. Re-verify stock close to order time; consider a small buffer buy now if stock drops further."
+      "role": "Reverse-polarity N-FET gate controller, non-blocking (regen-current-capable) per blocks.md decision #1/#6 (reverse-polarity-fet-no-blocking-for-regen-load knowledge record) - an ideal-diode/blocking part (LM5050/LM74700/LTC4357/LT4320 families, all searched) is functionally wrong here because it would block regen current and pump VBUS. LM74500-Q1 is TI's only non-blocking bidirectional-conduction RP controller on LCSC (single SKU, single source). RISK: stock is only 23 units against qty 5 boards x 1/board = 5 needed, but the skill's 5x rule (25) is not met - 23 < 25. No alternate exists that preserves the non-blocking function, so alternates is empty per rule 4. Re-verify stock close to order time; consider a small buffer buy now if stock drops further.",
+      "attributes": [
+        {
+          "name": "Number of Channels",
+          "value": "1"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "3.2V~65V"
+        },
+        {
+          "name": "Operating Temperature\t-",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Features",
+          "value": "Reverse voltage protection、Integrated charge pump"
+        },
+        {
+          "name": "Control Input Logic",
+          "value": "Active High"
+        }
+      ],
+      "description": "-40℃~+125℃ 2Ω 3.2V~65V Reverse voltage protection、Integrated charge pump SOT-23-8-THIN Power Distribution Switches ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -93,11 +355,57 @@
       "basic": false,
       "stock": 6006,
       "price": 0.1105,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2201141700_GOODWORK-SMCJ28A_C2943858.pdf",
       "alternates": [
-        {"mpn": "SMCJ28A", "lcsc": "C224047"}
+        {
+          "mpn": "SMCJ28A",
+          "lcsc": "C224047"
+        }
       ],
-      "role": "TVS clamp, 28V standoff / 45.4V clamp per blocks.md. Cheapest in-stock SMCJ28A SKU; alternate is a different brand/tube of the identical part number."
+      "role": "TVS clamp, 28V standoff / 45.4V clamp per blocks.md. Cheapest in-stock SMCJ28A SKU; alternate is a different brand/tube of the identical part number.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+150℃"
+        },
+        {
+          "name": "Type",
+          "value": "TVS"
+        },
+        {
+          "name": "Number of Channels",
+          "value": "Single-channel"
+        },
+        {
+          "name": "Peak Pulse Power Dissipation (Ppp)",
+          "value": "1.5kW"
+        },
+        {
+          "name": "Clamping Voltage",
+          "value": "45.4V"
+        },
+        {
+          "name": "Polarity",
+          "value": "Unidirectional"
+        },
+        {
+          "name": "Peak Pulse Current (Ipp)",
+          "value": "33A"
+        },
+        {
+          "name": "Voltage - Breakdown",
+          "value": "31.1V"
+        },
+        {
+          "name": "Reverse Stand-Off Voltage (Vrwm)",
+          "value": "28V"
+        },
+        {
+          "name": "Reverse Leakage Current (Ir)",
+          "value": "5uA"
+        }
+      ],
+      "description": "-55℃~+150℃ 1 1.5kW 28V 31.1V 33A 45.4V 5uA TVS Unidirectional DO-214AB(SMC) ESD and Surge Protection (TVS/ESD) ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -109,11 +417,65 @@
       "basic": false,
       "stock": 16753,
       "price": 1.9699,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2410121943_Texas-Instruments-LM5164DDAR_C477928.pdf",
       "alternates": [
-        {"mpn": "LM5164DDAT", "lcsc": "C2071198"}
+        {
+          "mpn": "LM5164DDAT",
+          "lcsc": "C2071198"
+        }
       ],
-      "role": "100V sync buck, VM -> +5V, 1A. Alternate is same part, tape-and-reel/tube variant, lower stock but still well over 5x."
+      "role": "100V sync buck, VM -> +5V, 1A. Alternate is same part, tape-and-reel/tube variant, lower stock but still well over 5x.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+150℃@(TJ)"
+        },
+        {
+          "name": "Function",
+          "value": "Step-down type"
+        },
+        {
+          "name": "Synchronous Rectifier",
+          "value": "Yes"
+        },
+        {
+          "name": "Frequency - Switching",
+          "value": "1MHz"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "6V~100V"
+        },
+        {
+          "name": "Output Type",
+          "value": "Adjustable"
+        },
+        {
+          "name": "Output Current",
+          "value": "1A"
+        },
+        {
+          "name": "Quiescent Current",
+          "value": "10.5uA"
+        },
+        {
+          "name": "Features",
+          "value": "Overcurrent Protection、Light load efficient mode、Operating status indication、Cycle-by-cycle current limiting、Built-in LDO regulator"
+        },
+        {
+          "name": "Switch tube (built-in/external)",
+          "value": "Built-in"
+        },
+        {
+          "name": "Topology",
+          "value": "Buck"
+        },
+        {
+          "name": "Number of Outputs",
+          "value": "1"
+        }
+      ],
+      "description": "-40℃~+150℃@(TJ) 1 10.5uA 1A 1MHz 6V~100V Adjustable Buck Buck Built-in Yes SO-8-EP DC-DC Converters ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -125,11 +487,69 @@
       "basic": false,
       "stock": 48885,
       "price": 0.7471,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1809151118_Texas-Instruments-TPS61040DBVR_C7722.pdf",
       "alternates": [
-        {"mpn": "TPS61040DBVRG", "lcsc": "C5145242"}
+        {
+          "mpn": "TPS61040DBVRG",
+          "lcsc": "C5145242"
+        }
       ],
-      "role": "+5V -> +12V boost for DRV8300 GVDD. Alternate same family, cheaper, also high stock."
+      "role": "+5V -> +12V boost for DRV8300 GVDD. Alternate same family, cheaper, also high stock.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃@(TJ)"
+        },
+        {
+          "name": "Function",
+          "value": "Boost"
+        },
+        {
+          "name": "Synchronous Rectifier",
+          "value": "No"
+        },
+        {
+          "name": "Frequency - Switching",
+          "value": "1MHz"
+        },
+        {
+          "name": "Output Type",
+          "value": "Adjustable"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "1.8V~6V"
+        },
+        {
+          "name": "Output Current",
+          "value": "400mA"
+        },
+        {
+          "name": "Quiescent Current",
+          "value": "28uA"
+        },
+        {
+          "name": "Features",
+          "value": "Overcurrent Protection、Light load efficient mode"
+        },
+        {
+          "name": "Switch tube (built-in/external)",
+          "value": "Built-in"
+        },
+        {
+          "name": "Topology",
+          "value": "Boost"
+        },
+        {
+          "name": "Output Voltage",
+          "value": "28V"
+        },
+        {
+          "name": "Number of Outputs",
+          "value": "1"
+        }
+      ],
+      "description": "-40℃~+125℃@(TJ) 1 1.8V~6V 1MHz 28V 28uA 400mA Adjustable Boost Boost Built-in No Overcurrent Protection、Light load efficient mode SOT-23-5 DC-DC Converters ROHS"
     },
     {
       "ref_prefix_hint": "U",
@@ -141,11 +561,65 @@
       "basic": false,
       "stock": 95665,
       "price": 0.199,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Texas-Instruments-TLV75733PDBVR_C485517.pdf",
       "alternates": [
-        {"mpn": "TLV75733PDRVR", "lcsc": "C2868428"}
+        {
+          "mpn": "TLV75733PDRVR",
+          "lcsc": "C2868428"
+        }
       ],
-      "role": "+5V -> +3V3 LDO, 1A. Alternate same family, WSON package (footprint change, kept as a pin-count-compatible logical alternate only)."
+      "role": "+5V -> +3V3 LDO, 1A. Alternate same family, WSON package (footprint change, kept as a pin-count-compatible logical alternate only).",
+      "attributes": [
+        {
+          "name": "Power Supply Rejection Ratio (PSRR)",
+          "value": "46dB@(100kHz)"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃@(Tj)"
+        },
+        {
+          "name": "standby current",
+          "value": "40uA"
+        },
+        {
+          "name": "Noise",
+          "value": "71.5uVrms"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "5.5V"
+        },
+        {
+          "name": "Output Type",
+          "value": "Fixed"
+        },
+        {
+          "name": "Output Current",
+          "value": "1A"
+        },
+        {
+          "name": "Output Configuration",
+          "value": "Positive"
+        },
+        {
+          "name": "Features",
+          "value": "Over Current Protection、Short Circuit Protection、Thermal shutdown、Enable control、Input under-voltage protection、Output discharge、Built-in soft-start"
+        },
+        {
+          "name": "Voltage Dropout",
+          "value": "650mV@(1A)"
+        },
+        {
+          "name": "Output Voltage",
+          "value": "3.3V"
+        },
+        {
+          "name": "Number of Outputs",
+          "value": "1"
+        }
+      ],
+      "description": "-40℃~+125℃@(Tj) 1 1A 3.3V 40uA 46dB@(100kHz) 5.5V 650mV@(1A) 71.5uVrms Fixed Positive Under Voltage Lockout、Over Current Protection、Over Temperature Protection、Soft Start SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -157,11 +631,37 @@
       "basic": false,
       "stock": 122692,
       "price": 0.0514,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304101800_Milliohm-HoYLR2512-3W-3mR-1-_C5375459.pdf",
       "alternates": [
-        {"mpn": "YLRY12-3-3F", "lcsc": "C20608765"}
+        {
+          "mpn": "YLRY12-3-3F",
+          "lcsc": "C20608765"
+        }
       ],
-      "role": "Low-side Kelvin current-sense shunt, x3 per board. 2512, 3W, 3 mOhm 1% matches architecture spec exactly (10A RMS/20A pk class per current-sense-shunt-selection-ladder record: 0.3W cont, 60mV peak at 20V/V gain)."
+      "role": "Low-side Kelvin current-sense shunt, x3 per board. 2512, 3W, 3 mOhm 1% matches architecture spec exactly (10A RMS/20A pk class per current-sense-shunt-selection-ladder record: 0.3W cont, 60mV peak at 20V/V gain).",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "3mΩ"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "3W"
+        },
+        {
+          "name": "Type",
+          "value": "Current Sense Resistor"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Surface Mount"
+        }
+      ],
+      "description": "3W 3mΩ Current Sense Resistor SMD ±1% 2512 Current Sense Resistors / Shunt Resistors ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -173,27 +673,95 @@
       "basic": false,
       "stock": 112983,
       "price": 0.1814,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_AISHI-Aihua-Group-ERS1JM471K20OT_C106675.pdf",
       "alternates": [
-        {"mpn": "ERG63V470M13X21", "lcsc": "C47344187"}
+        {
+          "mpn": "ERG63V470M13X21",
+          "lcsc": "C47344187"
+        }
       ],
-      "role": "Bulk electrolytic at VM entry, THT, >=470uF/>=35V per architecture (63V margin over the 45V clamp)."
+      "role": "Bulk electrolytic at VM entry, THT, >=470uF/>=35V per architecture (63V margin over the 45V clamp).",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+105℃"
+        },
+        {
+          "name": "Lifetime",
+          "value": "10000hrs@105℃"
+        },
+        {
+          "name": "Equivalent Series Resistance(ESR)",
+          "value": "32mΩ@100kHz"
+        },
+        {
+          "name": "Pin Spacing",
+          "value": "5mm"
+        },
+        {
+          "name": "Voltage Rating",
+          "value": "63V"
+        },
+        {
+          "name": "Height - Seated (Max)",
+          "value": "20mm"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±20%"
+        },
+        {
+          "name": "Polarity type",
+          "value": "Polarized"
+        },
+        {
+          "name": "Capacitance",
+          "value": "470uF"
+        },
+        {
+          "name": "Ripple Current",
+          "value": "2A@100kHz"
+        },
+        {
+          "name": "Diameter",
+          "value": "13mm"
+        }
+      ],
+      "description": "10000hrs@105℃ 13mm 20mm 470uF 5mm 63V ±20% 插件,D13xL20mm Aluminum Electrolytic Capacitors - Leaded ROHS"
     },
     {
       "ref_prefix_hint": "C",
       "block": "power_stage",
-      "mpn": "CS3225X7R106K500NRL",
-      "lcsc": "C2918502",
+      "mpn": "C3225X7R1H106KT000E",
+      "lcsc": "C432929",
       "value": "10uF 50V X7R",
       "package": "1210",
       "basic": false,
-      "stock": 59411,
-      "price": 0.2281,
-      "datasheet": "",
+      "stock": 16597,
+      "price": 0.298,
+      "datasheet": "https://www.lcsc.com/datasheet/C432929.pdf",
       "alternates": [
-        {"mpn": "C3225X7R1H106KT000E", "lcsc": "C432929"}
+        {
+          "mpn": "CS3225X7R106K500NRL",
+          "lcsc": "C2918502"
+        }
       ],
-      "role": "Per-leg HF ceramic bank, 3x per leg x3 legs = 9/board, per blocks.md '3x 10uF/50V X7R 1210 + 100nF directly across that leg'."
+      "role": "Per-leg HF ceramic bank, 3x per leg x3 legs = 9/board, per blocks.md '3x 10uF/50V X7R 1210 + 100nF directly across that leg'.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Capacitance",
+          "value": "10uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "10uF 50V X7R 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -205,11 +773,33 @@
       "basic": false,
       "stock": 17040,
       "price": 0.0838,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2411220213_FH--Guangdong-Fenghua-Advanced-Tech-1210B104K500NT_C76567.pdf",
       "alternates": [
-        {"mpn": "CC1210KKX7R9BB104", "lcsc": "C412504"}
+        {
+          "mpn": "CC1210KKX7R9BB104",
+          "lcsc": "C412504"
+        }
       ],
-      "role": "Per-leg 100nF companion cap in the 1210 bank, x3/board (one per leg)."
+      "role": "Per-leg 100nF companion cap in the 1210 bank, x3/board (one per leg).",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "100nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "100nF 50V X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -221,9 +811,28 @@
       "basic": true,
       "stock": 2488484,
       "price": 0.0397,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21B105KBFNNNE_C28323.pdf",
       "alternates": [],
-      "role": "1uF/50V X7R 0805, used in two roles: (a) bootstrap cap per phase, x3/board - per gate-driver-bootstrap-cboot-sizing record, DRV8300 p19 worked example gives Cmin ~59nF at this board's operating point, and 1uF matches blocks.md and the refdesign-power-stage record; (b) GVDD close-in HF ceramic, x1/board, the smaller of the two GVDD caps per DRV8300 p21 'two caps' guidance. 50V rating clears the >=2xVDD(12V)=24V derating rule. One distinct LCSC part, 4 placements/board. Basic part, no alternate needed."
+      "role": "1uF/50V X7R 0805, used in two roles: (a) bootstrap cap per phase, x3/board - per gate-driver-bootstrap-cboot-sizing record, DRV8300 p19 worked example gives Cmin ~59nF at this board's operating point, and 1uF matches blocks.md and the refdesign-power-stage record; (b) GVDD close-in HF ceramic, x1/board, the smaller of the two GVDD caps per DRV8300 p21 'two caps' guidance. 50V rating clears the >=2xVDD(12V)=24V derating rule. One distinct LCSC part, 4 placements/board. Basic part, no alternate needed.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "1uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "1uF 50V X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -235,9 +844,28 @@
       "basic": true,
       "stock": 5521874,
       "price": 0.0788,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf",
       "alternates": [],
-      "role": "GVDD bulk bypass, x1/board. Per gate-driver-bootstrap-gvdd-bypass-ratio record, GVDD cap must be >=10x Cboot (1uF) = 10uF minimum; 25V rating is the DS-recommended >=2xVDD(12V) floor. Basic part."
+      "role": "GVDD bulk bypass, x1/board. Per gate-driver-bootstrap-gvdd-bypass-ratio record, GVDD cap must be >=10x Cboot (1uF) = 10uF minimum; 25V rating is the DS-recommended >=2xVDD(12V) floor. Basic part.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "25V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "10uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X5R"
+        }
+      ],
+      "description": "10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -249,9 +877,40 @@
       "basic": true,
       "stock": 8480887,
       "price": 0.0032,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF100JT5E_C22859.pdf",
       "alternates": [],
-      "role": "Series gate resistor, x6/board (one per FET), per refdesign-power-stage record and blocks.md '10 ohm series gate resistor'. Basic part."
+      "role": "Series gate resistor, x6/board (one per FET), per refdesign-power-stage record and blocks.md '10 ohm series gate resistor'. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "10Ω"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±400ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 10Ω 75V Thick Film Resistor ±1% ±400ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -263,9 +922,40 @@
       "basic": true,
       "stock": 22822595,
       "price": 0.0018,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1002T5E_C25804.pdf",
       "alternates": [],
-      "role": "Gate-source pull-down, x6/board (one per FET), per blocks.md and the refdesign-power-stage safety-default record. Also reused for the +3V3 pull-up ladder resistors where 10k is specified. Basic part."
+      "role": "Gate-source pull-down, x6/board (one per FET), per blocks.md and the refdesign-power-stage safety-default record. Also reused for the +3V3 pull-up ladder resistors where 10k is specified. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "10kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -277,9 +967,40 @@
       "basic": true,
       "stock": 660246,
       "price": 0.0044,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1503T5E_C22807.pdf",
       "alternates": [],
-      "role": "Bus/phase divider top resistor (1:16 with the 10k bottom leg), x4/board (VBUS_SENSE + 3x VSENSE). Basic part."
+      "role": "Bus/phase divider top resistor (1:16 with the 10k bottom leg), x4/board (VBUS_SENSE + 3x VSENSE). Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "150kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 150kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -291,9 +1012,40 @@
       "basic": true,
       "stock": 23279522,
       "price": 0.0028,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF4701T5E_C23162.pdf",
       "alternates": [],
-      "role": "Hall open-drain pull-ups to +3V3, x3/board (HA/HB/HC), per blocks.md io section. Basic part."
+      "role": "Hall open-drain pull-ups to +3V3, x3/board (HA/HB/HC), per blocks.md io section. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "4.7kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 4.7kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -305,9 +1057,40 @@
       "basic": true,
       "stock": 12299193,
       "price": 0.0031,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF1000T5E_C22775.pdf",
       "alternates": [],
-      "role": "Series filter/ESD resistor on UART TX/RX and sensor connector lines per blocks.md io section. Basic part."
+      "role": "Series filter/ESD resistor on UART TX/RX and sensor connector lines per blocks.md io section. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "100Ω"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 100Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -319,9 +1102,28 @@
       "basic": true,
       "stock": 51317224,
       "price": 0.0122,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2211101700_YAGEO-CC0603KRX7R9BB104_C14663.pdf",
       "alternates": [],
-      "role": "General 100nF bypass/filter: CSA supply bypass (current-sense-shunt-csa-bypass record, x3/board), divider filter caps (x4/board), MCU/CSA decoupling. Basic part, deep stock."
+      "role": "General 100nF bypass/filter: CSA supply bypass (current-sense-shunt-csa-bypass record, x3/board), divider filter caps (x4/board), MCU/CSA decoupling. Basic part, deep stock.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "100nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "FB",
@@ -333,9 +1135,36 @@
       "basic": true,
       "stock": 766023,
       "price": 0.0127,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2310301640_Sunlord-GZ1608D601TF_C1002.pdf",
       "alternates": [],
-      "role": "VDDA ferrite filter per blocks.md 'VDDA through a ferrite', x1/board. Basic part."
+      "role": "VDDA ferrite filter per blocks.md 'VDDA through a ferrite', x1/board. Basic part.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+125℃"
+        },
+        {
+          "name": "Impedance @ Frequency",
+          "value": "600Ω@100MHz"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±25%"
+        },
+        {
+          "name": "Current Rating",
+          "value": "200mA"
+        },
+        {
+          "name": "Number of Circuits",
+          "value": "1"
+        },
+        {
+          "name": "DC Resistance(DCR)",
+          "value": "450mΩ"
+        }
+      ],
+      "description": "-55℃~+125℃ 1 200mA 450mΩ 600Ω@100MHz ±25% 0603 Ferrite Beads ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -349,7 +1178,58 @@
       "price": 0.0122,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1806151818_Hubei-KENTO-Elec-KT-0603G_C12624.pdf",
       "alternates": [],
-      "role": "Power LED (+3V3 present), x1/board per blocks.md mcu section."
+      "role": "Power LED (+3V3 present), x1/board per blocks.md mcu section.",
+      "attributes": [
+        {
+          "name": "Wavelength - Dominant",
+          "value": "513nm~528nm"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "Test Current",
+          "value": "5mA"
+        },
+        {
+          "name": "Viewing Angle",
+          "value": "120°"
+        },
+        {
+          "name": "Lamp Holder Type",
+          "value": "1.6mm x 0.8mm square LED"
+        },
+        {
+          "name": "Luminous Intensity",
+          "value": "430mcd"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Diode Configuration",
+          "value": "Discrete Diode"
+        },
+        {
+          "name": "Illumination Color",
+          "value": "Emerald Green"
+        },
+        {
+          "name": "Lens Color",
+          "value": "Water Clear"
+        },
+        {
+          "name": "Peak Wavelength",
+          "value": "525nm"
+        },
+        {
+          "name": "Voltage - Forward(Vf)",
+          "value": "3.1V"
+        }
+      ],
+      "description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 100mW 120° 3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0603 LED Indication - Discrete ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -363,7 +1243,54 @@
       "price": 0.0107,
       "datasheet": "",
       "alternates": [],
-      "role": "Status LED, x1/board."
+      "role": "Status LED, x1/board.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "Wavelength - Dominant",
+          "value": "584nm~594nm"
+        },
+        {
+          "name": "Viewing Angle",
+          "value": "120°"
+        },
+        {
+          "name": "Lamp Holder Type",
+          "value": "1.6mm x 0.8mm square LED"
+        },
+        {
+          "name": "Luminous Intensity",
+          "value": "175mcd"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "40mW"
+        },
+        {
+          "name": "Diode Configuration",
+          "value": "Discrete Diode"
+        },
+        {
+          "name": "Illumination Color",
+          "value": "Yellow"
+        },
+        {
+          "name": "Lens Color",
+          "value": "Water Clear"
+        },
+        {
+          "name": "Peak Wavelength",
+          "value": "596nm"
+        },
+        {
+          "name": "Voltage - Forward(Vf)",
+          "value": "2.4V"
+        }
+      ],
+      "description": "-40℃~+85℃ 120° 175mcd 2.4V 40mW 584nm~594nm 596nm Discrete Diode Water Clear Yellow 0603 LED Indication - Discrete ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -375,9 +1302,60 @@
       "basic": true,
       "stock": 3997325,
       "price": 0.0075,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1810231112_Hubei-KENTO-Elec-KT-0603R_C2286.pdf",
       "alternates": [],
-      "role": "Fault LED, x1/board."
+      "role": "Fault LED, x1/board.",
+      "attributes": [
+        {
+          "name": "Wavelength - Dominant",
+          "value": "615nm~630nm"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "Test Current",
+          "value": "20mA"
+        },
+        {
+          "name": "Viewing Angle",
+          "value": "120°"
+        },
+        {
+          "name": "Lamp Holder Type",
+          "value": "1.6mm x 0.8mm square LED"
+        },
+        {
+          "name": "Luminous Intensity",
+          "value": "300mcd"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "40mW"
+        },
+        {
+          "name": "Diode Configuration",
+          "value": "Discrete Diode"
+        },
+        {
+          "name": "Illumination Color",
+          "value": "Red"
+        },
+        {
+          "name": "Lens Color",
+          "value": "Water Clear"
+        },
+        {
+          "name": "Peak Wavelength",
+          "value": "645nm"
+        },
+        {
+          "name": "Voltage - Forward(Vf)",
+          "value": "1.8V~2.4V"
+        }
+      ],
+      "description": "-40℃~+85℃ 1.6mm x 0.8mm square LED 1.8V~2.4V 120° 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
     },
     {
       "ref_prefix_hint": "SW",
@@ -389,11 +1367,73 @@
       "basic": false,
       "stock": 935564,
       "price": 0.0536,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_XUNPU-TS-1088-AR02016_C720477.pdf",
       "alternates": [
-        {"mpn": "TS-1088R-02026", "lcsc": "C455280"}
+        {
+          "mpn": "TS-1088R-02026",
+          "lcsc": "C455280"
+        }
       ],
-      "role": "SW1 reset + SW2 user, x2/board. Same part used for both switches."
+      "role": "SW1 reset + SW2 user, x2/board. Same part used for both switches.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-30℃~+80℃"
+        },
+        {
+          "name": "Contact Current",
+          "value": "50mA"
+        },
+        {
+          "name": "Termination Style",
+          "value": "SMD(SMT) Tab"
+        },
+        {
+          "name": "Voltage Rating",
+          "value": "12V"
+        },
+        {
+          "name": "Actuator Style",
+          "value": "Round Button"
+        },
+        {
+          "name": "with Bracket",
+          "value": "Without Bracket"
+        },
+        {
+          "name": "Switch Height",
+          "value": "2mm"
+        },
+        {
+          "name": "Circuit",
+          "value": "SPST"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Surface Mount,Vertical"
+        },
+        {
+          "name": "Actuator/Cap Color",
+          "value": "Black"
+        },
+        {
+          "name": "Operating Force",
+          "value": "1.6N"
+        },
+        {
+          "name": "Length",
+          "value": "3.9mm"
+        },
+        {
+          "name": "Life",
+          "value": "100,000 cycles"
+        },
+        {
+          "name": "Width",
+          "value": "3mm"
+        }
+      ],
+      "description": "-30℃~+80℃ 1.6N 100,000 cycles 12V 2mm 3.9mm 3mm 50mA Black Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x3mm Tactile Switches ROHS"
     },
     {
       "ref_prefix_hint": "J",
@@ -405,11 +1445,93 @@
       "basic": false,
       "stock": 57915,
       "price": 0.3031,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_JST-SM04B-GHS-TB-LF-SN_C189895.pdf",
       "alternates": [
-        {"mpn": "WAFER-GH1.25-4PLB", "lcsc": "C3029370"}
+        {
+          "mpn": "WAFER-GH1.25-4PLB",
+          "lcsc": "C3029370"
+        }
       ],
-      "role": "Control connector: JST-GH 4-pin, GND/5V/TX/RX per blocks.md io section, x1/board."
+      "role": "Control connector: JST-GH 4-pin, GND/5V/TX/RX per blocks.md io section, x1/board.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-25℃~+85℃"
+        },
+        {
+          "name": "Number of Rows",
+          "value": "1"
+        },
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Color",
+          "value": "White"
+        },
+        {
+          "name": "Current Rating",
+          "value": "1A"
+        },
+        {
+          "name": "Pins Structure",
+          "value": "1x4P"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Surface Mount, Right Angle"
+        },
+        {
+          "name": "Flame Retardant Rating",
+          "value": "UL94V-0"
+        },
+        {
+          "name": "Y-Width of Bottom Edge on Board",
+          "value": "4.13mm"
+        },
+        {
+          "name": "X-Length of Bottom Edge on Board (Spacing Line)",
+          "value": "8.25mm"
+        },
+        {
+          "name": "Reference Series",
+          "value": "GH"
+        },
+        {
+          "name": "Contact Plating",
+          "value": "Tin"
+        },
+        {
+          "name": "Number of Pins",
+          "value": "4P"
+        },
+        {
+          "name": "Contact Material",
+          "value": "Phosphor Bronze"
+        },
+        {
+          "name": "Pitch",
+          "value": "1.25mm"
+        },
+        {
+          "name": "Supplementary Features",
+          "value": "Auxiliary Solder Pin"
+        },
+        {
+          "name": "Z-Height of the Board",
+          "value": "4.25mm"
+        },
+        {
+          "name": "Plastic Material",
+          "value": "PA9T"
+        },
+        {
+          "name": "Number of PINs Per Row",
+          "value": "4"
+        }
+      ],
+      "description": "-25℃~+85℃ 1 1.25mm 1A 1x4P 4 4.13mm 4.25mm 4P 50V 8.25mm Auxiliary Solder Pin GH PA9T Phosphor bronze Surface Mount, Right Angle Tin UL94V-0 White SMD,P=1.25mm,卧贴 Wire To Board Connector ROHS"
     },
     {
       "ref_prefix_hint": "J",
@@ -423,7 +1545,70 @@
       "price": 0.0837,
       "datasheet": "",
       "alternates": [],
-      "role": "Sensor connector: JST-GH 8-pin, 5V/GND/HA/HB/HC/ENC_A/ENC_B/ENC_Z, x1/board. Same connector family as the 4p control connector (deviation from requirements.md's 'wider white connector/FFC' guess - architect chose JST-GH for both, a reasonable single-family standardization; noting as the family choice, not a spec conflict since blocks.md already settled this at P2)."
+      "role": "Sensor connector: JST-GH 8-pin, 5V/GND/HA/HB/HC/ENC_A/ENC_B/ENC_Z, x1/board. Same connector family as the 4p control connector (deviation from requirements.md's 'wider white connector/FFC' guess - architect chose JST-GH for both, a reasonable single-family standardization; noting as the family choice, not a spec conflict since blocks.md already settled this at P2).",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-25℃~+85℃"
+        },
+        {
+          "name": "Number of Rows",
+          "value": "1"
+        },
+        {
+          "name": "Voltage Rating",
+          "value": "125V"
+        },
+        {
+          "name": "Color",
+          "value": "Beige"
+        },
+        {
+          "name": "Current Rating",
+          "value": "1A"
+        },
+        {
+          "name": "Pins Structure",
+          "value": "1x8P"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Surface Mount, Right Angle"
+        },
+        {
+          "name": "Flame Retardant Rating",
+          "value": "UL94V-0"
+        },
+        {
+          "name": "Reference Series",
+          "value": "GH"
+        },
+        {
+          "name": "Contact Plating",
+          "value": "Tin"
+        },
+        {
+          "name": "Number of Pins",
+          "value": "8P"
+        },
+        {
+          "name": "Pitch",
+          "value": "1.25mm"
+        },
+        {
+          "name": "Contact Material",
+          "value": "Phosphor Bronze"
+        },
+        {
+          "name": "Plastic Material",
+          "value": "LCP"
+        },
+        {
+          "name": "Number of PINs Per Row",
+          "value": "8"
+        }
+      ],
+      "description": "-25℃~+85℃ 1 1.25mm 125V 1A 1x8P 8 8P Beige GH LCP Phosphor Bronze Surface Mount, Right Angle Tin UL94V-0 SMD,P=1.25mm,Surface Mount，Right Angle Wire To Board Connector ROHS"
     },
     {
       "ref_prefix_hint": "J",
@@ -435,11 +1620,73 @@
       "basic": false,
       "stock": 61576,
       "price": 0.1464,
-      "datasheet": "",
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2201121700_XFCN-PZ127VS-12-10-H10-A38_C2935458.pdf",
       "alternates": [
-        {"mpn": "DZ127S-22-10-55", "lcsc": "C5160761"}
+        {
+          "mpn": "DZ127S-22-10-55",
+          "lcsc": "C5160761"
+        }
       ],
-      "role": "SWD programming header, 2x5 1.27mm SMD, x1/board per blocks.md/requirements.md answer 8."
+      "role": "SWD programming header, 2x5 1.27mm SMD, x1/board per blocks.md/requirements.md answer 8.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+105℃"
+        },
+        {
+          "name": "Number of Rows",
+          "value": "2"
+        },
+        {
+          "name": "Insulation Height",
+          "value": "1mm"
+        },
+        {
+          "name": "Color",
+          "value": "Black"
+        },
+        {
+          "name": "Current Rating",
+          "value": "1A"
+        },
+        {
+          "name": "Row Spacing",
+          "value": "1.27mm"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Surface Mount,Vertical"
+        },
+        {
+          "name": "Contact Plating",
+          "value": "Gold"
+        },
+        {
+          "name": "Number of Pins",
+          "value": "10P"
+        },
+        {
+          "name": "Pitch",
+          "value": "1.27mm"
+        },
+        {
+          "name": "Contact Material",
+          "value": "Brass"
+        },
+        {
+          "name": "Pin Structure",
+          "value": "2x5P"
+        },
+        {
+          "name": "Length of Mating Pin",
+          "value": "3.8mm"
+        },
+        {
+          "name": "Circluar Pins/Square Pins",
+          "value": "Square pin"
+        }
+      ],
+      "description": "-40℃~+105℃ 1.27mm 1.27mm 10P 1A 1mm 2 2x5P 3.8mm Black Square pin Surface Mount,Vertical SMD,P=1.27mm Pin Headers ROHS"
     },
     {
       "ref_prefix_hint": "L",
@@ -453,7 +1700,38 @@
       "price": 0.067,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_DMBJ-PNLS6045-220M-22UH_C2849539.pdf",
       "alternates": [],
-      "role": "L201: LM5164 buck inductor, VM->+5V. Per LM5164 datasheet (C477928) Eq.20 at Fsw=400kHz (power_tree.md), Vin_nom=24V: L=22uH gives ~45% ripple (0.45A) at 1A rated load, in the datasheet's recommended 30-50% window. Eq.19 peak current at Vin_max=28V is ~1.23A; this part's 3A Isat and 125mOhm DCR give large margin. Shielded (magnetic shielded) per task requirement, x1/board."
+      "role": "L201: LM5164 buck inductor, VM->+5V. Per LM5164 datasheet (C477928) Eq.20 at Fsw=400kHz (power_tree.md), Vin_nom=24V: L=22uH gives ~45% ripple (0.45A) at 1A rated load, in the datasheet's recommended 30-50% window. Eq.19 peak current at Vin_max=28V is ~1.23A; this part's 3A Isat and 125mOhm DCR give large margin. Shielded (magnetic shielded) per task requirement, x1/board.",
+      "attributes": [
+        {
+          "name": "Current - Saturation(Isat)",
+          "value": "3A"
+        },
+        {
+          "name": "Inductance",
+          "value": "22uH"
+        },
+        {
+          "name": "Type",
+          "value": "Magnetic Shielded Inductor"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±20%"
+        },
+        {
+          "name": "Current Rating",
+          "value": "3A"
+        },
+        {
+          "name": "Application Grade",
+          "value": "Consumer grade"
+        },
+        {
+          "name": "DC Resistance(DCR)",
+          "value": "125mΩ"
+        }
+      ],
+      "description": "125mΩ 22uH 3A 3A Magnetic Shielded Inductor ±20% SMD,6x6mm Power Inductors ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -467,21 +1745,38 @@
       "price": 0.0022,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF3162T5E_C25967.pdf",
       "alternates": [],
-      "role": "R201: LM5164 RON on-time-programming resistor to GND. Datasheet Eq.15: RRON(kOhm) = VOUT*2500/FSW(kHz) = 5*2500/400 = 31.25k -> nearest E96 31.6k, sets ~400kHz per power_tree.md. x1/board."
-    },
-    {
-      "ref_prefix_hint": "R",
-      "block": "regulators",
-      "mpn": "0603WAF3322T5E",
-      "lcsc": "C23003",
-      "value": "33.2k 1%",
-      "package": "0603",
-      "basic": false,
-      "stock": 19249,
-      "price": 0.0015,
-      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF3322T5E_C23003.pdf",
-      "alternates": [],
-      "role": "R202: LM5164 FB divider top resistor (FB pin to VOUT), paired with the existing 10k (C25804) as the bottom leg to GND. R1=R2*(Vout/Vref-1)=10k*(5/1.2-1)=33.3k -> nearest E96 33.2k, sets +5V output (VREF=1.2V typ). x1/board."
+      "role": "R201: LM5164 RON on-time-programming resistor to GND. Datasheet Eq.15: RRON(kOhm) = VOUT*2500/FSW(kHz) = 5*2500/400 = 31.25k -> nearest E96 31.6k, sets ~400kHz per power_tree.md. R202: LM5164 FB divider top resistor over R203 10k: 1.2 V x (31.6k+10k)/10k = 4.99 V. x2/board.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "31.6kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 31.6kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -495,7 +1790,26 @@
       "price": 0.0108,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B222K500NT_C1604.pdf",
       "alternates": [],
-      "role": "CBST: LM5164 bootstrap capacitor between BST and SW pins, required to bias the internal high-side gate driver. Datasheet abs-max external BST-SW capacitance range 1.5-2.5nF, recommended 2.2nF. x1/board. Basic part."
+      "role": "CBST: LM5164 bootstrap capacitor between BST and SW pins, required to bias the internal high-side gate driver. Datasheet abs-max external BST-SW capacitance range 1.5-2.5nF, recommended 2.2nF. x1/board. Basic part.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "2.2nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "2.2nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -509,7 +1823,26 @@
       "price": 0.2199,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21A226MAQNNNE_C45783.pdf",
       "alternates": [],
-      "role": "C201: LM5164 +5V output capacitor. Datasheet Eq.21 (0.5% Vout ripple target) needs >3uF minimum at 447mA-class ripple; datasheet's own worked example and task spec both call for 22uF/10V+ X7R-class - this X5R 25V part covers the voltage/value with margin. x1/board. Basic part."
+      "role": "C201: LM5164 +5V output capacitor. Datasheet Eq.21 (0.5% Vout ripple target) needs >3uF minimum at 447mA-class ripple; datasheet's own worked example and task spec both call for 22uF/10V+ X7R-class - this X5R 25V part covers the voltage/value with margin. x1/board. Basic part.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "25V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±20%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "22uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X5R"
+        }
+      ],
+      "description": "22uF 25V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "L",
@@ -523,7 +1856,38 @@
       "price": 0.0635,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2108131530_SXN-Shun-Xiang-Nuo-Elec-SMNR4020-22UH_C135264.pdf",
       "alternates": [],
-      "role": "L202: TPS61040 boost inductor, +5V->+12V GVDD. TPS61040 datasheet (C7722) recommends 2.2-47uH depending on application; 22uH is within TI's typical-application range for this Vin/Vout/Iout class and keeps switching frequency (PFM, load-dependent) well under the 6us max on-time limit at the ~50mA GVDD design current (6 gates x 52nC x 20kHz = 6.24mA charge current + boost/driver Iq, power_tree.md). 1.05A Isat clears the 400mA (TPS61040) peak switch current limit with margin. Shielded per task requirement, x1/board."
+      "role": "L202: TPS61040 boost inductor, +5V->+12V GVDD. TPS61040 datasheet (C7722) recommends 2.2-47uH depending on application; 22uH is within TI's typical-application range for this Vin/Vout/Iout class and keeps switching frequency (PFM, load-dependent) well under the 6us max on-time limit at the ~50mA GVDD design current (6 gates x 52nC x 20kHz = 6.24mA charge current + boost/driver Iq, power_tree.md). 1.05A Isat clears the 400mA (TPS61040) peak switch current limit with margin. Shielded per task requirement, x1/board.",
+      "attributes": [
+        {
+          "name": "Current - Saturation(Isat)",
+          "value": "1.05A"
+        },
+        {
+          "name": "Inductance",
+          "value": "22uH"
+        },
+        {
+          "name": "Type",
+          "value": "Magnetic Shielded Inductor"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±20%"
+        },
+        {
+          "name": "Current Rating",
+          "value": "1.05A"
+        },
+        {
+          "name": "Application Grade",
+          "value": "Consumer grade"
+        },
+        {
+          "name": "DC Resistance(DCR)",
+          "value": "455mΩ"
+        }
+      ],
+      "description": "1.05A 1.05A 22uH 455mΩ Magnetic Shielded Inductor ±20% SMD,4x4mm Power Inductors ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -537,7 +1901,42 @@
       "price": 0.0184,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304281726_FUXINSEMI-MBR0520L_C5563735.pdf",
       "alternates": [],
-      "role": "D201: TPS61040 boost rectifier. TPS61040 datasheet's own recommended-Schottky table (Table 7-4) lists the MBR0520 (ON Semi, 20V) by name for this exact application; SOD-123 package, 20V >= 12V Vout + margin, 500mA >> peak inductor current. x1/board."
+      "role": "D201: TPS61040 boost rectifier. TPS61040 datasheet's own recommended-Schottky table (Table 7-4) lists the MBR0520 (ON Semi, 20V) by name for this exact application; SOD-123 package, 20V >= 12V Vout + margin, 500mA >> peak inductor current. x1/board.",
+      "attributes": [
+        {
+          "name": "Voltage - Forward(Vf@If)",
+          "value": "385mV@500mA"
+        },
+        {
+          "name": "Power Dissipation",
+          "value": "500mW"
+        },
+        {
+          "name": "Non-Repetitive Peak Forward Surge Current",
+          "value": "5.5A"
+        },
+        {
+          "name": "Voltage - DC Reverse(Vr)",
+          "value": "20V"
+        },
+        {
+          "name": "Operating Junction Temperature Range",
+          "value": "-55℃~+125℃"
+        },
+        {
+          "name": "Diode Configuration",
+          "value": "Standalone"
+        },
+        {
+          "name": "Current - Rectified",
+          "value": "500mA"
+        },
+        {
+          "name": "Reverse Leakage Current (Ir)",
+          "value": "250uA@20V"
+        }
+      ],
+      "description": "-55℃~+125℃ 20V 250uA@20V 385mV@500mA 5.5A 500mA 500mW Standalone SOD-123 Schottky Diodes ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -551,7 +1950,38 @@
       "price": 0.0028,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF8662T5E_C23121.pdf",
       "alternates": [],
-      "role": "R203: TPS61040 FB divider top resistor (FB to VOUT), paired with the existing 10k (C25804) as the bottom leg to GND. R1=R2*(Vout/Vfb-1)=10k*(12/1.233-1)=87.3k -> nearest E96 86.6k (target Vout ~11.9V, within GVDD tolerance). x1/board."
+      "role": "R203: TPS61040 FB divider top resistor (FB to VOUT), paired with the existing 10k (C25804) as the bottom leg to GND. R1=R2*(Vout/Vfb-1)=10k*(12/1.233-1)=87.3k -> nearest E96 86.6k (target Vout ~11.9V, within GVDD tolerance). x1/board.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "86.6kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 75V 86.6kΩ Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "F",
@@ -565,7 +1995,58 @@
       "price": 0.0445,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304041600_TECHFUSE-nSMD020-30V_C69680.pdf",
       "alternates": [],
-      "role": "F701/F702: control and sensor connector +5V PTC resettable fuses per blocks.md io section (0.2A hold each). 1206, 30V rating clears the >=6V requirement with margin, 460mA trip. x2/board (one per connector)."
+      "role": "F701/F702: control and sensor connector +5V PTC resettable fuses per blocks.md io section (0.2A hold each). 1206, 30V rating clears the >=6V requirement with margin, 460mA trip. x2/board (one per connector).",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "Power Dissipation",
+          "value": "600mW"
+        },
+        {
+          "name": "Voltage - Max",
+          "value": "30V"
+        },
+        {
+          "name": "Time to Trip(Max)",
+          "value": "80ms"
+        },
+        {
+          "name": "Length",
+          "value": "3.5mm"
+        },
+        {
+          "name": "Resistance - Initial (Ri) (Min)",
+          "value": "350mΩ"
+        },
+        {
+          "name": "Trip Current",
+          "value": "460mA"
+        },
+        {
+          "name": "Hold Current",
+          "value": "200mA"
+        },
+        {
+          "name": "Height",
+          "value": "0.9mm"
+        },
+        {
+          "name": "Current - Max",
+          "value": "100A"
+        },
+        {
+          "name": "Width",
+          "value": "1.8mm"
+        },
+        {
+          "name": "Resistance - Post Trip (R1) (Max)",
+          "value": "2.7Ω"
+        }
+      ],
+      "description": "-40℃~+85℃ 0.9mm 1.8mm 100A 2.7Ω 200mA 3.5mm 30V 350mΩ 460mA 600mW 1206 Resettable Fuses ROHS"
     },
     {
       "ref_prefix_hint": "D",
@@ -579,7 +2060,58 @@
       "price": 0.0147,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2209191800_ElecSuper-PESD5V0S1BA-ES_C5180216.pdf",
       "alternates": [],
-      "role": "ESD protection for io connector signal lines: UART_TX, UART_RX (J701) and HALL_A/B/C, ENC_A/B/Z (J702). Per-line 5V bidirectional TVS, 15pF low-cap SOD-323 (per-line array acceptable per task spec). x8/board (2 UART + 3 Hall + 3 encoder), placed at the connector side before the series/pull-up resistors."
+      "role": "ESD protection for io connector signal lines: UART_TX, UART_RX (J701) and HALL_A/B/C, ENC_A/B/Z (J702). Per-line 5V bidirectional TVS, 15pF low-cap SOD-323 (per-line array acceptable per task spec). x8/board (2 UART + 3 Hall + 3 encoder), placed at the connector side before the series/pull-up resistors.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Type",
+          "value": "ESD"
+        },
+        {
+          "name": "Junction Capacitance",
+          "value": "15pF"
+        },
+        {
+          "name": "Peak Pulse Power Dissipation (Ppp)",
+          "value": "150W@8/20us"
+        },
+        {
+          "name": "Number of Channels",
+          "value": "Single-channel"
+        },
+        {
+          "name": "level of protection",
+          "value": "IEC 61000-4-2"
+        },
+        {
+          "name": "Clamping Voltage",
+          "value": "12V"
+        },
+        {
+          "name": "Polarity",
+          "value": "Bidirectional"
+        },
+        {
+          "name": "Peak Pulse Current (Ipp)",
+          "value": "12A@8/20us"
+        },
+        {
+          "name": "Voltage - Breakdown",
+          "value": "5.5V"
+        },
+        {
+          "name": "Reverse Stand-Off Voltage (Vrwm)",
+          "value": "5V"
+        },
+        {
+          "name": "Reverse Leakage Current (Ir)",
+          "value": "1uA"
+        }
+      ],
+      "description": "1 12V 15pF 1uA 5V Bidirectional ESD IEC 61000-4-2 SOD-323 ESD and Surge Protection (TVS/ESD) ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -593,7 +2125,38 @@
       "price": 0.0023,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010216_UNI-ROYAL-Uniroyal-Elec-0603WAF4022T5E_C12447.pdf",
       "alternates": [],
-      "role": "R301: DRV8300D DT (deadtime) strap resistor to GND. Datasheet table: 40kOhm -> ~200ns typ deadtime (variable-deadtime VQFN mode); 40.2k is the nearest E96 standard value. x1/board. MODE pin (non-inverting GLx polarity) is strapped with the existing 10k (C25804) pull-down to GND rather than left floating."
+      "role": "R301: DRV8300D DT (deadtime) strap resistor to GND. Datasheet table: 40kOhm -> ~200ns typ deadtime (variable-deadtime VQFN mode); 40.2k is the nearest E96 standard value. x1/board. MODE pin (non-inverting GLx polarity) is strapped with the existing 10k (C25804) pull-down to GND rather than left floating.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "40.2kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 40.2kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -607,7 +2170,38 @@
       "price": 0.0026,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2205241751_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
       "alternates": [],
-      "role": "Current-limiting resistor for D601-D603 (power/status/fault LEDs) on +3V3, ~1.3mA per LED at Vf~2V. x3/board, one per LED. Basic part."
+      "role": "Current-limiting resistor for D601-D603 (power/status/fault LEDs) on +3V3, ~1.3mA per LED at Vf~2V. x3/board, one per LED. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "1kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 1kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -621,7 +2215,26 @@
       "price": 0.0345,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21A475KAQNNNE_C1779.pdf",
       "alternates": [],
-      "role": "Bulk decoupling for STM32G431 VDD (in addition to per-pin 100nF, existing C14663), standard practice for this MCU family. x1/board. Basic part."
+      "role": "Bulk decoupling for STM32G431 VDD (in addition to per-pin 100nF, existing C14663), standard practice for this MCU family. x1/board. Basic part.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "25V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "4.7uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X5R"
+        }
+      ],
+      "description": "25V 4.7uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "R",
@@ -631,11 +2244,42 @@
       "value": "100k",
       "package": "0603",
       "basic": true,
-      "stock": null,
-      "price": null,
-      "datasheet": "",
+      "stock": 13428429,
+      "price": 0.0015,
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010045_UNI-ROYAL-Uniroyal-Elec-0603WAF1003T5E_C25803.pdf",
       "alternates": [],
-      "role": "LM5164 Type-3 ripple injection RA (BUCK_SW to the CA/CB node), added after the P4 review. Basic part."
+      "role": "LM5164 Type-3 ripple injection RA (BUCK_SW to the CA/CB node), added after the P4 review. Basic part.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "100kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100kΩ 100mW 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "C",
@@ -645,11 +2289,173 @@
       "value": "1nF 50V X7R",
       "package": "0603",
       "basic": true,
-      "stock": null,
-      "price": null,
-      "datasheet": "",
+      "stock": 1954976,
+      "price": 0.0055,
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL10B102KB8NNNC_C1588.pdf",
       "alternates": [],
-      "role": "C212: TPS61040 feed-forward cap across R204 (datasheet eq. 6, ~875 pF at 10 mA GVDD load). Basic part."
+      "role": "C212: TPS61040 feed-forward cap across R204 (datasheet eq. 6, ~875 pF at 10 mA GVDD load). Basic part.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+125℃"
+        },
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "1nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "-55℃~+125℃ 1nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "ref_prefix_hint": "C",
+      "block": "mcu",
+      "mpn": "0603B103K500NT",
+      "lcsc": "C57112",
+      "value": "10nF 50V X7R",
+      "package": "0603",
+      "basic": true,
+      "stock": 5424327,
+      "price": 0.0046,
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B103K500NT_C57112.pdf",
+      "alternates": [],
+      "role": "C606: VDDA bypass at the MCU's pin 21. On the board since the first schematic, added to this list 2026-12-26. Basic part.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "10nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "10nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+    },
+    {
+      "lcsc": "C13564",
+      "mpn": "NCP18XH103F03RB",
+      "brand": "Murata Electronics",
+      "description": "-40℃~+125℃ 0.8mm 1.6mm 100mW 10kΩ 1mW/℃ 310uA 3380K 3434K 3455K ±1% ±1% 0603 NTC Thermistors ROHS",
+      "package": "0603",
+      "category": "NTC Thermistors",
+      "type": "Extended",
+      "basic": false,
+      "stock": 324476,
+      "price": 0.036,
+      "price_breaks": [
+        {
+          "qty": 1,
+          "price": 0.036
+        },
+        {
+          "qty": 100,
+          "price": 0.0288
+        },
+        {
+          "qty": 300,
+          "price": 0.0251
+        },
+        {
+          "qty": 1000,
+          "price": 0.022
+        },
+        {
+          "qty": 4000,
+          "price": 0.0198
+        },
+        {
+          "qty": 8000,
+          "price": 0.0192
+        }
+      ],
+      "min_qty": 1,
+      "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1810311113_Murata-Electronics-NCP18XH103F03RB_C13564.pdf",
+      "url": "https://www.lcsc.com/product-detail/ntc-thermistors_murata-electronics-ncp18xh103f03rb_C13564.html",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Steady State Current (Max)",
+          "value": "310uA"
+        },
+        {
+          "name": "Resistance Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "B Constant Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "B Constant (25℃/85℃)",
+          "value": "3434K"
+        },
+        {
+          "name": "B Constant (25℃/50℃)",
+          "value": "3380K"
+        },
+        {
+          "name": "Dissipation Factor",
+          "value": "1mW/℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "B Constant (25℃/100℃)",
+          "value": "3455K"
+        },
+        {
+          "name": "Resistance @ 25℃",
+          "value": "10kΩ"
+        },
+        {
+          "name": "Length",
+          "value": "1.6mm"
+        },
+        {
+          "name": "Width",
+          "value": "0.8mm"
+        }
+      ],
+      "rank": 0,
+      "ref_prefix_hint": "RT",
+      "block": "sensing",
+      "value": "NCP18XH103F03RB 10k B3380",
+      "role": "Power-stage temperature sensor (10k NTC to GND, read on PB1)",
+      "alternates": [
+        {
+          "mpn": "",
+          "lcsc": "",
+          "risk": "no alternate checked; common part"
+        }
+      ],
+      "qty_per_board": 1,
+      "assembly_class": "smt_placed",
+      "qty_dnp": 0
     }
   ]
 }

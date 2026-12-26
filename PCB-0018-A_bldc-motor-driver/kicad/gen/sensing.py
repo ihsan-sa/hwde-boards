@@ -78,6 +78,7 @@ SYM_R10K = f"{FP}:0603WAF1002T5E"          # C25804 (shared w/ power_stage)
 SYM_R100R = f"{FP}:0603WAF1000T5E"         # C22775 (shared w/ io)
 SYM_C100N = f"{FP}:CC0603KRX7R9BB104"      # C14663
 SYM_C2N2 = f"{FP}:0603B222K500NT"          # C1604 (shared w/ regulators)
+SYM_NTC = f"{FP}:NCP18XH103F03RB"          # C13564 10k B3380
 
 INA240A1_EXPECT = {
     "1": "IN-", "2": "GND", "3": "REF2", "4": "NC", "5": "OUT",
@@ -190,6 +191,19 @@ def build() -> schlib.Sheet:
     sh.wire_pins("C524", {"1": "VBUS_SENSE", "2": "GND"})
     sh.hier_pin("VBUS_SENSE", shape="output",
                at=(dx + 30.48, vbus_y + 10.16))
+
+    # Power-stage temperature: 10k pull-up to +3V3, NTC to GND next to the
+    # FETs, 100nF at the node. Reads 1.65 V at 25 C and falls as it heats.
+    ntc_at = (dx + 71.12, vbus_y)
+    sh.add_component(SYM_R10K, "R518", "10k", at=ntc_at, footprint=R0603)
+    sh.wire_pins("R518", {"1": "+3V3", "2": "NTC"})
+    sh.add_component(SYM_NTC, "RT501", "NCP18XH103F03RB 10k B3380",
+                     at=(ntc_at[0], ntc_at[1] + 20.32), footprint=R0603)
+    sh.wire_pins("RT501", {"1": "NTC", "2": "GND"})
+    sh.add_component(SYM_C100N, "C525", "100nF 50V X7R",
+                     at=(ntc_at[0] + 15.24, ntc_at[1] + 10.16), footprint=C0603)
+    sh.wire_pins("C525", {"1": "NTC", "2": "GND"})
+    sh.hier_pin("NTC", shape="output", at=(ntc_at[0] + 30.48, ntc_at[1] + 10.16))
 
     return sh
 

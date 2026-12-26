@@ -9,6 +9,7 @@
       "refs": ["U1", "C4", "C5"],
       "msg": "Output bank is 2 x 22 uF rated (about 32 uF effective at 25 C, 27-30 uF at the -10% / 85 C corner) where the datasheet's only quantified statement of the range its INTERNAL COMPENSATION is optimized for - Table 9-2 p20, the 400 kHz / 5 V / RFBT 100k / RFBB 24.9k row this board matches exactly on every other entry - specifies 4 x 22 uF RATED, and every 400 kHz row in that table is 4 x 22 uF while 2 x 22 uF appears only at 1400/2100 kHz; halving C_OUT roughly doubles the loop crossover toward fSW/2 = 200 kHz on an all-ceramic bank whose ESR zero sits near 3 MHz and supplies no phase boost, so the board can come up looking fine and ring or oscillate on any load change, with no on-board way to measure the phase margin that was traded away.",
       "source": "review.schematic",
+      "answer": {"disposition": "fixed", "how": "The output bank is now 4 x 22 uF 25 V (C4, C5, C8, C9, all +5V to GND; same four in BOM.csv), matching datasheet Table 9-2."},
       "kind": "cout-below-compensation-range"
     },
     {

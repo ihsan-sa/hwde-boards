@@ -1,382 +1,184 @@
 (kicad_sch
-	(version 20250114)
-	(generator "eeschema")
-	(generator_version "9.0")
-	(uuid "b0ca415f-d862-4e60-8bcd-7fd9465aafc0")
-	(paper "A3")
-	(title_block
-		(title "rf-de-20m: root - 20 MHz Class E GaN stage, 200 W into 50 ohm")
+(version 20250114)
+(generator "eeschema")
+(generator_version "9.0")
+(uuid "b0ca415f-d862-4e60-8bcd-7fd9465aafc0")
+(paper "A4")
+(title_block
+		(title "20 MHz Class E power amplifier")
 		(date "2026-08-07")
 		(rev "1")
 		(company "ai-ee")
 	)
-	(lib_symbols)
-	(wire
-		(pts
-			(xy 63.5 97.79) (xy 55.88 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98d6b12b-017a-44e8-ba3d-031d3cf3a72c")
-	)
-	(wire
-		(pts
-			(xy 63.5 154.94) (xy 55.88 154.94)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ce85135-6eae-4ed7-94ce-3144d15b1212")
-	)
-	(label "SW"
-		(at 55.88 97.79 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "65938eb2-ee47-4756-8acc-e4f9ec462b64")
-	)
-	(label "SW"
-		(at 55.88 154.94 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "336ece92-3193-4cec-ab64-d8e6ba2b1b70")
-	)
-	(text "ROOT SHEET - NO PARTS BY DESIGN (sheets.md s1)."
-		(exclude_from_sim no)
-		(at 190.5 38.1 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "86df4ed8-ad3f-4459-9838-5cb8f03e5493")
-	)
-	(text "---"
-		(exclude_from_sim no)
-		(at 190.5 43.18 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "1240f712-ee05-4190-8bf5-a57937c3d8eb")
-	)
-	(text "The ONLY inter-sheet signal net is /SW (the drain node,"
-		(exclude_from_sim no)
-		(at 190.5 48.26 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "898d8333-cd29-4ed1-bbe7-080a682d30dd")
-	)
-	(text "142.5 V pk, 9.17 A rms). Its bare /SW spelling comes from"
-		(exclude_from_sim no)
-		(at 190.5 53.34 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "73f98c50-7a8d-4eab-8d67-64f9437f637a")
-	)
-	(text "the root-local labels written by add_sheet, and six"
-		(exclude_from_sim no)
-		(at 190.5 58.42 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "7abc0498-9f90-4374-82bf-42346248f7d1")
-	)
-	(text "constraints.json entries depend on it. Both `stage` and"
-		(exclude_from_sim no)
-		(at 190.5 63.5 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "479b0daa-0607-4528-a20e-6e41efe18e6f")
-	)
-	(text "`tank` expose it, which is what keeps the root label"
-		(exclude_from_sim no)
-		(at 190.5 68.58 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "ce6a359c-00a4-4eee-8a21-cbbd5d726210")
-	)
-	(text "connected - a root label with only ONE sheet pin raises"
-		(exclude_from_sim no)
-		(at 190.5 73.66 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "e42298b1-dff3-4ced-bfd8-b431a10432ae")
-	)
-	(text "label_dangling in KiCad 10."
-		(exclude_from_sim no)
-		(at 190.5 78.74 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "c025e7db-5aa9-4d22-9afd-2fd8385a9ad0")
-	)
-	(text "---"
-		(exclude_from_sim no)
-		(at 190.5 83.82 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "78282e88-8b6c-42a7-9604-775251dd325e")
-	)
-	(text "GND / +40V / +5V are global POWER SYMBOLS inside the"
-		(exclude_from_sim no)
-		(at 190.5 88.9 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "cc5bb23c-4257-402a-aacc-80c4a3aa58b5")
-	)
-	(text "sheets and are deliberately absent here. All three"
-		(exclude_from_sim no)
-		(at 190.5 93.98 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "d070cc93-c2fd-45cf-9343-89bf3b4c26b7")
-	)
-	(text "PWR_FLAGs live on `hk`; a second flag anywhere else"
-		(exclude_from_sim no)
-		(at 190.5 99.06 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "6c744733-1c4c-4964-a2d3-fbf0b367c383")
-	)
-	(text "collides power_out <-> power_out."
-		(exclude_from_sim no)
-		(at 190.5 104.14 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "10d6ce81-8888-42eb-8d34-17044e094ca5")
-	)
-	(text "---"
-		(exclude_from_sim no)
-		(at 190.5 109.22 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "2254283e-58f4-4340-8def-a8755fa25388")
-	)
-	(text "Every other net is sheet-internal on purpose and carries"
-		(exclude_from_sim no)
-		(at 190.5 114.3 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "17bea5f8-f884-4d3c-ae25-e6e234ac122b")
-	)
-	(text "its /<sheet>/ prefix. Do not 'tidy' them into bare names."
-		(exclude_from_sim no)
-		(at 190.5 119.38 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-		)
-		(uuid "942fe5d0-d7b6-49f2-a27d-f182e260d2ec")
-	)
-	(sheet
-		(at 63.5 38.1)
-		(size 88.9 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "967e3b5b-429c-4950-ad42-af84c439ca1e")
-		(property "Sheetname" "hk"
-			(at 63.5 37.3884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				  (hide yes)
-  )
-		)
-		(property "Sheetfile" "hk.kicad_sch"
-			(at 63.5 76.7846 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				  (hide yes)
-  )
-		)
-		(instances
+(lib_symbols
+)
+(rectangle (start 15.24 27.24) (end 190.5 58.57) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "9e1df566-e1cd-5a80-858d-952760d93c7a"))
+(rectangle (start 15.24 27.24) (end 190.5 34.84) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "04e1334e-d47a-5039-b295-37bc33a5b6ed"))
+(text "Pages" (exclude_from_sim no) (at 17.64 28.54 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "92f56a77-caac-57d2-a1a2-193d57ba23a4"))
+(text "Click a box to open its page. A name on a wire is the same wire on every page." (exclude_from_sim no) (at 17.64 31.84 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "877b4ddf-520e-5ff6-922d-0012c07484cc"))
+(text "5 V supply" (exclude_from_sim no) (at 21.05 39.9 0) (effects (font (size 1.8 1.8) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "99d816bd-c15c-5eed-8d07-d7f86844232f"))
+(text "page 2" (exclude_from_sim no) (at 62.77 40.2 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "660a393e-21d9-542f-9269-9d7b80855e19"))
+(text "Power input, and a small buck\nthat makes 5 V for the gate driver.\nJoined by its supply symbols only" (exclude_from_sim no) (at 21.05 43 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "ac61b5d9-6a5e-5627-aa57-a5d14d90deb4"))
+(text "Switching stage" (exclude_from_sim no) (at 82.01 39.9 0) (effects (font (size 1.8 1.8) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "9e2a8feb-30bc-59e9-8ad3-bae633d7f69b"))
+(text "page 3" (exclude_from_sim no) (at 121.19 40.2 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "58a8588c-82a1-5ff8-8b82-0580b17f65ca"))
+(text "Drive input, gate driver,\ntwo GaN transistors and\nthe supply choke" (exclude_from_sim no) (at 82.01 43 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "585602b3-3d71-5605-9e81-d8d8e50a7c33"))
+(text "Output network" (exclude_from_sim no) (at 142.97 39.9 0) (effects (font (size 1.8 1.8) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "be36e8bb-cfef-5d57-b761-0aa81f3248d7"))
+(text "page 4" (exclude_from_sim no) (at 184.69 40.2 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "4804acf3-4d7c-50e9-a161-7221830306d7"))
+(text "Two coils and two capacitor banks\nthat turn the pulses into a sine,\nand the output connector" (exclude_from_sim no) (at 142.97 43 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "ecbb9148-7b20-5467-83f9-31912e36d13e"))
+(wire (pts (xy 123.19 52.07) (xy 128.27 52.07)) (stroke (width 0) (type default)) (uuid "4d574187-aa97-5861-85cd-7b93ee6b0dfb"))
+(wire (pts (xy 128.27 52.07) (xy 140.97 52.07)) (stroke (width 0) (type default)) (uuid "3ac67de7-5960-5fe8-bfcc-ff0218e3a0ff"))
+(label "SW" (at 128.27 52.07 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eb49b5a4-af12-503f-85b5-40c28f382ea2"))
+(sheet (at 19.05 38.1)
+(size 45.72 12.7)
+(exclude_from_sim no)
+(in_bom yes)
+(on_board yes)
+(dnp no)
+(stroke (width 0.2) (type solid) (color 24 78 142 1))
+(fill (color 240 245 251 1))
+(uuid "967e3b5b-429c-4950-ad42-af84c439ca1e")
+(property "Sheetname" "hk" (at 19.05 51.6 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top) (hide yes)))
+(property "Sheetfile" "hk.kicad_sch" (at 19.05 51.6 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)))
+(instances
 			(project None
 				(path "/b0ca415f-d862-4e60-8bcd-7fd9465aafc0"
 					(page "2")
 				)
 			)
-		)
-	)
-	(sheet
-		(at 63.5 95.25)
-		(size 88.9 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "12ab1ded-70c9-4326-94c0-e660aeaa694b")
-		(property "Sheetname" "stage"
-			(at 63.5 94.5384 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				  (hide yes)
-  )
-		)
-		(property "Sheetfile" "stage.kicad_sch"
-			(at 63.5 133.9346 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				  (hide yes)
-  )
-		)
-		(pin "SW" output
-			(at 63.5 97.79 180)
-			(uuid "72e59171-52c4-4b64-9f0f-a568d5f5b0a2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
+		))
+(sheet (at 80.01 38.1)
+(size 43.18 16.51)
+(exclude_from_sim no)
+(in_bom yes)
+(on_board yes)
+(dnp no)
+(stroke (width 0.2) (type solid) (color 24 78 142 1))
+(fill (color 240 245 251 1))
+(uuid "12ab1ded-70c9-4326-94c0-e660aeaa694b")
+(property "Sheetname" "stage" (at 80.01 55.41 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top) (hide yes)))
+(property "Sheetfile" "stage.kicad_sch" (at 80.01 55.41 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)))
+(pin "SW" output (at 123.19 52.07 0) (uuid "72e59171-52c4-4b64-9f0f-a568d5f5b0a2") (effects (font (size 1.27 1.27)) (justify right)))
+(instances
 			(project None
 				(path "/b0ca415f-d862-4e60-8bcd-7fd9465aafc0"
-					(page "2")
+					(page "3")
 				)
 			)
-		)
-	)
-	(sheet
-		(at 63.5 152.4)
-		(size 88.9 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "f523fc97-83b3-48f2-9b35-9c6775f0b36c")
-		(property "Sheetname" "tank"
-			(at 63.5 151.6884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-				  (hide yes)
-  )
-		)
-		(property "Sheetfile" "tank.kicad_sch"
-			(at 63.5 191.0846 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-				  (hide yes)
-  )
-		)
-		(pin "SW" input
-			(at 63.5 154.94 180)
-			(uuid "49b3894d-d23a-4834-aa02-2595e3d9fe37")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
+		))
+(sheet (at 140.97 38.1)
+(size 45.72 16.51)
+(exclude_from_sim no)
+(in_bom yes)
+(on_board yes)
+(dnp no)
+(stroke (width 0.2) (type solid) (color 24 78 142 1))
+(fill (color 240 245 251 1))
+(uuid "f523fc97-83b3-48f2-9b35-9c6775f0b36c")
+(property "Sheetname" "tank" (at 140.97 55.41 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top) (hide yes)))
+(property "Sheetfile" "tank.kicad_sch" (at 140.97 55.41 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)))
+(pin "SW" input (at 140.97 52.07 180) (uuid "49b3894d-d23a-4834-aa02-2595e3d9fe37") (effects (font (size 1.27 1.27)) (justify left)))
+(instances
 			(project None
 				(path "/b0ca415f-d862-4e60-8bcd-7fd9465aafc0"
-					(page "2")
+					(page "4")
 				)
 			)
-		)
-	)
-	(sheet_instances
+		))
+(rectangle (start 15.24 62.38) (end 281.76 100.57) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "31577d74-f125-5276-9abb-8a887fd5eb68"))
+(rectangle (start 15.24 62.38) (end 281.76 69.98) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "1587ebb0-8b5d-551c-9e56-b062cc7f3e8e"))
+(text "How it works" (exclude_from_sim no) (at 17.64 63.68 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "f208530a-65aa-5460-b851-7f4d92577ec5"))
+(text "Power goes left to right. The two transistors work in parallel as one switch, 20 million times a second." (exclude_from_sim no) (at 17.64 66.98 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "add60722-df16-50e7-a18d-37d466a98a16"))
+(rectangle (start 19.05 73.66) (end 37.0143 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "15faba6b-ce3e-57f5-89a0-dd25be590dab"))
+(polyline (pts (xy 37.0143 77.445) (xy 43.0143 77.445)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "543d5b97-f1e3-576a-85f9-c903367277ce"))
+(polyline (pts (xy 41.6143 76.645) (xy 43.0143 77.445) (xy 41.6143 78.245)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "3144262f-4752-5a02-9691-d2cb2f2919c8"))
+(rectangle (start 43.0143 73.66) (end 67.8102 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "798ba909-123e-5ecb-8324-daf89a379d87"))
+(polyline (pts (xy 67.8102 77.445) (xy 73.8102 77.445)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "4d23f2bb-b729-58f8-9382-798e67132c0b"))
+(polyline (pts (xy 72.4102 76.645) (xy 73.8102 77.445) (xy 72.4102 78.245)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "6c973b36-4854-538f-862d-e179bf8ea35b"))
+(rectangle (start 73.8102 73.66) (end 99.7164 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "b1b0ff18-5da0-55bc-a51f-4f212cce9de1"))
+(polyline (pts (xy 99.7164 77.445) (xy 105.7164 77.445)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "23e24bea-4a31-5e3f-837d-b93760dd5f53"))
+(polyline (pts (xy 104.3164 76.645) (xy 105.7164 77.445) (xy 104.3164 78.245)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "6105245b-d657-50a4-b87b-41bd30ad5c24"))
+(rectangle (start 105.7164 73.66) (end 129.1404 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "766c2f14-6567-549c-b1a1-cb7ce850b616"))
+(polyline (pts (xy 129.1404 77.445) (xy 135.1404 77.445)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "52b51dd3-4787-5c11-8b94-766e72f0c262"))
+(polyline (pts (xy 133.7404 76.645) (xy 135.1404 77.445) (xy 133.7404 78.245)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "f3a4f426-86ae-5313-8b30-1fbc87eb7f15"))
+(rectangle (start 135.1404 73.66) (end 159.3339 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "fc3cad81-e86a-5fd7-984d-58018204c772"))
+(polyline (pts (xy 159.3339 77.445) (xy 165.3339 77.445)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "87892ab4-883e-5567-bc0a-d24107804830"))
+(polyline (pts (xy 163.9339 76.645) (xy 165.3339 77.445) (xy 163.9339 78.245)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "9106a2fa-4dd0-5d98-b205-d0a6d9abb7f9"))
+(rectangle (start 165.3339 73.66) (end 181.8348 81.23) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "d90396f3-0934-5f93-86c8-9c9977f783a5"))
+(rectangle (start 19.05 84.03) (end 101.577 86.63) (stroke (width 0) (type solid) (color 226 233 243 1)) (fill (type color) (color 226 233 243 1)) (uuid "8c5ba42a-22a7-5638-b5fc-7d417cbe857d"))
+(rectangle (start 19.05 84.03) (end 101.577 97.03) (stroke (width 0.15) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "6cf928c0-2fed-5426-b32b-e43127941685"))
+(polyline (pts (xy 19.05 86.63) (xy 101.577 86.63)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "7ced3397-ac12-5700-93f6-edfd7855a54c"))
+(polyline (pts (xy 19.05 89.23) (xy 101.577 89.23)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "ef870d80-8255-5fc8-a643-1feee444b2e7"))
+(polyline (pts (xy 19.05 91.83) (xy 101.577 91.83)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "8a05d814-8924-57c2-b0df-507f88c157c7"))
+(polyline (pts (xy 19.05 94.43) (xy 101.577 94.43)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "f94285a0-aaa9-5b53-8676-8588b23909a0"))
+(polyline (pts (xy 30.069 84.03) (xy 30.069 97.03)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "0b699f6c-9a6a-5433-b3cc-51704b931868"))
+(polyline (pts (xy 75.8016 84.03) (xy 75.8016 97.03)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "3cb63643-e319-5bbf-92c3-bd0231981c54"))
+(text "Input J101" (exclude_from_sim no) (at 28.0322 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "c6b268e2-8098-5e98-9c36-33809dd804f8"))
+(text "25 to 36 V DC" (exclude_from_sim no) (at 28.0322 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "7cf54c51-3daf-5753-9205-f5415c08288a"))
+(text "Choke L201 + L202" (exclude_from_sim no) (at 55.4123 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "1abbcda1-b465-5b45-8066-a4beb554a818"))
+(text "0.94 uH" (exclude_from_sim no) (at 55.4123 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "271dfef4-e341-5037-a827-8457e65e55ee"))
+(text "Switch Q201 + Q202" (exclude_from_sim no) (at 86.7633 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "77e8a429-629a-5ecc-906c-08fe3cac1624"))
+(text "20 MHz, 45 % on" (exclude_from_sim no) (at 86.7633 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "843577c7-23d0-5fcd-9f59-8803e449fedb"))
+(text "Series L301 + C_s" (exclude_from_sim no) (at 117.4284 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "c9d8054c-bc9d-5114-b75f-5498bd1c8d89"))
+(text "passes 20 MHz only" (exclude_from_sim no) (at 117.4284 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "46006929-28f3-5e7b-8d47-53a4f924eb45"))
+(text "Match L302 + C_m" (exclude_from_sim no) (at 147.2371 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "e83c6582-aae6-51bd-9298-7609cb4d0151"))
+(text "fits the 50 ohm load" (exclude_from_sim no) (at 147.2371 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "c855ad88-e338-5d12-9398-329bd23b4499"))
+(text "Output J301" (exclude_from_sim no) (at 173.5843 75.26 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "2e9003ee-7e3a-56cf-9308-b341a14432b7"))
+(text "50 ohm" (exclude_from_sim no) (at 173.5843 78.16 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "885a45b2-0c54-5ed5-8b7e-62b970f1936f"))
+(text "Supply" (exclude_from_sim no) (at 20.05 84.69 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "c2a3ecc5-a422-561a-9922-b4cbb7ecf650"))
+(text "+40V" (exclude_from_sim no) (at 20.05 87.29 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "6a0d2b7a-2e41-5ec5-9e75-f4bc1d88b00c"))
+(text "+5V" (exclude_from_sim no) (at 20.05 89.89 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "ba804f31-2753-54ca-9031-d494430b6269"))
+(text "+5V_DRV" (exclude_from_sim no) (at 20.05 92.49 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "fc825c3d-24ff-510a-a273-005636a3f8d7"))
+(text "GND" (exclude_from_sim no) (at 20.05 95.09 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "5e6ae102-70b8-513c-a103-937daa8b3952"))
+(text "Made by" (exclude_from_sim no) (at 31.069 84.69 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "c9b42013-f38c-5b0d-bfb1-83b9c0115df9"))
+(text "Bench supply at J101. Run it at 25 to 36 V" (exclude_from_sim no) (at 31.069 87.29 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "fcbec00a-011d-5c98-81a5-e25d24bb15dc"))
+(text "Buck U101" (exclude_from_sim no) (at 31.069 89.89 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "63b176fa-407e-542c-99e2-c85613706427"))
+(text "+5V through bead FB201" (exclude_from_sim no) (at 31.069 92.49 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "d59931c0-d3d5-5540-8d30-5718cf40f986"))
+(text "J101" (exclude_from_sim no) (at 31.069 95.09 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "0410c002-f380-5ae9-9ee9-7b202de0038d"))
+(text "Used by" (exclude_from_sim no) (at 76.8016 84.69 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "bd69af83-53f6-59bb-a3d7-dec6bc705295"))
+(text "Choke L201, buck U101" (exclude_from_sim no) (at 76.8016 87.29 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "71bf6a45-e5c2-5bda-8956-50ee4ff61cd9"))
+(text "FB201" (exclude_from_sim no) (at 76.8016 89.89 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "5cfa7eea-3c94-5a36-9367-4831ab6a7b38"))
+(text "Gate driver U201" (exclude_from_sim no) (at 76.8016 92.49 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "1f5b30b7-9474-56f3-8a74-774160b33cde"))
+(text "Everything" (exclude_from_sim no) (at 76.8016 95.09 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "0ddc1fa4-6d02-57ab-81fc-a01e2e1ac86d"))
+(text "Why Class E" (exclude_from_sim no) (at 188.1848 73.66 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "72eeb48b-9d61-591f-8a9a-93478fcd06c6"))
+(text "In Class E the network is tuned so the voltage across the switch has\nfallen to almost zero by itself when the switch turns on. The energy\nin the switch's own capacitance is then not wasted as heat." (exclude_from_sim no) (at 188.1848 76.06 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "40484f9b-ee6a-57e1-a3ab-e07f788bb832"))
+(rectangle (start 15.24 104.38) (end 166.19 157.21) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "fa2617bc-c711-595a-beb1-cbe143405ae6"))
+(rectangle (start 15.24 104.38) (end 166.19 111.98) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "7e9dd86f-50f8-5dd5-8161-3b81e6060519"))
+(text "What to expect" (exclude_from_sim no) (at 17.64 105.68 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "290735d0-9b0d-5ce0-b08d-ce903de9ffa8"))
+(text "Simulated with the parts fitted here, not measured." (exclude_from_sim no) (at 17.64 108.98 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "4a1319c3-74b4-5723-97ae-5e0858053440"))
+(polyline (pts (xy 24.231 149.31) (xy 74.93 149.31)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "e7cecb61-e599-5dad-b5c3-93adb36d0eb1"))
+(polyline (pts (xy 24.231 142.325) (xy 74.93 142.325)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "9ef5aff1-34d6-5f55-bcd8-516e549f9a10"))
+(polyline (pts (xy 24.231 135.34) (xy 74.93 135.34)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "3e2efe39-0408-527f-b236-8969a555bf59"))
+(polyline (pts (xy 24.231 128.355) (xy 74.93 128.355)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "c74eda2d-f950-50a6-a4cd-3665bc6e3977"))
+(polyline (pts (xy 24.231 121.37) (xy 74.93 121.37)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "2aa9f12a-d222-5045-881c-1df692a05688"))
+(polyline (pts (xy 24.231 121.37) (xy 24.231 149.31)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "c3950114-49e6-5855-a81a-7c59b1ea0fef"))
+(polyline (pts (xy 41.1307 121.37) (xy 41.1307 149.31)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "118192b4-7490-541a-8f3a-27884fb06c51"))
+(polyline (pts (xy 58.0303 121.37) (xy 58.0303 149.31)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "2029afed-d9b7-56f9-8b4d-adbcb8958159"))
+(polyline (pts (xy 74.93 121.37) (xy 74.93 149.31)) (stroke (width 0.05) (type solid) (color 205 211 221 1)) (fill (type none)) (uuid "8fc99af6-7f57-57c0-abb5-68c40981cf85"))
+(polyline (pts (xy 24.231 121.37) (xy 24.231 149.31) (xy 74.93 149.31)) (stroke (width 0.15) (type solid) (color 92 104 122 1)) (fill (type none)) (uuid "94879fb8-690a-50ff-98b8-9ef3539073ff"))
+(polyline (pts (xy 24.231 145.58) (xy 41.1307 140.3971) (xy 61.4103 132.7555) (xy 74.93 126.7624)) (stroke (width 0.3) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "9e80a99d-fa6b-5de8-92bf-a97bf944577d"))
+(polyline (pts (xy 24.231 142.5765) (xy 41.1307 139.2237) (xy 61.4103 135.0466) (xy 74.93 132.1968)) (stroke (width 0.3) (type solid) (color 200 80 30 1)) (fill (type none)) (uuid "9f80bde4-5644-5ded-ad61-1a48a1a1c9b3"))
+(text "Output power and switch voltage" (exclude_from_sim no) (at 19.05 115.57 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "3a608dbd-fa9b-5c80-8571-72ed9547e83e"))
+(text "W or V" (exclude_from_sim no) (at 19.05 118.57 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "49ece80c-db49-5387-a4ac-87d07ceba07a"))
+(text "50" (exclude_from_sim no) (at 23.331 148.675 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "93fe0ab7-ee91-57a1-9306-4d4a049543ef"))
+(text "100" (exclude_from_sim no) (at 23.331 141.69 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "b1af577e-78f7-5f90-813d-913477fe820f"))
+(text "150" (exclude_from_sim no) (at 23.331 134.705 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "7b8cb066-04e8-56e3-9e64-fc6eff2ed880"))
+(text "200" (exclude_from_sim no) (at 23.331 127.72 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "726d9470-2bc6-55d4-9360-5db89e1cf84c"))
+(text "250" (exclude_from_sim no) (at 23.331 120.735 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "1dbf4cda-b4ba-5613-b5b7-b6597cda1fa2"))
+(text "25" (exclude_from_sim no) (at 24.231 150.21 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "28ec4ad1-5bdb-55f7-99a8-63fe6f817f92"))
+(text "30" (exclude_from_sim no) (at 41.1307 150.21 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "ec3ff453-6e5b-5e5b-a6e1-8a571e663588"))
+(text "35" (exclude_from_sim no) (at 58.0303 150.21 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "662f359c-c2b9-56be-838a-0d2bd0096fa5"))
+(text "40" (exclude_from_sim no) (at 74.93 150.21 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "3854c236-b046-5981-badf-72283a1a4a62"))
+(text "Supply voltage at J101, V" (exclude_from_sim no) (at 49.5805 152.31 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify top)) (uuid "074c56a6-ce5a-5cbb-8edf-15599d226226"))
+(text "Output, W" (exclude_from_sim no) (at 74.33 124.3624 0) (effects (font (size 1.27 1.27) (color 24 78 142 1)) (justify right top)) (uuid "0828241a-0c29-56c8-81bb-7e763f0b8595"))
+(text "Switch peak, V" (exclude_from_sim no) (at 40.5307 136.8237 0) (effects (font (size 1.27 1.27) (color 200 80 30 1)) (justify right top)) (uuid "98ae6f8b-9ff3-564f-8776-b0b4cc6334a4"))
+(text "Limits" (exclude_from_sim no) (at 82.5657 115.57 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "578c0cd0-cc90-594c-b393-c740ecf18ec2"))
+(text "Don't run it at 40 V with these parts: the switch would see 172 V,\nover this board's own limit of 155 V. The transistors are rated 200 V.\nThere is no fuse and no protection on the board. Set a current limit\non the bench supply, and always connect a 50 ohm load rated for the power." (exclude_from_sim no) (at 82.5657 117.97 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "886c6f50-4a13-5c66-8ffb-ec565b1a50d9"))
+(text "20 MHz Class E power amplifier" (exclude_from_sim no) (at 15.24 13.74 0) (effects (font (size 3.5 3.5) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "4196c4c1-7e10-5824-82da-a74c0f0cf6eb"))
+(text "PCB-0007-A.  Turns 25 to 36 V DC into about 77 to 170 W of 20 MHz power for a 50 ohm load." (exclude_from_sim no) (at 15.24 20.44 0) (effects (font (size 1.8 1.8) (color 92 104 122 1)) (justify left top)) (uuid "74e28369-4a94-57ea-a8fa-bb459b27eea8"))
+(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
+(embedded_fonts no)
 )

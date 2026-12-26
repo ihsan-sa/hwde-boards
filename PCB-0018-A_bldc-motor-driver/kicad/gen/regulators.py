@@ -15,7 +15,8 @@ Pin decisions:
     made for the LM74500's EN.
   * U201 PGOOD (6) is open-drain output, unused -> explicit no-connect.
   * U201 RON (4): R201 31.6k to GND -> ~400kHz (Eq.15, power_tree.md).
-  * U201 FB (5): R202 33.2k (top, VOUT) / R203 10k (bottom, GND).
+  * U201 FB (5): R202 31.6k (top, VOUT) / R203 10k (bottom, GND)
+    -> 1.2 V x 4.16 = 4.99 V (33.2k until 2026-12-26 gave 5.18 V).
   * U201 VIN decoupling: C203 100nF HF ceramic (role reg_input, <=1uF) +
     C204 10uF/50V bulk (role reg_input) - both required by the P4 brief
     ("reg_input HF ceramic <=1uF plus bulk"); C204 reuses the power_stage
@@ -78,8 +79,8 @@ C1210 = f"{FP}:C1210"
 
 LCSC = {
     "U201": "C477928", "L201": "C2849539",
-    "R201": "C25967", "R202": "C23003", "R203": "C25804",
-    "C201": "C1604", "C202": "C45783", "C203": "C14663", "C204": "C2918502",
+    "R201": "C25967", "R202": "C25967", "R203": "C25804",
+    "C201": "C1604", "C202": "C45783", "C203": "C14663", "C204": "C432929",
     "U202": "C7722", "L202": "C135264", "D201": "C5563735",
     "R204": "C23121", "R205": "C25804",
     "C205": "C15850", "C206": "C28323",
@@ -116,14 +117,14 @@ def build() -> schlib.Sheet:
              "lib_id": f"{FP}:CC0603KRX7R9BB104", "footprint": C0603,
              "role": "reg_input"},
             {"cap": "C204", "pin": "2", "rail": "VM", "value": "10uF 50V X7R",
-             "lib_id": f"{FP}:CS3225X7R106K500NRL", "footprint": C1210,
+             "lib_id": f"{FP}:C3225X7R1H106KT000E", "footprint": C1210,
              "role": "reg_input"},
         ],
         caps_at=(76.2, 114.3), caps_dx=25.4)
     sh.add_component(f"{FP}:0603WAF3162T5E", "R201", "31.6k 1%",
                      at=(114.3, 63.5), footprint=R0603)
     sh.wire_pins("R201", {"1": "RON5V", "2": "GND"})
-    sh.add_component(f"{FP}:0603WAF3322T5E", "R202", "33.2k 1%",
+    sh.add_component(f"{FP}:0603WAF3162T5E", "R202", "31.6k 1%",
                      at=(139.7, 50.8), footprint=R0603)
     sh.wire_pins("R202", {"1": "+5V", "2": "FB5V"})
     sh.add_component(f"{FP}:0603WAF1002T5E", "R203", "10k",
@@ -171,6 +172,11 @@ def build() -> schlib.Sheet:
     sh.add_component(f"{FP}:CC0603KRX7R9BB104", "C213", "100nF 50V X7R",
                      at=(50.8, 190.5), footprint=C0603)
     sh.wire_pins("C213", {"1": "+5V", "2": "GND"})
+    # recorded here so a regeneration keeps it (it was hand-added to
+    # decoupling.json and a rebuild dropped it).
+    sh.decoupling.append({"cap": "C213", "ic": "U202", "pin": "5", "rail": "+5V",
+                          "value": "100nF 50V X7R", "role": "reg_input",
+                          "gnd": "GND"})
     sh.add_component(f"{FP}:SMNR4020-22UH", "L202", "22uH shielded",
                      at=(139.7, 152.4), footprint=f"{FP}:IND-SMD_L4.0-W4.0_LQH44PN2R2MP0L")
     sh.wire_pins("L202", {"1": "+5V", "2": "BOOST_SW"})

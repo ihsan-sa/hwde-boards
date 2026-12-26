@@ -1,4 +1,5 @@
 \input{preamble-template.tex}
+\usepackage{pdfpages}
 \hsslug{PCB-0017-A stereo-class-d-amp}
 \fancyfoot[L]{\hsrunlabel{PCB-0017-A stereo-class-d-amp}}
 \setlength{\tabcolsep}{4pt}
@@ -35,13 +36,7 @@ near the end of this guide are written for that later day.
 
 \section{Schematic}
 \hslead{One sheet: power in, line in, the amplifier, and the two LC output
-filters.}
-
-\begin{hsfigure}{Figure 1 / stereo-class-d-amp schematic}%
-{Slate wire pads carry power and audio in and out; U1 is the amplifier; the
-inductor-capacitor pairs on the right are the two output filters.}
-\hsdiagram{../schematic.pdf}
-\end{hsfigure}
+filters. It is on the next page.}
 
 Power comes in at J1 and splits to two bulk capacitors, C13 and C14, one at
 each of U1's PVCC pin pairs. Line audio comes in at J2 and is AC-coupled into
@@ -50,6 +45,8 @@ each into its own 10~uH inductor (L1--L4) and a damping branch (R4--R7,
 C23--C26), which filter the switching carrier before the signal reaches the
 speaker pads J3 and J4. Every ground on the board is one net, whose
 bottom-layer pour is both the current return and U1's heat spreader.
+
+\includepdf[pages=-,fitpaper=true]{../schematic.pdf}
 
 \section{Using it}
 \label{sec:using}

@@ -9,7 +9,8 @@
    "refs": ["J1"],
    "msg": "5V input J1 has no polarity legend on silk (refdes only; pin-1 dot is covered by the header body after assembly). requirements.md sec 2 and blocks.md promise 'polarity marked on silkscreen'. Consequence: unkeyed input plugged backwards gives a dead board with no on-board hint (D1 prevents damage but not confusion). Fix: add '5V'/'GND' (or +/-) silk text outside the header body.",
    "source": "review.board",
-   "kind": "silk-polarity-missing"
+   "kind": "silk-polarity-missing",
+   "answer": {"disposition": "fixed", "how": "The board now prints '5V+' and 'GND' above J1 (F.Silkscreen at 12.85 and 15.39, y=22.0), each in line with its pin. The F.Silkscreen gerber in fab/*_gerbers.zip draws the same points as a fresh export of the board (checked 2026-12-25)."}
   },
   {
    "check": "board-review",

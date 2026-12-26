@@ -108,7 +108,9 @@ planes = [
     # east, so the lobe has to reach down the free channel to find room.
     {"net": "GND", "layer": "F.Cu", "region": L(29.55, 22.95, 30.42, 26.30),
      "priority": 8, "connect": "solid", "clearance": 0.33, "min_width": 0.15},
-    {"net": "GND", "layer": "F.Cu", "region": L(29.55, 27.30, 30.42, 29.60),
+    # Q202's lobe starts at 28.865: from 29.55 it left a 0.07 mm sliver beside
+    # the main GND pour (drc_routed `copper_sliver`).
+    {"net": "GND", "layer": "F.Cu", "region": L(28.865, 27.30, 30.42, 29.60),
      "priority": 8, "connect": "solid", "clearance": 0.33, "min_width": 0.15},
 
     # ---------------- tank (F.Cu) ------------------------------------------

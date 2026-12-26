@@ -1,0 +1,967 @@
+{
+ "script": "guide_facts",
+ "status": "pass",
+ "board": "bldc-motor-driver",
+ "workspace": ".",
+ "part_number": {
+  "pn": "PCB-0018-A",
+  "product": "PCB-0018",
+  "rev": "A",
+  "title": "3-phase BLDC motor driver, 10-28 V (10 A RMS/phase, STM32G4 FOC)",
+  "register": "../register.yaml"
+ },
+ "part_number_reason": null,
+ "phase": "P9",
+ "mode": null,
+ "gates": {
+  "erc": "pass",
+  "place": "pass",
+  "drc_routed": "pass",
+  "verify": "pass",
+  "dfm": "pass"
+ },
+ "guide_pdf": "fab/bldc-motor-driver-guide.pdf",
+ "paths": {
+  "gerber_zip": "fab/PCB-0018-A_bldc-motor-driver_gerbers.zip",
+  "bom": "fab/BOM.csv",
+  "bom_full": "fab/BOM-full.csv",
+  "cpl": "fab/CPL.csv",
+  "schematic_pdf": "reports/schematic.pdf",
+  "quote": "fab/quote.json",
+  "cost": null,
+  "design_doc": null,
+  "renders": [
+   "reports/PCB-0018-A_bldc-motor-driver_bottom.png",
+   "reports/PCB-0018-A_bldc-motor-driver_top.png"
+  ],
+  "prose": [
+   "requirements.md",
+   "architecture/blocks.md",
+   "architecture/mcu_pinmap.md",
+   "architecture/power_tree.md",
+   "architecture/sheets.md",
+   "architecture/stackup.md",
+   "brief/brief.md"
+  ],
+  "top_render": null
+ },
+ "bom": [
+  {
+   "designators": "C102,C103,C203,C209,C211,C213,C511,C512,C513,C524,C525,C601,C602,C603,C608,C609,C610",
+   "value": "100nF 50V X7R",
+   "footprint": "C0603",
+   "qty_per_board": 17,
+   "lcsc": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0122
+  },
+  {
+   "designators": "C201,C210,C501,C502,C503,C521,C522,C523,C701,C702,C703,C704,C705,C706",
+   "value": "2.2nF 50V X7R",
+   "footprint": "C0603",
+   "qty_per_board": 14,
+   "lcsc": "C1604",
+   "mpn": "0603B222K500NT",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0108
+  },
+  {
+   "designators": "C202",
+   "value": "22uF 25V X5R",
+   "footprint": "C0805",
+   "qty_per_board": 1,
+   "lcsc": "C45783",
+   "mpn": "CL21A226MAQNNNE",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.2199
+  },
+  {
+   "designators": "C204,C304,C401,C402,C403,C405,C406,C407,C409,C410,C411",
+   "value": "10uF 50V X7R",
+   "footprint": "C1210",
+   "qty_per_board": 11,
+   "lcsc": "C432929",
+   "mpn": "C3225X7R1H106KT000E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.298
+  },
+  {
+   "designators": "C205",
+   "value": "10uF 25V X5R",
+   "footprint": "C0805",
+   "qty_per_board": 1,
+   "lcsc": "C15850",
+   "mpn": "CL21A106KAYNNNE",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0788
+  },
+  {
+   "designators": "C206,C207,C208,C301,C302,C303,C305,C605,C607",
+   "value": "1uF 50V X7R",
+   "footprint": "C0805",
+   "qty_per_board": 9,
+   "lcsc": "C28323",
+   "mpn": "CL21B105KBFNNNE",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0397
+  },
+  {
+   "designators": "C212",
+   "value": "1nF 50V X7R",
+   "footprint": "C0603",
+   "qty_per_board": 1,
+   "lcsc": "C1588",
+   "mpn": "CL10B102KB8NNNC",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0055
+  },
+  {
+   "designators": "C404,C408,C412",
+   "value": "100nF 50V X7R",
+   "footprint": "C1210",
+   "qty_per_board": 3,
+   "lcsc": "C76567",
+   "mpn": "1210B104K500NT",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0838
+  },
+  {
+   "designators": "C604",
+   "value": "4.7uF 25V X5R",
+   "footprint": "C0805",
+   "qty_per_board": 1,
+   "lcsc": "C1779",
+   "mpn": "CL21A475KAQNNNE",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0345
+  },
+  {
+   "designators": "C606",
+   "value": "10nF 50V X7R",
+   "footprint": "C0603",
+   "qty_per_board": 1,
+   "lcsc": "C57112",
+   "mpn": "0603B103K500NT",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0046
+  },
+  {
+   "designators": "D101",
+   "value": "SMCJ28A",
+   "footprint": "SMC_L6.9-W5.8-LS7.9-RD",
+   "qty_per_board": 1,
+   "lcsc": "C2943858",
+   "mpn": "SMCJ28A",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.1105
+  },
+  {
+   "designators": "D201",
+   "value": "MBR0520L",
+   "footprint": "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+   "qty_per_board": 1,
+   "lcsc": "C5563735",
+   "mpn": "MBR0520L",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0184
+  },
+  {
+   "designators": "D601",
+   "value": "LED green (power)",
+   "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+   "qty_per_board": 1,
+   "lcsc": "C12624",
+   "mpn": "KT-0603G",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0122
+  },
+  {
+   "designators": "D602",
+   "value": "LED yellow (status)",
+   "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+   "qty_per_board": 1,
+   "lcsc": "C2287",
+   "mpn": "KT-0603Y",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0107
+  },
+  {
+   "designators": "D603",
+   "value": "LED red (fault)",
+   "footprint": "LED-SMD_L1.6-W0.8-R-RD",
+   "qty_per_board": 1,
+   "lcsc": "C2286",
+   "mpn": "KT-0603R",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0075
+  },
+  {
+   "designators": "D701,D702,D703,D704,D705,D709,D710,D711",
+   "value": "PESD5V0S1BA-ES",
+   "footprint": "SOD-323_L1.7-W1.3-LS2.6-BI",
+   "qty_per_board": 8,
+   "lcsc": "C5180216",
+   "mpn": "PESD5V0S1BA-ES",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0147
+  },
+  {
+   "designators": "F701,F702",
+   "value": "PTC 0.2A hold 30V",
+   "footprint": "F1206",
+   "qty_per_board": 2,
+   "lcsc": "C69680",
+   "mpn": "nSMD020-30V",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0445
+  },
+  {
+   "designators": "FB201",
+   "value": "600ohm@100MHz ferrite",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C1002",
+   "mpn": "GZ1608D601TF",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0127
+  },
+  {
+   "designators": "J601",
+   "value": "SWD 2x5 1.27mm",
+   "footprint": "CONN-SMD_10P-P1.27_XFCN_PZ127VS-12-10-H10-A38",
+   "qty_per_board": 1,
+   "lcsc": "C2935458",
+   "mpn": "PZ127VS-12-10-H10-A38",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.1464
+  },
+  {
+   "designators": "J701",
+   "value": "JST-GH 4p SMD",
+   "footprint": "CONN-SMD_4P-P1.25_SM04B-GHS-TB-LF-SN",
+   "qty_per_board": 1,
+   "lcsc": "C189895",
+   "mpn": "SM04B-GHS-TB(LF)(SN)",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.3031
+  },
+  {
+   "designators": "J702",
+   "value": "JST-GH 8p SMD",
+   "footprint": "CONN-SMD_SH-SM08B-GHS-TB",
+   "qty_per_board": 1,
+   "lcsc": "C42376901",
+   "mpn": "SH-SM08B-GHS-TB(LF)(SN)",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0837
+  },
+  {
+   "designators": "L201",
+   "value": "22uH shielded",
+   "footprint": "IND-SMD_L6.0-W6.0",
+   "qty_per_board": 1,
+   "lcsc": "C2849539",
+   "mpn": "PNLS6045-220M 22UH",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.067
+  },
+  {
+   "designators": "L202",
+   "value": "22uH shielded",
+   "footprint": "IND-SMD_L4.0-W4.0_LQH44PN2R2MP0L",
+   "qty_per_board": 1,
+   "lcsc": "C135264",
+   "mpn": "SMNR4020-22UH",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0635
+  },
+  {
+   "designators": "Q101,Q401,Q402,Q403,Q404,Q405,Q406",
+   "value": "NTMFS5C628NL",
+   "footprint": "DFN-5_L4.9-W5.9-P1.27-LS6.2-BL",
+   "qty_per_board": 7,
+   "lcsc": "C145537",
+   "mpn": "NTMFS5C628NLT1G",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.7714
+  },
+  {
+   "designators": "R201,R202",
+   "value": "31.6k 1%",
+   "footprint": "R0603",
+   "qty_per_board": 2,
+   "lcsc": "C25967",
+   "mpn": "0603WAF3162T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0022
+  },
+  {
+   "designators": "R203,R205,R302,R421,R422,R423,R424,R425,R426,R511,R513,R515,R517,R518",
+   "value": "10k",
+   "footprint": "R0603",
+   "qty_per_board": 14,
+   "lcsc": "C25804",
+   "mpn": "0603WAF1002T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0018
+  },
+  {
+   "designators": "R204",
+   "value": "86.6k 1%",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C23121",
+   "mpn": "0603WAF8662T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0028
+  },
+  {
+   "designators": "R206",
+   "value": "100k",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C25803",
+   "mpn": "0603WAF1003T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0015
+  },
+  {
+   "designators": "R301",
+   "value": "40.2k 1%",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C12447",
+   "mpn": "0603WAF4022T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0023
+  },
+  {
+   "designators": "R401,R402,R403",
+   "value": "3mR 2512 3W 1%",
+   "footprint": "R2512",
+   "qty_per_board": 3,
+   "lcsc": "C5375459",
+   "mpn": "HoYLR2512-3W-3mR-1%",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0514
+  },
+  {
+   "designators": "R411,R412,R413,R414,R415,R416",
+   "value": "10R",
+   "footprint": "R0603",
+   "qty_per_board": 6,
+   "lcsc": "C22859",
+   "mpn": "0603WAF100JT5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0032
+  },
+  {
+   "designators": "R501,R502,R503,R701,R702,R703,R704,R705,R709,R710,R711",
+   "value": "100 ohm",
+   "footprint": "R0603",
+   "qty_per_board": 11,
+   "lcsc": "C22775",
+   "mpn": "0603WAF1000T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0031
+  },
+  {
+   "designators": "R510,R512,R514,R516",
+   "value": "150k",
+   "footprint": "R0603",
+   "qty_per_board": 4,
+   "lcsc": "C22807",
+   "mpn": "0603WAF1503T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0044
+  },
+  {
+   "designators": "R601",
+   "value": "10k 1%",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C25804",
+   "mpn": "0603WAF1002T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0018
+  },
+  {
+   "designators": "R602,R603,R604",
+   "value": "1k 1%",
+   "footprint": "R0603",
+   "qty_per_board": 3,
+   "lcsc": "C21190",
+   "mpn": "0603WAF1001T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0026
+  },
+  {
+   "designators": "R706,R707,R708",
+   "value": "4.7k",
+   "footprint": "R0603",
+   "qty_per_board": 3,
+   "lcsc": "C23162",
+   "mpn": "0603WAF4701T5E",
+   "assembly_class": "smt_placed",
+   "jlc_status": "basic",
+   "unit_price": 0.0028
+  },
+  {
+   "designators": "RT501",
+   "value": "NCP18XH103F03RB 10k B3380",
+   "footprint": "R0603",
+   "qty_per_board": 1,
+   "lcsc": "C13564",
+   "mpn": "NCP18XH103F03RB",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.036
+  },
+  {
+   "designators": "SW601",
+   "value": "Reset switch SMD",
+   "footprint": "SW-SMD_L3.9-W3.0-P4.45",
+   "qty_per_board": 1,
+   "lcsc": "C720477",
+   "mpn": "TS-1088-AR02016",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0536
+  },
+  {
+   "designators": "SW602",
+   "value": "User switch SMD",
+   "footprint": "SW-SMD_L3.9-W3.0-P4.45",
+   "qty_per_board": 1,
+   "lcsc": "C720477",
+   "mpn": "TS-1088-AR02016",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.0536
+  },
+  {
+   "designators": "U201",
+   "value": "LM5164",
+   "footprint": "SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+   "qty_per_board": 1,
+   "lcsc": "C477928",
+   "mpn": "LM5164DDAR",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 1.9699
+  },
+  {
+   "designators": "U202",
+   "value": "TPS61040",
+   "footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+   "qty_per_board": 1,
+   "lcsc": "C7722",
+   "mpn": "TPS61040DBVR",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.7471
+  },
+  {
+   "designators": "U203",
+   "value": "TLV75733",
+   "footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BL",
+   "qty_per_board": 1,
+   "lcsc": "C485517",
+   "mpn": "TLV75733PDBVR",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.199
+  },
+  {
+   "designators": "U301",
+   "value": "DRV8300DRGER",
+   "footprint": "VQFN-24_L4.0-W4.0-P0.50-TL-EP2.5",
+   "qty_per_board": 1,
+   "lcsc": "C3655801",
+   "mpn": "DRV8300DRGER",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.5879
+  },
+  {
+   "designators": "U501,U502,U503",
+   "value": "INA240A1",
+   "footprint": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+   "qty_per_board": 3,
+   "lcsc": "C2060769",
+   "mpn": "INA240A1DR",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 0.9013
+  },
+  {
+   "designators": "U601",
+   "value": "STM32G431CBT6",
+   "footprint": "LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL",
+   "qty_per_board": 1,
+   "lcsc": "C529355",
+   "mpn": "STM32G431CBT6",
+   "assembly_class": "smt_placed",
+   "jlc_status": "extended",
+   "unit_price": 5.3818
+  },
+  {
+   "designators": "C101,C104",
+   "value": "470uF 63V",
+   "footprint": "CAP-TH_BD13.0-P5.00-D1.2-FD",
+   "qty_per_board": 2,
+   "lcsc": "C106675",
+   "mpn": "ERS1JM471K20OT",
+   "assembly_class": "tht",
+   "jlc_status": "extended",
+   "unit_price": 0.1814
+  },
+  {
+   "designators": "U101",
+   "value": "LM74500-Q1",
+   "footprint": "SOT-23-8_L3.0-W1.7-P0.65-LS2.8-BR",
+   "qty_per_board": 1,
+   "lcsc": "C5219210",
+   "mpn": "LM74500QDDFRQ1",
+   "assembly_class": "hand_install",
+   "jlc_status": "extended",
+   "unit_price": 3.7871
+  },
+  {
+   "designators": "C431,C432,C433,C434,C435,C436",
+   "value": "2.2nF 100V DNP",
+   "footprint": "C0603",
+   "qty_per_board": 6,
+   "lcsc": "C14663",
+   "mpn": "CC0603KRX7R9BB104",
+   "assembly_class": "dnp",
+   "jlc_status": "basic",
+   "unit_price": 0.0122
+  },
+  {
+   "designators": "R431,R432,R433,R434,R435,R436",
+   "value": "3.3R DNP",
+   "footprint": "R0603",
+   "qty_per_board": 6,
+   "lcsc": "C22859",
+   "mpn": "0603WAF100JT5E",
+   "assembly_class": "dnp",
+   "jlc_status": "basic",
+   "unit_price": 0.0032
+  },
+  {
+   "designators": "H1,H2,H3,H4,NT401,NT402,NT403,NT404,NT405,NT406,TP101,TP102,TP401,TP402,TP403",
+   "value": "",
+   "footprint": "",
+   "qty_per_board": 15,
+   "lcsc": null,
+   "mpn": null,
+   "assembly_class": "board_feature",
+   "jlc_status": "not_lcsc",
+   "unit_price": null
+  }
+ ],
+ "bom_counts": {
+  "lines": 50,
+  "placed_lines": 46,
+  "unique_parts": {
+   "basic": 17,
+   "extended": 27,
+   "unknown": 0,
+   "not_lcsc": 0
+  }
+ },
+ "parts_cost_per_board": 23.41,
+ "copper": {
+  "outer_oz": 2.0,
+  "inner_oz": null,
+  "source": "architecture/stackup.md (stackup.md: ## Chosen: JLC04162H-7628A (_2oz))"
+ },
+ "rotation_corrections": [],
+ "render": null,
+ "prebuy": {
+  "path": "fab/prebuy.csv",
+  "build_qty": 5,
+  "note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly.",
+  "rows": [
+   {
+    "LCSC": "C106675",
+    "MPN": "ERS1JM471K20OT",
+    "Comment": "470uF 63V",
+    "Designator": "C101,C104",
+    "Qty Per Board": "2",
+    "Qty To Buy": "10"
+   },
+   {
+    "LCSC": "C432929",
+    "MPN": "C3225X7R1H106KT000E",
+    "Comment": "10uF 50V X7R",
+    "Designator": "C204,C304,C401,C402,C403,C405,C406,C407,C409,C410,C411",
+    "Qty Per Board": "11",
+    "Qty To Buy": "55"
+   },
+   {
+    "LCSC": "C76567",
+    "MPN": "1210B104K500NT",
+    "Comment": "100nF 50V X7R",
+    "Designator": "C404,C408,C412",
+    "Qty Per Board": "3",
+    "Qty To Buy": "15"
+   },
+   {
+    "LCSC": "C2943858",
+    "MPN": "SMCJ28A",
+    "Comment": "SMCJ28A",
+    "Designator": "D101",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C5563735",
+    "MPN": "MBR0520L",
+    "Comment": "MBR0520L",
+    "Designator": "D201",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C12624",
+    "MPN": "KT-0603G",
+    "Comment": "LED green (power)",
+    "Designator": "D601",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C2287",
+    "MPN": "KT-0603Y",
+    "Comment": "LED yellow (status)",
+    "Designator": "D602",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C5180216",
+    "MPN": "PESD5V0S1BA-ES",
+    "Comment": "PESD5V0S1BA-ES",
+    "Designator": "D701,D702,D703,D704,D705,D709,D710,D711",
+    "Qty Per Board": "8",
+    "Qty To Buy": "40"
+   },
+   {
+    "LCSC": "C69680",
+    "MPN": "nSMD020-30V",
+    "Comment": "PTC 0.2A hold 30V",
+    "Designator": "F701,F702",
+    "Qty Per Board": "2",
+    "Qty To Buy": "10"
+   },
+   {
+    "LCSC": "C2935458",
+    "MPN": "PZ127VS-12-10-H10-A38",
+    "Comment": "SWD 2x5 1.27mm",
+    "Designator": "J601",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C189895",
+    "MPN": "SM04B-GHS-TB(LF)(SN)",
+    "Comment": "JST-GH 4p SMD",
+    "Designator": "J701",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C42376901",
+    "MPN": "SH-SM08B-GHS-TB(LF)(SN)",
+    "Comment": "JST-GH 8p SMD",
+    "Designator": "J702",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C2849539",
+    "MPN": "PNLS6045-220M 22UH",
+    "Comment": "22uH shielded",
+    "Designator": "L201",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C135264",
+    "MPN": "SMNR4020-22UH",
+    "Comment": "22uH shielded",
+    "Designator": "L202",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C145537",
+    "MPN": "NTMFS5C628NLT1G",
+    "Comment": "NTMFS5C628NL",
+    "Designator": "Q101,Q401,Q402,Q403,Q404,Q405,Q406",
+    "Qty Per Board": "7",
+    "Qty To Buy": "35"
+   },
+   {
+    "LCSC": "C25967",
+    "MPN": "0603WAF3162T5E",
+    "Comment": "31.6k 1%",
+    "Designator": "R201,R202",
+    "Qty Per Board": "2",
+    "Qty To Buy": "10"
+   },
+   {
+    "LCSC": "C23121",
+    "MPN": "0603WAF8662T5E",
+    "Comment": "86.6k 1%",
+    "Designator": "R204",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C12447",
+    "MPN": "0603WAF4022T5E",
+    "Comment": "40.2k 1%",
+    "Designator": "R301",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C5375459",
+    "MPN": "HoYLR2512-3W-3mR-1%",
+    "Comment": "3mR 2512 3W 1%",
+    "Designator": "R401,R402,R403",
+    "Qty Per Board": "3",
+    "Qty To Buy": "15"
+   },
+   {
+    "LCSC": "C13564",
+    "MPN": "NCP18XH103F03RB",
+    "Comment": "NCP18XH103F03RB 10k B3380",
+    "Designator": "RT501",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C720477",
+    "MPN": "TS-1088-AR02016",
+    "Comment": "Reset switch SMD",
+    "Designator": "SW601,SW602",
+    "Qty Per Board": "2",
+    "Qty To Buy": "10"
+   },
+   {
+    "LCSC": "C477928",
+    "MPN": "LM5164DDAR",
+    "Comment": "LM5164",
+    "Designator": "U201",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C7722",
+    "MPN": "TPS61040DBVR",
+    "Comment": "TPS61040",
+    "Designator": "U202",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C485517",
+    "MPN": "TLV75733PDBVR",
+    "Comment": "TLV75733",
+    "Designator": "U203",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C3655801",
+    "MPN": "DRV8300DRGER",
+    "Comment": "DRV8300DRGER",
+    "Designator": "U301",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   },
+   {
+    "LCSC": "C2060769",
+    "MPN": "INA240A1DR",
+    "Comment": "INA240A1",
+    "Designator": "U501,U502,U503",
+    "Qty Per Board": "3",
+    "Qty To Buy": "15"
+   },
+   {
+    "LCSC": "C529355",
+    "MPN": "STM32G431CBT6",
+    "Comment": "STM32G431CBT6",
+    "Designator": "U601",
+    "Qty Per Board": "1",
+    "Qty To Buy": "5"
+   }
+  ]
+ },
+ "quote": {
+  "estimated": true,
+  "currency": "USD",
+  "disclaimer": "Estimates from reference/jlc_pricing.yaml - NOT a quote. Confirm at the authoritative quote URL before ordering. Measured live API prices ran 1.9-3.1x HIGHER than this table - treat these figures as a LOWER BOUND.",
+  "authoritative_quote_url": "https://cart.jlcpcb.com/quote",
+  "spec": {
+   "layers": 4,
+   "width_mm": 78.0,
+   "height_mm": 78.0,
+   "area_dm2": 0.6084,
+   "thickness_mm": 1.6,
+   "assembly": true,
+   "n_parts": 173,
+   "n_joints": 464,
+   "n_extended_parts": 27,
+   "both_sides": true,
+   "pcba": {
+    "service": "standard",
+    "min_panel_mm": 70.0,
+    "rails_and_fiducials": true,
+    "rail_min_mm": 5.0,
+    "min_fiducials": 3,
+    "panel_needed": false,
+    "source": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities"
+   },
+   "n_extended_source": "per_distinct_entries"
+  },
+  "lead_time": {
+   "pcb_days": {
+    "standard": 3,
+    "expedited": 2
+   },
+   "assembly_additional_days": 4,
+   "note": "Build time only - shipping is separate and region-dependent."
+  },
+  "cheapest": {
+   "qty": 5,
+   "surface_finish": "HASL",
+   "solder_mask_color": "green",
+   "pcb": {
+    "base": 5.0,
+    "base_at_qty": 5,
+    "oversize": 0.0,
+    "options": 0.0,
+    "total": 5.0
+   },
+   "total": 302.2,
+   "assembly": {
+    "service": "standard",
+    "setup": 51.12,
+    "stencil": 16.42,
+    "feeders": 67.32,
+    "joints": 3.71,
+    "fixture": 16.42,
+    "packing": 0.51,
+    "xray": 32.8,
+    "n_parts": 173,
+    "n_joints": 464,
+    "n_distinct_parts": 44,
+    "n_xray": 8,
+    "total": 188.3
+   },
+   "components": {
+    "total": 108.9,
+    "boards": 5
+   },
+   "unit_cost": 60.44
+  },
+  "matrix": [
+   {
+    "qty": 5,
+    "surface_finish": "HASL",
+    "total": 302.2,
+    "unit_cost": 60.44,
+    "assembly_total": 188.3
+   },
+   {
+    "qty": 5,
+    "surface_finish": "ENIG",
+    "total": 302.2,
+    "unit_cost": 60.44,
+    "assembly_total": 188.3
+   },
+   {
+    "qty": 10,
+    "surface_finish": "HASL",
+    "total": 426.12,
+    "unit_cost": 42.61,
+    "assembly_total": 198.42
+   },
+   {
+    "qty": 10,
+    "surface_finish": "ENIG",
+    "total": 426.12,
+    "unit_cost": 42.61,
+    "assembly_total": 198.42
+   },
+   {
+    "qty": 30,
+    "surface_finish": "HASL",
+    "total": 926.8,
+    "unit_cost": 30.89,
+    "assembly_total": 261.52
+   },
+   {
+    "qty": 30,
+    "surface_finish": "ENIG",
+    "total": 926.8,
+    "unit_cost": 30.89,
+    "assembly_total": 261.52
+   }
+  ]
+ },
+ "generation_cost": null,
+ "decisions": [],
+ "missing": [],
+ "todo": [
+  {
+   "fact": "generation cost",
+   "cmd": "scripts/gen_cost.py --workspace . --out reports/cost.json"
+  },
+  {
+   "fact": "fresh render",
+   "cmd": "scripts/guide_facts.py --workspace . --render --out reports/guide_facts.json"
+  }
+ ]
+}

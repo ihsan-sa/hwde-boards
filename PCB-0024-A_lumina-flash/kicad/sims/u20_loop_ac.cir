@@ -1,0 +1,1167 @@
+* u20_loop_ac: U20 OPA2171 -> R22/R23 22R -> Q20/Q21 IRFP260N -> R20/R21 20 mOhm -> R26/R27 1k -> FB
+*   current-loop gain and phase margin, loop broken at U20's inverting input
+* source netlist: kicad/PCB-0024-A_lumina-flash.net (kicad/gen/pulse_sheet.py, data_sheet.py)
+* rename map: xN.ref=/REF_G  xN.inp=U20 pin 3/5 (REF_G at the pin)  xN.fb=/FB1 (/FB2)
+*   xN.inn=U20 pin 2/6 (loop broken here)  xN.gate_o=/GATE1_O  xN.gate=/GATE1  xN.src=/SRC1
+*   xN.drn=/LED_K1  xN.la=LED string cathode at the array (off-board, after the harness)
+*   xN.sn=R76/C78 junction  xN.cm=/COMP1_M  xN.clampg=/CLAMP_G  xN.pwmref=/PWM_REF
+* channel B (U20B, R23, Q21, R21, R27, C72, C76, R29, R73, R75, C74, D71, R77, C79) is the
+*   same circuit on the same models.
+* models (agent-authored, generic, no vendor files) - same cards as pulse_edge.cir:
+*   OPA2171B behavioural macro: GBW 3 MHz, slew 1.5 V/us, Aol 1e6, rail-to-rail out,
+*     Rout param (50 / 150 / 300 R corners; the datasheet gives no value), second pole 5 MHz (OPA2171 datasheet: GBW 3 MHz, SR 1.5 V/us).
+*   IRFP260N VDMOS: vto = Vth param (datasheet VGS(th) 2.0-4.0 V), Ciss ~4 nF (cgs 3.5n, cgd 1.5n..0.1n). gm (and so loop gain) rises with
+*     current, so 100 % at Vth 2 V is the high-gain corner and 10 % the low one.
+*     Gain: kp 13 (datasheet gfs 27 S min) and,
+*     in the instances ending in T, kp 28 (about typical, our estimate).
+*   LED string: D(IS=1e-20 N=14 RS=0.3), BANK 23 V (as pulse_edge.cir).
+*   1N4148WS: D(IS=2.52n N=1.752 RS=0.568 CJO=4p). Q22 2N7002 on (RUN high), Ron 2 R.
+* reference: PWM_RAW -> R34 5.6k -> C34 10n -> R35 5.6k -> PWM_REF (C35 100n, R36 330R to
+*   the shunt ground) -> R70 1k -> REF_G, C77 10n at U20 pins 3/5.
+* corners (25 from P11): 10 % / 100 % x FET Vth 2 / 4 V x harness L 0.3 / 1.0 / 1.5 uH
+*   (a / b / c in the names) x op-amp Ro 50 / 300 R, plus 50 % at Vth 3 V, 1 uH, 300 R.
+*   Name = <op><L><Ro>, e.g. 100lc300 = 100 %, Vth 2 V, 1.5 uH, 300 R.
+*   More letters: g = 0.5 uH; a trailing t = kp 28.
+*   Cable ends added 2026-12-25 (led-loop report): harness 10 nH / 200 nH / 3 uH (d / e / f) x Ro
+*   50 / 150 / 300 R, and 1 uH at 150 R, each at 10 % / 100 % x Vth 2 / 4 V (names as above).
+* parasitics (P10 review N2, m2): harness Lh in series with the LED string (J3 to the
+*   array); BANK feed 10 nH + 5 mR; FET source to shunt 10 nH (Lsrc); shunt ESL to the GND
+*   plane 1.5 nH (Lsh, R20.2/R21.2 patch vias).
+* drain snubber (P11 loop trade): R76/R77 3.3 R 0805 + C78/C79 1 uF 50 V X7R 1206 from
+*   LED_K1/LED_K2 to BANK, tight at the drain. C is modelled at 0.5 uF, the low DC-bias value
+*   at 20 V and 85 C with tolerance; 3 nH is the part ESL plus its two short traces.
+* gate buffer (P11 loop trade): U20 out (OA1/OA2) -> MMBT3904/MMBT3906 emitter follower
+*   (Q27/Q28, Q29/Q30; QN/QP 2N3904/2N3906-like models) -> RX R115/R116 47R -> GATEk_O;
+*   RBB R117/R118 2.2k emitter to GND. Kick R74/R75 33k + C73/C74 820p.
+* compensation (retune 2026-12-25): C71+C75 (C72+C76) 2 x 1.2 nF C0G in series, R26/R27 1k,
+*   R72/R73 3.3k, R28/R29 2M. C77 10 nF at REF_G (kicad/sims/ref_settle.cir). The older kp 5.2
+*   FET model was below the datasheet minimum gain and hid a near-oscillation.
+* loop break: L 1 MH from the FB network to U20 inn closes the loop at DC (true bias),
+*   C 1 MF couples the AC test source to inn. T = -v(fb)/v(inn) with v(inn) = 1, so
+*   the wrapped phase of v(fb) at |v(fb)| = 1 IS the phase margin (deg = 57.3 x rad).
+*   U20's input draws nothing, so the break leaves the FB network's load unchanged.
+* design intent: the RUN-high sink loop is stable with >= 45 deg phase margin and
+*   >= 6 dB on "gm" at every corner. "gm" here is
+*   minus the highest loop gain from 2 to 100 MHz, not a true gain margin. Without R76/C78 the 300 R / >= 1 uH corners
+*   fall to about -24 deg (seeded check, P11).
+* covers: U20 Q20 Q21 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 C71 C72 C75 C76 C73 C74 R72 R73 R74 R75 D70 D71 Q22 R70 C77 R36 R34 R35 C34 C35 R76 R77 C78 C79 Q27 Q28 Q29 Q30 R115 R116 R117 R118
+.param vosx=0
+* rshunt (pinned 2026-12-14): 1 G from every node to ground, the same value pcb-flow's sim gate
+*   injects when a bench does not set it, so the gate and plain ngspice run the same circuit.
+*   It stands in for FET/board leakage: with the FET off and the LED string at IS 1e-20 the
+*   drain (LED_K1) has no other DC path, and without it the drain idles at BANK (23 V), C78
+*   must swing ~17 V at turn-on and ilr10 is 123-126 us; with it the drain idles ~12 V (ilr10 96 us).
+*   The loop benches also need it to find the on-state operating point.
+.options savecurrents rshunt=1e9
+
+.model QN NPN(IS=6.734f XTI=3 EG=1.11 VAF=74.03 BF=416.4 NE=1.259 ISE=6.734f IKF=66.78m XTB=1.5 BR=.7371 NC=2 ISC=0 IKR=0 RC=1 CJC=3.638p MJC=.3085 VJC=.75 FC=.5 CJE=4.493p MJE=.2593 VJE=.75 TR=239.5n TF=301.2p ITF=.4 VTF=4 XTF=2 RB=10)
+.model QP PNP(IS=1.41f XTI=3 EG=1.11 VAF=18.7 BF=180.7 NE=1.5 ISE=0 IKF=80m XTB=1.5 BR=4.977 NC=2 ISC=0 IKR=0 RC=2.5 CJC=9.728p MJC=.5776 VJC=.75 FC=.5 CJE=8.063p MJE=.3677 VJE=.75 TR=33.42n TF=179.3p ITF=.4 VTF=4 XTF=6 RB=10)
+.model DLED D(IS=1e-20 N=14 RS=0.3)
+.model D4148 D(IS=2.52n N=1.752 RS=0.568 CJO=4p)
+.model DCL D(IS=1e-14 N=0.05)
+
+* ro: open-loop output resistance (the datasheet gives none; 50 R and 300 R corners)
+.subckt OPA2171B inp inn out vcc vee params: vos=0 ro=50
+Vos inp inp2 DC {vos}
+B1 vee int I = max(min(0.01885*v(inp2,inn), 1.5m), -1.5m)
+C1 int vee 1n
+R1 int vee 53meg
+D1 int hi DCL
+Vhi hi vee 11.95
+D2 lo int DCL
+Vlo lo vee 0.02
+E1 o0 vee int vee 1
+Rp o0 o2 1k
+Cp o2 vee 32p
+E2 o1 vee o2 vee 1
+Ro o1 out {ro}
+.ends
+
+* one sink channel, RUN high (Q22 on: CLAMP_G ~0 V, D70 off), loop broken at inn
+.subckt CHAC params: vth=4 code=255 lh=1u ro=50 kp=13
+Vp12 p12 0 12
+Vp5 p5 0 5
+Vraw raw 0 {5*code/256}
+R34 raw f1 5.6k
+C34 f1 0 10n
+R35 f1 pwmref 5.6k
+C35 pwmref 0 100n
+R36 pwmref 0 330
+R70 pwmref ref 1k
+C77 ref 0 10n
+R71 p12 clampg 5.6k
+Rq22 clampg 0 2
+D70 clampg ca D4148
+R72 ca fb 3.3k
+R74 clampg ka 33k
+C73 ka fb 820p
+XU20 ref inn oa p12 0 OPA2171B vos={vosx} ro={ro}
+QB1 p12 oa eb QN
+QB2 0 oa eb QP
+RX eb gate_o 47
+RBB eb 0 2.2k
+Lbrk fb inn 1meg
+Cbrk inn tst 1meg
+Vtst tst 0 DC 0 AC 1
+R22 gate_o gate 22
+R24 gate 0 10k
+M20 drn gate s0 IRFP260N
+Lsrc s0 src 10n
+R20 src s1 20m
+Lsh s1 0 1.5n
+R26 src fb 1k
+C71 gate_o cm 1.2n
+C75 cm fb 1.2n
+R28 p5 fb 2meg
+Vbank bank0 0 23
+Rbk bank0 bk1 5m
+Lbk bk1 bank 10n
+DL bank la DLED
+Lh la drn {lh}
+R76 drn sn 3.3
+C78 sn sn2 0.5u
+Lsn sn2 bank 3n
+.model IRFP260N VDMOS(vto={vth} kp={kp} rd=10m rs=5m cgs=3.5n cgdmax=1.5n cgdmin=0.1n a=0.3 is=1e-9 cjo=2n)
+.ends
+
+X100HA50 CHAC vth=4 code=255 lh=0.3u ro=50
+X100HA300 CHAC vth=4 code=255 lh=0.3u ro=300
+X100HB50 CHAC vth=4 code=255 lh=1u ro=50
+X100HB300 CHAC vth=4 code=255 lh=1u ro=300
+X100HC50 CHAC vth=4 code=255 lh=1.5u ro=50
+X100HC300 CHAC vth=4 code=255 lh=1.5u ro=300
+X100LA50 CHAC vth=2 code=255 lh=0.3u ro=50
+X100LA300 CHAC vth=2 code=255 lh=0.3u ro=300
+X100LB50 CHAC vth=2 code=255 lh=1u ro=50
+X100LB300 CHAC vth=2 code=255 lh=1u ro=300
+X100LC50 CHAC vth=2 code=255 lh=1.5u ro=50
+X100LC300 CHAC vth=2 code=255 lh=1.5u ro=300
+X10HA50 CHAC vth=4 code=26 lh=0.3u ro=50
+X10HA300 CHAC vth=4 code=26 lh=0.3u ro=300
+X10HB50 CHAC vth=4 code=26 lh=1u ro=50
+X10HB300 CHAC vth=4 code=26 lh=1u ro=300
+X10HC50 CHAC vth=4 code=26 lh=1.5u ro=50
+X10HC300 CHAC vth=4 code=26 lh=1.5u ro=300
+X10LA50 CHAC vth=2 code=26 lh=0.3u ro=50
+X10LA300 CHAC vth=2 code=26 lh=0.3u ro=300
+X10LB50 CHAC vth=2 code=26 lh=1u ro=50
+X10LB300 CHAC vth=2 code=26 lh=1u ro=300
+X10LC50 CHAC vth=2 code=26 lh=1.5u ro=50
+X10LC300 CHAC vth=2 code=26 lh=1.5u ro=300
+X50MB300 CHAC vth=3 code=128 lh=1u ro=300
+
+X100HD50 CHAC vth=4 code=255 lh=10n ro=50
+X100LD50 CHAC vth=2 code=255 lh=10n ro=50
+X10HD50 CHAC vth=4 code=26 lh=10n ro=50
+X10LD50 CHAC vth=2 code=26 lh=10n ro=50
+X100HD150 CHAC vth=4 code=255 lh=10n ro=150
+X100LD150 CHAC vth=2 code=255 lh=10n ro=150
+X10HD150 CHAC vth=4 code=26 lh=10n ro=150
+X10LD150 CHAC vth=2 code=26 lh=10n ro=150
+X100HD300 CHAC vth=4 code=255 lh=10n ro=300
+X100LD300 CHAC vth=2 code=255 lh=10n ro=300
+X10HD300 CHAC vth=4 code=26 lh=10n ro=300
+X10LD300 CHAC vth=2 code=26 lh=10n ro=300
+X100HE50 CHAC vth=4 code=255 lh=200n ro=50
+X100LE50 CHAC vth=2 code=255 lh=200n ro=50
+X10HE50 CHAC vth=4 code=26 lh=200n ro=50
+X10LE50 CHAC vth=2 code=26 lh=200n ro=50
+X100HE150 CHAC vth=4 code=255 lh=200n ro=150
+X100LE150 CHAC vth=2 code=255 lh=200n ro=150
+X10HE150 CHAC vth=4 code=26 lh=200n ro=150
+X10LE150 CHAC vth=2 code=26 lh=200n ro=150
+X100HE300 CHAC vth=4 code=255 lh=200n ro=300
+X100LE300 CHAC vth=2 code=255 lh=200n ro=300
+X10HE300 CHAC vth=4 code=26 lh=200n ro=300
+X10LE300 CHAC vth=2 code=26 lh=200n ro=300
+X100HF50 CHAC vth=4 code=255 lh=3u ro=50
+X100LF50 CHAC vth=2 code=255 lh=3u ro=50
+X10HF50 CHAC vth=4 code=26 lh=3u ro=50
+X10LF50 CHAC vth=2 code=26 lh=3u ro=50
+X100HF150 CHAC vth=4 code=255 lh=3u ro=150
+X100LF150 CHAC vth=2 code=255 lh=3u ro=150
+X10HF150 CHAC vth=4 code=26 lh=3u ro=150
+X10LF150 CHAC vth=2 code=26 lh=3u ro=150
+X100HF300 CHAC vth=4 code=255 lh=3u ro=300
+X100LF300 CHAC vth=2 code=255 lh=3u ro=300
+X10HF300 CHAC vth=4 code=26 lh=3u ro=300
+X10LF300 CHAC vth=2 code=26 lh=3u ro=300
+X100HB150 CHAC vth=4 code=255 lh=1u ro=150
+X100LB150 CHAC vth=2 code=255 lh=1u ro=150
+X10HB150 CHAC vth=4 code=26 lh=1u ro=150
+X10LB150 CHAC vth=2 code=26 lh=1u ro=150
+
+* DC starting point near the closed-loop bias (the high-gain loop does not find it alone)
+.nodeset v(x100ha50.ref)=0.14255 v(x100ha50.fb)=0.14255 v(x100ha50.inn)=0.14255 v(x100ha50.src)=0.13755 v(x100ha50.gate)=5.626 v(x100ha50.gate_o)=5.626
+.nodeset v(x100ha300.ref)=0.14255 v(x100ha300.fb)=0.14255 v(x100ha300.inn)=0.14255 v(x100ha300.src)=0.13755 v(x100ha300.gate)=5.626 v(x100ha300.gate_o)=5.626
+.nodeset v(x100hb50.ref)=0.14255 v(x100hb50.fb)=0.14255 v(x100hb50.inn)=0.14255 v(x100hb50.src)=0.13755 v(x100hb50.gate)=5.626 v(x100hb50.gate_o)=5.626
+.nodeset v(x100hb300.ref)=0.14255 v(x100hb300.fb)=0.14255 v(x100hb300.inn)=0.14255 v(x100hb300.src)=0.13755 v(x100hb300.gate)=5.626 v(x100hb300.gate_o)=5.626
+.nodeset v(x100hc50.ref)=0.14255 v(x100hc50.fb)=0.14255 v(x100hc50.inn)=0.14255 v(x100hc50.src)=0.13755 v(x100hc50.gate)=5.626 v(x100hc50.gate_o)=5.626
+.nodeset v(x100hc300.ref)=0.14255 v(x100hc300.fb)=0.14255 v(x100hc300.inn)=0.14255 v(x100hc300.src)=0.13755 v(x100hc300.gate)=5.626 v(x100hc300.gate_o)=5.626
+.nodeset v(x100la50.ref)=0.14255 v(x100la50.fb)=0.14255 v(x100la50.inn)=0.14255 v(x100la50.src)=0.13755 v(x100la50.gate)=3.626 v(x100la50.gate_o)=3.626
+.nodeset v(x100la300.ref)=0.14255 v(x100la300.fb)=0.14255 v(x100la300.inn)=0.14255 v(x100la300.src)=0.13755 v(x100la300.gate)=3.626 v(x100la300.gate_o)=3.626
+.nodeset v(x100lb50.ref)=0.14255 v(x100lb50.fb)=0.14255 v(x100lb50.inn)=0.14255 v(x100lb50.src)=0.13755 v(x100lb50.gate)=3.626 v(x100lb50.gate_o)=3.626
+.nodeset v(x100lb300.ref)=0.14255 v(x100lb300.fb)=0.14255 v(x100lb300.inn)=0.14255 v(x100lb300.src)=0.13755 v(x100lb300.gate)=3.626 v(x100lb300.gate_o)=3.626
+.nodeset v(x100lc50.ref)=0.14255 v(x100lc50.fb)=0.14255 v(x100lc50.inn)=0.14255 v(x100lc50.src)=0.13755 v(x100lc50.gate)=3.626 v(x100lc50.gate_o)=3.626
+.nodeset v(x100lc300.ref)=0.14255 v(x100lc300.fb)=0.14255 v(x100lc300.inn)=0.14255 v(x100lc300.src)=0.13755 v(x100lc300.gate)=3.626 v(x100lc300.gate_o)=3.626
+.nodeset v(x10ha50.ref)=0.01453 v(x10ha50.fb)=0.01453 v(x10ha50.inn)=0.01453 v(x10ha50.src)=0.00954 v(x10ha50.gate)=4.428 v(x10ha50.gate_o)=4.428
+.nodeset v(x10ha300.ref)=0.01453 v(x10ha300.fb)=0.01453 v(x10ha300.inn)=0.01453 v(x10ha300.src)=0.00954 v(x10ha300.gate)=4.428 v(x10ha300.gate_o)=4.428
+.nodeset v(x10hb50.ref)=0.01453 v(x10hb50.fb)=0.01453 v(x10hb50.inn)=0.01453 v(x10hb50.src)=0.00954 v(x10hb50.gate)=4.428 v(x10hb50.gate_o)=4.428
+.nodeset v(x10hb300.ref)=0.01453 v(x10hb300.fb)=0.01453 v(x10hb300.inn)=0.01453 v(x10hb300.src)=0.00954 v(x10hb300.gate)=4.428 v(x10hb300.gate_o)=4.428
+.nodeset v(x10hc50.ref)=0.01453 v(x10hc50.fb)=0.01453 v(x10hc50.inn)=0.01453 v(x10hc50.src)=0.00954 v(x10hc50.gate)=4.428 v(x10hc50.gate_o)=4.428
+.nodeset v(x10hc300.ref)=0.01453 v(x10hc300.fb)=0.01453 v(x10hc300.inn)=0.01453 v(x10hc300.src)=0.00954 v(x10hc300.gate)=4.428 v(x10hc300.gate_o)=4.428
+.nodeset v(x10la50.ref)=0.01453 v(x10la50.fb)=0.01453 v(x10la50.inn)=0.01453 v(x10la50.src)=0.00954 v(x10la50.gate)=2.428 v(x10la50.gate_o)=2.428
+.nodeset v(x10la300.ref)=0.01453 v(x10la300.fb)=0.01453 v(x10la300.inn)=0.01453 v(x10la300.src)=0.00954 v(x10la300.gate)=2.428 v(x10la300.gate_o)=2.428
+.nodeset v(x10lb50.ref)=0.01453 v(x10lb50.fb)=0.01453 v(x10lb50.inn)=0.01453 v(x10lb50.src)=0.00954 v(x10lb50.gate)=2.428 v(x10lb50.gate_o)=2.428
+.nodeset v(x10lb300.ref)=0.01453 v(x10lb300.fb)=0.01453 v(x10lb300.inn)=0.01453 v(x10lb300.src)=0.00954 v(x10lb300.gate)=2.428 v(x10lb300.gate_o)=2.428
+.nodeset v(x10lc50.ref)=0.01453 v(x10lc50.fb)=0.01453 v(x10lc50.inn)=0.01453 v(x10lc50.src)=0.00954 v(x10lc50.gate)=2.428 v(x10lc50.gate_o)=2.428
+.nodeset v(x10lc300.ref)=0.01453 v(x10lc300.fb)=0.01453 v(x10lc300.inn)=0.01453 v(x10lc300.src)=0.00954 v(x10lc300.gate)=2.428 v(x10lc300.gate_o)=2.428
+.nodeset v(x50mb300.ref)=0.07155 v(x50mb300.fb)=0.07155 v(x50mb300.inn)=0.07155 v(x50mb300.src)=0.06656 v(x50mb300.gate)=4.131 v(x50mb300.gate_o)=4.131
+.nodeset v(x100hd50.ref)=0.14255 v(x100hd50.fb)=0.14255 v(x100hd50.inn)=0.14255 v(x100hd50.src)=0.13755 v(x100hd50.gate)=5.626 v(x100hd50.gate_o)=5.626
+.nodeset v(x100ld50.ref)=0.14255 v(x100ld50.fb)=0.14255 v(x100ld50.inn)=0.14255 v(x100ld50.src)=0.13755 v(x100ld50.gate)=3.626 v(x100ld50.gate_o)=3.626
+.nodeset v(x10hd50.ref)=0.01453 v(x10hd50.fb)=0.01453 v(x10hd50.inn)=0.01453 v(x10hd50.src)=0.00954 v(x10hd50.gate)=4.428 v(x10hd50.gate_o)=4.428
+.nodeset v(x10ld50.ref)=0.01453 v(x10ld50.fb)=0.01453 v(x10ld50.inn)=0.01453 v(x10ld50.src)=0.00954 v(x10ld50.gate)=2.428 v(x10ld50.gate_o)=2.428
+.nodeset v(x100hd150.ref)=0.14255 v(x100hd150.fb)=0.14255 v(x100hd150.inn)=0.14255 v(x100hd150.src)=0.13755 v(x100hd150.gate)=5.626 v(x100hd150.gate_o)=5.626
+.nodeset v(x100ld150.ref)=0.14255 v(x100ld150.fb)=0.14255 v(x100ld150.inn)=0.14255 v(x100ld150.src)=0.13755 v(x100ld150.gate)=3.626 v(x100ld150.gate_o)=3.626
+.nodeset v(x10hd150.ref)=0.01453 v(x10hd150.fb)=0.01453 v(x10hd150.inn)=0.01453 v(x10hd150.src)=0.00954 v(x10hd150.gate)=4.428 v(x10hd150.gate_o)=4.428
+.nodeset v(x10ld150.ref)=0.01453 v(x10ld150.fb)=0.01453 v(x10ld150.inn)=0.01453 v(x10ld150.src)=0.00954 v(x10ld150.gate)=2.428 v(x10ld150.gate_o)=2.428
+.nodeset v(x100hd300.ref)=0.14255 v(x100hd300.fb)=0.14255 v(x100hd300.inn)=0.14255 v(x100hd300.src)=0.13755 v(x100hd300.gate)=5.626 v(x100hd300.gate_o)=5.626
+.nodeset v(x100ld300.ref)=0.14255 v(x100ld300.fb)=0.14255 v(x100ld300.inn)=0.14255 v(x100ld300.src)=0.13755 v(x100ld300.gate)=3.626 v(x100ld300.gate_o)=3.626
+.nodeset v(x10hd300.ref)=0.01453 v(x10hd300.fb)=0.01453 v(x10hd300.inn)=0.01453 v(x10hd300.src)=0.00954 v(x10hd300.gate)=4.428 v(x10hd300.gate_o)=4.428
+.nodeset v(x10ld300.ref)=0.01453 v(x10ld300.fb)=0.01453 v(x10ld300.inn)=0.01453 v(x10ld300.src)=0.00954 v(x10ld300.gate)=2.428 v(x10ld300.gate_o)=2.428
+.nodeset v(x100he50.ref)=0.14255 v(x100he50.fb)=0.14255 v(x100he50.inn)=0.14255 v(x100he50.src)=0.13755 v(x100he50.gate)=5.626 v(x100he50.gate_o)=5.626
+.nodeset v(x100le50.ref)=0.14255 v(x100le50.fb)=0.14255 v(x100le50.inn)=0.14255 v(x100le50.src)=0.13755 v(x100le50.gate)=3.626 v(x100le50.gate_o)=3.626
+.nodeset v(x10he50.ref)=0.01453 v(x10he50.fb)=0.01453 v(x10he50.inn)=0.01453 v(x10he50.src)=0.00954 v(x10he50.gate)=4.428 v(x10he50.gate_o)=4.428
+.nodeset v(x10le50.ref)=0.01453 v(x10le50.fb)=0.01453 v(x10le50.inn)=0.01453 v(x10le50.src)=0.00954 v(x10le50.gate)=2.428 v(x10le50.gate_o)=2.428
+.nodeset v(x100he150.ref)=0.14255 v(x100he150.fb)=0.14255 v(x100he150.inn)=0.14255 v(x100he150.src)=0.13755 v(x100he150.gate)=5.626 v(x100he150.gate_o)=5.626
+.nodeset v(x100le150.ref)=0.14255 v(x100le150.fb)=0.14255 v(x100le150.inn)=0.14255 v(x100le150.src)=0.13755 v(x100le150.gate)=3.626 v(x100le150.gate_o)=3.626
+.nodeset v(x10he150.ref)=0.01453 v(x10he150.fb)=0.01453 v(x10he150.inn)=0.01453 v(x10he150.src)=0.00954 v(x10he150.gate)=4.428 v(x10he150.gate_o)=4.428
+.nodeset v(x10le150.ref)=0.01453 v(x10le150.fb)=0.01453 v(x10le150.inn)=0.01453 v(x10le150.src)=0.00954 v(x10le150.gate)=2.428 v(x10le150.gate_o)=2.428
+.nodeset v(x100he300.ref)=0.14255 v(x100he300.fb)=0.14255 v(x100he300.inn)=0.14255 v(x100he300.src)=0.13755 v(x100he300.gate)=5.626 v(x100he300.gate_o)=5.626
+.nodeset v(x100le300.ref)=0.14255 v(x100le300.fb)=0.14255 v(x100le300.inn)=0.14255 v(x100le300.src)=0.13755 v(x100le300.gate)=3.626 v(x100le300.gate_o)=3.626
+.nodeset v(x10he300.ref)=0.01453 v(x10he300.fb)=0.01453 v(x10he300.inn)=0.01453 v(x10he300.src)=0.00954 v(x10he300.gate)=4.428 v(x10he300.gate_o)=4.428
+.nodeset v(x10le300.ref)=0.01453 v(x10le300.fb)=0.01453 v(x10le300.inn)=0.01453 v(x10le300.src)=0.00954 v(x10le300.gate)=2.428 v(x10le300.gate_o)=2.428
+.nodeset v(x100hf50.ref)=0.14255 v(x100hf50.fb)=0.14255 v(x100hf50.inn)=0.14255 v(x100hf50.src)=0.13755 v(x100hf50.gate)=5.626 v(x100hf50.gate_o)=5.626
+.nodeset v(x100lf50.ref)=0.14255 v(x100lf50.fb)=0.14255 v(x100lf50.inn)=0.14255 v(x100lf50.src)=0.13755 v(x100lf50.gate)=3.626 v(x100lf50.gate_o)=3.626
+.nodeset v(x10hf50.ref)=0.01453 v(x10hf50.fb)=0.01453 v(x10hf50.inn)=0.01453 v(x10hf50.src)=0.00954 v(x10hf50.gate)=4.428 v(x10hf50.gate_o)=4.428
+.nodeset v(x10lf50.ref)=0.01453 v(x10lf50.fb)=0.01453 v(x10lf50.inn)=0.01453 v(x10lf50.src)=0.00954 v(x10lf50.gate)=2.428 v(x10lf50.gate_o)=2.428
+.nodeset v(x100hf150.ref)=0.14255 v(x100hf150.fb)=0.14255 v(x100hf150.inn)=0.14255 v(x100hf150.src)=0.13755 v(x100hf150.gate)=5.626 v(x100hf150.gate_o)=5.626
+.nodeset v(x100lf150.ref)=0.14255 v(x100lf150.fb)=0.14255 v(x100lf150.inn)=0.14255 v(x100lf150.src)=0.13755 v(x100lf150.gate)=3.626 v(x100lf150.gate_o)=3.626
+.nodeset v(x10hf150.ref)=0.01453 v(x10hf150.fb)=0.01453 v(x10hf150.inn)=0.01453 v(x10hf150.src)=0.00954 v(x10hf150.gate)=4.428 v(x10hf150.gate_o)=4.428
+.nodeset v(x10lf150.ref)=0.01453 v(x10lf150.fb)=0.01453 v(x10lf150.inn)=0.01453 v(x10lf150.src)=0.00954 v(x10lf150.gate)=2.428 v(x10lf150.gate_o)=2.428
+.nodeset v(x100hf300.ref)=0.14255 v(x100hf300.fb)=0.14255 v(x100hf300.inn)=0.14255 v(x100hf300.src)=0.13755 v(x100hf300.gate)=5.626 v(x100hf300.gate_o)=5.626
+.nodeset v(x100lf300.ref)=0.14255 v(x100lf300.fb)=0.14255 v(x100lf300.inn)=0.14255 v(x100lf300.src)=0.13755 v(x100lf300.gate)=3.626 v(x100lf300.gate_o)=3.626
+.nodeset v(x10hf300.ref)=0.01453 v(x10hf300.fb)=0.01453 v(x10hf300.inn)=0.01453 v(x10hf300.src)=0.00954 v(x10hf300.gate)=4.428 v(x10hf300.gate_o)=4.428
+.nodeset v(x10lf300.ref)=0.01453 v(x10lf300.fb)=0.01453 v(x10lf300.inn)=0.01453 v(x10lf300.src)=0.00954 v(x10lf300.gate)=2.428 v(x10lf300.gate_o)=2.428
+.nodeset v(x100hb150.ref)=0.14255 v(x100hb150.fb)=0.14255 v(x100hb150.inn)=0.14255 v(x100hb150.src)=0.13755 v(x100hb150.gate)=5.626 v(x100hb150.gate_o)=5.626
+.nodeset v(x100lb150.ref)=0.14255 v(x100lb150.fb)=0.14255 v(x100lb150.inn)=0.14255 v(x100lb150.src)=0.13755 v(x100lb150.gate)=3.626 v(x100lb150.gate_o)=3.626
+.nodeset v(x10hb150.ref)=0.01453 v(x10hb150.fb)=0.01453 v(x10hb150.inn)=0.01453 v(x10hb150.src)=0.00954 v(x10hb150.gate)=4.428 v(x10hb150.gate_o)=4.428
+.nodeset v(x10lb150.ref)=0.01453 v(x10lb150.fb)=0.01453 v(x10lb150.inn)=0.01453 v(x10lb150.src)=0.00954 v(x10lb150.gate)=2.428 v(x10lb150.gate_o)=2.428
+
+X100HG50 CHAC vth=4 code=255 lh=0.5u ro=50
+X100HAG00 CHAC vth=4 code=255 lh=0.5u ro=300
+X100LG50 CHAC vth=2 code=255 lh=0.5u ro=50
+X100LAG00 CHAC vth=2 code=255 lh=0.5u ro=300
+X10HG50 CHAC vth=4 code=26 lh=0.5u ro=50
+X10HAG00 CHAC vth=4 code=26 lh=0.5u ro=300
+X10LG50 CHAC vth=2 code=26 lh=0.5u ro=50
+X10LAG00 CHAC vth=2 code=26 lh=0.5u ro=300
+
+X100HA50T CHAC vth=4 code=255 lh=0.3u ro=50 kp=28
+X100HA300T CHAC vth=4 code=255 lh=0.3u ro=300 kp=28
+X100HB50T CHAC vth=4 code=255 lh=1u ro=50 kp=28
+X100HB300T CHAC vth=4 code=255 lh=1u ro=300 kp=28
+X100HC50T CHAC vth=4 code=255 lh=1.5u ro=50 kp=28
+X100HC300T CHAC vth=4 code=255 lh=1.5u ro=300 kp=28
+X100LA50T CHAC vth=2 code=255 lh=0.3u ro=50 kp=28
+X100LA300T CHAC vth=2 code=255 lh=0.3u ro=300 kp=28
+X100LB50T CHAC vth=2 code=255 lh=1u ro=50 kp=28
+X100LB300T CHAC vth=2 code=255 lh=1u ro=300 kp=28
+X100LC50T CHAC vth=2 code=255 lh=1.5u ro=50 kp=28
+X100LC300T CHAC vth=2 code=255 lh=1.5u ro=300 kp=28
+X10HA50T CHAC vth=4 code=26 lh=0.3u ro=50 kp=28
+X10HA300T CHAC vth=4 code=26 lh=0.3u ro=300 kp=28
+X10HB50T CHAC vth=4 code=26 lh=1u ro=50 kp=28
+X10HB300T CHAC vth=4 code=26 lh=1u ro=300 kp=28
+X10HC50T CHAC vth=4 code=26 lh=1.5u ro=50 kp=28
+X10HC300T CHAC vth=4 code=26 lh=1.5u ro=300 kp=28
+X10LA50T CHAC vth=2 code=26 lh=0.3u ro=50 kp=28
+X10LA300T CHAC vth=2 code=26 lh=0.3u ro=300 kp=28
+X10LB50T CHAC vth=2 code=26 lh=1u ro=50 kp=28
+X10LB300T CHAC vth=2 code=26 lh=1u ro=300 kp=28
+X10LC50T CHAC vth=2 code=26 lh=1.5u ro=50 kp=28
+X10LC300T CHAC vth=2 code=26 lh=1.5u ro=300 kp=28
+X50MB300T CHAC vth=3 code=128 lh=1u ro=300 kp=28
+X100HD50T CHAC vth=4 code=255 lh=10n ro=50 kp=28
+X100LD50T CHAC vth=2 code=255 lh=10n ro=50 kp=28
+X10HD50T CHAC vth=4 code=26 lh=10n ro=50 kp=28
+X10LD50T CHAC vth=2 code=26 lh=10n ro=50 kp=28
+X100HD150T CHAC vth=4 code=255 lh=10n ro=150 kp=28
+X100LD150T CHAC vth=2 code=255 lh=10n ro=150 kp=28
+X10HD150T CHAC vth=4 code=26 lh=10n ro=150 kp=28
+X10LD150T CHAC vth=2 code=26 lh=10n ro=150 kp=28
+X100HD300T CHAC vth=4 code=255 lh=10n ro=300 kp=28
+X100LD300T CHAC vth=2 code=255 lh=10n ro=300 kp=28
+X10HD300T CHAC vth=4 code=26 lh=10n ro=300 kp=28
+X10LD300T CHAC vth=2 code=26 lh=10n ro=300 kp=28
+X100HE50T CHAC vth=4 code=255 lh=200n ro=50 kp=28
+X100LE50T CHAC vth=2 code=255 lh=200n ro=50 kp=28
+X10HE50T CHAC vth=4 code=26 lh=200n ro=50 kp=28
+X10LE50T CHAC vth=2 code=26 lh=200n ro=50 kp=28
+X100HE150T CHAC vth=4 code=255 lh=200n ro=150 kp=28
+X100LE150T CHAC vth=2 code=255 lh=200n ro=150 kp=28
+X10HE150T CHAC vth=4 code=26 lh=200n ro=150 kp=28
+X10LE150T CHAC vth=2 code=26 lh=200n ro=150 kp=28
+X100HE300T CHAC vth=4 code=255 lh=200n ro=300 kp=28
+X100LE300T CHAC vth=2 code=255 lh=200n ro=300 kp=28
+X10HE300T CHAC vth=4 code=26 lh=200n ro=300 kp=28
+X10LE300T CHAC vth=2 code=26 lh=200n ro=300 kp=28
+X100HF50T CHAC vth=4 code=255 lh=3u ro=50 kp=28
+X100LF50T CHAC vth=2 code=255 lh=3u ro=50 kp=28
+X10HF50T CHAC vth=4 code=26 lh=3u ro=50 kp=28
+X10LF50T CHAC vth=2 code=26 lh=3u ro=50 kp=28
+X100HF150T CHAC vth=4 code=255 lh=3u ro=150 kp=28
+X100LF150T CHAC vth=2 code=255 lh=3u ro=150 kp=28
+X10HF150T CHAC vth=4 code=26 lh=3u ro=150 kp=28
+X10LF150T CHAC vth=2 code=26 lh=3u ro=150 kp=28
+X100HF300T CHAC vth=4 code=255 lh=3u ro=300 kp=28
+X100LF300T CHAC vth=2 code=255 lh=3u ro=300 kp=28
+X10HF300T CHAC vth=4 code=26 lh=3u ro=300 kp=28
+X10LF300T CHAC vth=2 code=26 lh=3u ro=300 kp=28
+X100HB150T CHAC vth=4 code=255 lh=1u ro=150 kp=28
+X100LB150T CHAC vth=2 code=255 lh=1u ro=150 kp=28
+X10HB150T CHAC vth=4 code=26 lh=1u ro=150 kp=28
+X10LB150T CHAC vth=2 code=26 lh=1u ro=150 kp=28
+X100HG50T CHAC vth=4 code=255 lh=0.5u ro=50 kp=28
+X100HAG00T CHAC vth=4 code=255 lh=0.5u ro=300 kp=28
+X100LG50T CHAC vth=2 code=255 lh=0.5u ro=50 kp=28
+X100LAG00T CHAC vth=2 code=255 lh=0.5u ro=300 kp=28
+X10HG50T CHAC vth=4 code=26 lh=0.5u ro=50 kp=28
+X10HAG00T CHAC vth=4 code=26 lh=0.5u ro=300 kp=28
+X10LG50T CHAC vth=2 code=26 lh=0.5u ro=50 kp=28
+X10LAG00T CHAC vth=2 code=26 lh=0.5u ro=300 kp=28
+
+.ac dec 100 10 100meg
+* unity loop gain (crossover) and the phase margin there: FIND ... WHEN |T| = 0 dB
+* gain margin: the loop phase never reaches -180 deg below 100 MHz on these models (the
+*   integrator caps feed GATE_O straight to FB above ~1 MHz), so the margin is the loop gain
+*   left after crossover: its peak from 2 MHz up must stay well under 0 dB (no re-crossing)
+.meas ac fc100ha50 WHEN vdb(x100ha50.fb)=0 FALL=1
+.meas ac pr100ha50 FIND vp(x100ha50.fb) WHEN vdb(x100ha50.fb)=0 FALL=1
+.meas ac pm100ha50 param='pr100ha50*57.29578'
+.meas ac hf100ha50 MAX vdb(x100ha50.fb) FROM=2meg TO=100meg
+.meas ac gm100ha50 param='-hf100ha50'
+.meas ac fc100ha300 WHEN vdb(x100ha300.fb)=0 FALL=1
+.meas ac pr100ha300 FIND vp(x100ha300.fb) WHEN vdb(x100ha300.fb)=0 FALL=1
+.meas ac pm100ha300 param='pr100ha300*57.29578'
+.meas ac hf100ha300 MAX vdb(x100ha300.fb) FROM=2meg TO=100meg
+.meas ac gm100ha300 param='-hf100ha300'
+.meas ac fc100hb50 WHEN vdb(x100hb50.fb)=0 FALL=1
+.meas ac pr100hb50 FIND vp(x100hb50.fb) WHEN vdb(x100hb50.fb)=0 FALL=1
+.meas ac pm100hb50 param='pr100hb50*57.29578'
+.meas ac hf100hb50 MAX vdb(x100hb50.fb) FROM=2meg TO=100meg
+.meas ac gm100hb50 param='-hf100hb50'
+.meas ac fc100hb300 WHEN vdb(x100hb300.fb)=0 FALL=1
+.meas ac pr100hb300 FIND vp(x100hb300.fb) WHEN vdb(x100hb300.fb)=0 FALL=1
+.meas ac pm100hb300 param='pr100hb300*57.29578'
+.meas ac hf100hb300 MAX vdb(x100hb300.fb) FROM=2meg TO=100meg
+.meas ac gm100hb300 param='-hf100hb300'
+.meas ac fc100hc50 WHEN vdb(x100hc50.fb)=0 FALL=1
+.meas ac pr100hc50 FIND vp(x100hc50.fb) WHEN vdb(x100hc50.fb)=0 FALL=1
+.meas ac pm100hc50 param='pr100hc50*57.29578'
+.meas ac hf100hc50 MAX vdb(x100hc50.fb) FROM=2meg TO=100meg
+.meas ac gm100hc50 param='-hf100hc50'
+.meas ac fc100hc300 WHEN vdb(x100hc300.fb)=0 FALL=1
+.meas ac pr100hc300 FIND vp(x100hc300.fb) WHEN vdb(x100hc300.fb)=0 FALL=1
+.meas ac pm100hc300 param='pr100hc300*57.29578'
+.meas ac hf100hc300 MAX vdb(x100hc300.fb) FROM=2meg TO=100meg
+.meas ac gm100hc300 param='-hf100hc300'
+.meas ac fc100la50 WHEN vdb(x100la50.fb)=0 FALL=1
+.meas ac pr100la50 FIND vp(x100la50.fb) WHEN vdb(x100la50.fb)=0 FALL=1
+.meas ac pm100la50 param='pr100la50*57.29578'
+.meas ac hf100la50 MAX vdb(x100la50.fb) FROM=2meg TO=100meg
+.meas ac gm100la50 param='-hf100la50'
+.meas ac fc100la300 WHEN vdb(x100la300.fb)=0 FALL=1
+.meas ac pr100la300 FIND vp(x100la300.fb) WHEN vdb(x100la300.fb)=0 FALL=1
+.meas ac pm100la300 param='pr100la300*57.29578'
+.meas ac hf100la300 MAX vdb(x100la300.fb) FROM=2meg TO=100meg
+.meas ac gm100la300 param='-hf100la300'
+.meas ac fc100lb50 WHEN vdb(x100lb50.fb)=0 FALL=1
+.meas ac pr100lb50 FIND vp(x100lb50.fb) WHEN vdb(x100lb50.fb)=0 FALL=1
+.meas ac pm100lb50 param='pr100lb50*57.29578'
+.meas ac hf100lb50 MAX vdb(x100lb50.fb) FROM=2meg TO=100meg
+.meas ac gm100lb50 param='-hf100lb50'
+.meas ac fc100lb300 WHEN vdb(x100lb300.fb)=0 FALL=1
+.meas ac pr100lb300 FIND vp(x100lb300.fb) WHEN vdb(x100lb300.fb)=0 FALL=1
+.meas ac pm100lb300 param='pr100lb300*57.29578'
+.meas ac hf100lb300 MAX vdb(x100lb300.fb) FROM=2meg TO=100meg
+.meas ac gm100lb300 param='-hf100lb300'
+.meas ac fc100lc50 WHEN vdb(x100lc50.fb)=0 FALL=1
+.meas ac pr100lc50 FIND vp(x100lc50.fb) WHEN vdb(x100lc50.fb)=0 FALL=1
+.meas ac pm100lc50 param='pr100lc50*57.29578'
+.meas ac hf100lc50 MAX vdb(x100lc50.fb) FROM=2meg TO=100meg
+.meas ac gm100lc50 param='-hf100lc50'
+.meas ac fc100lc300 WHEN vdb(x100lc300.fb)=0 FALL=1
+.meas ac pr100lc300 FIND vp(x100lc300.fb) WHEN vdb(x100lc300.fb)=0 FALL=1
+.meas ac pm100lc300 param='pr100lc300*57.29578'
+.meas ac hf100lc300 MAX vdb(x100lc300.fb) FROM=2meg TO=100meg
+.meas ac gm100lc300 param='-hf100lc300'
+.meas ac fc10ha50 WHEN vdb(x10ha50.fb)=0 FALL=1
+.meas ac pr10ha50 FIND vp(x10ha50.fb) WHEN vdb(x10ha50.fb)=0 FALL=1
+.meas ac pm10ha50 param='pr10ha50*57.29578'
+.meas ac hf10ha50 MAX vdb(x10ha50.fb) FROM=2meg TO=100meg
+.meas ac gm10ha50 param='-hf10ha50'
+.meas ac fc10ha300 WHEN vdb(x10ha300.fb)=0 FALL=1
+.meas ac pr10ha300 FIND vp(x10ha300.fb) WHEN vdb(x10ha300.fb)=0 FALL=1
+.meas ac pm10ha300 param='pr10ha300*57.29578'
+.meas ac hf10ha300 MAX vdb(x10ha300.fb) FROM=2meg TO=100meg
+.meas ac gm10ha300 param='-hf10ha300'
+.meas ac fc10hb50 WHEN vdb(x10hb50.fb)=0 FALL=1
+.meas ac pr10hb50 FIND vp(x10hb50.fb) WHEN vdb(x10hb50.fb)=0 FALL=1
+.meas ac pm10hb50 param='pr10hb50*57.29578'
+.meas ac hf10hb50 MAX vdb(x10hb50.fb) FROM=2meg TO=100meg
+.meas ac gm10hb50 param='-hf10hb50'
+.meas ac fc10hb300 WHEN vdb(x10hb300.fb)=0 FALL=1
+.meas ac pr10hb300 FIND vp(x10hb300.fb) WHEN vdb(x10hb300.fb)=0 FALL=1
+.meas ac pm10hb300 param='pr10hb300*57.29578'
+.meas ac hf10hb300 MAX vdb(x10hb300.fb) FROM=2meg TO=100meg
+.meas ac gm10hb300 param='-hf10hb300'
+.meas ac fc10hc50 WHEN vdb(x10hc50.fb)=0 FALL=1
+.meas ac pr10hc50 FIND vp(x10hc50.fb) WHEN vdb(x10hc50.fb)=0 FALL=1
+.meas ac pm10hc50 param='pr10hc50*57.29578'
+.meas ac hf10hc50 MAX vdb(x10hc50.fb) FROM=2meg TO=100meg
+.meas ac gm10hc50 param='-hf10hc50'
+.meas ac fc10hc300 WHEN vdb(x10hc300.fb)=0 FALL=1
+.meas ac pr10hc300 FIND vp(x10hc300.fb) WHEN vdb(x10hc300.fb)=0 FALL=1
+.meas ac pm10hc300 param='pr10hc300*57.29578'
+.meas ac hf10hc300 MAX vdb(x10hc300.fb) FROM=2meg TO=100meg
+.meas ac gm10hc300 param='-hf10hc300'
+.meas ac fc10la50 WHEN vdb(x10la50.fb)=0 FALL=1
+.meas ac pr10la50 FIND vp(x10la50.fb) WHEN vdb(x10la50.fb)=0 FALL=1
+.meas ac pm10la50 param='pr10la50*57.29578'
+.meas ac hf10la50 MAX vdb(x10la50.fb) FROM=2meg TO=100meg
+.meas ac gm10la50 param='-hf10la50'
+.meas ac fc10la300 WHEN vdb(x10la300.fb)=0 FALL=1
+.meas ac pr10la300 FIND vp(x10la300.fb) WHEN vdb(x10la300.fb)=0 FALL=1
+.meas ac pm10la300 param='pr10la300*57.29578'
+.meas ac hf10la300 MAX vdb(x10la300.fb) FROM=2meg TO=100meg
+.meas ac gm10la300 param='-hf10la300'
+.meas ac fc10lb50 WHEN vdb(x10lb50.fb)=0 FALL=1
+.meas ac pr10lb50 FIND vp(x10lb50.fb) WHEN vdb(x10lb50.fb)=0 FALL=1
+.meas ac pm10lb50 param='pr10lb50*57.29578'
+.meas ac hf10lb50 MAX vdb(x10lb50.fb) FROM=2meg TO=100meg
+.meas ac gm10lb50 param='-hf10lb50'
+.meas ac fc10lb300 WHEN vdb(x10lb300.fb)=0 FALL=1
+.meas ac pr10lb300 FIND vp(x10lb300.fb) WHEN vdb(x10lb300.fb)=0 FALL=1
+.meas ac pm10lb300 param='pr10lb300*57.29578'
+.meas ac hf10lb300 MAX vdb(x10lb300.fb) FROM=2meg TO=100meg
+.meas ac gm10lb300 param='-hf10lb300'
+.meas ac fc10lc50 WHEN vdb(x10lc50.fb)=0 FALL=1
+.meas ac pr10lc50 FIND vp(x10lc50.fb) WHEN vdb(x10lc50.fb)=0 FALL=1
+.meas ac pm10lc50 param='pr10lc50*57.29578'
+.meas ac hf10lc50 MAX vdb(x10lc50.fb) FROM=2meg TO=100meg
+.meas ac gm10lc50 param='-hf10lc50'
+.meas ac fc10lc300 WHEN vdb(x10lc300.fb)=0 FALL=1
+.meas ac pr10lc300 FIND vp(x10lc300.fb) WHEN vdb(x10lc300.fb)=0 FALL=1
+.meas ac pm10lc300 param='pr10lc300*57.29578'
+.meas ac hf10lc300 MAX vdb(x10lc300.fb) FROM=2meg TO=100meg
+.meas ac gm10lc300 param='-hf10lc300'
+.meas ac fc50mb300 WHEN vdb(x50mb300.fb)=0 FALL=1
+.meas ac pr50mb300 FIND vp(x50mb300.fb) WHEN vdb(x50mb300.fb)=0 FALL=1
+.meas ac pm50mb300 param='pr50mb300*57.29578'
+.meas ac hf50mb300 MAX vdb(x50mb300.fb) FROM=2meg TO=100meg
+.meas ac gm50mb300 param='-hf50mb300'
+.meas ac fc100hd50 WHEN vdb(x100hd50.fb)=0 FALL=1
+.meas ac pr100hd50 FIND vp(x100hd50.fb) WHEN vdb(x100hd50.fb)=0 FALL=1
+.meas ac pm100hd50 param='pr100hd50*57.29578'
+.meas ac hf100hd50 MAX vdb(x100hd50.fb) FROM=2meg TO=100meg
+.meas ac gm100hd50 param='-hf100hd50'
+.meas ac fc100ld50 WHEN vdb(x100ld50.fb)=0 FALL=1
+.meas ac pr100ld50 FIND vp(x100ld50.fb) WHEN vdb(x100ld50.fb)=0 FALL=1
+.meas ac pm100ld50 param='pr100ld50*57.29578'
+.meas ac hf100ld50 MAX vdb(x100ld50.fb) FROM=2meg TO=100meg
+.meas ac gm100ld50 param='-hf100ld50'
+.meas ac fc10hd50 WHEN vdb(x10hd50.fb)=0 FALL=1
+.meas ac pr10hd50 FIND vp(x10hd50.fb) WHEN vdb(x10hd50.fb)=0 FALL=1
+.meas ac pm10hd50 param='pr10hd50*57.29578'
+.meas ac hf10hd50 MAX vdb(x10hd50.fb) FROM=2meg TO=100meg
+.meas ac gm10hd50 param='-hf10hd50'
+.meas ac fc10ld50 WHEN vdb(x10ld50.fb)=0 FALL=1
+.meas ac pr10ld50 FIND vp(x10ld50.fb) WHEN vdb(x10ld50.fb)=0 FALL=1
+.meas ac pm10ld50 param='pr10ld50*57.29578'
+.meas ac hf10ld50 MAX vdb(x10ld50.fb) FROM=2meg TO=100meg
+.meas ac gm10ld50 param='-hf10ld50'
+.meas ac fc100hd150 WHEN vdb(x100hd150.fb)=0 FALL=1
+.meas ac pr100hd150 FIND vp(x100hd150.fb) WHEN vdb(x100hd150.fb)=0 FALL=1
+.meas ac pm100hd150 param='pr100hd150*57.29578'
+.meas ac hf100hd150 MAX vdb(x100hd150.fb) FROM=2meg TO=100meg
+.meas ac gm100hd150 param='-hf100hd150'
+.meas ac fc100ld150 WHEN vdb(x100ld150.fb)=0 FALL=1
+.meas ac pr100ld150 FIND vp(x100ld150.fb) WHEN vdb(x100ld150.fb)=0 FALL=1
+.meas ac pm100ld150 param='pr100ld150*57.29578'
+.meas ac hf100ld150 MAX vdb(x100ld150.fb) FROM=2meg TO=100meg
+.meas ac gm100ld150 param='-hf100ld150'
+.meas ac fc10hd150 WHEN vdb(x10hd150.fb)=0 FALL=1
+.meas ac pr10hd150 FIND vp(x10hd150.fb) WHEN vdb(x10hd150.fb)=0 FALL=1
+.meas ac pm10hd150 param='pr10hd150*57.29578'
+.meas ac hf10hd150 MAX vdb(x10hd150.fb) FROM=2meg TO=100meg
+.meas ac gm10hd150 param='-hf10hd150'
+.meas ac fc10ld150 WHEN vdb(x10ld150.fb)=0 FALL=1
+.meas ac pr10ld150 FIND vp(x10ld150.fb) WHEN vdb(x10ld150.fb)=0 FALL=1
+.meas ac pm10ld150 param='pr10ld150*57.29578'
+.meas ac hf10ld150 MAX vdb(x10ld150.fb) FROM=2meg TO=100meg
+.meas ac gm10ld150 param='-hf10ld150'
+.meas ac fc100hd300 WHEN vdb(x100hd300.fb)=0 FALL=1
+.meas ac pr100hd300 FIND vp(x100hd300.fb) WHEN vdb(x100hd300.fb)=0 FALL=1
+.meas ac pm100hd300 param='pr100hd300*57.29578'
+.meas ac hf100hd300 MAX vdb(x100hd300.fb) FROM=2meg TO=100meg
+.meas ac gm100hd300 param='-hf100hd300'
+.meas ac fc100ld300 WHEN vdb(x100ld300.fb)=0 FALL=1
+.meas ac pr100ld300 FIND vp(x100ld300.fb) WHEN vdb(x100ld300.fb)=0 FALL=1
+.meas ac pm100ld300 param='pr100ld300*57.29578'
+.meas ac hf100ld300 MAX vdb(x100ld300.fb) FROM=2meg TO=100meg
+.meas ac gm100ld300 param='-hf100ld300'
+.meas ac fc10hd300 WHEN vdb(x10hd300.fb)=0 FALL=1
+.meas ac pr10hd300 FIND vp(x10hd300.fb) WHEN vdb(x10hd300.fb)=0 FALL=1
+.meas ac pm10hd300 param='pr10hd300*57.29578'
+.meas ac hf10hd300 MAX vdb(x10hd300.fb) FROM=2meg TO=100meg
+.meas ac gm10hd300 param='-hf10hd300'
+.meas ac fc10ld300 WHEN vdb(x10ld300.fb)=0 FALL=1
+.meas ac pr10ld300 FIND vp(x10ld300.fb) WHEN vdb(x10ld300.fb)=0 FALL=1
+.meas ac pm10ld300 param='pr10ld300*57.29578'
+.meas ac hf10ld300 MAX vdb(x10ld300.fb) FROM=2meg TO=100meg
+.meas ac gm10ld300 param='-hf10ld300'
+.meas ac fc100he50 WHEN vdb(x100he50.fb)=0 FALL=1
+.meas ac pr100he50 FIND vp(x100he50.fb) WHEN vdb(x100he50.fb)=0 FALL=1
+.meas ac pm100he50 param='pr100he50*57.29578'
+.meas ac hf100he50 MAX vdb(x100he50.fb) FROM=2meg TO=100meg
+.meas ac gm100he50 param='-hf100he50'
+.meas ac fc100le50 WHEN vdb(x100le50.fb)=0 FALL=1
+.meas ac pr100le50 FIND vp(x100le50.fb) WHEN vdb(x100le50.fb)=0 FALL=1
+.meas ac pm100le50 param='pr100le50*57.29578'
+.meas ac hf100le50 MAX vdb(x100le50.fb) FROM=2meg TO=100meg
+.meas ac gm100le50 param='-hf100le50'
+.meas ac fc10he50 WHEN vdb(x10he50.fb)=0 FALL=1
+.meas ac pr10he50 FIND vp(x10he50.fb) WHEN vdb(x10he50.fb)=0 FALL=1
+.meas ac pm10he50 param='pr10he50*57.29578'
+.meas ac hf10he50 MAX vdb(x10he50.fb) FROM=2meg TO=100meg
+.meas ac gm10he50 param='-hf10he50'
+.meas ac fc10le50 WHEN vdb(x10le50.fb)=0 FALL=1
+.meas ac pr10le50 FIND vp(x10le50.fb) WHEN vdb(x10le50.fb)=0 FALL=1
+.meas ac pm10le50 param='pr10le50*57.29578'
+.meas ac hf10le50 MAX vdb(x10le50.fb) FROM=2meg TO=100meg
+.meas ac gm10le50 param='-hf10le50'
+.meas ac fc100he150 WHEN vdb(x100he150.fb)=0 FALL=1
+.meas ac pr100he150 FIND vp(x100he150.fb) WHEN vdb(x100he150.fb)=0 FALL=1
+.meas ac pm100he150 param='pr100he150*57.29578'
+.meas ac hf100he150 MAX vdb(x100he150.fb) FROM=2meg TO=100meg
+.meas ac gm100he150 param='-hf100he150'
+.meas ac fc100le150 WHEN vdb(x100le150.fb)=0 FALL=1
+.meas ac pr100le150 FIND vp(x100le150.fb) WHEN vdb(x100le150.fb)=0 FALL=1
+.meas ac pm100le150 param='pr100le150*57.29578'
+.meas ac hf100le150 MAX vdb(x100le150.fb) FROM=2meg TO=100meg
+.meas ac gm100le150 param='-hf100le150'
+.meas ac fc10he150 WHEN vdb(x10he150.fb)=0 FALL=1
+.meas ac pr10he150 FIND vp(x10he150.fb) WHEN vdb(x10he150.fb)=0 FALL=1
+.meas ac pm10he150 param='pr10he150*57.29578'
+.meas ac hf10he150 MAX vdb(x10he150.fb) FROM=2meg TO=100meg
+.meas ac gm10he150 param='-hf10he150'
+.meas ac fc10le150 WHEN vdb(x10le150.fb)=0 FALL=1
+.meas ac pr10le150 FIND vp(x10le150.fb) WHEN vdb(x10le150.fb)=0 FALL=1
+.meas ac pm10le150 param='pr10le150*57.29578'
+.meas ac hf10le150 MAX vdb(x10le150.fb) FROM=2meg TO=100meg
+.meas ac gm10le150 param='-hf10le150'
+.meas ac fc100he300 WHEN vdb(x100he300.fb)=0 FALL=1
+.meas ac pr100he300 FIND vp(x100he300.fb) WHEN vdb(x100he300.fb)=0 FALL=1
+.meas ac pm100he300 param='pr100he300*57.29578'
+.meas ac hf100he300 MAX vdb(x100he300.fb) FROM=2meg TO=100meg
+.meas ac gm100he300 param='-hf100he300'
+.meas ac fc100le300 WHEN vdb(x100le300.fb)=0 FALL=1
+.meas ac pr100le300 FIND vp(x100le300.fb) WHEN vdb(x100le300.fb)=0 FALL=1
+.meas ac pm100le300 param='pr100le300*57.29578'
+.meas ac hf100le300 MAX vdb(x100le300.fb) FROM=2meg TO=100meg
+.meas ac gm100le300 param='-hf100le300'
+.meas ac fc10he300 WHEN vdb(x10he300.fb)=0 FALL=1
+.meas ac pr10he300 FIND vp(x10he300.fb) WHEN vdb(x10he300.fb)=0 FALL=1
+.meas ac pm10he300 param='pr10he300*57.29578'
+.meas ac hf10he300 MAX vdb(x10he300.fb) FROM=2meg TO=100meg
+.meas ac gm10he300 param='-hf10he300'
+.meas ac fc10le300 WHEN vdb(x10le300.fb)=0 FALL=1
+.meas ac pr10le300 FIND vp(x10le300.fb) WHEN vdb(x10le300.fb)=0 FALL=1
+.meas ac pm10le300 param='pr10le300*57.29578'
+.meas ac hf10le300 MAX vdb(x10le300.fb) FROM=2meg TO=100meg
+.meas ac gm10le300 param='-hf10le300'
+.meas ac fc100hf50 WHEN vdb(x100hf50.fb)=0 FALL=1
+.meas ac pr100hf50 FIND vp(x100hf50.fb) WHEN vdb(x100hf50.fb)=0 FALL=1
+.meas ac pm100hf50 param='pr100hf50*57.29578'
+.meas ac hf100hf50 MAX vdb(x100hf50.fb) FROM=2meg TO=100meg
+.meas ac gm100hf50 param='-hf100hf50'
+.meas ac fc100lf50 WHEN vdb(x100lf50.fb)=0 FALL=1
+.meas ac pr100lf50 FIND vp(x100lf50.fb) WHEN vdb(x100lf50.fb)=0 FALL=1
+.meas ac pm100lf50 param='pr100lf50*57.29578'
+.meas ac hf100lf50 MAX vdb(x100lf50.fb) FROM=2meg TO=100meg
+.meas ac gm100lf50 param='-hf100lf50'
+.meas ac fc10hf50 WHEN vdb(x10hf50.fb)=0 FALL=1
+.meas ac pr10hf50 FIND vp(x10hf50.fb) WHEN vdb(x10hf50.fb)=0 FALL=1
+.meas ac pm10hf50 param='pr10hf50*57.29578'
+.meas ac hf10hf50 MAX vdb(x10hf50.fb) FROM=2meg TO=100meg
+.meas ac gm10hf50 param='-hf10hf50'
+.meas ac fc10lf50 WHEN vdb(x10lf50.fb)=0 FALL=1
+.meas ac pr10lf50 FIND vp(x10lf50.fb) WHEN vdb(x10lf50.fb)=0 FALL=1
+.meas ac pm10lf50 param='pr10lf50*57.29578'
+.meas ac hf10lf50 MAX vdb(x10lf50.fb) FROM=2meg TO=100meg
+.meas ac gm10lf50 param='-hf10lf50'
+.meas ac fc100hf150 WHEN vdb(x100hf150.fb)=0 FALL=1
+.meas ac pr100hf150 FIND vp(x100hf150.fb) WHEN vdb(x100hf150.fb)=0 FALL=1
+.meas ac pm100hf150 param='pr100hf150*57.29578'
+.meas ac hf100hf150 MAX vdb(x100hf150.fb) FROM=2meg TO=100meg
+.meas ac gm100hf150 param='-hf100hf150'
+.meas ac fc100lf150 WHEN vdb(x100lf150.fb)=0 FALL=1
+.meas ac pr100lf150 FIND vp(x100lf150.fb) WHEN vdb(x100lf150.fb)=0 FALL=1
+.meas ac pm100lf150 param='pr100lf150*57.29578'
+.meas ac hf100lf150 MAX vdb(x100lf150.fb) FROM=2meg TO=100meg
+.meas ac gm100lf150 param='-hf100lf150'
+.meas ac fc10hf150 WHEN vdb(x10hf150.fb)=0 FALL=1
+.meas ac pr10hf150 FIND vp(x10hf150.fb) WHEN vdb(x10hf150.fb)=0 FALL=1
+.meas ac pm10hf150 param='pr10hf150*57.29578'
+.meas ac hf10hf150 MAX vdb(x10hf150.fb) FROM=2meg TO=100meg
+.meas ac gm10hf150 param='-hf10hf150'
+.meas ac fc10lf150 WHEN vdb(x10lf150.fb)=0 FALL=1
+.meas ac pr10lf150 FIND vp(x10lf150.fb) WHEN vdb(x10lf150.fb)=0 FALL=1
+.meas ac pm10lf150 param='pr10lf150*57.29578'
+.meas ac hf10lf150 MAX vdb(x10lf150.fb) FROM=2meg TO=100meg
+.meas ac gm10lf150 param='-hf10lf150'
+.meas ac fc100hf300 WHEN vdb(x100hf300.fb)=0 FALL=1
+.meas ac pr100hf300 FIND vp(x100hf300.fb) WHEN vdb(x100hf300.fb)=0 FALL=1
+.meas ac pm100hf300 param='pr100hf300*57.29578'
+.meas ac hf100hf300 MAX vdb(x100hf300.fb) FROM=2meg TO=100meg
+.meas ac gm100hf300 param='-hf100hf300'
+.meas ac fc100lf300 WHEN vdb(x100lf300.fb)=0 FALL=1
+.meas ac pr100lf300 FIND vp(x100lf300.fb) WHEN vdb(x100lf300.fb)=0 FALL=1
+.meas ac pm100lf300 param='pr100lf300*57.29578'
+.meas ac hf100lf300 MAX vdb(x100lf300.fb) FROM=2meg TO=100meg
+.meas ac gm100lf300 param='-hf100lf300'
+.meas ac fc10hf300 WHEN vdb(x10hf300.fb)=0 FALL=1
+.meas ac pr10hf300 FIND vp(x10hf300.fb) WHEN vdb(x10hf300.fb)=0 FALL=1
+.meas ac pm10hf300 param='pr10hf300*57.29578'
+.meas ac hf10hf300 MAX vdb(x10hf300.fb) FROM=2meg TO=100meg
+.meas ac gm10hf300 param='-hf10hf300'
+.meas ac fc10lf300 WHEN vdb(x10lf300.fb)=0 FALL=1
+.meas ac pr10lf300 FIND vp(x10lf300.fb) WHEN vdb(x10lf300.fb)=0 FALL=1
+.meas ac pm10lf300 param='pr10lf300*57.29578'
+.meas ac hf10lf300 MAX vdb(x10lf300.fb) FROM=2meg TO=100meg
+.meas ac gm10lf300 param='-hf10lf300'
+.meas ac fc100hb150 WHEN vdb(x100hb150.fb)=0 FALL=1
+.meas ac pr100hb150 FIND vp(x100hb150.fb) WHEN vdb(x100hb150.fb)=0 FALL=1
+.meas ac pm100hb150 param='pr100hb150*57.29578'
+.meas ac hf100hb150 MAX vdb(x100hb150.fb) FROM=2meg TO=100meg
+.meas ac gm100hb150 param='-hf100hb150'
+.meas ac fc100lb150 WHEN vdb(x100lb150.fb)=0 FALL=1
+.meas ac pr100lb150 FIND vp(x100lb150.fb) WHEN vdb(x100lb150.fb)=0 FALL=1
+.meas ac pm100lb150 param='pr100lb150*57.29578'
+.meas ac hf100lb150 MAX vdb(x100lb150.fb) FROM=2meg TO=100meg
+.meas ac gm100lb150 param='-hf100lb150'
+.meas ac fc10hb150 WHEN vdb(x10hb150.fb)=0 FALL=1
+.meas ac pr10hb150 FIND vp(x10hb150.fb) WHEN vdb(x10hb150.fb)=0 FALL=1
+.meas ac pm10hb150 param='pr10hb150*57.29578'
+.meas ac hf10hb150 MAX vdb(x10hb150.fb) FROM=2meg TO=100meg
+.meas ac gm10hb150 param='-hf10hb150'
+.meas ac fc10lb150 WHEN vdb(x10lb150.fb)=0 FALL=1
+.meas ac pr10lb150 FIND vp(x10lb150.fb) WHEN vdb(x10lb150.fb)=0 FALL=1
+.meas ac pm10lb150 param='pr10lb150*57.29578'
+.meas ac hf10lb150 MAX vdb(x10lb150.fb) FROM=2meg TO=100meg
+.meas ac gm10lb150 param='-hf10lb150'
+* loop gain at 1 kHz (setpoint accuracy; the integrator makes it large)
+.meas ac t10ha50 FIND vdb(x10ha50.fb) AT=1k
+.meas ac t10hc300 FIND vdb(x10hc300.fb) AT=1k
+.nodeset v(x100hg50.ref)=0.14255 v(x100hg50.fb)=0.14255 v(x100hg50.inn)=0.14255 v(x100hg50.src)=0.13755 v(x100hg50.gate)=5.626 v(x100hg50.gate_o)=5.626
+.nodeset v(x100hag00.ref)=0.14255 v(x100hag00.fb)=0.14255 v(x100hag00.inn)=0.14255 v(x100hag00.src)=0.13755 v(x100hag00.gate)=5.626 v(x100hag00.gate_o)=5.626
+.nodeset v(x100lg50.ref)=0.14255 v(x100lg50.fb)=0.14255 v(x100lg50.inn)=0.14255 v(x100lg50.src)=0.13755 v(x100lg50.gate)=3.626 v(x100lg50.gate_o)=3.626
+.nodeset v(x100lag00.ref)=0.14255 v(x100lag00.fb)=0.14255 v(x100lag00.inn)=0.14255 v(x100lag00.src)=0.13755 v(x100lag00.gate)=3.626 v(x100lag00.gate_o)=3.626
+.nodeset v(x10hg50.ref)=0.01453 v(x10hg50.fb)=0.01453 v(x10hg50.inn)=0.01453 v(x10hg50.src)=0.00954 v(x10hg50.gate)=4.428 v(x10hg50.gate_o)=4.428
+.nodeset v(x10hag00.ref)=0.01453 v(x10hag00.fb)=0.01453 v(x10hag00.inn)=0.01453 v(x10hag00.src)=0.00954 v(x10hag00.gate)=4.428 v(x10hag00.gate_o)=4.428
+.nodeset v(x10lg50.ref)=0.01453 v(x10lg50.fb)=0.01453 v(x10lg50.inn)=0.01453 v(x10lg50.src)=0.00954 v(x10lg50.gate)=2.428 v(x10lg50.gate_o)=2.428
+.nodeset v(x10lag00.ref)=0.01453 v(x10lag00.fb)=0.01453 v(x10lag00.inn)=0.01453 v(x10lag00.src)=0.00954 v(x10lag00.gate)=2.428 v(x10lag00.gate_o)=2.428
+.meas ac fc100hg50 WHEN vdb(x100hg50.fb)=0 FALL=1
+.meas ac pr100hg50 FIND vp(x100hg50.fb) WHEN vdb(x100hg50.fb)=0 FALL=1
+.meas ac pm100hg50 param='pr100hg50*57.29578'
+.meas ac hf100hg50 MAX vdb(x100hg50.fb) FROM=2meg TO=100meg
+.meas ac gm100hg50 param='-hf100hg50'
+.meas ac fc100hag00 WHEN vdb(x100hag00.fb)=0 FALL=1
+.meas ac pr100hag00 FIND vp(x100hag00.fb) WHEN vdb(x100hag00.fb)=0 FALL=1
+.meas ac pm100hag00 param='pr100hag00*57.29578'
+.meas ac hf100hag00 MAX vdb(x100hag00.fb) FROM=2meg TO=100meg
+.meas ac gm100hag00 param='-hf100hag00'
+.meas ac fc100lg50 WHEN vdb(x100lg50.fb)=0 FALL=1
+.meas ac pr100lg50 FIND vp(x100lg50.fb) WHEN vdb(x100lg50.fb)=0 FALL=1
+.meas ac pm100lg50 param='pr100lg50*57.29578'
+.meas ac hf100lg50 MAX vdb(x100lg50.fb) FROM=2meg TO=100meg
+.meas ac gm100lg50 param='-hf100lg50'
+.meas ac fc100lag00 WHEN vdb(x100lag00.fb)=0 FALL=1
+.meas ac pr100lag00 FIND vp(x100lag00.fb) WHEN vdb(x100lag00.fb)=0 FALL=1
+.meas ac pm100lag00 param='pr100lag00*57.29578'
+.meas ac hf100lag00 MAX vdb(x100lag00.fb) FROM=2meg TO=100meg
+.meas ac gm100lag00 param='-hf100lag00'
+.meas ac fc10hg50 WHEN vdb(x10hg50.fb)=0 FALL=1
+.meas ac pr10hg50 FIND vp(x10hg50.fb) WHEN vdb(x10hg50.fb)=0 FALL=1
+.meas ac pm10hg50 param='pr10hg50*57.29578'
+.meas ac hf10hg50 MAX vdb(x10hg50.fb) FROM=2meg TO=100meg
+.meas ac gm10hg50 param='-hf10hg50'
+.meas ac fc10hag00 WHEN vdb(x10hag00.fb)=0 FALL=1
+.meas ac pr10hag00 FIND vp(x10hag00.fb) WHEN vdb(x10hag00.fb)=0 FALL=1
+.meas ac pm10hag00 param='pr10hag00*57.29578'
+.meas ac hf10hag00 MAX vdb(x10hag00.fb) FROM=2meg TO=100meg
+.meas ac gm10hag00 param='-hf10hag00'
+.meas ac fc10lg50 WHEN vdb(x10lg50.fb)=0 FALL=1
+.meas ac pr10lg50 FIND vp(x10lg50.fb) WHEN vdb(x10lg50.fb)=0 FALL=1
+.meas ac pm10lg50 param='pr10lg50*57.29578'
+.meas ac hf10lg50 MAX vdb(x10lg50.fb) FROM=2meg TO=100meg
+.meas ac gm10lg50 param='-hf10lg50'
+.meas ac fc10lag00 WHEN vdb(x10lag00.fb)=0 FALL=1
+.meas ac pr10lag00 FIND vp(x10lag00.fb) WHEN vdb(x10lag00.fb)=0 FALL=1
+.meas ac pm10lag00 param='pr10lag00*57.29578'
+.meas ac hf10lag00 MAX vdb(x10lag00.fb) FROM=2meg TO=100meg
+.meas ac gm10lag00 param='-hf10lag00'
+.meas ac t10hg50 FIND vdb(x10hg50.fb) AT=1k
+.nodeset v(x100ha50t.ref)=0.14255 v(x100ha50t.fb)=0.14255 v(x100ha50t.inn)=0.14255 v(x100ha50t.src)=0.13755 v(x100ha50t.gate)=5.626 v(x100ha50t.gate_o)=5.626
+.nodeset v(x100ha300t.ref)=0.14255 v(x100ha300t.fb)=0.14255 v(x100ha300t.inn)=0.14255 v(x100ha300t.src)=0.13755 v(x100ha300t.gate)=5.626 v(x100ha300t.gate_o)=5.626
+.nodeset v(x100hb50t.ref)=0.14255 v(x100hb50t.fb)=0.14255 v(x100hb50t.inn)=0.14255 v(x100hb50t.src)=0.13755 v(x100hb50t.gate)=5.626 v(x100hb50t.gate_o)=5.626
+.nodeset v(x100hb300t.ref)=0.14255 v(x100hb300t.fb)=0.14255 v(x100hb300t.inn)=0.14255 v(x100hb300t.src)=0.13755 v(x100hb300t.gate)=5.626 v(x100hb300t.gate_o)=5.626
+.nodeset v(x100hc50t.ref)=0.14255 v(x100hc50t.fb)=0.14255 v(x100hc50t.inn)=0.14255 v(x100hc50t.src)=0.13755 v(x100hc50t.gate)=5.626 v(x100hc50t.gate_o)=5.626
+.nodeset v(x100hc300t.ref)=0.14255 v(x100hc300t.fb)=0.14255 v(x100hc300t.inn)=0.14255 v(x100hc300t.src)=0.13755 v(x100hc300t.gate)=5.626 v(x100hc300t.gate_o)=5.626
+.nodeset v(x100la50t.ref)=0.14255 v(x100la50t.fb)=0.14255 v(x100la50t.inn)=0.14255 v(x100la50t.src)=0.13755 v(x100la50t.gate)=3.626 v(x100la50t.gate_o)=3.626
+.nodeset v(x100la300t.ref)=0.14255 v(x100la300t.fb)=0.14255 v(x100la300t.inn)=0.14255 v(x100la300t.src)=0.13755 v(x100la300t.gate)=3.626 v(x100la300t.gate_o)=3.626
+.nodeset v(x100lb50t.ref)=0.14255 v(x100lb50t.fb)=0.14255 v(x100lb50t.inn)=0.14255 v(x100lb50t.src)=0.13755 v(x100lb50t.gate)=3.626 v(x100lb50t.gate_o)=3.626
+.nodeset v(x100lb300t.ref)=0.14255 v(x100lb300t.fb)=0.14255 v(x100lb300t.inn)=0.14255 v(x100lb300t.src)=0.13755 v(x100lb300t.gate)=3.626 v(x100lb300t.gate_o)=3.626
+.nodeset v(x100lc50t.ref)=0.14255 v(x100lc50t.fb)=0.14255 v(x100lc50t.inn)=0.14255 v(x100lc50t.src)=0.13755 v(x100lc50t.gate)=3.626 v(x100lc50t.gate_o)=3.626
+.nodeset v(x100lc300t.ref)=0.14255 v(x100lc300t.fb)=0.14255 v(x100lc300t.inn)=0.14255 v(x100lc300t.src)=0.13755 v(x100lc300t.gate)=3.626 v(x100lc300t.gate_o)=3.626
+.nodeset v(x10ha50t.ref)=0.01453 v(x10ha50t.fb)=0.01453 v(x10ha50t.inn)=0.01453 v(x10ha50t.src)=0.00954 v(x10ha50t.gate)=4.428 v(x10ha50t.gate_o)=4.428
+.nodeset v(x10ha300t.ref)=0.01453 v(x10ha300t.fb)=0.01453 v(x10ha300t.inn)=0.01453 v(x10ha300t.src)=0.00954 v(x10ha300t.gate)=4.428 v(x10ha300t.gate_o)=4.428
+.nodeset v(x10hb50t.ref)=0.01453 v(x10hb50t.fb)=0.01453 v(x10hb50t.inn)=0.01453 v(x10hb50t.src)=0.00954 v(x10hb50t.gate)=4.428 v(x10hb50t.gate_o)=4.428
+.nodeset v(x10hb300t.ref)=0.01453 v(x10hb300t.fb)=0.01453 v(x10hb300t.inn)=0.01453 v(x10hb300t.src)=0.00954 v(x10hb300t.gate)=4.428 v(x10hb300t.gate_o)=4.428
+.nodeset v(x10hc50t.ref)=0.01453 v(x10hc50t.fb)=0.01453 v(x10hc50t.inn)=0.01453 v(x10hc50t.src)=0.00954 v(x10hc50t.gate)=4.428 v(x10hc50t.gate_o)=4.428
+.nodeset v(x10hc300t.ref)=0.01453 v(x10hc300t.fb)=0.01453 v(x10hc300t.inn)=0.01453 v(x10hc300t.src)=0.00954 v(x10hc300t.gate)=4.428 v(x10hc300t.gate_o)=4.428
+.nodeset v(x10la50t.ref)=0.01453 v(x10la50t.fb)=0.01453 v(x10la50t.inn)=0.01453 v(x10la50t.src)=0.00954 v(x10la50t.gate)=2.428 v(x10la50t.gate_o)=2.428
+.nodeset v(x10la300t.ref)=0.01453 v(x10la300t.fb)=0.01453 v(x10la300t.inn)=0.01453 v(x10la300t.src)=0.00954 v(x10la300t.gate)=2.428 v(x10la300t.gate_o)=2.428
+.nodeset v(x10lb50t.ref)=0.01453 v(x10lb50t.fb)=0.01453 v(x10lb50t.inn)=0.01453 v(x10lb50t.src)=0.00954 v(x10lb50t.gate)=2.428 v(x10lb50t.gate_o)=2.428
+.nodeset v(x10lb300t.ref)=0.01453 v(x10lb300t.fb)=0.01453 v(x10lb300t.inn)=0.01453 v(x10lb300t.src)=0.00954 v(x10lb300t.gate)=2.428 v(x10lb300t.gate_o)=2.428
+.nodeset v(x10lc50t.ref)=0.01453 v(x10lc50t.fb)=0.01453 v(x10lc50t.inn)=0.01453 v(x10lc50t.src)=0.00954 v(x10lc50t.gate)=2.428 v(x10lc50t.gate_o)=2.428
+.nodeset v(x10lc300t.ref)=0.01453 v(x10lc300t.fb)=0.01453 v(x10lc300t.inn)=0.01453 v(x10lc300t.src)=0.00954 v(x10lc300t.gate)=2.428 v(x10lc300t.gate_o)=2.428
+.nodeset v(x50mb300t.ref)=0.07155 v(x50mb300t.fb)=0.07155 v(x50mb300t.inn)=0.07155 v(x50mb300t.src)=0.06656 v(x50mb300t.gate)=4.131 v(x50mb300t.gate_o)=4.131
+.nodeset v(x100hd50t.ref)=0.14255 v(x100hd50t.fb)=0.14255 v(x100hd50t.inn)=0.14255 v(x100hd50t.src)=0.13755 v(x100hd50t.gate)=5.626 v(x100hd50t.gate_o)=5.626
+.nodeset v(x100ld50t.ref)=0.14255 v(x100ld50t.fb)=0.14255 v(x100ld50t.inn)=0.14255 v(x100ld50t.src)=0.13755 v(x100ld50t.gate)=3.626 v(x100ld50t.gate_o)=3.626
+.nodeset v(x10hd50t.ref)=0.01453 v(x10hd50t.fb)=0.01453 v(x10hd50t.inn)=0.01453 v(x10hd50t.src)=0.00954 v(x10hd50t.gate)=4.428 v(x10hd50t.gate_o)=4.428
+.nodeset v(x10ld50t.ref)=0.01453 v(x10ld50t.fb)=0.01453 v(x10ld50t.inn)=0.01453 v(x10ld50t.src)=0.00954 v(x10ld50t.gate)=2.428 v(x10ld50t.gate_o)=2.428
+.nodeset v(x100hd150t.ref)=0.14255 v(x100hd150t.fb)=0.14255 v(x100hd150t.inn)=0.14255 v(x100hd150t.src)=0.13755 v(x100hd150t.gate)=5.626 v(x100hd150t.gate_o)=5.626
+.nodeset v(x100ld150t.ref)=0.14255 v(x100ld150t.fb)=0.14255 v(x100ld150t.inn)=0.14255 v(x100ld150t.src)=0.13755 v(x100ld150t.gate)=3.626 v(x100ld150t.gate_o)=3.626
+.nodeset v(x10hd150t.ref)=0.01453 v(x10hd150t.fb)=0.01453 v(x10hd150t.inn)=0.01453 v(x10hd150t.src)=0.00954 v(x10hd150t.gate)=4.428 v(x10hd150t.gate_o)=4.428
+.nodeset v(x10ld150t.ref)=0.01453 v(x10ld150t.fb)=0.01453 v(x10ld150t.inn)=0.01453 v(x10ld150t.src)=0.00954 v(x10ld150t.gate)=2.428 v(x10ld150t.gate_o)=2.428
+.nodeset v(x100hd300t.ref)=0.14255 v(x100hd300t.fb)=0.14255 v(x100hd300t.inn)=0.14255 v(x100hd300t.src)=0.13755 v(x100hd300t.gate)=5.626 v(x100hd300t.gate_o)=5.626
+.nodeset v(x100ld300t.ref)=0.14255 v(x100ld300t.fb)=0.14255 v(x100ld300t.inn)=0.14255 v(x100ld300t.src)=0.13755 v(x100ld300t.gate)=3.626 v(x100ld300t.gate_o)=3.626
+.nodeset v(x10hd300t.ref)=0.01453 v(x10hd300t.fb)=0.01453 v(x10hd300t.inn)=0.01453 v(x10hd300t.src)=0.00954 v(x10hd300t.gate)=4.428 v(x10hd300t.gate_o)=4.428
+.nodeset v(x10ld300t.ref)=0.01453 v(x10ld300t.fb)=0.01453 v(x10ld300t.inn)=0.01453 v(x10ld300t.src)=0.00954 v(x10ld300t.gate)=2.428 v(x10ld300t.gate_o)=2.428
+.nodeset v(x100he50t.ref)=0.14255 v(x100he50t.fb)=0.14255 v(x100he50t.inn)=0.14255 v(x100he50t.src)=0.13755 v(x100he50t.gate)=5.626 v(x100he50t.gate_o)=5.626
+.nodeset v(x100le50t.ref)=0.14255 v(x100le50t.fb)=0.14255 v(x100le50t.inn)=0.14255 v(x100le50t.src)=0.13755 v(x100le50t.gate)=3.626 v(x100le50t.gate_o)=3.626
+.nodeset v(x10he50t.ref)=0.01453 v(x10he50t.fb)=0.01453 v(x10he50t.inn)=0.01453 v(x10he50t.src)=0.00954 v(x10he50t.gate)=4.428 v(x10he50t.gate_o)=4.428
+.nodeset v(x10le50t.ref)=0.01453 v(x10le50t.fb)=0.01453 v(x10le50t.inn)=0.01453 v(x10le50t.src)=0.00954 v(x10le50t.gate)=2.428 v(x10le50t.gate_o)=2.428
+.nodeset v(x100he150t.ref)=0.14255 v(x100he150t.fb)=0.14255 v(x100he150t.inn)=0.14255 v(x100he150t.src)=0.13755 v(x100he150t.gate)=5.626 v(x100he150t.gate_o)=5.626
+.nodeset v(x100le150t.ref)=0.14255 v(x100le150t.fb)=0.14255 v(x100le150t.inn)=0.14255 v(x100le150t.src)=0.13755 v(x100le150t.gate)=3.626 v(x100le150t.gate_o)=3.626
+.nodeset v(x10he150t.ref)=0.01453 v(x10he150t.fb)=0.01453 v(x10he150t.inn)=0.01453 v(x10he150t.src)=0.00954 v(x10he150t.gate)=4.428 v(x10he150t.gate_o)=4.428
+.nodeset v(x10le150t.ref)=0.01453 v(x10le150t.fb)=0.01453 v(x10le150t.inn)=0.01453 v(x10le150t.src)=0.00954 v(x10le150t.gate)=2.428 v(x10le150t.gate_o)=2.428
+.nodeset v(x100he300t.ref)=0.14255 v(x100he300t.fb)=0.14255 v(x100he300t.inn)=0.14255 v(x100he300t.src)=0.13755 v(x100he300t.gate)=5.626 v(x100he300t.gate_o)=5.626
+.nodeset v(x100le300t.ref)=0.14255 v(x100le300t.fb)=0.14255 v(x100le300t.inn)=0.14255 v(x100le300t.src)=0.13755 v(x100le300t.gate)=3.626 v(x100le300t.gate_o)=3.626
+.nodeset v(x10he300t.ref)=0.01453 v(x10he300t.fb)=0.01453 v(x10he300t.inn)=0.01453 v(x10he300t.src)=0.00954 v(x10he300t.gate)=4.428 v(x10he300t.gate_o)=4.428
+.nodeset v(x10le300t.ref)=0.01453 v(x10le300t.fb)=0.01453 v(x10le300t.inn)=0.01453 v(x10le300t.src)=0.00954 v(x10le300t.gate)=2.428 v(x10le300t.gate_o)=2.428
+.nodeset v(x100hf50t.ref)=0.14255 v(x100hf50t.fb)=0.14255 v(x100hf50t.inn)=0.14255 v(x100hf50t.src)=0.13755 v(x100hf50t.gate)=5.626 v(x100hf50t.gate_o)=5.626
+.nodeset v(x100lf50t.ref)=0.14255 v(x100lf50t.fb)=0.14255 v(x100lf50t.inn)=0.14255 v(x100lf50t.src)=0.13755 v(x100lf50t.gate)=3.626 v(x100lf50t.gate_o)=3.626
+.nodeset v(x10hf50t.ref)=0.01453 v(x10hf50t.fb)=0.01453 v(x10hf50t.inn)=0.01453 v(x10hf50t.src)=0.00954 v(x10hf50t.gate)=4.428 v(x10hf50t.gate_o)=4.428
+.nodeset v(x10lf50t.ref)=0.01453 v(x10lf50t.fb)=0.01453 v(x10lf50t.inn)=0.01453 v(x10lf50t.src)=0.00954 v(x10lf50t.gate)=2.428 v(x10lf50t.gate_o)=2.428
+.nodeset v(x100hf150t.ref)=0.14255 v(x100hf150t.fb)=0.14255 v(x100hf150t.inn)=0.14255 v(x100hf150t.src)=0.13755 v(x100hf150t.gate)=5.626 v(x100hf150t.gate_o)=5.626
+.nodeset v(x100lf150t.ref)=0.14255 v(x100lf150t.fb)=0.14255 v(x100lf150t.inn)=0.14255 v(x100lf150t.src)=0.13755 v(x100lf150t.gate)=3.626 v(x100lf150t.gate_o)=3.626
+.nodeset v(x10hf150t.ref)=0.01453 v(x10hf150t.fb)=0.01453 v(x10hf150t.inn)=0.01453 v(x10hf150t.src)=0.00954 v(x10hf150t.gate)=4.428 v(x10hf150t.gate_o)=4.428
+.nodeset v(x10lf150t.ref)=0.01453 v(x10lf150t.fb)=0.01453 v(x10lf150t.inn)=0.01453 v(x10lf150t.src)=0.00954 v(x10lf150t.gate)=2.428 v(x10lf150t.gate_o)=2.428
+.nodeset v(x100hf300t.ref)=0.14255 v(x100hf300t.fb)=0.14255 v(x100hf300t.inn)=0.14255 v(x100hf300t.src)=0.13755 v(x100hf300t.gate)=5.626 v(x100hf300t.gate_o)=5.626
+.nodeset v(x100lf300t.ref)=0.14255 v(x100lf300t.fb)=0.14255 v(x100lf300t.inn)=0.14255 v(x100lf300t.src)=0.13755 v(x100lf300t.gate)=3.626 v(x100lf300t.gate_o)=3.626
+.nodeset v(x10hf300t.ref)=0.01453 v(x10hf300t.fb)=0.01453 v(x10hf300t.inn)=0.01453 v(x10hf300t.src)=0.00954 v(x10hf300t.gate)=4.428 v(x10hf300t.gate_o)=4.428
+.nodeset v(x10lf300t.ref)=0.01453 v(x10lf300t.fb)=0.01453 v(x10lf300t.inn)=0.01453 v(x10lf300t.src)=0.00954 v(x10lf300t.gate)=2.428 v(x10lf300t.gate_o)=2.428
+.nodeset v(x100hb150t.ref)=0.14255 v(x100hb150t.fb)=0.14255 v(x100hb150t.inn)=0.14255 v(x100hb150t.src)=0.13755 v(x100hb150t.gate)=5.626 v(x100hb150t.gate_o)=5.626
+.nodeset v(x100lb150t.ref)=0.14255 v(x100lb150t.fb)=0.14255 v(x100lb150t.inn)=0.14255 v(x100lb150t.src)=0.13755 v(x100lb150t.gate)=3.626 v(x100lb150t.gate_o)=3.626
+.nodeset v(x10hb150t.ref)=0.01453 v(x10hb150t.fb)=0.01453 v(x10hb150t.inn)=0.01453 v(x10hb150t.src)=0.00954 v(x10hb150t.gate)=4.428 v(x10hb150t.gate_o)=4.428
+.nodeset v(x10lb150t.ref)=0.01453 v(x10lb150t.fb)=0.01453 v(x10lb150t.inn)=0.01453 v(x10lb150t.src)=0.00954 v(x10lb150t.gate)=2.428 v(x10lb150t.gate_o)=2.428
+.meas ac fc100ha50t WHEN vdb(x100ha50t.fb)=0 FALL=1
+.meas ac pr100ha50t FIND vp(x100ha50t.fb) WHEN vdb(x100ha50t.fb)=0 FALL=1
+.meas ac pm100ha50t param='pr100ha50t*57.29578'
+.meas ac hf100ha50t MAX vdb(x100ha50t.fb) FROM=2meg TO=100meg
+.meas ac gm100ha50t param='-hf100ha50t'
+.meas ac fc100ha300t WHEN vdb(x100ha300t.fb)=0 FALL=1
+.meas ac pr100ha300t FIND vp(x100ha300t.fb) WHEN vdb(x100ha300t.fb)=0 FALL=1
+.meas ac pm100ha300t param='pr100ha300t*57.29578'
+.meas ac hf100ha300t MAX vdb(x100ha300t.fb) FROM=2meg TO=100meg
+.meas ac gm100ha300t param='-hf100ha300t'
+.meas ac fc100hb50t WHEN vdb(x100hb50t.fb)=0 FALL=1
+.meas ac pr100hb50t FIND vp(x100hb50t.fb) WHEN vdb(x100hb50t.fb)=0 FALL=1
+.meas ac pm100hb50t param='pr100hb50t*57.29578'
+.meas ac hf100hb50t MAX vdb(x100hb50t.fb) FROM=2meg TO=100meg
+.meas ac gm100hb50t param='-hf100hb50t'
+.meas ac fc100hb300t WHEN vdb(x100hb300t.fb)=0 FALL=1
+.meas ac pr100hb300t FIND vp(x100hb300t.fb) WHEN vdb(x100hb300t.fb)=0 FALL=1
+.meas ac pm100hb300t param='pr100hb300t*57.29578'
+.meas ac hf100hb300t MAX vdb(x100hb300t.fb) FROM=2meg TO=100meg
+.meas ac gm100hb300t param='-hf100hb300t'
+.meas ac fc100hc50t WHEN vdb(x100hc50t.fb)=0 FALL=1
+.meas ac pr100hc50t FIND vp(x100hc50t.fb) WHEN vdb(x100hc50t.fb)=0 FALL=1
+.meas ac pm100hc50t param='pr100hc50t*57.29578'
+.meas ac hf100hc50t MAX vdb(x100hc50t.fb) FROM=2meg TO=100meg
+.meas ac gm100hc50t param='-hf100hc50t'
+.meas ac fc100hc300t WHEN vdb(x100hc300t.fb)=0 FALL=1
+.meas ac pr100hc300t FIND vp(x100hc300t.fb) WHEN vdb(x100hc300t.fb)=0 FALL=1
+.meas ac pm100hc300t param='pr100hc300t*57.29578'
+.meas ac hf100hc300t MAX vdb(x100hc300t.fb) FROM=2meg TO=100meg
+.meas ac gm100hc300t param='-hf100hc300t'
+.meas ac fc100la50t WHEN vdb(x100la50t.fb)=0 FALL=1
+.meas ac pr100la50t FIND vp(x100la50t.fb) WHEN vdb(x100la50t.fb)=0 FALL=1
+.meas ac pm100la50t param='pr100la50t*57.29578'
+.meas ac hf100la50t MAX vdb(x100la50t.fb) FROM=2meg TO=100meg
+.meas ac gm100la50t param='-hf100la50t'
+.meas ac fc100la300t WHEN vdb(x100la300t.fb)=0 FALL=1
+.meas ac pr100la300t FIND vp(x100la300t.fb) WHEN vdb(x100la300t.fb)=0 FALL=1
+.meas ac pm100la300t param='pr100la300t*57.29578'
+.meas ac hf100la300t MAX vdb(x100la300t.fb) FROM=2meg TO=100meg
+.meas ac gm100la300t param='-hf100la300t'
+.meas ac fc100lb50t WHEN vdb(x100lb50t.fb)=0 FALL=1
+.meas ac pr100lb50t FIND vp(x100lb50t.fb) WHEN vdb(x100lb50t.fb)=0 FALL=1
+.meas ac pm100lb50t param='pr100lb50t*57.29578'
+.meas ac hf100lb50t MAX vdb(x100lb50t.fb) FROM=2meg TO=100meg
+.meas ac gm100lb50t param='-hf100lb50t'
+.meas ac fc100lb300t WHEN vdb(x100lb300t.fb)=0 FALL=1
+.meas ac pr100lb300t FIND vp(x100lb300t.fb) WHEN vdb(x100lb300t.fb)=0 FALL=1
+.meas ac pm100lb300t param='pr100lb300t*57.29578'
+.meas ac hf100lb300t MAX vdb(x100lb300t.fb) FROM=2meg TO=100meg
+.meas ac gm100lb300t param='-hf100lb300t'
+.meas ac fc100lc50t WHEN vdb(x100lc50t.fb)=0 FALL=1
+.meas ac pr100lc50t FIND vp(x100lc50t.fb) WHEN vdb(x100lc50t.fb)=0 FALL=1
+.meas ac pm100lc50t param='pr100lc50t*57.29578'
+.meas ac hf100lc50t MAX vdb(x100lc50t.fb) FROM=2meg TO=100meg
+.meas ac gm100lc50t param='-hf100lc50t'
+.meas ac fc100lc300t WHEN vdb(x100lc300t.fb)=0 FALL=1
+.meas ac pr100lc300t FIND vp(x100lc300t.fb) WHEN vdb(x100lc300t.fb)=0 FALL=1
+.meas ac pm100lc300t param='pr100lc300t*57.29578'
+.meas ac hf100lc300t MAX vdb(x100lc300t.fb) FROM=2meg TO=100meg
+.meas ac gm100lc300t param='-hf100lc300t'
+.meas ac fc10ha50t WHEN vdb(x10ha50t.fb)=0 FALL=1
+.meas ac pr10ha50t FIND vp(x10ha50t.fb) WHEN vdb(x10ha50t.fb)=0 FALL=1
+.meas ac pm10ha50t param='pr10ha50t*57.29578'
+.meas ac hf10ha50t MAX vdb(x10ha50t.fb) FROM=2meg TO=100meg
+.meas ac gm10ha50t param='-hf10ha50t'
+.meas ac fc10ha300t WHEN vdb(x10ha300t.fb)=0 FALL=1
+.meas ac pr10ha300t FIND vp(x10ha300t.fb) WHEN vdb(x10ha300t.fb)=0 FALL=1
+.meas ac pm10ha300t param='pr10ha300t*57.29578'
+.meas ac hf10ha300t MAX vdb(x10ha300t.fb) FROM=2meg TO=100meg
+.meas ac gm10ha300t param='-hf10ha300t'
+.meas ac fc10hb50t WHEN vdb(x10hb50t.fb)=0 FALL=1
+.meas ac pr10hb50t FIND vp(x10hb50t.fb) WHEN vdb(x10hb50t.fb)=0 FALL=1
+.meas ac pm10hb50t param='pr10hb50t*57.29578'
+.meas ac hf10hb50t MAX vdb(x10hb50t.fb) FROM=2meg TO=100meg
+.meas ac gm10hb50t param='-hf10hb50t'
+.meas ac fc10hb300t WHEN vdb(x10hb300t.fb)=0 FALL=1
+.meas ac pr10hb300t FIND vp(x10hb300t.fb) WHEN vdb(x10hb300t.fb)=0 FALL=1
+.meas ac pm10hb300t param='pr10hb300t*57.29578'
+.meas ac hf10hb300t MAX vdb(x10hb300t.fb) FROM=2meg TO=100meg
+.meas ac gm10hb300t param='-hf10hb300t'
+.meas ac fc10hc50t WHEN vdb(x10hc50t.fb)=0 FALL=1
+.meas ac pr10hc50t FIND vp(x10hc50t.fb) WHEN vdb(x10hc50t.fb)=0 FALL=1
+.meas ac pm10hc50t param='pr10hc50t*57.29578'
+.meas ac hf10hc50t MAX vdb(x10hc50t.fb) FROM=2meg TO=100meg
+.meas ac gm10hc50t param='-hf10hc50t'
+.meas ac fc10hc300t WHEN vdb(x10hc300t.fb)=0 FALL=1
+.meas ac pr10hc300t FIND vp(x10hc300t.fb) WHEN vdb(x10hc300t.fb)=0 FALL=1
+.meas ac pm10hc300t param='pr10hc300t*57.29578'
+.meas ac hf10hc300t MAX vdb(x10hc300t.fb) FROM=2meg TO=100meg
+.meas ac gm10hc300t param='-hf10hc300t'
+.meas ac fc10la50t WHEN vdb(x10la50t.fb)=0 FALL=1
+.meas ac pr10la50t FIND vp(x10la50t.fb) WHEN vdb(x10la50t.fb)=0 FALL=1
+.meas ac pm10la50t param='pr10la50t*57.29578'
+.meas ac hf10la50t MAX vdb(x10la50t.fb) FROM=2meg TO=100meg
+.meas ac gm10la50t param='-hf10la50t'
+.meas ac fc10la300t WHEN vdb(x10la300t.fb)=0 FALL=1
+.meas ac pr10la300t FIND vp(x10la300t.fb) WHEN vdb(x10la300t.fb)=0 FALL=1
+.meas ac pm10la300t param='pr10la300t*57.29578'
+.meas ac hf10la300t MAX vdb(x10la300t.fb) FROM=2meg TO=100meg
+.meas ac gm10la300t param='-hf10la300t'
+.meas ac fc10lb50t WHEN vdb(x10lb50t.fb)=0 FALL=1
+.meas ac pr10lb50t FIND vp(x10lb50t.fb) WHEN vdb(x10lb50t.fb)=0 FALL=1
+.meas ac pm10lb50t param='pr10lb50t*57.29578'
+.meas ac hf10lb50t MAX vdb(x10lb50t.fb) FROM=2meg TO=100meg
+.meas ac gm10lb50t param='-hf10lb50t'
+.meas ac fc10lb300t WHEN vdb(x10lb300t.fb)=0 FALL=1
+.meas ac pr10lb300t FIND vp(x10lb300t.fb) WHEN vdb(x10lb300t.fb)=0 FALL=1
+.meas ac pm10lb300t param='pr10lb300t*57.29578'
+.meas ac hf10lb300t MAX vdb(x10lb300t.fb) FROM=2meg TO=100meg
+.meas ac gm10lb300t param='-hf10lb300t'
+.meas ac fc10lc50t WHEN vdb(x10lc50t.fb)=0 FALL=1
+.meas ac pr10lc50t FIND vp(x10lc50t.fb) WHEN vdb(x10lc50t.fb)=0 FALL=1
+.meas ac pm10lc50t param='pr10lc50t*57.29578'
+.meas ac hf10lc50t MAX vdb(x10lc50t.fb) FROM=2meg TO=100meg
+.meas ac gm10lc50t param='-hf10lc50t'
+.meas ac fc10lc300t WHEN vdb(x10lc300t.fb)=0 FALL=1
+.meas ac pr10lc300t FIND vp(x10lc300t.fb) WHEN vdb(x10lc300t.fb)=0 FALL=1
+.meas ac pm10lc300t param='pr10lc300t*57.29578'
+.meas ac hf10lc300t MAX vdb(x10lc300t.fb) FROM=2meg TO=100meg
+.meas ac gm10lc300t param='-hf10lc300t'
+.meas ac fc50mb300t WHEN vdb(x50mb300t.fb)=0 FALL=1
+.meas ac pr50mb300t FIND vp(x50mb300t.fb) WHEN vdb(x50mb300t.fb)=0 FALL=1
+.meas ac pm50mb300t param='pr50mb300t*57.29578'
+.meas ac hf50mb300t MAX vdb(x50mb300t.fb) FROM=2meg TO=100meg
+.meas ac gm50mb300t param='-hf50mb300t'
+.meas ac fc100hd50t WHEN vdb(x100hd50t.fb)=0 FALL=1
+.meas ac pr100hd50t FIND vp(x100hd50t.fb) WHEN vdb(x100hd50t.fb)=0 FALL=1
+.meas ac pm100hd50t param='pr100hd50t*57.29578'
+.meas ac hf100hd50t MAX vdb(x100hd50t.fb) FROM=2meg TO=100meg
+.meas ac gm100hd50t param='-hf100hd50t'
+.meas ac fc100ld50t WHEN vdb(x100ld50t.fb)=0 FALL=1
+.meas ac pr100ld50t FIND vp(x100ld50t.fb) WHEN vdb(x100ld50t.fb)=0 FALL=1
+.meas ac pm100ld50t param='pr100ld50t*57.29578'
+.meas ac hf100ld50t MAX vdb(x100ld50t.fb) FROM=2meg TO=100meg
+.meas ac gm100ld50t param='-hf100ld50t'
+.meas ac fc10hd50t WHEN vdb(x10hd50t.fb)=0 FALL=1
+.meas ac pr10hd50t FIND vp(x10hd50t.fb) WHEN vdb(x10hd50t.fb)=0 FALL=1
+.meas ac pm10hd50t param='pr10hd50t*57.29578'
+.meas ac hf10hd50t MAX vdb(x10hd50t.fb) FROM=2meg TO=100meg
+.meas ac gm10hd50t param='-hf10hd50t'
+.meas ac fc10ld50t WHEN vdb(x10ld50t.fb)=0 FALL=1
+.meas ac pr10ld50t FIND vp(x10ld50t.fb) WHEN vdb(x10ld50t.fb)=0 FALL=1
+.meas ac pm10ld50t param='pr10ld50t*57.29578'
+.meas ac hf10ld50t MAX vdb(x10ld50t.fb) FROM=2meg TO=100meg
+.meas ac gm10ld50t param='-hf10ld50t'
+.meas ac fc100hd150t WHEN vdb(x100hd150t.fb)=0 FALL=1
+.meas ac pr100hd150t FIND vp(x100hd150t.fb) WHEN vdb(x100hd150t.fb)=0 FALL=1
+.meas ac pm100hd150t param='pr100hd150t*57.29578'
+.meas ac hf100hd150t MAX vdb(x100hd150t.fb) FROM=2meg TO=100meg
+.meas ac gm100hd150t param='-hf100hd150t'
+.meas ac fc100ld150t WHEN vdb(x100ld150t.fb)=0 FALL=1
+.meas ac pr100ld150t FIND vp(x100ld150t.fb) WHEN vdb(x100ld150t.fb)=0 FALL=1
+.meas ac pm100ld150t param='pr100ld150t*57.29578'
+.meas ac hf100ld150t MAX vdb(x100ld150t.fb) FROM=2meg TO=100meg
+.meas ac gm100ld150t param='-hf100ld150t'
+.meas ac fc10hd150t WHEN vdb(x10hd150t.fb)=0 FALL=1
+.meas ac pr10hd150t FIND vp(x10hd150t.fb) WHEN vdb(x10hd150t.fb)=0 FALL=1
+.meas ac pm10hd150t param='pr10hd150t*57.29578'
+.meas ac hf10hd150t MAX vdb(x10hd150t.fb) FROM=2meg TO=100meg
+.meas ac gm10hd150t param='-hf10hd150t'
+.meas ac fc10ld150t WHEN vdb(x10ld150t.fb)=0 FALL=1
+.meas ac pr10ld150t FIND vp(x10ld150t.fb) WHEN vdb(x10ld150t.fb)=0 FALL=1
+.meas ac pm10ld150t param='pr10ld150t*57.29578'
+.meas ac hf10ld150t MAX vdb(x10ld150t.fb) FROM=2meg TO=100meg
+.meas ac gm10ld150t param='-hf10ld150t'
+.meas ac fc100hd300t WHEN vdb(x100hd300t.fb)=0 FALL=1
+.meas ac pr100hd300t FIND vp(x100hd300t.fb) WHEN vdb(x100hd300t.fb)=0 FALL=1
+.meas ac pm100hd300t param='pr100hd300t*57.29578'
+.meas ac hf100hd300t MAX vdb(x100hd300t.fb) FROM=2meg TO=100meg
+.meas ac gm100hd300t param='-hf100hd300t'
+.meas ac fc100ld300t WHEN vdb(x100ld300t.fb)=0 FALL=1
+.meas ac pr100ld300t FIND vp(x100ld300t.fb) WHEN vdb(x100ld300t.fb)=0 FALL=1
+.meas ac pm100ld300t param='pr100ld300t*57.29578'
+.meas ac hf100ld300t MAX vdb(x100ld300t.fb) FROM=2meg TO=100meg
+.meas ac gm100ld300t param='-hf100ld300t'
+.meas ac fc10hd300t WHEN vdb(x10hd300t.fb)=0 FALL=1
+.meas ac pr10hd300t FIND vp(x10hd300t.fb) WHEN vdb(x10hd300t.fb)=0 FALL=1
+.meas ac pm10hd300t param='pr10hd300t*57.29578'
+.meas ac hf10hd300t MAX vdb(x10hd300t.fb) FROM=2meg TO=100meg
+.meas ac gm10hd300t param='-hf10hd300t'
+.meas ac fc10ld300t WHEN vdb(x10ld300t.fb)=0 FALL=1
+.meas ac pr10ld300t FIND vp(x10ld300t.fb) WHEN vdb(x10ld300t.fb)=0 FALL=1
+.meas ac pm10ld300t param='pr10ld300t*57.29578'
+.meas ac hf10ld300t MAX vdb(x10ld300t.fb) FROM=2meg TO=100meg
+.meas ac gm10ld300t param='-hf10ld300t'
+.meas ac fc100he50t WHEN vdb(x100he50t.fb)=0 FALL=1
+.meas ac pr100he50t FIND vp(x100he50t.fb) WHEN vdb(x100he50t.fb)=0 FALL=1
+.meas ac pm100he50t param='pr100he50t*57.29578'
+.meas ac hf100he50t MAX vdb(x100he50t.fb) FROM=2meg TO=100meg
+.meas ac gm100he50t param='-hf100he50t'
+.meas ac fc100le50t WHEN vdb(x100le50t.fb)=0 FALL=1
+.meas ac pr100le50t FIND vp(x100le50t.fb) WHEN vdb(x100le50t.fb)=0 FALL=1
+.meas ac pm100le50t param='pr100le50t*57.29578'
+.meas ac hf100le50t MAX vdb(x100le50t.fb) FROM=2meg TO=100meg
+.meas ac gm100le50t param='-hf100le50t'
+.meas ac fc10he50t WHEN vdb(x10he50t.fb)=0 FALL=1
+.meas ac pr10he50t FIND vp(x10he50t.fb) WHEN vdb(x10he50t.fb)=0 FALL=1
+.meas ac pm10he50t param='pr10he50t*57.29578'
+.meas ac hf10he50t MAX vdb(x10he50t.fb) FROM=2meg TO=100meg
+.meas ac gm10he50t param='-hf10he50t'
+.meas ac fc10le50t WHEN vdb(x10le50t.fb)=0 FALL=1
+.meas ac pr10le50t FIND vp(x10le50t.fb) WHEN vdb(x10le50t.fb)=0 FALL=1
+.meas ac pm10le50t param='pr10le50t*57.29578'
+.meas ac hf10le50t MAX vdb(x10le50t.fb) FROM=2meg TO=100meg
+.meas ac gm10le50t param='-hf10le50t'
+.meas ac fc100he150t WHEN vdb(x100he150t.fb)=0 FALL=1
+.meas ac pr100he150t FIND vp(x100he150t.fb) WHEN vdb(x100he150t.fb)=0 FALL=1
+.meas ac pm100he150t param='pr100he150t*57.29578'
+.meas ac hf100he150t MAX vdb(x100he150t.fb) FROM=2meg TO=100meg
+.meas ac gm100he150t param='-hf100he150t'
+.meas ac fc100le150t WHEN vdb(x100le150t.fb)=0 FALL=1
+.meas ac pr100le150t FIND vp(x100le150t.fb) WHEN vdb(x100le150t.fb)=0 FALL=1
+.meas ac pm100le150t param='pr100le150t*57.29578'
+.meas ac hf100le150t MAX vdb(x100le150t.fb) FROM=2meg TO=100meg
+.meas ac gm100le150t param='-hf100le150t'
+.meas ac fc10he150t WHEN vdb(x10he150t.fb)=0 FALL=1
+.meas ac pr10he150t FIND vp(x10he150t.fb) WHEN vdb(x10he150t.fb)=0 FALL=1
+.meas ac pm10he150t param='pr10he150t*57.29578'
+.meas ac hf10he150t MAX vdb(x10he150t.fb) FROM=2meg TO=100meg
+.meas ac gm10he150t param='-hf10he150t'
+.meas ac fc10le150t WHEN vdb(x10le150t.fb)=0 FALL=1
+.meas ac pr10le150t FIND vp(x10le150t.fb) WHEN vdb(x10le150t.fb)=0 FALL=1
+.meas ac pm10le150t param='pr10le150t*57.29578'
+.meas ac hf10le150t MAX vdb(x10le150t.fb) FROM=2meg TO=100meg
+.meas ac gm10le150t param='-hf10le150t'
+.meas ac fc100he300t WHEN vdb(x100he300t.fb)=0 FALL=1
+.meas ac pr100he300t FIND vp(x100he300t.fb) WHEN vdb(x100he300t.fb)=0 FALL=1
+.meas ac pm100he300t param='pr100he300t*57.29578'
+.meas ac hf100he300t MAX vdb(x100he300t.fb) FROM=2meg TO=100meg
+.meas ac gm100he300t param='-hf100he300t'
+.meas ac fc100le300t WHEN vdb(x100le300t.fb)=0 FALL=1
+.meas ac pr100le300t FIND vp(x100le300t.fb) WHEN vdb(x100le300t.fb)=0 FALL=1
+.meas ac pm100le300t param='pr100le300t*57.29578'
+.meas ac hf100le300t MAX vdb(x100le300t.fb) FROM=2meg TO=100meg
+.meas ac gm100le300t param='-hf100le300t'
+.meas ac fc10he300t WHEN vdb(x10he300t.fb)=0 FALL=1
+.meas ac pr10he300t FIND vp(x10he300t.fb) WHEN vdb(x10he300t.fb)=0 FALL=1
+.meas ac pm10he300t param='pr10he300t*57.29578'
+.meas ac hf10he300t MAX vdb(x10he300t.fb) FROM=2meg TO=100meg
+.meas ac gm10he300t param='-hf10he300t'
+.meas ac fc10le300t WHEN vdb(x10le300t.fb)=0 FALL=1
+.meas ac pr10le300t FIND vp(x10le300t.fb) WHEN vdb(x10le300t.fb)=0 FALL=1
+.meas ac pm10le300t param='pr10le300t*57.29578'
+.meas ac hf10le300t MAX vdb(x10le300t.fb) FROM=2meg TO=100meg
+.meas ac gm10le300t param='-hf10le300t'
+.meas ac fc100hf50t WHEN vdb(x100hf50t.fb)=0 FALL=1
+.meas ac pr100hf50t FIND vp(x100hf50t.fb) WHEN vdb(x100hf50t.fb)=0 FALL=1
+.meas ac pm100hf50t param='pr100hf50t*57.29578'
+.meas ac hf100hf50t MAX vdb(x100hf50t.fb) FROM=2meg TO=100meg
+.meas ac gm100hf50t param='-hf100hf50t'
+.meas ac fc100lf50t WHEN vdb(x100lf50t.fb)=0 FALL=1
+.meas ac pr100lf50t FIND vp(x100lf50t.fb) WHEN vdb(x100lf50t.fb)=0 FALL=1
+.meas ac pm100lf50t param='pr100lf50t*57.29578'
+.meas ac hf100lf50t MAX vdb(x100lf50t.fb) FROM=2meg TO=100meg
+.meas ac gm100lf50t param='-hf100lf50t'
+.meas ac fc10hf50t WHEN vdb(x10hf50t.fb)=0 FALL=1
+.meas ac pr10hf50t FIND vp(x10hf50t.fb) WHEN vdb(x10hf50t.fb)=0 FALL=1
+.meas ac pm10hf50t param='pr10hf50t*57.29578'
+.meas ac hf10hf50t MAX vdb(x10hf50t.fb) FROM=2meg TO=100meg
+.meas ac gm10hf50t param='-hf10hf50t'
+.meas ac fc10lf50t WHEN vdb(x10lf50t.fb)=0 FALL=1
+.meas ac pr10lf50t FIND vp(x10lf50t.fb) WHEN vdb(x10lf50t.fb)=0 FALL=1
+.meas ac pm10lf50t param='pr10lf50t*57.29578'
+.meas ac hf10lf50t MAX vdb(x10lf50t.fb) FROM=2meg TO=100meg
+.meas ac gm10lf50t param='-hf10lf50t'
+.meas ac fc100hf150t WHEN vdb(x100hf150t.fb)=0 FALL=1
+.meas ac pr100hf150t FIND vp(x100hf150t.fb) WHEN vdb(x100hf150t.fb)=0 FALL=1
+.meas ac pm100hf150t param='pr100hf150t*57.29578'
+.meas ac hf100hf150t MAX vdb(x100hf150t.fb) FROM=2meg TO=100meg
+.meas ac gm100hf150t param='-hf100hf150t'
+.meas ac fc100lf150t WHEN vdb(x100lf150t.fb)=0 FALL=1
+.meas ac pr100lf150t FIND vp(x100lf150t.fb) WHEN vdb(x100lf150t.fb)=0 FALL=1
+.meas ac pm100lf150t param='pr100lf150t*57.29578'
+.meas ac hf100lf150t MAX vdb(x100lf150t.fb) FROM=2meg TO=100meg
+.meas ac gm100lf150t param='-hf100lf150t'
+.meas ac fc10hf150t WHEN vdb(x10hf150t.fb)=0 FALL=1
+.meas ac pr10hf150t FIND vp(x10hf150t.fb) WHEN vdb(x10hf150t.fb)=0 FALL=1
+.meas ac pm10hf150t param='pr10hf150t*57.29578'
+.meas ac hf10hf150t MAX vdb(x10hf150t.fb) FROM=2meg TO=100meg
+.meas ac gm10hf150t param='-hf10hf150t'
+.meas ac fc10lf150t WHEN vdb(x10lf150t.fb)=0 FALL=1
+.meas ac pr10lf150t FIND vp(x10lf150t.fb) WHEN vdb(x10lf150t.fb)=0 FALL=1
+.meas ac pm10lf150t param='pr10lf150t*57.29578'
+.meas ac hf10lf150t MAX vdb(x10lf150t.fb) FROM=2meg TO=100meg
+.meas ac gm10lf150t param='-hf10lf150t'
+.meas ac fc100hf300t WHEN vdb(x100hf300t.fb)=0 FALL=1
+.meas ac pr100hf300t FIND vp(x100hf300t.fb) WHEN vdb(x100hf300t.fb)=0 FALL=1
+.meas ac pm100hf300t param='pr100hf300t*57.29578'
+.meas ac hf100hf300t MAX vdb(x100hf300t.fb) FROM=2meg TO=100meg
+.meas ac gm100hf300t param='-hf100hf300t'
+.meas ac fc100lf300t WHEN vdb(x100lf300t.fb)=0 FALL=1
+.meas ac pr100lf300t FIND vp(x100lf300t.fb) WHEN vdb(x100lf300t.fb)=0 FALL=1
+.meas ac pm100lf300t param='pr100lf300t*57.29578'
+.meas ac hf100lf300t MAX vdb(x100lf300t.fb) FROM=2meg TO=100meg
+.meas ac gm100lf300t param='-hf100lf300t'
+.meas ac fc10hf300t WHEN vdb(x10hf300t.fb)=0 FALL=1
+.meas ac pr10hf300t FIND vp(x10hf300t.fb) WHEN vdb(x10hf300t.fb)=0 FALL=1
+.meas ac pm10hf300t param='pr10hf300t*57.29578'
+.meas ac hf10hf300t MAX vdb(x10hf300t.fb) FROM=2meg TO=100meg
+.meas ac gm10hf300t param='-hf10hf300t'
+.meas ac fc10lf300t WHEN vdb(x10lf300t.fb)=0 FALL=1
+.meas ac pr10lf300t FIND vp(x10lf300t.fb) WHEN vdb(x10lf300t.fb)=0 FALL=1
+.meas ac pm10lf300t param='pr10lf300t*57.29578'
+.meas ac hf10lf300t MAX vdb(x10lf300t.fb) FROM=2meg TO=100meg
+.meas ac gm10lf300t param='-hf10lf300t'
+.meas ac fc100hb150t WHEN vdb(x100hb150t.fb)=0 FALL=1
+.meas ac pr100hb150t FIND vp(x100hb150t.fb) WHEN vdb(x100hb150t.fb)=0 FALL=1
+.meas ac pm100hb150t param='pr100hb150t*57.29578'
+.meas ac hf100hb150t MAX vdb(x100hb150t.fb) FROM=2meg TO=100meg
+.meas ac gm100hb150t param='-hf100hb150t'
+.meas ac fc100lb150t WHEN vdb(x100lb150t.fb)=0 FALL=1
+.meas ac pr100lb150t FIND vp(x100lb150t.fb) WHEN vdb(x100lb150t.fb)=0 FALL=1
+.meas ac pm100lb150t param='pr100lb150t*57.29578'
+.meas ac hf100lb150t MAX vdb(x100lb150t.fb) FROM=2meg TO=100meg
+.meas ac gm100lb150t param='-hf100lb150t'
+.meas ac fc10hb150t WHEN vdb(x10hb150t.fb)=0 FALL=1
+.meas ac pr10hb150t FIND vp(x10hb150t.fb) WHEN vdb(x10hb150t.fb)=0 FALL=1
+.meas ac pm10hb150t param='pr10hb150t*57.29578'
+.meas ac hf10hb150t MAX vdb(x10hb150t.fb) FROM=2meg TO=100meg
+.meas ac gm10hb150t param='-hf10hb150t'
+.meas ac fc10lb150t WHEN vdb(x10lb150t.fb)=0 FALL=1
+.meas ac pr10lb150t FIND vp(x10lb150t.fb) WHEN vdb(x10lb150t.fb)=0 FALL=1
+.meas ac pm10lb150t param='pr10lb150t*57.29578'
+.meas ac hf10lb150t MAX vdb(x10lb150t.fb) FROM=2meg TO=100meg
+.meas ac gm10lb150t param='-hf10lb150t'
+.meas ac t10ha50t FIND vdb(x10ha50t.fb) AT=1k
+.meas ac t10hc300t FIND vdb(x10hc300t.fb) AT=1k
+.nodeset v(x100hg50t.ref)=0.14255 v(x100hg50t.fb)=0.14255 v(x100hg50t.inn)=0.14255 v(x100hg50t.src)=0.13755 v(x100hg50t.gate)=5.626 v(x100hg50t.gate_o)=5.626
+.nodeset v(x100hag00t.ref)=0.14255 v(x100hag00t.fb)=0.14255 v(x100hag00t.inn)=0.14255 v(x100hag00t.src)=0.13755 v(x100hag00t.gate)=5.626 v(x100hag00t.gate_o)=5.626
+.nodeset v(x100lg50t.ref)=0.14255 v(x100lg50t.fb)=0.14255 v(x100lg50t.inn)=0.14255 v(x100lg50t.src)=0.13755 v(x100lg50t.gate)=3.626 v(x100lg50t.gate_o)=3.626
+.nodeset v(x100lag00t.ref)=0.14255 v(x100lag00t.fb)=0.14255 v(x100lag00t.inn)=0.14255 v(x100lag00t.src)=0.13755 v(x100lag00t.gate)=3.626 v(x100lag00t.gate_o)=3.626
+.nodeset v(x10hg50t.ref)=0.01453 v(x10hg50t.fb)=0.01453 v(x10hg50t.inn)=0.01453 v(x10hg50t.src)=0.00954 v(x10hg50t.gate)=4.428 v(x10hg50t.gate_o)=4.428
+.nodeset v(x10hag00t.ref)=0.01453 v(x10hag00t.fb)=0.01453 v(x10hag00t.inn)=0.01453 v(x10hag00t.src)=0.00954 v(x10hag00t.gate)=4.428 v(x10hag00t.gate_o)=4.428
+.nodeset v(x10lg50t.ref)=0.01453 v(x10lg50t.fb)=0.01453 v(x10lg50t.inn)=0.01453 v(x10lg50t.src)=0.00954 v(x10lg50t.gate)=2.428 v(x10lg50t.gate_o)=2.428
+.nodeset v(x10lag00t.ref)=0.01453 v(x10lag00t.fb)=0.01453 v(x10lag00t.inn)=0.01453 v(x10lag00t.src)=0.00954 v(x10lag00t.gate)=2.428 v(x10lag00t.gate_o)=2.428
+.meas ac fc100hg50t WHEN vdb(x100hg50t.fb)=0 FALL=1
+.meas ac pr100hg50t FIND vp(x100hg50t.fb) WHEN vdb(x100hg50t.fb)=0 FALL=1
+.meas ac pm100hg50t param='pr100hg50t*57.29578'
+.meas ac hf100hg50t MAX vdb(x100hg50t.fb) FROM=2meg TO=100meg
+.meas ac gm100hg50t param='-hf100hg50t'
+.meas ac fc100hag00t WHEN vdb(x100hag00t.fb)=0 FALL=1
+.meas ac pr100hag00t FIND vp(x100hag00t.fb) WHEN vdb(x100hag00t.fb)=0 FALL=1
+.meas ac pm100hag00t param='pr100hag00t*57.29578'
+.meas ac hf100hag00t MAX vdb(x100hag00t.fb) FROM=2meg TO=100meg
+.meas ac gm100hag00t param='-hf100hag00t'
+.meas ac fc100lg50t WHEN vdb(x100lg50t.fb)=0 FALL=1
+.meas ac pr100lg50t FIND vp(x100lg50t.fb) WHEN vdb(x100lg50t.fb)=0 FALL=1
+.meas ac pm100lg50t param='pr100lg50t*57.29578'
+.meas ac hf100lg50t MAX vdb(x100lg50t.fb) FROM=2meg TO=100meg
+.meas ac gm100lg50t param='-hf100lg50t'
+.meas ac fc100lag00t WHEN vdb(x100lag00t.fb)=0 FALL=1
+.meas ac pr100lag00t FIND vp(x100lag00t.fb) WHEN vdb(x100lag00t.fb)=0 FALL=1
+.meas ac pm100lag00t param='pr100lag00t*57.29578'
+.meas ac hf100lag00t MAX vdb(x100lag00t.fb) FROM=2meg TO=100meg
+.meas ac gm100lag00t param='-hf100lag00t'
+.meas ac fc10hg50t WHEN vdb(x10hg50t.fb)=0 FALL=1
+.meas ac pr10hg50t FIND vp(x10hg50t.fb) WHEN vdb(x10hg50t.fb)=0 FALL=1
+.meas ac pm10hg50t param='pr10hg50t*57.29578'
+.meas ac hf10hg50t MAX vdb(x10hg50t.fb) FROM=2meg TO=100meg
+.meas ac gm10hg50t param='-hf10hg50t'
+.meas ac fc10hag00t WHEN vdb(x10hag00t.fb)=0 FALL=1
+.meas ac pr10hag00t FIND vp(x10hag00t.fb) WHEN vdb(x10hag00t.fb)=0 FALL=1
+.meas ac pm10hag00t param='pr10hag00t*57.29578'
+.meas ac hf10hag00t MAX vdb(x10hag00t.fb) FROM=2meg TO=100meg
+.meas ac gm10hag00t param='-hf10hag00t'
+.meas ac fc10lg50t WHEN vdb(x10lg50t.fb)=0 FALL=1
+.meas ac pr10lg50t FIND vp(x10lg50t.fb) WHEN vdb(x10lg50t.fb)=0 FALL=1
+.meas ac pm10lg50t param='pr10lg50t*57.29578'
+.meas ac hf10lg50t MAX vdb(x10lg50t.fb) FROM=2meg TO=100meg
+.meas ac gm10lg50t param='-hf10lg50t'
+.meas ac fc10lag00t WHEN vdb(x10lag00t.fb)=0 FALL=1
+.meas ac pr10lag00t FIND vp(x10lag00t.fb) WHEN vdb(x10lag00t.fb)=0 FALL=1
+.meas ac pm10lag00t param='pr10lag00t*57.29578'
+.meas ac hf10lag00t MAX vdb(x10lag00t.fb) FROM=2meg TO=100meg
+.meas ac gm10lag00t param='-hf10lag00t'
+.meas ac t10hg50t FIND vdb(x10hg50t.fb) AT=1k
+.end

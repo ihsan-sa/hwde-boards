@@ -26,73 +26,152 @@
  "out_dir": "fab",
  "gerber_dir": "fab/gerbers",
  "pos_file": "fab/PCB-0018-A_bldc-motor-driver-pos.csv",
+ "ipc_netlist": "fab/gerbers/PCB-0018-A_bldc-motor-driver.ipc",
+ "ipc_tie_renames": [
+  {
+   "nets": [
+    "/ISNS_A_N",
+    "/ISNS_B_N",
+    "/ISNS_C_N",
+    "GND"
+   ],
+   "from": "/ISNS_A_N",
+   "to": "GND",
+   "points": 2
+  },
+  {
+   "nets": [
+    "/ISNS_A_N",
+    "/ISNS_B_N",
+    "/ISNS_C_N",
+    "GND"
+   ],
+   "from": "/ISNS_B_N",
+   "to": "GND",
+   "points": 4
+  },
+  {
+   "nets": [
+    "/ISNS_A_N",
+    "/ISNS_B_N",
+    "/ISNS_C_N",
+    "GND"
+   ],
+   "from": "/ISNS_C_N",
+   "to": "GND",
+   "points": 2
+  },
+  {
+   "nets": [
+    "/ISNS_A_P",
+    "/power_stage/LS_SRC_A"
+   ],
+   "from": "/ISNS_A_P",
+   "to": "STAGE/LS_SRC_A",
+   "points": 2
+  },
+  {
+   "nets": [
+    "/ISNS_B_P",
+    "/power_stage/LS_SRC_B"
+   ],
+   "from": "/ISNS_B_P",
+   "to": "STAGE/LS_SRC_B",
+   "points": 2
+  },
+  {
+   "nets": [
+    "/ISNS_C_P",
+    "/power_stage/LS_SRC_C"
+   ],
+   "from": "/ISNS_C_P",
+   "to": "STAGE/LS_SRC_C",
+   "points": 2
+  }
+ ],
  "files": [
   {
    "name": "PCB-0018-A_bldc-motor-driver-B_Cu.gbl",
-   "sha256": "3bf397502d8d86e82ef5b3c67827058999ecb9a672bd91deba939b3c12bddbe8",
-   "bytes": 415365
+   "sha256": "5ad1f3f9d70b7ebe162060f2da3d38a04cd8936e18aea2c0999cb15cbfab2f84",
+   "bytes": 411974
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-B_Mask.gbs",
-   "sha256": "b33e384907699cdc98122340fb339429af152bd1e95957a9868799d6dcdc1d21",
-   "bytes": 1239
+   "sha256": "62f168bf7cae413d71e711b46eeab2a0af5d4ea7f7874ec31f749602fc818cf3",
+   "bytes": 1197
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-B_Paste.gbp",
-   "sha256": "22bbbbcd218e843b90da09b23384d7cb8b73f82c8c2d30cecc9b257af6f835ec",
-   "bytes": 615
+   "sha256": "4f7e71f5d02944f41bc727865da68ea2b47277c9ed25d3702361a4cb1ab103c5",
+   "bytes": 573
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-B_Silkscreen.gbo",
-   "sha256": "3fd2cc327f9e36c578612df5e874140c7de76042b804b0eb065bd8977a8ffaee",
-   "bytes": 4449
+   "sha256": "22b0144eabb665574d121bfbf5aed7c3e04d5e704312d6637fcfbe9746715a9f",
+   "bytes": 4407
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-Edge_Cuts.gm1",
-   "sha256": "dfd5cdc609063412fc8cc560478c446ab03609570f4dcc0b00d2d6c15895286b",
-   "bytes": 1023
+   "sha256": "7f802e5bb903a377a18aaed465476be262079e45ef12ed9e7ee66c2da342d65f",
+   "bytes": 981
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-F_Cu.gtl",
-   "sha256": "9d029cbaa3c181a944d7154c16dfaf75dbc90de4b5fbee261b8f831d7fc74066",
-   "bytes": 294286
+   "sha256": "a6313c50e0577b02fc4c2ffc6e0c1f1224060f13bbdfee7ed81e06ed54210f8f",
+   "bytes": 303674
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-F_Mask.gts",
-   "sha256": "59e15f0ef646286203b47fbb24cc346f527d3c49efadf9de9e8b40beae93f1c6",
-   "bytes": 17840
+   "sha256": "545238374a5f10835ca3c32535c9f27decdf83c632316421315dd05a4904d49f",
+   "bytes": 18005
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-F_Paste.gtp",
-   "sha256": "b1bb9c29a8a6694d0e1645aac0826d59ec1db97489633b32abe3be352df8ac3f",
-   "bytes": 17196
+   "sha256": "c2c619c5617ea702e0a0123ef05cb255039abeead885bdc2e7a79cb1abc7d822",
+   "bytes": 17361
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-F_Silkscreen.gto",
-   "sha256": "3aba16cd1e0f61778b5ab3c2199356ab4a0d28d396e8aa957a0ab0c1054802e6",
-   "bytes": 447410
+   "sha256": "b5fa2f1fd23179f088f24f6d3ac601f7a50f5c8c521d72394b9734d85f1b6a9e",
+   "bytes": 442984
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-In1_Cu.g1",
-   "sha256": "4477a484bdcb6c7546782643e43758264a8402138b3d1e6e5f271d44409b35f9",
-   "bytes": 532698
+   "sha256": "227acd5df7d3bcd433dc919e640921d8f0ea7ddab1df1b36a70badaefa76a3a2",
+   "bytes": 582926
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-In2_Cu.g2",
-   "sha256": "eae0007c28084a11e3a37ef07ac972b90ebf12b345951402f72fcef07f914dcf",
-   "bytes": 1054219
+   "sha256": "f8fe6360f1beac6358a53a24263454933b91c90e0426ef7c950c7c50e49cd80f",
+   "bytes": 1101074
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver-job.gbrjob",
-   "sha256": "e5e4bdc00efbd17b3f9144101f84728b22ff3300e62bc0eb93d207398122d414",
-   "bytes": 3978
+   "sha256": "1fc6eaa6c7e1c781d68328690e25096f80a273402faee6a657018b69abc4f43c",
+   "bytes": 3949
   },
   {
    "name": "PCB-0018-A_bldc-motor-driver.drl",
-   "sha256": "f5b9fc876c47d5ef3dc7bcc2c37b85a81052a52454e2049dd98209c2f2b0ca75",
-   "bytes": 10541
+   "sha256": "3d12d57c812e752b7ff0bd73c5c1cf6569e7a3419b4b14491b5b32a978cda9b3",
+   "bytes": 10899
+  },
+  {
+   "name": "PCB-0018-A_bldc-motor-driver.ipc",
+   "sha256": "37664ed4fb76a7a0db6b9b69fa8b6d114315c5b0c60a9d29b8bcb34cefc122b1",
+   "bytes": 89217
   }
  ],
  "gerber_zip": "fab/PCB-0018-A_bldc-motor-driver_gerbers.zip",
- "gerber_zip_sha256": "9be5f919f139d10c1b7a2203b011b7a78514ff49e4d9bb69c09fd66da7fb0484"
+ "gerber_zip_sha256": "d97a3745cabca0c7b561acc15dd743ff81ad5b7fd3e0e5751aaf781de279e99e",
+ "board_digest": "sexpr_no_uuid:324185efd83c8593f989d4045e6e863abc39922631de6f1501fad42e83d8f0ec",
+ "gates_checked": [
+  "drc_routed",
+  "verify",
+  "dfm"
+ ],
+ "via_fill": {
+  "note": "VIA-FILL.md",
+  "filled_vias": 175,
+  "in_pad": 175
+ }
 }

@@ -8,11 +8,11 @@
     "R421"
    ],
    "pos": [
-    37.3642,
-    59.4798
+    37.3408,
+    60.3806
    ],
-   "reason": "/PHASE_A to /power_stage/GATE_HA are nets of the same half-bridge leg (R421): gate/source-return of that leg sit within ~15 V of the phase node (gate drive swing), not 45 V, so the 45 V creepage row does not apply; owner-accepted same-leg spacing.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Same phase leg: /PHASE_A to /power_stage/GATE_HA. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -78,11 +78,11 @@
     "R423"
    ],
    "pos": [
-    63.2182,
-    59.808
+    63.2156,
+    60.7138
    ],
-   "reason": "/PHASE_B to /power_stage/GATE_HB are nets of the same half-bridge leg (R423): gate/source-return of that leg sit within ~15 V of the phase node (gate drive swing), not 45 V, so the 45 V creepage row does not apply; owner-accepted same-leg spacing.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Same phase leg: /PHASE_B to /power_stage/GATE_HB. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -92,11 +92,11 @@
     "R423"
    ],
    "pos": [
-    62.2818,
-    60.672
+    62.2717,
+    59.808
    ],
-   "reason": "/PHASE_B to /power_stage/GATE_HB are nets of the same half-bridge leg (R423): gate/source-return of that leg sit within ~15 V of the phase node (gate drive swing), not 45 V, so the 45 V creepage row does not apply; owner-accepted same-leg spacing.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Same phase leg: /PHASE_B to /power_stage/GATE_HB. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -134,11 +134,11 @@
     "R512"
    ],
    "pos": [
-    65.7534,
-    61.8342
+    65.1602,
+    61.8316
    ],
-   "reason": "/PHASE_B to /power_stage/LS_SRC_B are nets of the same half-bridge leg (R512): gate/source-return of that leg sit within ~15 V of the phase node (gate drive swing), not 45 V, so the 45 V creepage row does not apply; owner-accepted same-leg spacing.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Same phase leg: /PHASE_B to /power_stage/LS_SRC_B. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -162,11 +162,11 @@
     "R425"
    ],
    "pos": [
-    79.2182,
-    59.808
+    79.1948,
+    60.7346
    ],
-   "reason": "/PHASE_C to /power_stage/GATE_HC are nets of the same half-bridge leg (R425): gate/source-return of that leg sit within ~15 V of the phase node (gate drive swing), not 45 V, so the 45 V creepage row does not apply; owner-accepted same-leg spacing.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Same phase leg: /PHASE_C to /power_stage/GATE_HC. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -218,11 +218,11 @@
     "U301"
    ],
    "pos": [
-    59.4875,
-    42.1
+    59.5256,
+    41.7599
    ],
-   "reason": "/gate_driver/BSTA to /gate_driver/DT spacing is U301 gate-driver lead-to-lead / lead-to-exposed-pad pitch inside its courtyard scoped rule; fixed by the package, IPC-2221B A6 component-lead creepage accepted by the owner in requirements.md.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Inside the U301 courtyard: /gate_driver/BSTA to /gate_driver/DT. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 2 allows package-pitch spacing there (IPC-2221B A6, floor 0.15 mm outside).",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -288,11 +288,11 @@
     "U101"
    ],
    "pos": [
-    16.801,
-    74.609
+    17.3968,
+    73.8086
    ],
-   "reason": "/power_in/VM_IN to GND spacing is U101 (LM74500) adjacent-lead pitch inside its courtyard scoped rule; IPC-2221B A6 (coated component leads) applies to component terminations and the owner accepted it in requirements.md.",
-   "approved": "owner-accepted 2026-09 (brief to track bldc-motor-driver; IPC-2221B A6 note in requirements.md)"
+   "reason": "Inside the U101 courtyard: /power_in/VM_IN to netless copper. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 2 allows package-pitch spacing there (IPC-2221B A6, floor 0.15 mm outside).",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
   },
   {
    "check": "check_creepage",
@@ -4408,6 +4408,434 @@
    ],
    "reason": "Leaf GND tap for J701 pin 1 (the cable's signal ground) into the single-piece In1 GND plane, moved here when J701 was rotated; it replaces the tap waived at [26.055,10.879]. It carries the connector's signal return, not the 13 A motor return.",
    "approved": "track bldc-connectors-face-in 2026-10-02 (J701/J702 rotation fix; follows waivers for VM [24.31,48.00] and GND [26.055,10.879]; for owner review)"
+  },
+  {
+   "check": "check_creepage",
+   "kind": "creepage",
+   "net": "/PHASE_A",
+   "refs": [
+    "Q401",
+    "Q402"
+   ],
+   "pos": [
+    44.535,
+    56.4738
+   ],
+   "reason": "Same phase leg: /PHASE_A to /power_stage/GATE_HA. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
+  },
+  {
+   "check": "check_creepage",
+   "kind": "creepage",
+   "net": "/PHASE_B",
+   "refs": [
+    "Q403",
+    "Q404"
+   ],
+   "pos": [
+    60.535,
+    56.4738
+   ],
+   "reason": "Same phase leg: /PHASE_B to /power_stage/GATE_HB. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
+  },
+  {
+   "check": "check_creepage",
+   "kind": "creepage",
+   "net": "/PHASE_B",
+   "refs": [
+    "Q404"
+   ],
+   "pos": [
+    61.38,
+    61.2963
+   ],
+   "reason": "Same phase leg: /PHASE_B to /power_stage/LS_SRC_B. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
+  },
+  {
+   "check": "check_creepage",
+   "kind": "creepage",
+   "net": "/PHASE_C",
+   "refs": [
+    "Q405",
+    "Q406"
+   ],
+   "pos": [
+    76.535,
+    56.4738
+   ],
+   "reason": "Same phase leg: /PHASE_C to /power_stage/GATE_HC. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/GHC",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/gate_driver/BSTC",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/GHB",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/gate_driver/BSTB",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/GHA",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_voltage",
+   "net": "/gate_driver/BSTA",
+   "refs": [
+    "U301"
+   ],
+   "pos": null,
+   "reason": "DRV8300 datasheet 7.1 absolute maximum: BSTx -0.3 to 125 V, GHx -22 to 125 V to ground; the 21.5 V limit is GVDD (BSTx/GHx are limited to 21.5/22 V only with respect to SHx). The 57 V on this net is inside the rating.",
+   "approved": "ac80e 2026-12-25, checked against the TI DRV8300 datasheet (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_current",
+   "net": "+5V",
+   "refs": [
+    "F701"
+   ],
+   "pos": null,
+   "reason": "The PTC carries only its connector branch (declared 0.2 A in constraints); 0.65 A is the whole +5V rail. Its 25 C hold derates to 0.197 A, so do not draw a continuous 0.2 A from this connector.",
+   "approved": "ac80e 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_ratings",
+   "kind": "rating_over_current",
+   "net": "+5V",
+   "refs": [
+    "F702"
+   ],
+   "pos": null,
+   "reason": "The PTC carries only its connector branch (declared 0.2 A in constraints); 0.65 A is the whole +5V rail. Its 25 C hold derates to 0.197 A, so do not draw a continuous 0.2 A from this connector.",
+   "approved": "ac80e 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/power_in/VM_IN",
+   "refs": [],
+   "pos": [
+    18.6,
+    76.6
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 13 A crosses the VM_IN area at 0.18 mohm; its fullest strip carries 10.1 A on 4.66 mm of F.Cu, 72 % of its rating. The neck named here lies between vias inside that wide pour, and F.Cu and B.Cu share the current.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/power_in/VM_IN",
+   "refs": [],
+   "pos": [
+    18.6,
+    76.6
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 13 A crosses the VM_IN area at 0.18 mohm; its fullest strip is on F.Cu at 72 % of its rating. The B.Cu area (4.14 mm where one layer alone would need 4.26 mm) works in parallel with F.Cu and is not among the net's five fullest strips.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/power_in/VM_IN",
+   "refs": [],
+   "pos": [
+    17.86,
+    72.37
+   ],
+   "reason": "A 0.4 mm In2 link from the input vias to via (17.86,72.37), which feeds only C102 and U101's supply and enable pins. U101 (LM74500-Q1) draws its own supply current there. The 13 A runs through Q101 on F.Cu and B.Cu.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "VM",
+   "refs": [],
+   "pos": [
+    65.3652,
+    57.3408
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): with 13 A shared by the three legs the VM plane's fullest strip is at 114 % and warms 0.04 C; with all 13 A sent to leg C it is 0.60 A on 0.30 mm at (63.2,50.6), 173 %, 0.06 C. No listed strip in any of the three runs warms more than 0.46 C, against the 20 C the rule allows. This neck is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_A",
+   "refs": [],
+   "pos": [
+    44.1632,
+    55.2472
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10 A crosses PHASE_A at 1.22 mohm; the five fullest strips are all on B.Cu, the fullest at 77 % of its rating, and none warms more than 0.7 C. This F.Cu neck between vias is not one of them.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_A",
+   "refs": [],
+   "pos": [
+    41.8614,
+    77.843
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10.1 A on 4.25 mm of B.Cu beside this spot is the fullest strip of PHASE_A, at 77 % of its rating, 0.04 C. The 2.32 mm is the gap between two connector vias, not the width the current uses.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_A",
+   "refs": [],
+   "pos": [
+    62.1,
+    40.4
+   ],
+   "reason": "A 0.3 mm In1 link from the leg A pour to via (62.1,40.4) at the gate driver's bootstrap capacitor C301. No phase current flows through it: everything at its far end is a gate-driver, snubber or sense connection.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_B",
+   "refs": [],
+   "pos": [
+    60.1,
+    61.6
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10 A crosses PHASE_B at 1.47 mohm; the five fullest strips are all on B.Cu and none warms more than 1.5 C. This F.Cu neck between vias is not one of them.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_B",
+   "refs": [],
+   "pos": [
+    58.4022,
+    75.4291
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): the fullest strip of PHASE_B is near here, 3.8 A on 0.66 mm of B.Cu at (56.50,75.16). That is 122 % of a long track's rating, but the strip is short, sits in wide copper and warms 0.003 C. The hottest listed strip of the net warms 1.4 C.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_B",
+   "refs": [],
+   "pos": [
+    59.5,
+    58.5088
+   ],
+   "reason": "A 0.3 mm In1 link from leg B's FET vias to via (63.65,42.95) at the gate driver. No phase current flows through it: everything at its far end is a gate-driver, snubber or sense connection.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "undersized_track",
+   "net": "/PHASE_C",
+   "refs": [],
+   "pos": [
+    62.7,
+    47.5
+   ],
+   "reason": "The 0.25 mm F.Cu tap to C435 pad 2, leg C's snubber capacitor, which is not fitted (DNP). It carries no phase current. The 10 A runs in the leg C pour, where the fullest strip is at 86 % of its rating.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_C",
+   "refs": [],
+   "pos": [
+    73.07,
+    77.5
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10 A crosses PHASE_C at 1.43 mohm; its fullest strip is 9.7 A on 3.51 mm of B.Cu, 86 % of its rating. This F.Cu neck between the connector's vias is not among the five fullest strips.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_C",
+   "refs": [],
+   "pos": [
+    73.8614,
+    77.9203
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 9.7 A on 3.51 mm of B.Cu beside this spot is the fullest strip of PHASE_C, at 86 % of its rating, 0.09 C. The 2.32 mm is the gap between two connector vias, not the width the current uses.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "/PHASE_C",
+   "refs": [],
+   "pos": [
+    73.3,
+    55.3
+   ],
+   "reason": "A 0.3 mm In1 link from leg C's FET vias to via (63.84,48.4) at the snubber position and the gate driver. No phase current flows through it: everything at its far end is a gate-driver, snubber or sense connection.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    47.3033,
+    64.8674
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): all 13 A returning from one leg at a time gives 0.97 mohm (A), 1.51 (B) and 1.79 (C). The fullest strip of any run is 0.37 A on 0.19 mm of In1 at 164 %, 0.01 C; by the supply terminal 3.8 A on 0.5 mm of B.Cu is at 154 %, 0.02 C. This F.Cu neck between leg A's shunt vias is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    63.1286,
+    68.0279
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): all 13 A returning from one leg at a time gives 0.97 mohm (A), 1.51 (B) and 1.79 (C). The fullest strip of any run is 0.37 A on 0.19 mm of In1 at 164 %, 0.01 C; by the supply terminal 3.8 A on 0.5 mm of B.Cu is at 154 %, 0.02 C. This F.Cu neck between leg B's shunt vias is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    80.2785,
+    64.622
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): all 13 A returning from one leg at a time gives 0.97 mohm (A), 1.51 (B) and 1.79 (C). The fullest strip of any run is 0.37 A on 0.19 mm of In1 at 164 %, 0.01 C; by the supply terminal 3.8 A on 0.5 mm of B.Cu is at 154 %, 0.02 C. This F.Cu neck between leg C's shunt vias is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    42.5387,
+    19.8365
+   ],
+   "reason": "A separate piece of B.Cu ground fill beside C208, with one via to the In1 ground plane. It returns only C208's ripple current. The 13 A motor return goes from the shunts to J101 and does not come near it.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "pour_neckdown",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    79.88,
+    69.2
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): all 13 A returning from one leg at a time gives 0.97 mohm (A), 1.51 (B) and 1.79 (C). The fullest strip of any run is 0.37 A on 0.19 mm of In1 at 164 %, 0.01 C; by the supply terminal 3.8 A on 0.5 mm of B.Cu is at 154 %, 0.02 C. This In1 neck is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "insufficient_transition_vias",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    48.3353,
+    65.3615
+   ],
+   "reason": "This joint carries leg A's return, whose limit in requirements.md is 10 A RMS per phase. It has 11 vias, 0.91 A each at 10 A, under the board's declared 1 A per via. The rule asks for 13 because it puts the whole 13 A supply current through one leg.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "insufficient_transition_vias",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    30.6,
+    15.7
+   ],
+   "reason": "The one ground via beside J701 pin 1, the Hall/encoder cable's signal ground. It carries that connector's return, not motor current. Same tap as the one waived at [29.686,15.812] before the ground fill moved.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_route_style",
+   "kind": "route_style",
+   "net": "/gate_driver/BSTB",
+   "refs": [],
+   "pos": [
+    61.85,
+    42.9
+   ],
+   "reason": "One 2 mm segment of BSTB drawn at a slant to pass between U301's PHASE_A pad and the GHB via. Three 45-degree versions were tried on 2026-12-25; each broke a clearance or cut the PHASE_A copper. KiCad's rule check passes it.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_detours",
+   "kind": "trace_detour",
+   "net": "/NTC",
+   "refs": [
+    "C525",
+    "R518",
+    "RT501",
+    "U601"
+   ],
+   "pos": [
+    60.25,
+    78.35
+   ],
+   "reason": "NTC is a slow temperature signal with C525 (100 nF) at the MCU pin. The thermistor sits by the FETs and the MCU is at the far side of the board, so the track goes round the power stage. Extra length does not affect the reading.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
   }
  ]
 }

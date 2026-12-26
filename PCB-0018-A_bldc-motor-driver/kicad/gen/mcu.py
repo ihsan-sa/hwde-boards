@@ -96,11 +96,11 @@ U601_PINS = {
     "13": "NC", "14": "NC",   # PA5, PA6 - unused
     "15": "ISENSE_B",      # PA7, ADC2_IN4 + COMP2_INP
     "16": "ISENSE_C",      # PB0, ADC1_IN15 + COMP4_INP
-    "17": "NC", "18": "NC",   # PB1, PB2 - unused
+    "17": "NTC", "18": "NC",   # PB1 = ADC1_IN12 power-stage NTC; PB2 unused
     "19": "GND",           # VSSA
     "20": "VDDA",          # VREF+ tied to VDDA (no VREFBUF), pinmap
     "21": "VDDA",          # VDDA
-    "22": "HALL_C",        # PB10, TIM2_CH3
+    "22": "NC",        # PB10 is not 5 V tolerant, left open
     "23": "GND",           # VSS
     "24": "+3V3",          # VDD
     "25": "LED_STATUS",    # PB11 -> D602 via R603
@@ -111,7 +111,7 @@ U601_PINS = {
     "30": "INHA",          # PA8, TIM1_CH1
     "31": "INHB",          # PA9, TIM1_CH2
     "32": "INHC",          # PA10, TIM1_CH3
-    "33": "NC", "34": "NC",   # PA11, PA12 - unused
+    "33": "HALL_C", "34": "NC",   # PA11 = HALL_C (FT, 5 V tolerant); PA12 unused
     "35": "GND",           # VSS
     "36": "+3V3",          # VDD
     "37": "SWDIO",         # PA13 -> J601 pin 2
@@ -172,7 +172,7 @@ HIER_IN = [
     ("VSENSE_A", "input"), ("VSENSE_B", "input"), ("VSENSE_C", "input"),
     ("HALL_A", "input"), ("HALL_B", "input"), ("HALL_C", "input"),
     ("ENC_A", "input"), ("ENC_B", "input"), ("ENC_Z", "input"),
-    ("UART_RX", "input"),
+    ("UART_RX", "input"), ("NTC", "input"),
 ]
 HIER_OUT = [
     ("INHA", "output"), ("INHB", "output"), ("INHC", "output"),

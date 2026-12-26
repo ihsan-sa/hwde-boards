@@ -96,7 +96,7 @@ support** - verified by reading the script. Therefore:
 | Outline | **100.0 x 80.0 mm** | ICD s7.1 common footprint |
 | Corner radius | **3.0 mm**, all four corners | ICD s7.1 / MECH-01 |
 | Thickness | 1.6 mm | ICD s7.1 |
-| Mounting holes | **4x M3 (3.2 mm) at 5 mm inset** (a 90 x 70 mm rectangle) **+ a 5th M3 at (46, 74)** | ICD s7.1 / s7.5 |
+| Mounting holes | **4x M3 (3.2 mm) at 3 mm inset** (a 94 x 74 mm rectangle) **+ a 5th M3 at (46, 74)** | ICD s7.1 / s7.5 |
 | Notch | **30 x 26 mm in the TOP edge, region (6, 0) - (36, 26)** | ICD s7.6 / H1-Q4 |
 | Origin for every coordinate in this package | board **top-left**, x right, y down | ICD s7.1 |
 
@@ -108,16 +108,13 @@ independent; ai-ee has no outline-shrink step, and `--outline WxH` at
 ### 2.1 P5 recipe, and the three traps
 
 ```
-board_init.py --outline 100x80 --corner-radius 3 --mounting-holes 4 --margin 10
+board_init.py --outline 100x80 --corner-radius 3 --mounting-holes 4 --margin 6
 ```
 
-**`--margin 10` is mandatory, not a default.** `board_init.py` places mounting
-holes at **inset = margin / 2** (confirmed in the script, line 289), so the ICD's
-5 mm inset requires margin 10. The default 6 would give a 3 mm inset and miss the
-ICD footprint. MECH-01 additionally clamps the corner radius to that inset, so
-margin 10 allows R up to 5 and honours the requested 3.0. **Read the board_init
-report's `corner_radius` field and `worker_notes`; do not assume the requested
-value was applied.**
+**`--margin 6` gives the 3 mm inset** of carrier ICD s7.1 rev A7 (`board_init.py`
+places holes at inset = margin / 2). This package said 5 mm (`--margin 10`) until
+2026-12-25. **Read the board_init report's `corner_radius` field and
+`worker_notes`; do not assume the requested value was applied.**
 
 **TRAP 1 - the notch has NO pipeline support and must be a hand edit.** Verified
 in this repo, not assumed:

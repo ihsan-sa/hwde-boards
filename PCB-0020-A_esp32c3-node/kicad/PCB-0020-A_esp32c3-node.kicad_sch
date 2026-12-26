@@ -1,284 +1,133 @@
 (kicad_sch
-	(version 20250114)
-	(generator "eeschema")
-	(generator_version "9.0")
-	(uuid "fe0e6734-f484-45aa-8b79-ab88af4ccbdc")
-	(paper "A4")
-	(title_block
-		(title "PCB-0020-A esp32c3-node: ESP32-C3 LiPo sensor node")
+(version 20250114)
+(generator "eeschema")
+(generator_version "9.0")
+(uuid "fe0e6734-f484-45aa-8b79-ab88af4ccbdc")
+(paper "A4")
+(title_block
+		(title "ESP32-C3 sensor node")
 		(date "2026-10-01")
 		(rev "1")
 		(company "ai-ee")
 	)
-	(lib_symbols)
-	(wire
-		(pts
-			(xy 76.2 53.34) (xy 68.58 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bc265113-0be5-4166-b1d2-c6b6126130c1")
-	)
-	(wire
-		(pts
-			(xy 76.2 55.88) (xy 68.58 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aeb7a224-182b-447b-ad10-d471dc0bd620")
-	)
-	(wire
-		(pts
-			(xy 76.2 58.42) (xy 68.58 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7d24c474-583e-414d-aaed-42339d92a5bf")
-	)
-	(wire
-		(pts
-			(xy 76.2 116.84) (xy 68.58 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f8ff9c36-ffba-439e-b660-ba4e4fe57ae7")
-	)
-	(wire
-		(pts
-			(xy 76.2 119.38) (xy 68.58 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e6958cf-fd61-4655-ae7a-7e1163f7b8d7")
-	)
-	(wire
-		(pts
-			(xy 76.2 121.92) (xy 68.58 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b145fcfa-2e62-4e66-a81f-a7bb939c19d9")
-	)
-	(label "USB_DP"
-		(at 68.58 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b828c9c-709e-43c7-b755-bc32ceb47776")
-	)
-	(label "USB_DM"
-		(at 68.58 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6b73c9c8-1612-40a6-962b-d226526ca586")
-	)
-	(label "VBAT_SENSE"
-		(at 68.58 58.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e448e125-d232-48fb-b0fb-fafdc4066c4e")
-	)
-	(label "USB_DP"
-		(at 68.58 116.84 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d03ed1ca-197f-4b06-bc00-bd5f991266c2")
-	)
-	(label "USB_DM"
-		(at 68.58 119.38 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fed8caf9-0ec6-4f7c-944d-a9782ef4cbe6")
-	)
-	(label "VBAT_SENSE"
-		(at 68.58 121.92 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5fc134a8-c1b1-4153-b918-894274ce45d4")
-	)
-	(sheet
-		(at 76.2 50.8)
-		(size 50.8 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "ae6bbc7c-0126-48d4-ab97-d5f7087a9dbe")
-		(property "Sheetname" "power"
-			(at 76.2 50.0884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "power.kicad_sch"
-			(at 76.2 89.4846 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "USB_DP" bidirectional
-			(at 76.2 53.34 180)
-			(uuid "ce64a0ad-bda5-440d-8b0d-54adc895a65d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "USB_DM" bidirectional
-			(at 76.2 55.88 180)
-			(uuid "648bdbf8-11df-4076-b81e-bfeea4da6040")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VBAT_SENSE" output
-			(at 76.2 58.42 180)
-			(uuid "87fa2953-659c-4537-b8e5-e32c117b0594")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
+(lib_symbols
+)
+(rectangle (start 15.24 27.24) (end 162.56 63.65) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "dfe24d40-6d26-5cf5-982b-a04192dbcf43"))
+(rectangle (start 15.24 27.24) (end 162.56 34.84) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "d30f62c2-9271-5672-b1ff-11e4acdeff60"))
+(text "Pages" (exclude_from_sim no) (at 17.64 28.54 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "938372dd-705d-58db-b338-c19867b85748"))
+(text "Click a box to open its page. A name on a wire is the same wire on every page." (exclude_from_sim no) (at 17.64 31.84 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "9cb478fc-55a1-527f-bbad-7a004bdba943"))
+(text "Power" (exclude_from_sim no) (at 21.05 39.9 0) (effects (font (size 1.8 1.8) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "3b7b5a6e-522b-51d0-b0d5-4b992b41e046"))
+(text "page 2" (exclude_from_sim no) (at 65.31 40.2 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "265075ec-0cc4-5b06-b298-0fd9d1b12910"))
+(text "USB-C socket, battery charger,\nswitch-over and 3.3 V supply" (exclude_from_sim no) (at 21.05 43 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "f742c8fb-5539-5f34-9a28-3b814c098d34"))
+(text "Radio module and sensor" (exclude_from_sim no) (at 104.87 39.9 0) (effects (font (size 1.8 1.8) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "a68d405e-9de5-5c9d-a04e-4b52c72b3e2e"))
+(text "page 3" (exclude_from_sim no) (at 156.75 40.2 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify right top)) (uuid "181997dc-76af-56ad-9fb9-7ff106dac086"))
+(text "ESP32-C3 module, buttons, light,\nsensor and connectors" (exclude_from_sim no) (at 104.87 43 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "783634df-fb83-5299-8f51-7cc161e1c8ca"))
+(wire (pts (xy 67.31 49.53) (xy 77.47 49.53)) (stroke (width 0) (type default)) (uuid "f6cd458f-27fc-529d-974d-2e7c10263725"))
+(wire (pts (xy 67.31 52.07) (xy 77.47 52.07)) (stroke (width 0) (type default)) (uuid "cff9b514-a85a-5dc4-bbcc-bfbcc20d0cdd"))
+(wire (pts (xy 67.31 57.15) (xy 77.47 57.15)) (stroke (width 0) (type default)) (uuid "3a56e104-1557-520c-b0be-2fb7f6009fd2"))
+(wire (pts (xy 77.47 49.53) (xy 102.87 49.53)) (stroke (width 0) (type default)) (uuid "d5c4412c-3d08-5dec-a8ce-9776bbed8d32"))
+(wire (pts (xy 77.47 52.07) (xy 102.87 52.07)) (stroke (width 0) (type default)) (uuid "9a9e170f-abef-53a1-a5fd-5f32d2429155"))
+(wire (pts (xy 77.47 57.15) (xy 102.87 57.15)) (stroke (width 0) (type default)) (uuid "9c371786-dba2-5b1e-ae00-446585e4eaf4"))
+(label "USB_DP" (at 77.47 49.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "14ceb770-847f-5bdd-8bad-9f403185e197"))
+(label "USB_DM" (at 77.47 52.07 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c93da864-f506-5580-9773-8ca5d8a617dc"))
+(label "VBAT_SENSE" (at 77.47 57.15 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "429e7d00-3dcb-5496-8bfe-f0496842c677"))
+(sheet (at 19.05 38.1)
+(size 48.26 21.59)
+(exclude_from_sim no)
+(in_bom yes)
+(on_board yes)
+(dnp no)
+(stroke (width 0.2) (type solid) (color 24 78 142 1))
+(fill (color 240 245 251 1))
+(uuid "ae6bbc7c-0126-48d4-ab97-d5f7087a9dbe")
+(property "Sheetname" "power" (at 19.05 60.49 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top) (hide yes)))
+(property "Sheetfile" "power.kicad_sch" (at 19.05 60.49 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)))
+(pin "USB_DP" bidirectional (at 67.31 49.53 0) (uuid "ce64a0ad-bda5-440d-8b0d-54adc895a65d") (effects (font (size 1.27 1.27)) (justify right)))
+(pin "USB_DM" bidirectional (at 67.31 52.07 0) (uuid "648bdbf8-11df-4076-b81e-bfeea4da6040") (effects (font (size 1.27 1.27)) (justify right)))
+(pin "VBAT_SENSE" output (at 67.31 57.15 0) (uuid "87fa2953-659c-4537-b8e5-e32c117b0594") (effects (font (size 1.27 1.27)) (justify right)))
+(instances
 			(project None
 				(path "/fe0e6734-f484-45aa-8b79-ab88af4ccbdc"
 					(page "2")
 				)
 			)
-		)
-	)
-	(sheet
-		(at 76.2 114.3)
-		(size 50.8 38.1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "5c6512cf-76e5-4936-9521-e156b55a9fe7")
-		(property "Sheetname" "main"
-			(at 76.2 113.5884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "main.kicad_sch"
-			(at 76.2 152.9846 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "USB_DP" bidirectional
-			(at 76.2 116.84 180)
-			(uuid "39f28774-a301-4fc8-ae9e-4ecb804c2a36")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "USB_DM" bidirectional
-			(at 76.2 119.38 180)
-			(uuid "d4600440-8efc-4c59-ae66-32720614d1e1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "VBAT_SENSE" input
-			(at 76.2 121.92 180)
-			(uuid "112c09cd-6c8b-4dc0-92bd-60e813e6c070")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
+		))
+(sheet (at 102.87 38.1)
+(size 55.88 21.59)
+(exclude_from_sim no)
+(in_bom yes)
+(on_board yes)
+(dnp no)
+(stroke (width 0.2) (type solid) (color 24 78 142 1))
+(fill (color 240 245 251 1))
+(uuid "5c6512cf-76e5-4936-9521-e156b55a9fe7")
+(property "Sheetname" "main" (at 102.87 60.49 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top) (hide yes)))
+(property "Sheetfile" "main.kicad_sch" (at 102.87 60.49 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)))
+(pin "USB_DP" bidirectional (at 102.87 49.53 180) (uuid "39f28774-a301-4fc8-ae9e-4ecb804c2a36") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "USB_DM" bidirectional (at 102.87 52.07 180) (uuid "d4600440-8efc-4c59-ae66-32720614d1e1") (effects (font (size 1.27 1.27)) (justify left)))
+(pin "VBAT_SENSE" input (at 102.87 57.15 180) (uuid "112c09cd-6c8b-4dc0-92bd-60e813e6c070") (effects (font (size 1.27 1.27)) (justify left)))
+(instances
 			(project None
 				(path "/fe0e6734-f484-45aa-8b79-ab88af4ccbdc"
-					(page "2")
+					(page "3")
 				)
 			)
-		)
-	)
-	(sheet_instances
+		))
+(rectangle (start 15.24 67.46) (end 162.56 108.25) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "982bb3de-56e1-5c13-91b3-e87b5d128cd6"))
+(rectangle (start 15.24 67.46) (end 162.56 75.06) (stroke (width 0.2) (type solid) (color 120 134 156 1)) (fill (type color) (color 236 241 248 1)) (uuid "3465aa03-6ade-575c-8193-6501aede0f90"))
+(text "How it works" (exclude_from_sim no) (at 17.64 68.76 0) (effects (font (size 2 2) (bold yes) (color 24 78 142 1)) (justify left top)) (uuid "69fc4a5f-4ed2-5af9-8fc0-f2e868976be5"))
+(text "Power goes left to right. USB runs the board and charges the cell. Without USB, the cell takes over." (exclude_from_sim no) (at 17.64 72.06 0) (effects (font (size 1.27 1.27) (color 92 104 122 1)) (justify left top)) (uuid "b59cadf2-e9f9-57e3-b30f-79238127712c"))
+(rectangle (start 19.05 78.74) (end 41.8524 86.31) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "3794f5d4-0327-54c4-8ad5-8d8384999da0"))
+(polyline (pts (xy 41.8524 82.525) (xy 47.8524 82.525)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "5e726c78-6dd5-55ee-89c1-a5dcc7e98224"))
+(polyline (pts (xy 46.4524 81.725) (xy 47.8524 82.525) (xy 46.4524 83.325)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "12bd1b5e-7549-55ee-807a-8e16ae15601b"))
+(rectangle (start 47.8524 78.74) (end 72.3869 86.31) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "d9f7c2a2-bc88-5f36-9093-582812fb1be2"))
+(polyline (pts (xy 72.3869 82.525) (xy 78.3869 82.525)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "a7be6a71-e363-515d-8f52-90a73182c193"))
+(polyline (pts (xy 76.9869 81.725) (xy 78.3869 82.525) (xy 76.9869 83.325)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "be7734f9-699e-5483-9382-e69b80f8bf01"))
+(rectangle (start 78.3869 78.74) (end 102.2779 86.31) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "0902b834-ed85-5e59-8774-d6591f2cc4c6"))
+(polyline (pts (xy 102.2779 82.525) (xy 108.2779 82.525)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "5f870581-46db-5322-b416-9c7a0688538c"))
+(polyline (pts (xy 106.8779 81.725) (xy 108.2779 82.525) (xy 106.8779 83.325)) (stroke (width 0.25) (type solid) (color 24 78 142 1)) (fill (type none)) (uuid "ede71de8-1a53-5d86-8b90-dd76cf319b12"))
+(rectangle (start 108.2779 78.74) (end 139.6076 86.31) (stroke (width 0.2) (type solid) (color 24 78 142 1)) (fill (type color) (color 240 245 251 1)) (uuid "de0abae3-c5de-5b23-8a96-68b3a633e8c4"))
+(rectangle (start 19.05 89.11) (end 123.5296 91.71) (stroke (width 0) (type solid) (color 226 233 243 1)) (fill (type color) (color 226 233 243 1)) (uuid "f8201c9e-c2ac-5d1d-92be-2560c1e1cd62"))
+(rectangle (start 19.05 89.11) (end 123.5296 104.71) (stroke (width 0.15) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "007e4f02-d3b6-56f2-a8af-4b6d18a810a4"))
+(polyline (pts (xy 19.05 91.71) (xy 123.5296 91.71)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "bb19da5b-e80e-5521-9b7c-298aeda511bf"))
+(polyline (pts (xy 19.05 94.31) (xy 123.5296 94.31)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "2b7f7a6e-6376-5db5-b097-9044f20274e0"))
+(polyline (pts (xy 19.05 96.91) (xy 123.5296 96.91)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "9eb6286e-d08c-59cb-af43-9664d9555e72"))
+(polyline (pts (xy 19.05 99.51) (xy 123.5296 99.51)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "efed967f-7949-5000-be7d-d8a29fcb554f"))
+(polyline (pts (xy 19.05 102.11) (xy 123.5296 102.11)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "4744092e-0a16-5cee-8b91-e1b4ac8b08ba"))
+(polyline (pts (xy 27.8921 89.11) (xy 27.8921 104.71)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "9dea8595-97f4-571f-91cf-3edaa3344d33"))
+(polyline (pts (xy 63.7665 89.11) (xy 63.7665 104.71)) (stroke (width 0.1) (type solid) (color 120 134 156 1)) (fill (type none)) (uuid "3634df48-7eaa-5267-bf71-45477f7bf00d"))
+(text "USB-C or battery" (exclude_from_sim no) (at 30.4512 80.34 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "b147d28e-ed5c-593a-ac5d-72f1c4febc12"))
+(text "5 V or 3.0 to 4.2 V" (exclude_from_sim no) (at 30.4512 83.24 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "a73fb065-6c39-59cf-91e1-8ebbcc97ae3c"))
+(text "Switch-over D3, Q1" (exclude_from_sim no) (at 60.1196 80.34 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "e3c52bc1-cd33-5f72-8c79-729ae8785368"))
+(text "VSYS" (exclude_from_sim no) (at 60.1196 83.24 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "9a8f4da9-3ff4-5e60-857c-f2c0096232ca"))
+(text "Regulator U3" (exclude_from_sim no) (at 90.3324 80.34 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "13dd384d-68b3-58b2-9fcd-cf68de5ba91b"))
+(text "3.3 V, up to 600 mA" (exclude_from_sim no) (at 90.3324 83.24 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "5e62049c-87b9-5f09-a915-778b4133475c"))
+(text "ESP32-C3 U1" (exclude_from_sim no) (at 123.9427 80.34 0) (effects (font (size 1.27 1.27) (bold yes) (color 24 78 142 1)) (justify top)) (uuid "7c20197e-aa48-5cbe-9027-fb7ad3cd23cb"))
+(text "up to 350 mA while sending" (exclude_from_sim no) (at 123.9427 83.24 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify top)) (uuid "c8e58bf5-9cf7-5fde-a6e7-643fe86490d8"))
+(text "Supply" (exclude_from_sim no) (at 20.05 89.77 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "1596be70-01bf-5a3e-baae-1873f750b71a"))
+(text "VBUS" (exclude_from_sim no) (at 20.05 92.37 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "ddb358de-82f9-5353-b540-5c3f51165555"))
+(text "VBAT" (exclude_from_sim no) (at 20.05 94.97 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "8718ef3e-8e10-5345-865c-0bf53693af16"))
+(text "VSYS" (exclude_from_sim no) (at 20.05 97.57 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "f8d72e8c-09b4-51f2-ac30-d9a5b297cc6b"))
+(text "+3V3" (exclude_from_sim no) (at 20.05 100.17 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "7a2133e4-4d44-546f-8404-2dbf7959f473"))
+(text "GND" (exclude_from_sim no) (at 20.05 102.77 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "e30ac364-d85d-5a1a-b7ff-d8342e39d7f3"))
+(text "Made by" (exclude_from_sim no) (at 28.8921 89.77 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "8baae013-b12c-5827-91e5-bfa480cb1e3c"))
+(text "The USB port, 4.75 to 5.25 V" (exclude_from_sim no) (at 28.8921 92.37 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "16ad3de8-9d97-5546-af1e-e5af8b5ef897"))
+(text "The lithium cell, 3.0 to 4.2 V" (exclude_from_sim no) (at 28.8921 94.97 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "23568737-8942-55ba-96a3-8dadfbeb7752"))
+(text "D3 from USB, or Q1 from the cell" (exclude_from_sim no) (at 28.8921 97.57 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "df9b6082-a969-53ca-bdc0-fae90a85575d"))
+(text "U3" (exclude_from_sim no) (at 28.8921 100.17 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "0c478290-4cb0-5e7c-b57f-9c45d12e60c8"))
+(text "The USB port and the cell" (exclude_from_sim no) (at 28.8921 102.77 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "a088b39e-49bf-560c-9ca0-d0ea0bff4f43"))
+(text "Used by" (exclude_from_sim no) (at 64.7665 89.77 0) (effects (font (size 1.27 1.27) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "9d9cf03e-d60f-5991-8cf7-6d9a2268bdbc"))
+(text "Charger U2, switch-over, pad 1 of J5" (exclude_from_sim no) (at 64.7665 92.37 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "e79fc36e-fb3c-5c78-b5a6-d43ede43df49"))
+(text "Switch-over, battery reading, pad 2 of J5" (exclude_from_sim no) (at 64.7665 94.97 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "920ef87a-68cd-5503-9799-329223a247a3"))
+(text "Regulator U3 only" (exclude_from_sim no) (at 64.7665 97.57 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "d5f2e3ea-0c18-53b3-9179-7ea4f607e5b7"))
+(text "Module, sensor, Qwiic socket, light, pull-ups, pad 3 of J5" (exclude_from_sim no) (at 64.7665 100.17 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "91abc152-652c-556d-bcd1-e21b1c469533"))
+(text "Everything" (exclude_from_sim no) (at 64.7665 102.77 0) (effects (font (size 1.27 1.27) (color 30 41 59 1)) (justify left top)) (uuid "593dcd28-1511-5274-9995-edc5a07587a9"))
+(text "ESP32-C3 sensor node" (exclude_from_sim no) (at 15.24 13.74 0) (effects (font (size 3.5 3.5) (bold yes) (color 30 41 59 1)) (justify left top)) (uuid "4c7d2fc2-6c93-5f47-9235-8fa6da70a23c"))
+(text "PCB-0020-A.  A small Wi-Fi and Bluetooth board that reads air temperature, humidity and pressure, from USB or a battery." (exclude_from_sim no) (at 15.24 20.44 0) (effects (font (size 1.8 1.8) (color 92 104 122 1)) (justify left top)) (uuid "ff63b071-1716-5293-89d3-7a8414f38dbc"))
+(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
+(embedded_fonts no)
 )

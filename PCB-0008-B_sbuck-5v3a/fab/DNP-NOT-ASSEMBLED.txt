@@ -2,8 +2,8 @@ sbuck-5v3a - parts deliberately EXCLUDED from BOM.csv and CPL.csv
 ==============================================================
 
 These four are on the board and in the schematic, but must NOT be
-machine-assembled. They were filtered out by hand because no script in
-the pipeline reads a DNP mark - see DECISIONS.md.
+machine-assembled. parts/parts.json marks them (refdes_class: J1 and J2
+hand_install, R9 and C16 dnp), so bom_cpl.py leaves them out by itself.
 
   J1    THT screw terminal - hand-soldered on receipt (requirements Q25)
   J2    THT screw terminal - hand-soldered on receipt (requirements Q25)

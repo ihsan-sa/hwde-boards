@@ -1,0 +1,56 @@
+{
+  "script": "gate",
+  "gate": "erc",
+  "phase": "P4",
+  "tool": "erc",
+  "input": "kicad/PCB-0018-A_bldc-motor-driver.kicad_sch",
+  "input_digest": "sexpr_no_uuid:564bdd4032e4d7318e9d93eccb1d5018a518108f785821f4017e943e17b3b35b",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error",
+      "warning"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 0,
+  "warnings": [
+    "pin_types_sparse: 82 of the 108 pins on the 7 ICs are typed passive, so ERC compared only the other 26: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist"
+  ],
+  "input_hashes": {
+    "sch": "sexpr_no_uuid:564bdd4032e4d7318e9d93eccb1d5018a518108f785821f4017e943e17b3b35b",
+    "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180"
+  },
+  "pin_types": {
+    "symbols": 11,
+    "pins": 139,
+    "passive": 113,
+    "typed": 26,
+    "untyped": [
+      "drawn:NTMFS5C628NLT1G",
+      "drawn:PZ127VS-12-10-H10-A38",
+      "drawn:SH-SM08B-GHS-TB",
+      "drawn:SM04B-GHS-TB"
+    ],
+    "warning": "pin_types_sparse: 82 of the 108 pins on the 7 ICs are typed passive, so ERC compared only the other 26: run lib_pin_types with the parts' datasheet extracts (parts/<lcsc>.json), or review those pins in the netlist"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "erc",
+    "status": "pass",
+    "attempts": 13,
+    "inputs": {
+      "sch": "sexpr_no_uuid:564bdd4032e4d7318e9d93eccb1d5018a518108f785821f4017e943e17b3b35b",
+      "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180"
+    }
+  }
+}

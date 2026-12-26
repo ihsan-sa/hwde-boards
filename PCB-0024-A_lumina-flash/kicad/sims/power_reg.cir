@@ -1,0 +1,44 @@
+* power_reg.cir - +12V set point (U1 FB divider) and +5V from U2 (P11, review F1)
+* power sheet: U1 LMR16006X buck (internally compensated, data sheet circuit), FB pin 3 on
+*   /power/FB12 = R3 147k 1 % from +12V over R4 10k 1 % to GND; VFB 0.765 V typ
+*   (design/calcs.d/power.yaml p-fb12, limits 11.4..12.6 V). U2 78L05 (SOT-89) from +12V
+*   to +5V.
+* scope: the loop dynamics are the data sheet's (internally compensated, review accepts);
+*   this bench checks the DC set point the board chooses: the FB divider at VFB and
+*   resistor corners, and U2's input headroom at the low +12V corner.
+* models: U1 as an ideal error amplifier (gain 1e5) forcing FB = VFB; U2 as a behavioral
+*   78L05 at its +/-5 % output corners (4.75 / 5.25 V): Vout = min(Vset, Vin - 1.7 V dropout),
+*   load 40 mA. The high corner feeds W7 (WS2814C) VDD, abs max 5.3 V (calcs.md).
+* instances: N nominal; L VFB 0.750 V, R3 -1 %, R4 +1 %; H VFB 0.780 V, R3 +1 %, R4 -1 %
+* covers: U1 U2 R3 R4
+
+.subckt U1REG v12 params: vfb=0.765 kt=1 kb=1
+Eamp v12 0 VALUE={max(0, min(30, 1e5*({vfb}-V(fb))))}
+R3 v12 fb {147k*kt}
+R4 fb 0 {10k*kb}
+.ends
+
+.subckt U2REG vin vout params: vset=5.0
+Bu2 vout 0 V={min({vset}, max(0, V(vin)-1.7))}
+Rload vout 0 125
+.ends
+
+XN v12n U1REG
+XL v12l U1REG vfb=0.750 kt=0.99 kb=1.01
+XH v12h U1REG vfb=0.780 kt=1.01 kb=0.99
+XU2N v12n v5n U2REG
+XU2L v12l v5l U2REG vset=4.75
+XU2H v12h v5h U2REG vset=5.25
+XU2W v12l v5w U2REG vset=5.25
+
+.tran 1u 10u
+.meas tran v12nom FIND v(v12n) AT=10u
+.meas tran v12lo FIND v(v12l) AT=10u
+.meas tran v12hi FIND v(v12h) AT=10u
+.meas tran v5nom FIND v(v5n) AT=10u
+.meas tran v5lo FIND v(v5l) AT=10u
+.meas tran v5hi FIND v(v5h) AT=10u
+* worst headroom: low +12V corner feeding a 5.25 V part
+.meas tran v5w FIND v(v5w) AT=10u
+.meas tran hdlo param='v12lo-v5w-1.7'
+.end

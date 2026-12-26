@@ -9,6 +9,7 @@
       "refs": ["U301", "U321", "U341", "U361", "R305", "R306", "R325", "R326", "R345", "R346", "R365", "R366", "C304", "C324", "C344", "C364"],
       "msg": "ROFF2=47k was sized from TI Equation 9 (VCC charging COFF through ROFF2 alone), which is only valid when ROFF1>>ROFF2, but ROFF1=10k here, so with the string shunted the COFF node is a divider that asymptotes to 0.978 V at VCC 5.0 V and the shunt FET's typical 380 mOhm - below the 1.00 V VOFT threshold - and the OFF-timer therefore never trips, stretching every shunted cycle to tOFF(max) 230 us instead of the 5.15 us Equation-8 target and producing exactly the Figure-43 loss of constant inductor ripple and shunt-dimming linearity that this network was added to prevent.",
       "source": "review.schematic",
+      "answer": {"disposition": "fixed", "how": "R306/R326/R346/R366 are now 30k 1% (was 47k) on board and schematic, with 10k ROFF1 and 470 pF C0G, none DNP. Hand calculation: the shunted COFF node heads for about 1.33 V at VCC 5.0 V (1.2 V at 4.8 V, zero shunt drop), above the 1.00 V threshold, and trips in about 4.9 us instead of timing out at 230 us."},
       "kind": "coff-shunt-timer-dead"
     },
     {
@@ -20,6 +21,7 @@
       "refs": ["U401", "J5", "R403"],
       "msg": "/NTC_LED runs from J5 pin 10 straight onto U401 pins 4, 7 and 11 with no series limiting resistor and no clamp, but the LM339LV inputs are abs-max 6 V with no ESD clamp to V+ and share the same 10-way harness as four LED anodes that sit at up to 6.8 V normally and reach the SMF15A 16.7-24.4 V clamp region whenever a string is open, so one harness short or crimp error destroys the board's only over-temperature protection - the very fault class the window detector exists to catch.",
       "source": "review.schematic",
+      "answer": {"disposition": "fixed", "how": "Board and netlist show R413 10k in series from /NTC_LED to /thermal/CMP_LED (U401 pins 4, 7, 11), with D401 1N4148W fitted as a clamp to +3V3. thermal.py calculates 2.03 mA and 4.06 V at the pin for a 24.4 V harness short, under the 6 V limit."},
       "kind": "ntc-harness-input-unprotected"
     },
     {
@@ -31,6 +33,7 @@
       "refs": ["R214", "R215", "R216", "R217", "U201", "U301", "U321", "U341", "U361"],
       "msg": "/DRV_EN0..3 carry no pull-down and their only driver U201 is high-Z in the power-off state by design (SN74LVC1G08 partial-power-down rating), so during the window on every power-up where the carrier's 48->12->3.3 chain has +12V up but +3V3 not yet - and permanently on a 12 V-only bench bring-up - the four TPS92515HV PWM/enable pins are undriven and the pin's own -20 uA UVLO hysteresis current latches all four drivers on once any noise crosses the 1.0 V threshold, giving a full-current LED flash and defeating ICD s8.2's binding requirement that every output stage be gated by ENABLE.",
       "source": "review.schematic",
+      "answer": {"disposition": "fixed", "how": "R218-R221 10k are fitted from /DRV_EN0..3 to GND (checked in pcbnew and netlist). The 20 uA pin current gives 0.2 V, below the 1.0 V enable threshold."},
       "kind": "drv-en-undriven-no-3v3"
     },
     {

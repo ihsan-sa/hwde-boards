@@ -154,11 +154,11 @@ def build() -> schlib.Sheet:
         for k, ref in enumerate(caps):
             big = k < 3
             sh.add_component(
-                f"{FP}:{'CS3225X7R106K500NRL' if big else '1210B104K500NT'}",
+                f"{FP}:{'C3225X7R1H106KT000E' if big else '1210B104K500NT'}",
                 ref, "10uF 50V X7R" if big else "100nF 50V X7R",
                 at=(cx - 45.72 + k * 17.78, 195.58), footprint=f"{FP}:C1210")
             sh.wire_pins(ref, {"1": "VM", "2": "GND"})
-            lcsc[ref] = "C2918502" if big else "C76567"
+            lcsc[ref] = "C432929" if big else "C76567"
             # recorded against the HS drain pad: the leg's hard-switched
             # input loop; the 100 nF is the HF (<= 1 uF) member.
             sh.decoupling.append({"cap": ref, "ic": hs, "pin": "5",

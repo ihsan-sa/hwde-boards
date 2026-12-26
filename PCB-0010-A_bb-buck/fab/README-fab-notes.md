@@ -5,28 +5,20 @@
 
 ---
 
-## 1. STENCIL REQUEST - window the exposed-pad aperture (owner-approved)
+## 1. Stencil - U1's exposed-pad paste is already windowed
 
-**Please window U1's exposed-pad paste aperture instead of using the single
-full-size opening the gerbers currently carry.**
+**Use the paste layer as supplied. Do not merge U1's centre windows into one
+opening.**
 
 - U1 is an LMR33630ADDAR in a SOIC-8-EP (TI DDA). Its exposed pad is
-  2.5 x 3.5 mm and the F.Paste layer currently has ONE 100 % aperture over
-  the whole 8.75 mm2 pad.
-- **Twelve 0.30 mm thermal vias sit inside that pad**, open on the top side
-  (tented on the bottom only). Barrel sink volume is ~1.36 mm3 against
-  ~0.53 mm3 of solder metal from a 0.12 mm stencil - a 2.6:1 sink-to-source
-  ratio. Left as-is, solder wicks into the barrels and starves the pad joint.
-- Requested: **60-80 % paste coverage, split into sub-apertures that avoid
-  the via barrels** (typically 4-9 windows). Standard practice for
-  via-in-pad thermal pads.
-- Why it matters more than usual here: this pad is not only the sole heat
-  path of a 2-layer thermal design, it is also **AGND** - the datasheet
-  (Table 6-1) states every electrical parameter is measured with respect to
-  it. A starved joint degrades cooling AND the voltage reference.
-
-If windowing is not available, please advise before building rather than
-proceeding with the full aperture.
+  2.5 x 3.5 mm with twelve 0.30 mm thermal vias, open on the top side
+  (tented on the bottom only).
+- The F.Paste gerber carries 8 windows on that pad, between the via holes:
+  60 % paste coverage. No window prints over a hole. The windows run right up
+  to the hole edges, so a shifted stencil can put some paste into a hole.
+- No via fill is needed for this stencil. `VIA-FILL.md` lists the vias if you
+  would rather order them filled and capped.
+- This pad is the part's heat path and its AGND, so check it is soldered.
 
 ## 2. Assembly sequence
 
@@ -78,3 +70,10 @@ protection, no reverse-polarity protection, no fuse, no EMI input filter, no
 OVP/OCP/UVLO beyond what lives inside the IC, no indicators, no second rail,
 and no test points other than the one switch-node probe pair. All are scope
 decisions for a single-block study article, not oversights.
+
+## Checks before ordering (2026-12-25)
+
+The place, routed DRC, DFM and verify gates pass, `check_wicking.py` passes,
+and the order files here were written without `--allow-unreleased`. Three vias
+sit under C2's body, between its pads (tented; there was no room outside).
+Nobody has built or measured this board.

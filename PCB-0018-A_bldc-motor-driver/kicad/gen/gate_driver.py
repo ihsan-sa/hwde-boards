@@ -97,7 +97,7 @@ def _dec(cap, pin, rail, value, lib, gnd="GND", **kw) -> dict:
 U301_DECOUPLING = [
     # 1210 X7R 50 V: keeps ~7 uF at 12 V bias (the DS asks >=10 uF nominal;
     # a 25 V X5R 0805 keeps only 3-5 uF there - P4 review).
-    _dec("C304", "4", "+12V", "10uF 50V X7R", "CS3225X7R106K500NRL",
+    _dec("C304", "4", "+12V", "10uF 50V X7R", "C3225X7R1H106KT000E",
          footprint=f"{FP}:C1210"),
     _dec("C305", "4", "+12V", "1uF 50V X7R", "CL21B105KBFNNNE",
          max_dist_mm=5.0),
@@ -115,7 +115,7 @@ U301_DECOUPLING = [
 LCSC = {
     "U301": "C3655801",
     "C301": "C28323", "C302": "C28323", "C303": "C28323", "C305": "C28323",
-    "C304": "C2918502",
+    "C304": "C432929",
     "R301": "C12447", "R302": "C25804",
 }
 

@@ -312,7 +312,7 @@ def build() -> schlib.Sheet:
 
     # Window detector: D2 (6.2 V zener, cathode on /VIND) + R6 6k8 into
     # Q1A's base, R7 4k7 base-emitter shunt so zener knee leakage at 5.25 V
-    # cannot forward-bias it. Trips at Vz + Vbe ~ 6.7 V: hard off at the 5 V
+    # cannot forward-bias it. Trips at Vz + Vbe x (1 + R6/R7) ~ 7.7 V: hard off at the 5 V
     # profile's 5.25 V ceiling, hard on at the 9 V profile's 8.55 V floor.
     sh.add_component(S_D2, "D2", "BZX84C6V2", at=(76.2, 228.6),
                      footprint=f"{FP}:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
@@ -345,7 +345,7 @@ def build() -> schlib.Sheet:
                      footprint=F_R0603)
     sh.wire_pins("R9", {"1": "HV_OK", "2": "FB_B"})
 
-    # D5 "5V ONLY" (red) conducts ONLY below the 6.7 V trip, through Q1B;
+    # D5 "5V ONLY" (red) conducts ONLY below the 7.7 V trip, through Q1B;
     # D6 "PROFILE OK" (green) only above it, into Q1A's collector node. Each
     # leg therefore has a fixed resistor sized for a single voltage regime,
     # which is why losing the regulated rail at amendment A1 did not damage
