@@ -55,7 +55,7 @@ with pad-to-mask clearance 0 the tent has no mask dam here:
   D3.2, D6.2, TP9.1, U1.2, U2.2, U4.2, U5.2
 
 Vias were not moved (P9e). Lists from a hole/annulus-vs-pad scan of the board
-at P9e (script $TMPDIR/a5977_p9e_inpad.py, copied from the P9c recheck).
+at P9e.
 
 Coordinates are board mm (KiCad, origin top left, y down).
 
