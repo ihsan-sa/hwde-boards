@@ -18,7 +18,7 @@ Layers and size come from each board's KiCad file. Stage is the hwde phase recor
 | [PCB-0001-A](PCB-0001-A_stm32-blinky) | STM32F103 2-layer blinky dev board | 2 | 50 x 40 | P10 |
 | [PCB-0002-A](PCB-0002-A_usb-buck) | STM32F103 4-layer USB device board with 3.3 V buck | 4 | 50 x 40 | P10 |
 | [PCB-0003-A](PCB-0003-A_pd-trigger) | USB-C PD trigger, 5 A / 100 W bench board | 2 | 48 x 30 | P10 |
-| [PCB-0003-B](PCB-0003-B_pd-trigger) | The same, with wider copper spacing. Not released for ordering | 2 | 48 x 30 | P8 |
+| [PCB-0003-B](PCB-0003-B_pd-trigger) | The same, with static protection on the CC lines and A's faults fixed | 2 | 48 x 30 | P9 |
 | [PCB-0004-A](PCB-0004-A_lumina-carrier) | LUMINA PoE ESP32 carrier | 4 | 100 x 80 | P10 |
 | [PCB-0005-A](PCB-0005-A_lumina-par) | LUMINA RGB+W par light daughter board | 4 | 100 x 80 | P8, no fab package |
 | [PCB-0006-A](PCB-0006-A_lumina-strobe) | LUMINA strobe daughter board | - | - | P4, no board yet |

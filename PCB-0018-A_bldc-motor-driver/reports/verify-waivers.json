@@ -79,10 +79,10 @@
    ],
    "pos": [
     63.2156,
-    60.7138
+    59.7662
    ],
    "reason": "Same phase leg: /PHASE_B to /power_stage/GATE_HB. requirements.md 'High-voltage clearance scope (owner, 2026-09-28)' rule 1 lets nets of one leg sit 0.13 mm apart (IPC-2221B B4, coated); 0.15 mm is the outer floor, and drc_routed passes.",
-   "approved": "requirements.md HV clearance scope (owner, 2026-09-28)"
+   "approved": "requirements.md HV clearance scope (owner, 2026-09-28); spot moved by adfbe 2026-12-26 with the GND clearance fix, not re-approved"
   },
   {
    "check": "check_creepage",
@@ -803,11 +803,11 @@
    "kind": "insufficient_transition_vias",
    "net": "GND",
    "pos": [
-    44.975,
+    44.77,
     29.25
    ],
    "reason": "Leaf GND tap into the single-piece In1 GND plane (stitching or a part's return: decoupler, snubber, net tie, IC pad). It carries that part's return, not the 13 A motor return; check_current charges every cluster the full rail. The shunt returns R401/R402 drop through 12-via fields.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); spot moved by adfbe 2026-12-26 with the GND clearance fix, not re-approved"
   },
   {
    "check": "check_current",
@@ -1617,11 +1617,11 @@
    "kind": "insufficient_transition_vias",
    "net": "GND",
    "pos": [
-    58.385,
+    58.3725,
     23.97
    ],
    "reason": "Leaf GND tap into the single-piece In1 GND plane (stitching or a part's return: decoupler, snubber, net tie, IC pad). It carries that part's return, not the 13 A motor return; check_current charges every cluster the full rail. The shunt returns R401/R402 drop through 12-via fields.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); spot moved by adfbe 2026-12-26 with the GND clearance fix, not re-approved"
   },
   {
    "check": "check_current",
@@ -2651,11 +2651,11 @@
    "kind": "insufficient_transition_vias",
    "net": "GND",
    "pos": [
-    50.763,
-    44.2665
+    51.121,
+    43.6073
    ],
    "reason": "Leaf GND tap into the single-piece In1 GND plane (stitching or a part's return: decoupler, snubber, net tie, IC pad). It carries that part's return, not the 13 A motor return; check_current charges every cluster the full rail. The shunt returns R401/R402 drop through 12-via fields.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); spot moved by adfbe 2026-12-26 with the GND clearance fix, not re-approved"
   },
   {
    "check": "check_current",
@@ -2772,11 +2772,11 @@
    "kind": "insufficient_transition_vias",
    "net": "GND",
    "pos": [
-    53.05,
-    27.35
+    53.036,
+    27.388
    ],
    "reason": "Leaf GND tap into the single-piece In1 GND plane (stitching or a part's return: decoupler, snubber, net tie, IC pad). It carries that part's return, not the 13 A motor return; check_current charges every cluster the full rail. The shunt returns R401/R402 drop through 12-via fields.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); spot moved by adfbe 2026-12-26 with the GND clearance fix, not re-approved"
   },
   {
    "check": "check_current",
@@ -4598,11 +4598,11 @@
    "net": "VM",
    "refs": [],
    "pos": [
-    65.3652,
-    57.3408
+    65.343,
+    57.2955
    ],
-   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): with 13 A shared by the three legs the VM plane's fullest strip is at 114 % and warms 0.04 C; with all 13 A sent to leg C it is 0.60 A on 0.30 mm at (63.2,50.6), 173 %, 0.06 C. No listed strip in any of the three runs warms more than 0.46 C, against the 20 C the rule allows. This neck is not among the five fullest strips in any run.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-26 (2 oz outer, 0.5 oz inner copper): with 13 A shared by the three legs the VM plane drops 22 mV and its fullest strip carries 1.7 A per mm at (23.0,70.6); with all 13 A sent to leg C it is 33 mV and 1.8 A per mm at (72.4,53.6). Both are lower than on 2026-12-25 (28 and 42 mV), when no strip warmed more than 0.46 C against the 20 C the rule allows. This neck is not among the five fullest strips in any run.",
+   "approved": "adfbe 2026-12-26, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",
@@ -4622,11 +4622,11 @@
    "net": "/PHASE_A",
    "refs": [],
    "pos": [
-    41.8614,
+    41.9863,
     77.843
    ],
-   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10.1 A on 4.25 mm of B.Cu beside this spot is the fullest strip of PHASE_A, at 77 % of its rating, 0.04 C. The 2.32 mm is the gap between two connector vias, not the width the current uses.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-26 (2 oz outer, 0.5 oz inner copper): at 10 A PHASE_A drops 11 mV and its fullest strip is at (40.2,75.0), 5.1 A per mm. This spot is not among the five fullest. The 2.57 mm is the gap between two connector vias, not the width the current uses.",
+   "approved": "adfbe 2026-12-26, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",
@@ -4706,11 +4706,11 @@
    "net": "/PHASE_C",
    "refs": [],
    "pos": [
-    73.8614,
-    77.9203
+    73.9863,
+    77.843
    ],
-   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 9.7 A on 3.51 mm of B.Cu beside this spot is the fullest strip of PHASE_C, at 86 % of its rating, 0.09 C. The 2.32 mm is the gap between two connector vias, not the width the current uses.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-26 (2 oz outer, 0.5 oz inner copper): at 10 A PHASE_C drops 13 mV and its fullest strip is at (76.5,73.8), 5.2 A per mm. This spot is not among the five fullest. The 2.57 mm is the gap between two connector vias, not the width the current uses.",
+   "approved": "adfbe 2026-12-26, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",
@@ -4766,11 +4766,11 @@
    "net": "GND",
    "refs": [],
    "pos": [
-    42.5387,
-    19.8365
+    68.3154,
+    37.7857
    ],
-   "reason": "A separate piece of B.Cu ground fill beside C208, with one via to the In1 ground plane. It returns only C208's ripple current. The 13 A motor return goes from the shunts to J101 and does not come near it.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "A separate 1.5 mm2 piece of B.Cu ground fill beside R301, with one via at (67.317,37.338) to the In1 ground plane. No pad sits on it and no current passes through it. The 13 A motor return does not use it.",
+   "approved": "adfbe 2026-12-26, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",
@@ -4831,11 +4831,23 @@
     "U601"
    ],
    "pos": [
-    60.25,
-    78.35
+    60.2771,
+    78.3371
    ],
    "reason": "NTC is a slow temperature signal with C525 (100 nF) at the MCU pin. The thermistor sits by the FETs and the MCU is at the far side of the board, so the track goes round the power stage. Extra length does not affect the reading.",
    "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+  },
+  {
+   "check": "check_current",
+   "kind": "insufficient_transition_vias",
+   "net": "GND",
+   "refs": [],
+   "pos": [
+    55.3893,
+    62.0002
+   ],
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-26 (2 oz outer, 0.5 oz inner copper): with all 13 A returning from leg B, ground drops 17 mV, and its fullest strips are at J101 (27.6,81.0) and at (63.1,44.7). This group of four vias is not among the five fullest strips. It ties the F.Cu and B.Cu ground fills to the In1 plane. The nearest ground pad is 4.4 mm away (RT501, the thermistor).",
+   "approved": "adfbe 2026-12-26, engineering call (not owner-approved)"
   }
  ]
 }

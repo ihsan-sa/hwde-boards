@@ -212,3 +212,9 @@ On the outer layers the floor is 0.15 mm, not 0.13 mm, since 2026-12-25: the boa
 multilayer minimum for 2 oz is 0.15 mm (https://jlcpcb.com/capabilities/pcb-capabilities). The `.kicad_dru` holds it
 (`aiee_outer_clearance_floor` and the `hv_scope_*` rules). The 0.13 mm figures above are the IPC limits.
 The routers take one clearance per net, so they keep the full value; the gate-driver escapes are hand-routed.
+
+## GND clearance (2026-12-26)
+GND keeps 0.2 mm to every other net, the `Pwr_4p2566mm` class value. One place is closer: the reset line `NRST` passes between
+pins 3 and 5 of the 1.27 mm debug header J601, both GND. The pads leave 0.53 mm, so the 0.1524 mm track has 0.189 mm on each side.
+That is 3.3 V logic against GND, and JLC's multilayer minimum on 2 oz copper is 0.15 mm. The `.kicad_dru` rule
+`sig_scope_nrst_j601` allows 0.185 mm there and nowhere else.

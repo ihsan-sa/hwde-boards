@@ -8,7 +8,7 @@ Comment,Designator,Qty Per Board,Footprint,MPN,LCSC,Assembly Class,Instructions
 1nF 50V X7R,C212,1,C0603,CL10B102KB8NNNC,C1588,smt_placed,
 100nF 50V X7R,"C404,C408,C412",3,C1210,1210B104K500NT,C76567,smt_placed,
 4.7uF 25V X5R,C604,1,C0805,CL21A475KAQNNNE,C1779,smt_placed,
-10nF 50V X7R,C606,1,C0603,,C57112,smt_placed,
+10nF 50V X7R,C606,1,C0603,0603B103K500NT,C57112,smt_placed,
 SMCJ28A,D101,1,SMC_L6.9-W5.8-LS7.9-RD,SMCJ28A,C2943858,smt_placed,
 MBR0520L,D201,1,SOD-123_L2.7-W1.6-LS3.7-RD-1,MBR0520L,C5563735,smt_placed,
 LED green (power),D601,1,LED-SMD_L1.6-W0.8-R-RD,KT-0603G,C12624,smt_placed,
@@ -48,4 +48,10 @@ STM32G431CBT6,U601,1,LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL,STM32G431CBT6,C529355,smt_
 LM74500-Q1,U101,1,SOT-23-8_L3.0-W1.7-P0.65-LS2.8-BR,LM74500QDDFRQ1,C5219210,hand_install,"JLC has none to place (checked 2026-12-25). Buy it at Mouser and hand-solder it after the boards arrive; without it Q101 stays off and the supply current runs through its body diode, which overheats at motor current. If JLC has stock again, remove assembly_class and rerun bom_cpl.py."
 2.2nF 100V DNP,"C431,C432,C433,C434,C435,C436",6,C0603,CC0603KRX7R9BB104,C14663,dnp,DO NOT POPULATE - this land ships empty.
 3.3R DNP,"R431,R432,R433,R434,R435,R436",6,R0603,0603WAF100JT5E,C22859,dnp,DO NOT POPULATE - this land ships empty.
-,"H1,H2,H3,H4,NT401,NT402,NT403,NT404,NT405,NT406,TP101,TP102,TP401,TP402,TP403",15,,,,board_feature,Realised in copper - nothing to buy or place.
+M3,"H1,H2,H3,H4",4,MountingHole_3.2mm_M3,,,board_feature,Realised in copper - nothing to buy or place.
+NetTie_2,"NT401,NT402,NT403,NT404,NT405,NT406",6,NetTie-2_SMD_Pad0.5mm,,,board_feature,Realised in copper - nothing to buy or place.
+VM_IN,TP101,1,TestPoint_THTPad_4.0x4.0mm_Drill2.0mm,,,board_feature,Realised in copper - nothing to buy or place.
+GND,TP102,1,TestPoint_THTPad_4.0x4.0mm_Drill2.0mm,,,board_feature,Realised in copper - nothing to buy or place.
+PHASE A,TP401,1,TestPoint_THTPad_4.0x4.0mm_Drill2.0mm,,,board_feature,Realised in copper - nothing to buy or place.
+PHASE B,TP402,1,TestPoint_THTPad_4.0x4.0mm_Drill2.0mm,,,board_feature,Realised in copper - nothing to buy or place.
+PHASE C,TP403,1,TestPoint_THTPad_4.0x4.0mm_Drill2.0mm,,,board_feature,Realised in copper - nothing to buy or place.

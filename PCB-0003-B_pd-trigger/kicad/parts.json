@@ -70,7 +70,7 @@
      "note": "QFN-16L-EP(3x3), leadless (flagged per requirement). Analog SNK_VSET/ISET selection, not a clean 3-bit table - needs switched resistor taps per DIP position instead of CFG1/2/3. stock 4994, $0.6472@1/$0.5278@10. Fallback only if CH224K stock or CFG behaviour disappoints at P4, per architecture."
     }
    ],
-   "role": "U1 PD sink controller, CFG1/2/3 (pins per blocks.md B2) select 5/9/12/15/20V per the scout's datasheet-verified map. Re-verified live 2026-07-28: stock 12404, price $0.389@qty10 - essentially unchanged from the scout's original pull (matches almost exactly), confirming the part is stable in the JLC catalog. Rd (5.1k CC pull-down) is integrated on this exact ordering part number per WCH's own reference schematics (decisions.md V3) - fit NO external CC pull-downs. VERIFY-LATER CARRIED FORWARD (decisions.md V1): CH224K IDD is UNPUBLISHED in the datasheet (only a 400mW total chip max is given) - the P4 datasheet extract must bound IDD itself; it sets R2's dropper value (now a 1k-class shunt dropper per decisions.md D2/A1, not the pre-amendment 47R LDO-isolation resistor - contingency is R2 -> 680R if VDD sags at the 5V profile, per D16 V1) - U2 and its thermal-dissipation entry no longer exist post-A1 (the LDO was dropped). Extended tier, not Basic - architecture already expected this (single-source IC, alternate recorded above per selection rule 2)."
+   "role": "U1 PD sink controller, CFG1/2/3 (pins per blocks.md B2) select 5/9/12/15/20V per the scout's datasheet-verified map. Re-verified live 2026-07-28: stock 12404, price $0.389@qty10 - essentially unchanged from the scout's original pull (matches almost exactly), confirming the part is stable in the JLC catalog. Rd (5.1k CC pull-down) is integrated on this exact ordering part number per WCH's own reference schematics (decisions.md V3) - fit NO external CC pull-downs. VERIFY-LATER CARRIED FORWARD (decisions.md V1): CH224K IDD is UNPUBLISHED in the datasheet (only a 400mW total chip max is given) - the P4 datasheet extract must bound IDD itself; it sets R2's dropper value (now a 1k-class shunt dropper per decisions.md D2/A1, not the pre-amendment 47R LDO-isolation resistor - contingency is R2 -> 680R if VDD sags at the 5V profile, per D16 V1) - U2 and its thermal-dissipation entry no longer exist post-A1 (the LDO was dropped). Extended tier, not Basic - architecture already expected this (single-source IC, alternate recorded above per selection rule 2). CHECKED AGAIN 2026-12-26: JLC lists C970725 as no longer manufactured, with none in stock, and LCSC has none."
   },
   {
    "ref_prefix_hint": "J",
@@ -135,7 +135,13 @@
      "value": "SMD, PCB Top Mount"
     }
    ],
-   "alternates": [],
+   "alternates": [
+    {
+     "mpn": "USB4105-GF-A-060",
+     "lcsc": "C3025063",
+     "note": "The same socket on the same pads, per GCT's drawing USB4105 (it gives one layout for all three peg lengths). Its shell pegs are 0.60 mm long, not 1.20 mm, so on this 1.6 mm board they end inside the holes and hold less. 709 in stock at JLC on 2026-12-26, when C5184243 had none."
+    }
+   ],
    "role": "J1 USB-C receptacle, 16-pin power+USB2 type (no SuperSpeed pads) per blocks.md B1. NON-NEGOTIABLE CRITERIA VERIFIED AGAINST THE PRIMARY DATASHEET (GCT drawing USB4105, rev B3, fetched and read directly, not from JLC's attribute field alone): Electrical table states 'Current Rating: 5.00A collectively for VBUS pins, 6.25A collectively for GND pins' (exact match to the 5.00A-collective wording blocks.md demands) and 'Voltage Rating: 48V DC'. Pin table confirms the full 16-pin map (A1/A12/B1/B12=GND, A4/A9/B4/B9=VBUS, A5=CC1, B5=CC2, A6/A7/B6/B7=Dp/Dn, A8/B8=SBU1/SBU2) - matches blocks.md's wiring facts (CC1=A5, CC2=B5, DP/DM shorted at the chip) exactly. CORRECTION TO ARCHITECTURE (worth flagging - a good-news deviation, not a compromise): blocks.md B1 states 'the GCT USB4105 class is rated 20V DC, which is our maximum with zero margin' - the live datasheet for the actual orderable part (this exact LCSC SKU, USB4105-GF-A-120) reads 48V DC, not 20V. Either blocks.md's research pulled a different/older GCT part or misread the source; this verification supersedes it with a directly-read primary datasheet. Real margin: 48V vs the >=24V floor, 2x better than even the 'USB4085 class is 48V' fallback blocks.md described as the safer option. COST NOTE: this drives J1 to ~$0.92-1.14/unit, well above decisions.md D14's rough $0.15-0.35 estimate (which assumed a generic 20V-class SHOU HAN/Korean-Hroparts part at ~$0.07-0.18 - those DO exist with 16P+5A specs, e.g. TYPE-C-31-M-12 C165948 at $0.18, but are all rated exactly 20V, the zero-margin case blocks.md explicitly rejects). No alternate listed: every other 16-pin, >=5A-rated candidate found live is 20V-class (rejected per blocks.md's own criterion); the only other >=24V options are USB4105-GF-A (12-pin, drops 2 of the 4 VBUS/GND redundant contacts) or USB4085-GF-A (C7095263, THT/Plugin not SMD) - neither matches blocks.md's 16-pin SMD spec as well as this part."
   },
   {
@@ -279,7 +285,7 @@
     }
    ],
    "alternates": [],
-   "role": "J3 aux tap header, 1x2 2.54mm, one pin per net (VAUX/GND), no paralleling - blocks.md B6/P0 answer 4 confirm this is a LOW-CURRENT tap only (silk-marked 'AUX 1A MAX'), protected by F1's 1A PPTC, NOT a second 5A output. Exactly the part named in the P3 assignment hint ('reuse run (a)/(b) C32713268-class if stock') - re-verified live: stock 112587 (huge, unchanged from prior runs), $0.0158/unit. 3A/pin rating is 3x the aux tap's F1-limited 1A ceiling, ample margin. THT, hand-soldered post-PCBA."
+   "role": "J3 aux tap header, 1x2 2.54mm, one pin per net (VAUX/GND), no paralleling - blocks.md B6/P0 answer 4 confirm this is a LOW-CURRENT tap only (silk-marked 'AUX 1A MAX'), protected by F1's 1A PPTC, NOT a second 5A output. Exactly the part named in the P3 assignment hint ('reuse run (a)/(b) C32713268-class if stock') - re-verified live: stock 112587 (huge, unchanged from prior runs), $0.0158/unit. 3A/pin rating is 3x the aux tap's F1-limited 1A ceiling, ample margin. THT, hand-soldered post-PCBA. REVISION B (decisions.md A2.4): J3 is rated 0.75 A, a quarter of the pin rating, and the silk says 'AUX' '0.75A MAX', because F1 holds 1 A only up to 25 C."
   },
   {
    "ref_prefix_hint": "D",
@@ -360,6 +366,102 @@
     }
    ],
    "role": "D1 unidirectional TVS at the connector, first element on VBUS, per blocks.md B1/D5 - NOT optional (cites a real CH224 trigger-board teardown destroyed at 20V from a cable inductive spike with no TVS fitted). HARD REQUIREMENT: my assignment flagged clamp voltage as the parameter that matters most here ('the CH224K dies above ~22-24V, so clamp matters more than the part family'), so this was verified against the primary datasheet, not just JLC's attribute field. The originally-named class (TDS2221PW / Semtech SI21-03, DFN 1.6x1.0mm, 28V clamp at 22A/8-20us) returned ZERO live results under either name search - not currently orderable via this catalog. SUBSTITUTED with TI's TVS2200 'Flat-Clamp' device instead of the more common PTVS22VS1UR-class (Nexperia's part, which is what most JLC listings under '22V TVS' actually are): fetched TI's real datasheet (SLVSED5A) and confirmed Vrwm=22V (exact match to blocks.md's '22V working'), max clamp 28.4V at 40A/8-20us (near-exact match to blocks.md's '~28V max clamp, 22A at 8/20us' - same test condition, TI's part handles even MORE current at a comparable clamp). TI's own Applications list names 'USB Type-C Vbus' explicitly, and its whole 'Flat-Clamp' technology exists specifically to clamp lower than a 'Traditional TVS' at the same standoff (shown in the datasheet's own comparison plot) - this is arguably a BETTER-engineered match to blocks.md's numeric target than a same-family PTVS22VS1UR part would be, whose headline 25.9-26.9V breakdown / 35.5V clamp (BORN/Nexperia-clone figures, confirmed via BORN's datasheet) sit closer to the class blocks.md explicitly rejected ('NOT a 24V SMAJ/SMBJ - that class clamps at 38-39V'). PACKAGE DEVIATION FROM blocks.md's ASSUMED CLASS: WSON-6 2x2mm (6 pads, all IN/GND commoned - electrically a plain 2-terminal device) vs the assumed DFN 1.6x1.0mm 2-pin footprint; still small, fits blocks.md D8's 'hugging the main run' placement note without issue, but flag for the P4/P6 footprint pull since it needs a different library footprint than a generic 2-pin TVS diode."
+  },
+  {
+   "ref_prefix_hint": "D",
+   "block": "input_protection",
+   "mpn": "PESD5V0S2BT,215",
+   "lcsc": "C49338",
+   "value": "5V two-line ESD clamp, bidirectional",
+   "qty_per_board": 1,
+   "package": "SOT-23",
+   "basic": false,
+   "stock": 9334,
+   "price": 0.0754,
+   "price_breaks": [
+    {
+     "qty": 1,
+     "price": 0.0754
+    },
+    {
+     "qty": 50,
+     "price": 0.059
+    },
+    {
+     "qty": 150,
+     "price": 0.0507
+    },
+    {
+     "qty": 500,
+     "price": 0.0445
+    },
+    {
+     "qty": 3000,
+     "price": 0.0393
+    },
+    {
+     "qty": 6000,
+     "price": 0.0366
+    }
+   ],
+   "min_qty": 1,
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2407241032_Nexperia-PESD5V0S2BT-215_C49338.pdf",
+   "url": "https://www.lcsc.com/product-detail/esd-and-surge-protection-tvs-esd_nexperia-pesd5v0s2bt-215_C49338.html",
+   "brand": "Nexperia",
+   "attributes": [
+    {
+     "name": "Type",
+     "value": "ESD"
+    },
+    {
+     "name": "Junction Capacitance",
+     "value": "35pF"
+    },
+    {
+     "name": "Peak Pulse Power Dissipation (Ppp)",
+     "value": "130W@8/20us"
+    },
+    {
+     "name": "Number of Channels",
+     "value": "2"
+    },
+    {
+     "name": "level of protection",
+     "value": "IEC 61000-4-2、IEC 61000-4-5"
+    },
+    {
+     "name": "Clamping Voltage",
+     "value": "14V"
+    },
+    {
+     "name": "Polarity",
+     "value": "Bidirectional"
+    },
+    {
+     "name": "Peak Pulse Current (Ipp)",
+     "value": "12A"
+    },
+    {
+     "name": "Voltage - Breakdown",
+     "value": "5.5V"
+    },
+    {
+     "name": "Reverse Stand-Off Voltage (Vrwm)",
+     "value": "5V"
+    },
+    {
+     "name": "Reverse Leakage Current (Ir)",
+     "value": "5nA"
+    }
+   ],
+   "alternates": [
+    {
+     "mpn": "PESD5V0S2BT",
+     "lcsc": "C343998",
+     "note": "BORN, same name and package, 17525 in stock on 2026-12-26. The listing says 120 pF and unidirectional. Its datasheet has not been read, so check the pinout and the capacitance before using it."
+    }
+   ],
+   "role": "D7, static protection for CC1 and CC2, new in revision B (decisions.md A2). Each CC line goes to one of its two diodes, pin 3 to GND. From Nexperia's datasheet (23 August 2018): works up to 5 V, breaks down at 5.5 to 9.5 V, leaks 100 nA at most at 5 V, 45 pF at most, holds 10 V at 1 A and 14 V at 12 A, rated for 30 kV contact shocks to IEC 61000-4-2. It does not hold off 20 V if VBUS touches a CC pin."
   },
   {
    "ref_prefix_hint": "D",

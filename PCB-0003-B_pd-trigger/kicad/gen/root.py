@@ -12,7 +12,7 @@ electrical pin types are junk and ERC cannot pass on them. Do NOT re-run
 lib_pull: symbol pulls are not idempotent and the hand edits in
 lib/EDITS.md would be discarded.)
 
-Flat, not hierarchical, per architecture/sheets.md s1: 28 BOM parts in one
+Flat, not hierarchical, per architecture/sheets.md s1: 29 BOM parts in one
 functional chain, every block-crossing net is a rail or a two-part stub, and
 the only multi-block signal (/HV_OK) lives inside the indication fan-out.
 Consequence: all local labels are root-local, so they appear in the netlist
@@ -53,6 +53,10 @@ J1 USB4105-GF-A-120 (GCT drawing rev B3, verified in reports/lib_verify.json):
   THT shell stakes are pads 1-4, all named "EH", all bonded to GND.
 D1 TVS2200DRVR (TI SLVSED5A s6): IN = pins 4,5,6; GND = pins 1,2,3 AND the
   exposed pad, which TI numbers 7. No cathode band - polarity is by pin.
+D7 PESD5V0S2BT (Nexperia, 23 August 2018, table 2), revision B: SOT-23 pin
+  1 = K1, pin 2 = K2, pin 3 = K, the terminal both diodes share. 3 = GND.
+  The two diodes are the same, so 1 and 2 may be swapped: here 1 = CC1 and
+  2 = CC2, the order in which the pads face J1.
 D2 BZX84C6V2 (LGE datasheet): SOT-23 pin 1 = ANODE, pin 3 = cathode,
   pin 2 = no function (NC-flagged).
 Q1 BC847BS (Nexperia BC847BS table 2, matches the pulled symbol exactly):
@@ -114,6 +118,7 @@ S_J2 = "aiee:KF128-5.08-2P"
 S_J3 = "aiee:HXPZ2.54-1X2PZZ"
 S_D1 = "aiee:TVS2200DRVR"
 S_D2 = "aiee:BZX84C6V2_C841160"
+S_D7 = "aiee:PESD5V0S2BT"
 S_LED_YG = "aiee:XL-1608SYGC-06"
 S_LED_RD = "aiee:F.0603.00011_P2-0603R4TS2-06T-001"
 S_Q1 = "aiee:BC847BS_C41375126"
@@ -152,7 +157,7 @@ V_1U = "1uF 50V X5R"
 LCSC = {
     "U1": "C970725", "J1": "C5184243", "J2": "C474952", "J3": "C32713268",
     "D1": "C523793", "D2": "C841160", "D3": "C965805", "D6": "C965805",
-    "D5": "C7496813", "Q1": "C41375126", "SW1": "C7421520", "F1": "C5358568",
+    "D5": "C7496813", "D7": "C49338", "Q1": "C41375126", "SW1": "C7421520", "F1": "C5358568",
     "C1A": "C13585", "C1B": "C13585", "C2": "C14663", "C5": "C15849",
     "R1": "C25804", "R8": "C25804",
     "R3": "C25803", "R4": "C25803", "R5": "C25803",
@@ -165,7 +170,7 @@ LCSC = {
 def build() -> schlib.Sheet:
     sh = schlib.Sheet("pd-trigger",
                       title="pd-trigger: USB-C PD sink trigger, 5 A pass-through",
-                      paper="A3", date="2026-07-28", company="ai-ee",
+                      paper="A3", rev="B", date="2026-12-26", company="ai-ee",
                       pwr_base=1)
 
     # ================================================== B1 input + protection
@@ -212,6 +217,13 @@ def build() -> schlib.Sheet:
                              "5": "IN", "6": "IN", "7": "GND"})
     sh.wire_pins("D1", {"4": "VBUS", "5": "VBUS", "6": "VBUS",
                         "1": "GND", "2": "GND", "3": "GND", "7": "GND"})
+
+    # D7 (revision B, decisions.md A2): static protection for CC1 and CC2,
+    # one diode each, between J1 and U1. 45 pF and 100 nA at most per line.
+    sh.add_component(S_D7, "D7", "PESD5V0S2BT", at=(139.7, 88.9),
+                     footprint=f"{FP}:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+                     expect={"1": "K1", "2": "K2", "3": "K"})
+    sh.wire_pins("D7", {"1": "CC1", "2": "CC2", "3": "GND"})
 
     # ==================================================== B4 housekeeping stub
     # R14: the 0 ohm link that separates the 5 A net from everything else.

@@ -134,6 +134,7 @@ def build() -> schlib.Sheet:
     testpoint(sh, g, "TP12", "FIRE", "PULSE CMD")
     g.newrow()
     testpoint(sh, g, "TP13", "DOUT_RAW", "DATA OUT")
+    testpoint(sh, g, "TP43", "NRST", "RESET")
     _libs.hier(sh, g, ["DIN_RAW", "DOUT_RAW", "DIN_BUF", "FIRE", "PULSE",
                        "RUN", "NTC_E", "NTC_B", "PWM_REF"])
     _libs.rails(sh, g, [("+5V", "power:+5V", False),

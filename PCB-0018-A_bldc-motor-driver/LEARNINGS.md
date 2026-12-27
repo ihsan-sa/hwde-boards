@@ -153,3 +153,10 @@ Task file: PCB-0018-A_bldc-motor-driver/research/tasks/block-half-bridge-inverte
 - Fixed the same day: order_quote.py now sees parts on both sides, and counts the parts too. `fab/quote.json` was made again with it.
 - C606 (C57112) was on the board but not in `parts/parts.json`, and two lines had no price, so the parts total left all three out. They are in now.
 - The board has no edge rails or fiducials, and JLC lists both as needed for Standard. Next time: keep every part on one side, or draw the rails and fiducials.
+
+## 2026-12-26 [P8][clearance] The copper pours were older than the rules
+- KiCad's check passed on the pours as saved. Filled again, it gave 41 errors, all on the `Pwr_4p2566mm` class: 0.15 mm where the class asks for 0.2 mm. About 16 ground vias and 10 tracks moved by up to 0.3 mm, and the ground via by RT501 by 0.65 mm. Ten of the 41 were at one spot, J601 (next line). Now 0 errors both ways. Next time: refill before the check, and again before the export.
+- One spot stays closer, NRST at the debug header J601. The reason is in `requirements.md`, "GND clearance".
+- A via moved for clearance can land inside a pad. RT501's did, and `VIA-FILL.md` showed it as `NO`. Read that column after every move.
+- Waivers match by position, so nine of them stopped matching when their copper moved by under 1 mm. They point to the new positions now. One more was for a spot that is gone and now covers a new one, and one was added. None has the owner's approval as a release waiver.
+- Open: the snubber nets (SNB_*), the high-side gates (GATE_H*), Q_GATE and VCAP are not in the `voltages` list in `constraints.json`, so no rule holds them to the 0.4 or 0.5 mm that `requirements.md` asks of gate, boot, phase and VM nets. 39 net pairs are closer than 0.4 mm, down to 0.15 mm (SNB_LA to +3V3 is 0.153 mm). That is above the 0.13 mm IPC-2221B figure for coated tracks. Decide before an order: move them, or write them into the exceptions.

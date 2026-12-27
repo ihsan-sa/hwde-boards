@@ -3,7 +3,8 @@
   "gate": "dfm",
   "phase": "P9",
   "tool": "dfm",
-  "input": null,
+  "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -12,10 +13,389 @@
     "max_count": 0
   },
   "counts": {
-    "total": 0,
-    "by_severity": {},
-    "by_source": {}
+    "total": 5,
+    "by_severity": {
+      "warning": 5
+    },
+    "by_source": {
+      "check.dfm": 5
+    }
   },
   "failing_count": 0,
-  "failing": []
+  "failing": [],
+  "warnings_count": 5,
+  "warnings": [
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        36.935,
+        42.335
+      ],
+      "layer": "F.Cu",
+      "net": "+40V",
+      "refs": [
+        "C207",
+        "C208",
+        "C209",
+        "C210",
+        "C211",
+        "C212"
+      ],
+      "msg": "the +40V pour on F.Cu joins one end of 6 0603-or-smaller chip(s) with far more copper than their other end (C207, C208, C209, C210, C211, C212): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C207 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            36.935,
+            42.335
+          ]
+        },
+        {
+          "msg": "C208 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            41.935,
+            42.335
+          ]
+        },
+        {
+          "msg": "C209 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            36.935,
+            46.835
+          ]
+        },
+        {
+          "msg": "C210 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            41.935,
+            46.835
+          ]
+        },
+        {
+          "msg": "C211 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            36.935,
+            51.335
+          ]
+        },
+        {
+          "msg": "C212 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+          "pos": [
+            41.935,
+            51.335
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "C207",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        },
+        {
+          "ref": "C208",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        },
+        {
+          "ref": "C209",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        },
+        {
+          "ref": "C210",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        },
+        {
+          "ref": "C211",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        },
+        {
+          "ref": "C212",
+          "pad": "1",
+          "heavy_mm": 3.71,
+          "light_mm": 0.94
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        44.8041,
+        87.4869
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C109",
+        "C201",
+        "C213",
+        "R102"
+      ],
+      "msg": "the GND pour on F.Cu joins one end of 4 0603-or-smaller chip(s) with far more copper than their other end (C109, C201, C213, R102): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C109 (GND end 3.71 mm of copper leaving it, +5V end 0.4 mm)",
+          "pos": [
+            44.8041,
+            87.4869
+          ]
+        },
+        {
+          "msg": "C201 (GND end 2.26 mm of copper leaving it, +5V_DRV end 0.4 mm)",
+          "pos": [
+            31.155,
+            61.035
+          ]
+        },
+        {
+          "msg": "C213 (GND end 3.71 mm of copper leaving it, +5V_DRV end 0.4 mm)",
+          "pos": [
+            31.435,
+            59.435
+          ]
+        },
+        {
+          "msg": "R102 (GND end 1.75 mm of copper leaving it, /hk/FB end 0.2 mm)",
+          "pos": [
+            52.2974,
+            76.0774
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "C109",
+          "pad": "2",
+          "heavy_mm": 3.71,
+          "light_mm": 0.4
+        },
+        {
+          "ref": "C201",
+          "pad": "2",
+          "heavy_mm": 2.26,
+          "light_mm": 0.4
+        },
+        {
+          "ref": "C213",
+          "pad": "2",
+          "heavy_mm": 3.71,
+          "light_mm": 0.4
+        },
+        {
+          "ref": "R102",
+          "pad": "2",
+          "heavy_mm": 1.75,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        36.3409,
+        66.635
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [],
+      "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+          "pos": [
+            36.3409,
+            66.635
+          ]
+        }
+      ],
+      "kind": "acid_trap",
+      "what": "notch",
+      "count": 1,
+      "angle_deg": 0.0
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        31.135,
+        64.11
+      ],
+      "layer": "F.Cu",
+      "net": "/stage/GATE_ON",
+      "refs": [
+        "U201"
+      ],
+      "msg": "U201 (0.40 mm pitch): a track wider than the pad runs into pad A2 (/stage/GATE_ON, 0.30 mm into 0.20 mm), B2 (/stage/GATE_OFF, 0.30 mm into 0.20 mm). The copper hanging over the pad takes solder and heat its neighbours don't, so a small part can skew or lift at one side, and it narrows the gap to the next pad. Neck the track to the pad's width just before the pad",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "U201.A2 (/stage/GATE_ON, 0.30 mm into 0.20 mm)",
+          "pos": [
+            31.135,
+            64.11
+          ]
+        },
+        {
+          "msg": "U201.B2 (/stage/GATE_OFF, 0.30 mm into 0.20 mm)",
+          "pos": [
+            30.735,
+            64.11
+          ]
+        }
+      ],
+      "kind": "dfm_track_over_pad",
+      "pitch_mm": 0.4,
+      "pads": [
+        {
+          "pad": "A2",
+          "track_mm": 0.3,
+          "pad_mm": 0.2
+        },
+        {
+          "pad": "B2",
+          "track_mm": 0.3,
+          "pad_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "U201"
+      ],
+      "msg": "1 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "1 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+          "pos": null
+        }
+      ],
+      "kind": "cpl_no_silk_mark"
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "placement_visual",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "ran": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "passed": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+    "sch": "sexpr_no_uuid:0526a8b7c5631435b9da48d80aec8f15a1f2d1b4b4cd4881d914d5bedcfa8ea1",
+    "parts": null,
+    "dfm_waivers": null
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "dfm",
+    "status": "pass",
+    "attempts": 2,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+      "sch": "sexpr_no_uuid:0526a8b7c5631435b9da48d80aec8f15a1f2d1b4b4cd4881d914d5bedcfa8ea1",
+      "parts": null,
+      "dfm_waivers": null
+    }
+  }
 }

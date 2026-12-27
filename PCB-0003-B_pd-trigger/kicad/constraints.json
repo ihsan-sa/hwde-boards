@@ -1,15 +1,19 @@
 {
- "_comment": "P2 merged constraints for pd-trigger, AMENDED A1 after the P3 datasheet extracts (parts/C970725.json, parts/C14170.json) - see decisions.md section A1. CANONICAL net names per architecture/sheets.md s1: one flat root sheet, so power symbols are global and bare (VBUS, GND) and local labels are /NAME. VOUT DOES NOT EXIST - with the main-path PPTC dropped (decisions.md D1) the receptacle, TVS, bulk, taps and screw terminal are one copper object named VBUS end to end. A1 DELTA: the 3.3 V LDO is REMOVED (CH224K VDD is an internal shunt-regulated node that an external regulator would fight - extract 8.2.3), so +3V3 no longer exists as a net; VDD is fed by the datasheet's own 1 kOhm dropper from VBUS onto local net /VDD, declared here at 0.02 A so check_pdn enforces the datasheet-mandated 1 uF; all indicators hang off /VIND, a width-only housekeeping stub behind a 0 ohm link so indicator traces are not held to the 5 A VBUS width rule. Stackup JLC2313_1.6_2oz (2 oz outer): 5 A needs 1.750 mm at 2 oz vs 3.500 mm at 1 oz - pass --stackup explicitly or the whole board sizes at 1 oz. diff_pairs is an EXPLICIT empty list, not an omission: omitting it lets check_diffpair auto-discover DP/DM by name, and this board deliberately shorts the CH224K's DP and DM together (net /BC12_DIS). Absent keys are deliberate no-ops: high_speed (no data pairs at all; CC is 300 kbit/s BMC with a ~7.5 m critical length, and a 2-layer stack has no reference plane), planes (the 2-layer default B.Cu GND pour is exactly what this board wants). GND is deliberately NOT a power entry - see decisions.md D7; its 5 A return is a structural requirement (unslotted B.Cu pour, >=10 vias at J1 and J2 GND pads) because check_current would otherwise demand 1.75 mm on every GND stub and 10 vias in every GND cluster.",
+ "_comment": "P2 merged constraints for pd-trigger, AMENDED A1 after the P3 datasheet extracts (parts/C970725.json, parts/C14170.json) - see decisions.md section A1. CANONICAL net names per architecture/sheets.md s1: one flat root sheet, so power symbols are global and bare (VBUS, GND) and local labels are /NAME. VOUT DOES NOT EXIST - with the main-path PPTC dropped (decisions.md D1) the receptacle, TVS, bulk, taps and screw terminal are one copper object named VBUS end to end. A1 DELTA: the 3.3 V LDO is REMOVED (CH224K VDD is an internal shunt-regulated node that an external regulator would fight - extract 8.2.3), so +3V3 no longer exists as a net; VDD is fed by the datasheet's own 1 kOhm dropper from VBUS onto local net /VDD, declared here at 0.02 A so check_pdn enforces the datasheet-mandated 1 uF; all indicators hang off /VIND, a width-only housekeeping stub behind a 0 ohm link so indicator traces are not held to the 5 A VBUS width rule. Stackup JLC2313_1.6_2oz (2 oz outer): 5 A needs 1.750 mm at 2 oz vs 3.500 mm at 1 oz - pass --stackup explicitly or the whole board sizes at 1 oz. diff_pairs is an EXPLICIT empty list, not an omission: omitting it lets check_diffpair auto-discover DP/DM by name, and this board deliberately shorts the CH224K's DP and DM together (net /BC12_DIS). Absent keys are deliberate no-ops: high_speed (no data pairs at all; CC is 300 kbit/s BMC with a ~7.5 m critical length, and a 2-layer stack has no reference plane), planes (the 2-layer default B.Cu GND pour is exactly what this board wants). GND is deliberately NOT a power entry - see decisions.md D7; its 5 A return is a structural requirement (unslotted B.Cu pour, >=10 vias at J1 and J2 GND pads) because check_current would otherwise demand 1.75 mm on every GND stub and 10 vias in every GND cluster. REVISION B (2026-12-26, decisions.md A2): J3 is rated 0.75 A, was 1 A. F1 holds 1 A at 25 C and 0.84 A at 40 C (its datasheet's derating chart), so ambient_c is 40 and VBUS says what F1 carries.",
+ "ambient_c": 40,
  "power": [
   {
    "net": "VBUS",
    "current_a": 5.0,
    "dt_c": 10,
-   "via_amps": 0.5
+   "via_amps": 0.5,
+   "loads": {
+    "F1": 0.75
+   }
   },
   {
    "net": "/VAUX",
-   "current_a": 1.0,
+   "current_a": 0.75,
    "dt_c": 10,
    "via_amps": 0.5,
    "pdn": false

@@ -1,7 +1,7 @@
 # Via process for PCB-0018-A_bldc-motor-driver
 
 - Vias with filling/capping requested: 175
-- Vias inside SMD pads (via-in-pad): 175
+- Vias inside SMD pads (via-in-pad): 174
 
 Order option: select **via fill / plugged vias (epoxy filled, capped)** on the quote page. Standard tented vias drain paste from these joints.
 
@@ -10,7 +10,6 @@ Order option: select **via fill / plugged vias (epoxy filled, capped)** on the q
 | C103 | 1 | 18.6 | 79.0 | yes |
 | C202 | 2 | 36.85 | 44.0 | yes |
 | U503 | 2 | 75.723 | 77.843 | yes |
-| U601 | 47 | 44.975 | 29.25 | yes |
 | C206 | 2 | 25.85 | 29.0 | yes |
 | R401 | 2 | 47.57 | 67.7 | yes |
 | C604 | 2 | 55.12 | 20.33 | yes |
@@ -194,17 +193,17 @@ Info: vias whose annular ring touches an SMD pad but whose drill stays outside i
 | Q101 | 2 | 19.8 | 76.6 |
 | Q101 | 2 | 21.0 | 76.6 |
 | R515 | 2 | 70.1 | 73.75 |
-| C605 | 2 | 59.65 | 27.5 |
+| C605 | 2 | 59.668 | 27.5 |
 | C209 | 2 | 63.15 | 31.75 |
-| RT501 | 2 | 51.03 | 61.04 |
-| C213 | 2 | 23.3 | 32.27 |
+| RT501 | 2 | 50.66 | 60.5 |
+| C213 | 2 | 23.32 | 32.305 |
 | R302 | 2 | 81.15 | 43.5 |
 | R201 | 2 | 32.75 | 42.65 |
 | D702 | 2 | 73.5 | 37.79 |
 | C602 | 2 | 46.86 | 18.65 |
 | R513 | 2 | 68.6 | 60.25 |
-| C608 | 2 | 58.48 | 24.74 |
-| R203 | 2 | 49.75 | 18.6 |
+| C608 | 2 | 58.455 | 24.74 |
+| R203 | 2 | 49.806 | 18.621 |
 | C603 | 2 | 41.65 | 29.75 |
 | D703 | 2 | 41.46 | 14.0 |
 | C512 | 2 | 64.13 | 70.44 |

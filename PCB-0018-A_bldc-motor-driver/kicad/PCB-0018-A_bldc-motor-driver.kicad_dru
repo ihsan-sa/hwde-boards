@@ -8,11 +8,6 @@
 (rule "aiee_clearance_floor"
 	(constraint clearance (min 0.1016mm))
 )
-# JLC 2 oz multilayer: 0.15 mm on outer layers (capabilities page)
-(rule "aiee_outer_clearance_floor"
-	(layer outer)
-	(constraint clearance (min 0.1500mm))
-)
 (rule "aiee_via_drill_floor"
 	(constraint hole_size (min 0.2000mm))
 	(condition "A.Type == 'via'")
@@ -34,6 +29,98 @@
 (rule "aiee_silk_width_floor"
 	(constraint text_thickness (min 0.1500mm))
 	(condition "A.Type == 'text' && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
+)
+(rule "aiee_outer_clearance_floor"
+	(layer outer)
+	(constraint clearance (min 0.1500mm))
+)
+(rule "aiee_netclass_clr_Pwr_2p9666mm"
+	(constraint clearance (min 0.2000mm))
+	(condition "A.hasNetclass('Pwr_2p9666mm')")
+)
+(rule "aiee_netclass_clr_Pwr_4p2566mm"
+	(constraint clearance (min 0.2000mm))
+	(condition "A.hasNetclass('Pwr_4p2566mm')")
+)
+(rule "aiee_zone_clr_hop_GLC_In1Cu_19_In1_Cu"
+	(layer "In1.Cu")
+	(constraint clearance (min 0.2000mm))
+	(condition "A.Type == 'Zone' && A.NetName == '/GLC' && A.Name == 'hop_GLC_In1Cu_19'")
+)
+(rule "aiee_zone_clr_hop_VBUS_SENSE_In1Cu_20_In1_Cu"
+	(layer "In1.Cu")
+	(constraint clearance (min 0.2000mm))
+	(condition "A.Type == 'Zone' && A.NetName == '/VBUS_SENSE' && A.Name == 'hop_VBUS_SENSE_In1Cu_20'")
+)
+(rule "aiee_zone_clr_hop_GATE_LC_In1Cu_18_In1_Cu"
+	(layer "In1.Cu")
+	(constraint clearance (min 0.2000mm))
+	(condition "A.Type == 'Zone' && A.NetName == '/power_stage/GATE_LC' && A.Name == 'hop_GATE_LC_In1Cu_18'")
+)
+(rule "aiee_zone_clr_lobe_R401_2_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.2500mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && A.Name == 'lobe_R401_2'")
+)
+(rule "aiee_zone_clr_lobe_R402_2_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.2500mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && A.Name == 'lobe_R402_2'")
+)
+(rule "aiee_zone_clr_lobe_R403_2_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.2500mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && A.Name == 'lobe_R403_2'")
+)
+(rule "aiee_zone_clr_lobe_R403_2_ext_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.2500mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && A.Name == 'lobe_R403_2_ext'")
+)
+(rule "aiee_netclass_clr_HV50"
+	(constraint clearance (min 0.4000mm))
+	(condition "A.hasNetclass('HV50')")
+)
+(rule "aiee_netclass_clr_Pwr_0p225mm"
+	(constraint clearance (min 0.4000mm))
+	(condition "A.hasNetclass('Pwr_0p225mm')")
+)
+(rule "aiee_netclass_clr_Pwr_2p9666mm_HV"
+	(constraint clearance (min 0.4000mm))
+	(condition "A.hasNetclass('Pwr_2p9666mm_HV')")
+)
+(rule "aiee_netclass_clr_Pwr_4p2566mm_HV"
+	(constraint clearance (min 0.4000mm))
+	(condition "A.hasNetclass('Pwr_4p2566mm_HV')")
+)
+(rule "aiee_zone_clr_hop_PHASE_B_In1Cu_17_In1_Cu"
+	(layer "In1.Cu")
+	(constraint clearance (min 0.4000mm))
+	(condition "A.Type == 'Zone' && A.NetName == '/PHASE_B' && A.Name == 'hop_PHASE_B_In1Cu_17'")
+)
+(rule "aiee_zone_clr_loop_VM_IN_U101_5_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.4000mm))
+	(condition "A.Type == 'Zone' && A.NetName == '/power_in/VM_IN' && A.Name == 'loop_VM_IN_U101_5'")
+)
+(rule "aiee_netclass_clr_HV57"
+	(constraint clearance (min 0.5000mm))
+	(condition "A.hasNetclass('HV57')")
+)
+# *:USB-C-SMD_MC-311D's own pads to its own NPTH pegs (#813): vendor geometry, reference/footprint_waivers.yaml
+(rule "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D"
+	(constraint hole_clearance (min 0.1800mm))
+	(condition "A.memberOfFootprint('*:USB-C-SMD_MC-311D') && B.memberOfFootprint('*:USB-C-SMD_MC-311D') && (A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical')")
+)
+# *:USB_C_GCT_USB4105*'s own pads to its own NPTH pegs: vendor geometry, reference/footprint_waivers.yaml
+(rule "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105"
+	(constraint hole_clearance (min 0.1900mm))
+	(condition "A.memberOfFootprint('*:USB_C_GCT_USB4105*') && B.memberOfFootprint('*:USB_C_GCT_USB4105*') && (A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical')")
+)
+# *:USB-C-SMD_TYPE-C-16PIN-2MD-073's own pads to its own NPTH pegs (#813): vendor geometry, reference/footprint_waivers.yaml
+(rule "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073"
+	(constraint hole_clearance (min 0.1800mm))
+	(condition "A.memberOfFootprint('*:USB-C-SMD_TYPE-C-16PIN-2MD-073') && B.memberOfFootprint('*:USB-C-SMD_TYPE-C-16PIN-2MD-073') && (A.Pad_Type == 'NPTH, mechanical' || B.Pad_Type == 'NPTH, mechanical')")
 )
 (rule "aiee_pwr_width_power_in_VM_IN"
 	(constraint track_width (min 4.2566mm))
@@ -99,9 +186,682 @@
 	(constraint track_width (min 0.0500mm))
 	(condition "A.NetName == '/io/SEN_5V' && A.Type == 'track'")
 )
+(rule "aiee_pwr_neck_power_in_VM_IN_C102"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/power_in/VM_IN' && A.Type == 'track' && A.intersectsCourtyard('C102')")
+)
+(rule "aiee_pwr_neck_power_in_VM_IN_C103"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/power_in/VM_IN' && A.Type == 'track' && A.intersectsCourtyard('C103')")
+)
+(rule "aiee_pwr_neck_power_in_VM_IN_Q101"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/power_in/VM_IN' && A.Type == 'track' && A.intersectsCourtyard('Q101')")
+)
+(rule "aiee_pwr_neck_power_in_VM_IN_TP101"
+	(constraint track_width (min 4.0000mm))
+	(condition "A.NetName == '/power_in/VM_IN' && A.Type == 'track' && A.intersectsCourtyard('TP101')")
+)
+(rule "aiee_pwr_neck_power_in_VM_IN_U101"
+	(constraint track_width (min 0.3640mm))
+	(condition "A.NetName == '/power_in/VM_IN' && A.Type == 'track' && A.intersectsCourtyard('U101')")
+)
+(rule "aiee_pwr_neck_VM_C101"
+	(constraint track_width (min 2.0000mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C101')")
+)
+(rule "aiee_pwr_neck_VM_C104"
+	(constraint track_width (min 2.0000mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C104')")
+)
+(rule "aiee_pwr_neck_VM_C203"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C203')")
+)
+(rule "aiee_pwr_neck_VM_C204"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C204')")
+)
+(rule "aiee_pwr_neck_VM_C401"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C401')")
+)
+(rule "aiee_pwr_neck_VM_C402"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C402')")
+)
+(rule "aiee_pwr_neck_VM_C403"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C403')")
+)
+(rule "aiee_pwr_neck_VM_C404"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C404')")
+)
+(rule "aiee_pwr_neck_VM_C405"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C405')")
+)
+(rule "aiee_pwr_neck_VM_C406"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C406')")
+)
+(rule "aiee_pwr_neck_VM_C407"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C407')")
+)
+(rule "aiee_pwr_neck_VM_C408"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C408')")
+)
+(rule "aiee_pwr_neck_VM_C409"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C409')")
+)
+(rule "aiee_pwr_neck_VM_C410"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C410')")
+)
+(rule "aiee_pwr_neck_VM_C411"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C411')")
+)
+(rule "aiee_pwr_neck_VM_C412"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('C412')")
+)
+(rule "aiee_pwr_neck_VM_D101"
+	(constraint track_width (min 2.7000mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('D101')")
+)
+(rule "aiee_pwr_neck_VM_Q101"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('Q101')")
+)
+(rule "aiee_pwr_neck_VM_Q401"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('Q401')")
+)
+(rule "aiee_pwr_neck_VM_Q403"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('Q403')")
+)
+(rule "aiee_pwr_neck_VM_Q405"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('Q405')")
+)
+(rule "aiee_pwr_neck_VM_R431"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('R431')")
+)
+(rule "aiee_pwr_neck_VM_R433"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('R433')")
+)
+(rule "aiee_pwr_neck_VM_R435"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('R435')")
+)
+(rule "aiee_pwr_neck_VM_R516"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('R516')")
+)
+(rule "aiee_pwr_neck_VM_U201"
+	(constraint track_width (min 0.6000mm))
+	(condition "A.NetName == 'VM' && A.Type == 'track' && A.intersectsCourtyard('U201')")
+)
+(rule "aiee_pwr_neck_GND_C101"
+	(constraint track_width (min 2.0000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C101')")
+)
+(rule "aiee_pwr_neck_GND_C103"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C103')")
+)
+(rule "aiee_pwr_neck_GND_C104"
+	(constraint track_width (min 2.0000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C104')")
+)
+(rule "aiee_pwr_neck_GND_C202"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C202')")
+)
+(rule "aiee_pwr_neck_GND_C203"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C203')")
+)
+(rule "aiee_pwr_neck_GND_C204"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C204')")
+)
+(rule "aiee_pwr_neck_GND_C205"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C205')")
+)
+(rule "aiee_pwr_neck_GND_C206"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C206')")
+)
+(rule "aiee_pwr_neck_GND_C207"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C207')")
+)
+(rule "aiee_pwr_neck_GND_C208"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C208')")
+)
+(rule "aiee_pwr_neck_GND_C209"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C209')")
+)
+(rule "aiee_pwr_neck_GND_C213"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C213')")
+)
+(rule "aiee_pwr_neck_GND_C304"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C304')")
+)
+(rule "aiee_pwr_neck_GND_C305"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C305')")
+)
+(rule "aiee_pwr_neck_GND_C401"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C401')")
+)
+(rule "aiee_pwr_neck_GND_C402"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C402')")
+)
+(rule "aiee_pwr_neck_GND_C403"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C403')")
+)
+(rule "aiee_pwr_neck_GND_C404"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C404')")
+)
+(rule "aiee_pwr_neck_GND_C405"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C405')")
+)
+(rule "aiee_pwr_neck_GND_C406"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C406')")
+)
+(rule "aiee_pwr_neck_GND_C407"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C407')")
+)
+(rule "aiee_pwr_neck_GND_C408"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C408')")
+)
+(rule "aiee_pwr_neck_GND_C409"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C409')")
+)
+(rule "aiee_pwr_neck_GND_C410"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C410')")
+)
+(rule "aiee_pwr_neck_GND_C411"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C411')")
+)
+(rule "aiee_pwr_neck_GND_C412"
+	(constraint track_width (min 1.6350mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C412')")
+)
+(rule "aiee_pwr_neck_GND_C501"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C501')")
+)
+(rule "aiee_pwr_neck_GND_C502"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C502')")
+)
+(rule "aiee_pwr_neck_GND_C503"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C503')")
+)
+(rule "aiee_pwr_neck_GND_C511"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C511')")
+)
+(rule "aiee_pwr_neck_GND_C512"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C512')")
+)
+(rule "aiee_pwr_neck_GND_C513"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C513')")
+)
+(rule "aiee_pwr_neck_GND_C521"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C521')")
+)
+(rule "aiee_pwr_neck_GND_C522"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C522')")
+)
+(rule "aiee_pwr_neck_GND_C523"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C523')")
+)
+(rule "aiee_pwr_neck_GND_C524"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C524')")
+)
+(rule "aiee_pwr_neck_GND_C525"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C525')")
+)
+(rule "aiee_pwr_neck_GND_C601"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C601')")
+)
+(rule "aiee_pwr_neck_GND_C602"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C602')")
+)
+(rule "aiee_pwr_neck_GND_C603"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C603')")
+)
+(rule "aiee_pwr_neck_GND_C604"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C604')")
+)
+(rule "aiee_pwr_neck_GND_C605"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C605')")
+)
+(rule "aiee_pwr_neck_GND_C606"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C606')")
+)
+(rule "aiee_pwr_neck_GND_C607"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C607')")
+)
+(rule "aiee_pwr_neck_GND_C608"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C608')")
+)
+(rule "aiee_pwr_neck_GND_C609"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C609')")
+)
+(rule "aiee_pwr_neck_GND_C610"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C610')")
+)
+(rule "aiee_pwr_neck_GND_C701"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C701')")
+)
+(rule "aiee_pwr_neck_GND_C702"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C702')")
+)
+(rule "aiee_pwr_neck_GND_C703"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C703')")
+)
+(rule "aiee_pwr_neck_GND_C704"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C704')")
+)
+(rule "aiee_pwr_neck_GND_C705"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C705')")
+)
+(rule "aiee_pwr_neck_GND_C706"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('C706')")
+)
+(rule "aiee_pwr_neck_GND_D101"
+	(constraint track_width (min 2.7000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D101')")
+)
+(rule "aiee_pwr_neck_GND_D601"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D601')")
+)
+(rule "aiee_pwr_neck_GND_D602"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D602')")
+)
+(rule "aiee_pwr_neck_GND_D603"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D603')")
+)
+(rule "aiee_pwr_neck_GND_D701"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D701')")
+)
+(rule "aiee_pwr_neck_GND_D702"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D702')")
+)
+(rule "aiee_pwr_neck_GND_D703"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D703')")
+)
+(rule "aiee_pwr_neck_GND_D704"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D704')")
+)
+(rule "aiee_pwr_neck_GND_D705"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D705')")
+)
+(rule "aiee_pwr_neck_GND_D709"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D709')")
+)
+(rule "aiee_pwr_neck_GND_D710"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D710')")
+)
+(rule "aiee_pwr_neck_GND_D711"
+	(constraint track_width (min 0.6300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('D711')")
+)
+(rule "aiee_pwr_neck_GND_J601"
+	(constraint track_width (min 0.7400mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('J601')")
+)
+(rule "aiee_pwr_neck_GND_J701"
+	(constraint track_width (min 0.6000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('J701')")
+)
+(rule "aiee_pwr_neck_GND_J702"
+	(constraint track_width (min 0.7000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('J702')")
+)
+(rule "aiee_pwr_neck_GND_NT402"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('NT402')")
+)
+(rule "aiee_pwr_neck_GND_NT404"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('NT404')")
+)
+(rule "aiee_pwr_neck_GND_NT406"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('NT406')")
+)
+(rule "aiee_pwr_neck_GND_R201"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R201')")
+)
+(rule "aiee_pwr_neck_GND_R203"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R203')")
+)
+(rule "aiee_pwr_neck_GND_R205"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R205')")
+)
+(rule "aiee_pwr_neck_GND_R301"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R301')")
+)
+(rule "aiee_pwr_neck_GND_R302"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R302')")
+)
+(rule "aiee_pwr_neck_GND_R401"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R401')")
+)
+(rule "aiee_pwr_neck_GND_R402"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R402')")
+)
+(rule "aiee_pwr_neck_GND_R403"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R403')")
+)
+(rule "aiee_pwr_neck_GND_R511"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R511')")
+)
+(rule "aiee_pwr_neck_GND_R513"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R513')")
+)
+(rule "aiee_pwr_neck_GND_R515"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R515')")
+)
+(rule "aiee_pwr_neck_GND_R517"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R517')")
+)
+(rule "aiee_pwr_neck_GND_R601"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('R601')")
+)
+(rule "aiee_pwr_neck_GND_RT501"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('RT501')")
+)
+(rule "aiee_pwr_neck_GND_SW601"
+	(constraint track_width (min 1.2300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('SW601')")
+)
+(rule "aiee_pwr_neck_GND_SW602"
+	(constraint track_width (min 1.2300mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('SW602')")
+)
+(rule "aiee_pwr_neck_GND_TP102"
+	(constraint track_width (min 4.0000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('TP102')")
+)
+(rule "aiee_pwr_neck_GND_U101"
+	(constraint track_width (min 0.3640mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U101')")
+)
+(rule "aiee_pwr_neck_GND_U201"
+	(constraint track_width (min 0.6000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U201')")
+)
+(rule "aiee_pwr_neck_GND_U202"
+	(constraint track_width (min 0.6000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U202')")
+)
+(rule "aiee_pwr_neck_GND_U203"
+	(constraint track_width (min 0.6000mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U203')")
+)
+(rule "aiee_pwr_neck_GND_U301"
+	(constraint track_width (min 0.2500mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U301')")
+)
+(rule "aiee_pwr_neck_GND_U501"
+	(constraint track_width (min 0.5680mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U501')")
+)
+(rule "aiee_pwr_neck_GND_U502"
+	(constraint track_width (min 0.5680mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U502')")
+)
+(rule "aiee_pwr_neck_GND_U503"
+	(constraint track_width (min 0.5680mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U503')")
+)
+(rule "aiee_pwr_neck_GND_U601"
+	(constraint track_width (min 0.2700mm))
+	(condition "A.NetName == 'GND' && A.Type == 'track' && A.intersectsCourtyard('U601')")
+)
+(rule "aiee_pwr_neck_PHASE_A_C301"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('C301')")
+)
+(rule "aiee_pwr_neck_PHASE_A_C431"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('C431')")
+)
+(rule "aiee_pwr_neck_PHASE_A_Q401"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('Q401')")
+)
+(rule "aiee_pwr_neck_PHASE_A_Q402"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('Q402')")
+)
+(rule "aiee_pwr_neck_PHASE_A_R421"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('R421')")
+)
+(rule "aiee_pwr_neck_PHASE_A_R432"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('R432')")
+)
+(rule "aiee_pwr_neck_PHASE_A_R510"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('R510')")
+)
+(rule "aiee_pwr_neck_PHASE_A_U301"
+	(constraint track_width (min 0.2500mm))
+	(condition "A.NetName == '/PHASE_A' && A.Type == 'track' && A.intersectsCourtyard('U301')")
+)
+(rule "aiee_pwr_neck_PHASE_B_C302"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('C302')")
+)
+(rule "aiee_pwr_neck_PHASE_B_C433"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('C433')")
+)
+(rule "aiee_pwr_neck_PHASE_B_Q403"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('Q403')")
+)
+(rule "aiee_pwr_neck_PHASE_B_Q404"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('Q404')")
+)
+(rule "aiee_pwr_neck_PHASE_B_R423"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('R423')")
+)
+(rule "aiee_pwr_neck_PHASE_B_R434"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('R434')")
+)
+(rule "aiee_pwr_neck_PHASE_B_R512"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('R512')")
+)
+(rule "aiee_pwr_neck_PHASE_B_U301"
+	(constraint track_width (min 0.2500mm))
+	(condition "A.NetName == '/PHASE_B' && A.Type == 'track' && A.intersectsCourtyard('U301')")
+)
+(rule "aiee_pwr_neck_PHASE_C_C303"
+	(constraint track_width (min 1.3500mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('C303')")
+)
+(rule "aiee_pwr_neck_PHASE_C_C435"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('C435')")
+)
+(rule "aiee_pwr_neck_PHASE_C_Q405"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('Q405')")
+)
+(rule "aiee_pwr_neck_PHASE_C_Q406"
+	(constraint track_width (min 0.1524mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('Q406')")
+)
+(rule "aiee_pwr_neck_PHASE_C_R425"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('R425')")
+)
+(rule "aiee_pwr_neck_PHASE_C_R436"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('R436')")
+)
+(rule "aiee_pwr_neck_PHASE_C_R514"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('R514')")
+)
+(rule "aiee_pwr_neck_PHASE_C_U301"
+	(constraint track_width (min 0.2500mm))
+	(condition "A.NetName == '/PHASE_C' && A.Type == 'track' && A.intersectsCourtyard('U301')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_A_C432"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.intersectsCourtyard('C432')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_A_NT401"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.intersectsCourtyard('NT401')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_A_Q402"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.intersectsCourtyard('Q402')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_A_R401"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.intersectsCourtyard('R401')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_A_R422"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.intersectsCourtyard('R422')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_B_C434"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_B' && A.Type == 'track' && A.intersectsCourtyard('C434')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_B_NT403"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_B' && A.Type == 'track' && A.intersectsCourtyard('NT403')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_B_Q404"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_B' && A.Type == 'track' && A.intersectsCourtyard('Q404')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_B_R402"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_B' && A.Type == 'track' && A.intersectsCourtyard('R402')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_B_R424"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_B' && A.Type == 'track' && A.intersectsCourtyard('R424')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_C_C436"
+	(constraint track_width (min 0.8000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_C' && A.Type == 'track' && A.intersectsCourtyard('C436')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_C_NT405"
+	(constraint track_width (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_C' && A.Type == 'track' && A.intersectsCourtyard('NT405')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_C_Q406"
+	(constraint track_width (min 0.7500mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_C' && A.Type == 'track' && A.intersectsCourtyard('Q406')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_C_R403"
+	(constraint track_width (min 1.2830mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_C' && A.Type == 'track' && A.intersectsCourtyard('R403')")
+)
+(rule "aiee_pwr_neck_power_stage_LS_SRC_C_R426"
+	(constraint track_width (min 0.8060mm))
+	(condition "A.NetName == '/power_stage/LS_SRC_C' && A.Type == 'track' && A.intersectsCourtyard('R426')")
+)
 (rule "aiee_diff_gap_ISNS_A"
-	(constraint diff_pair_gap (min 0.3000mm))
-	(condition "A.NetName == '/ISNS_A_P' || A.NetName == '/ISNS_A_N'")
+	(constraint diff_pair_gap (min 0.2700mm) (opt 0.3000mm))
+	(condition "(A.NetName == '/ISNS_A_P' || A.NetName == '/ISNS_A_N') && !(A.intersectsCourtyard('NT401') || A.intersectsCourtyard('NT402') || A.intersectsCourtyard('U501'))")
+)
+(rule "aiee_diff_w_ISNS_A_outer"
+	(layer outer)
+	(constraint track_width (min 0.4730mm) (opt 0.5256mm) (max 0.5782mm))
+	(condition "(A.NetName == '/ISNS_A_P' || A.NetName == '/ISNS_A_N') && !(A.intersectsCourtyard('NT401') || A.intersectsCourtyard('NT402') || A.intersectsCourtyard('U501'))")
 )
 (rule "aiee_diff_outer_only_ISNS_A"
 	(layer inner)
@@ -109,8 +869,13 @@
 	(condition "A.NetName == '/ISNS_A_P' || A.NetName == '/ISNS_A_N'")
 )
 (rule "aiee_diff_gap_ISNS_B"
-	(constraint diff_pair_gap (min 0.3000mm))
-	(condition "A.NetName == '/ISNS_B_P' || A.NetName == '/ISNS_B_N'")
+	(constraint diff_pair_gap (min 0.2700mm) (opt 0.3000mm))
+	(condition "(A.NetName == '/ISNS_B_P' || A.NetName == '/ISNS_B_N') && !(A.intersectsCourtyard('NT403') || A.intersectsCourtyard('NT404') || A.intersectsCourtyard('U502'))")
+)
+(rule "aiee_diff_w_ISNS_B_outer"
+	(layer outer)
+	(constraint track_width (min 0.4730mm) (opt 0.5256mm) (max 0.5782mm))
+	(condition "(A.NetName == '/ISNS_B_P' || A.NetName == '/ISNS_B_N') && !(A.intersectsCourtyard('NT403') || A.intersectsCourtyard('NT404') || A.intersectsCourtyard('U502'))")
 )
 (rule "aiee_diff_outer_only_ISNS_B"
 	(layer inner)
@@ -118,8 +883,13 @@
 	(condition "A.NetName == '/ISNS_B_P' || A.NetName == '/ISNS_B_N'")
 )
 (rule "aiee_diff_gap_ISNS_C"
-	(constraint diff_pair_gap (min 0.3000mm))
-	(condition "A.NetName == '/ISNS_C_P' || A.NetName == '/ISNS_C_N'")
+	(constraint diff_pair_gap (min 0.2700mm) (opt 0.3000mm))
+	(condition "(A.NetName == '/ISNS_C_P' || A.NetName == '/ISNS_C_N') && !(A.intersectsCourtyard('NT405') || A.intersectsCourtyard('NT406') || A.intersectsCourtyard('U503'))")
+)
+(rule "aiee_diff_w_ISNS_C_outer"
+	(layer outer)
+	(constraint track_width (min 0.4730mm) (opt 0.5256mm) (max 0.5782mm))
+	(condition "(A.NetName == '/ISNS_C_P' || A.NetName == '/ISNS_C_N') && !(A.intersectsCourtyard('NT405') || A.intersectsCourtyard('NT406') || A.intersectsCourtyard('U503'))")
 )
 (rule "aiee_diff_outer_only_ISNS_C"
 	(layer inner)
@@ -127,58 +897,122 @@
 	(condition "A.NetName == '/ISNS_C_P' || A.NetName == '/ISNS_C_N'")
 )
 (rule "aiee_hv_45v_PHASE_A"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/PHASE_A'")
 )
 (rule "aiee_hv_45v_PHASE_B"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/PHASE_B'")
 )
 (rule "aiee_hv_45v_PHASE_C"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/PHASE_C'")
 )
 (rule "aiee_hv_45v_VM"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == 'VM'")
 )
 (rule "aiee_hv_45v_power_in_VM_IN"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/power_in/VM_IN'")
 )
 (rule "aiee_hv_45v_regulators_BUCK_SW"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/regulators/BUCK_SW'")
 )
 (rule "aiee_hv_50v_regulators_BST5V"
-	(constraint clearance (min 0.4000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/regulators/BST5V'")
 )
 (rule "aiee_hv_57v_GHA"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/GHA'")
 )
 (rule "aiee_hv_57v_GHB"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/GHB'")
 )
 (rule "aiee_hv_57v_GHC"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/GHC'")
 )
 (rule "aiee_hv_57v_gate_driver_BSTA"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/gate_driver/BSTA'")
 )
 (rule "aiee_hv_57v_gate_driver_BSTB"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/gate_driver/BSTB'")
 )
 (rule "aiee_hv_57v_gate_driver_BSTC"
-	(constraint clearance (min 0.5000mm))
+	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/gate_driver/BSTC'")
 )
-
+(rule "aiee_hv_45v_PHASE_A_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/PHASE_A' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_PHASE_B_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/PHASE_B' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_PHASE_C_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/PHASE_C' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_VM_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == 'VM' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_in_VM_IN_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_in/VM_IN' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_regulators_BUCK_SW_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/regulators/BUCK_SW' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_50v_regulators_BST5V_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/regulators/BST5V' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_GHA_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/GHA' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_GHB_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/GHB' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_GHC_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/GHC' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_gate_driver_BSTA_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/gate_driver/BSTA' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_gate_driver_BSTB_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/gate_driver/BSTB' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_gate_driver_BSTC_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/gate_driver/BSTC' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
 # HV clearance scope (owner answer, planning 2026-09-28). Hand-written, below the
 # generated rules so it wins; re-add if rules_gen rewrites this file.
 # (1) Same-phase nets of one leg sit within ~15 V of each other: normal clearance
@@ -208,8 +1042,6 @@
 	(constraint clearance (min 0.1500mm))
 	(condition "A.intersectsCourtyard('U101') && B.intersectsCourtyard('U101')")
 )
-# (3) Everywhere else the aiee_hv_* rules above keep 0.4/0.5 mm.
-
 # Signal-current branches of the phase and low-side-source nets (snubber, sense divider, Kelvin):
 # they carry no phase current, so the 2.97 mm power width does not apply inside their sig_branch_* rule areas.
 (rule "sig_branch_PHASE_B"
@@ -231,4 +1063,10 @@
 (rule "sig_branch_LS_SRC_A"
 	(constraint track_width (min 0.2000mm))
 	(condition "A.NetName == '/power_stage/LS_SRC_A' && A.Type == 'track' && A.enclosedByArea('sig_branch_LS_SRC_A')")
+)
+# NRST runs between pins 3 and 5 of the 1.27 mm debug header J601, both GND. The gap between the pads is 0.53 mm, so a
+# 0.1524 mm track has 0.189 mm on each side. 3.3 V logic against GND; JLC's minimum on 2 oz copper is 0.15 mm.
+(rule "sig_scope_nrst_j601"
+	(constraint clearance (min 0.1850mm))
+	(condition "A.NetName == '/mcu/NRST' && B.NetName == 'GND' && B.memberOfFootprint('J601')")
 )

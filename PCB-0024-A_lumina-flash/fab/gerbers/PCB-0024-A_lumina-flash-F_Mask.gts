@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
-%TF.CreationDate,2026-12-25T09:40:17-05:00*%
+%TF.CreationDate,2026-12-26T14:02:24-05:00*%
 %TF.ProjectId,PCB-0024-A_lumina-flash,5043422d-3030-4323-942d-415f6c756d69,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-25 09:40:17*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-26 14:02:24*
 %MOMM*%
 %LPD*%
 G01*
@@ -1124,6 +1124,9 @@ X27950000Y-84890000D03*
 D17*
 %TO.C,TP13*%
 X119550000Y-14600000D03*
+%TD*%
+%TO.C,TP43*%
+X79450000Y-98500000D03*
 %TD*%
 D32*
 %TO.C,R87*%

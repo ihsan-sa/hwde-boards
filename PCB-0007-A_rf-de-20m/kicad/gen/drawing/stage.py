@@ -44,7 +44,7 @@ def draw(p):
     s.wire(c[0].start, c[0].start.left(1), d[0].start.left(1), d[0].start)
     l = s.chain(c[-1].start.right(5), ["L201", "L202"], "right", gap=10)
     s.wire(c[-1].start, l[0].start)
-    s.label(l[1].end, "right")
+    s.label(s.wire(l[1].end, l[1].end.right(3)), "right")
 
     s = p.section("shunt", "5  Capacitance across the switch", "Lowers the peak on SW. Only C204 is fitted, the rest are pads for tuning.")
     c = s.bank((0, 0), ["C204", "C203"])

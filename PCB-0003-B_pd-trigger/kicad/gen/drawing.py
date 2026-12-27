@@ -19,8 +19,15 @@ def draw(p):
     s.wire(d["4"].left(1), d["5"].left(1), d["6"].left(1))
     s.wire(d["5"], d["5"].left(1))
     s.wire(d["6"], d["6"].left(1))
+    e = s.ic("D7", v.right(8).down(7), left="1 2", right="3", w=6, pin="1", says={"1": "CC1", "2": "CC2", "3": "GND"})
+    for pin, to, out in (("A5", "1", 3), ("B5", "2", 2)):
+        turn = j[pin].right(out)
+        s.wire(j[pin], turn, turn.to_y(e[to]), e[to])
+        s.name(e[to].left(4))
     s.note("D1 stays out of the way up to 22 V and holds\nspikes to about 28 V.\n"
            "The capacitors are 50 V types: at 20 V a\nlower-rated one loses much of its capacitance.", "Spikes", side="right")
+    s.note("D7 stays out of the way up to 5 V and takes static\nshocks on CC1 and CC2 to ground. It can't hold\n"
+           "off 20 V if VBUS ever touches a CC pin.", "Static", side="right")
     s.note("The data pins and SBU pins are not used.", "J1", side="right")
 
     s = p.section("pd", "3  Asking the charger", "U1 talks to the charger over CC1 and CC2, and asks for the voltage set in box 4.")
@@ -68,7 +75,7 @@ def draw(p):
     f = s.put("F1", s.wire(k["1"], k["1"].left(7)), "left")
     s.name(k["1"].left(5.5))
     s.power(s.wire(f.end, f.end.left(2)))
-    s.note("5 A on the screw terminal.\n1 A on the small header: F1 holds 1 A\nand trips by 1.8 A, then resets when it cools.\n\n"
+    s.note("5 A on the screw terminal.\n0.75 A on the small header. F1 holds 1 A in a\ncool room, less in a warm one, and trips by\n1.8 A. It resets when it cools.\n\n"
            "There is no switch and no regulator here.\nWhat the charger sends comes out.", side="right")
 
     s = p.section("check", "5  Is it above 5 V?", "Q1 is two transistors in one package. They drive the red and green lights.")
@@ -107,6 +114,6 @@ def draw(p):
 
     a = p.about("How it works")
     a.flow([("USB-C charger", "J1"), ("Switch SW1", "sets the voltage"), ("PD chip U1", "asks for it"),
-            ("Check Q1", "above 5 V?"), ("Outputs", "J2 5 A, J3 1 A")])
+            ("Check Q1", "above 5 V?"), ("Outputs", "J2 5 A, J3 0.75 A")])
 
     p.rows(["input", "output"], ["pd", "switch"], ["check", "lights"])
