@@ -447,5 +447,11 @@
    "unit": "C"
   }
  ],
- "source_pdf": "parts/C529355.pdf"
+ "source_pdf": "parts/C529355.pdf",
+ "pin_ratings": [
+  {"pins": ["24", "36", "48"], "kind": "voltage", "level": "recommended", "min": 1.71, "max": 3.6, "source": "ST STM32G431x6/x8/xB DS12589 Rev 6 p.71 Table 17 General operating conditions: 'VDD Standard operating voltage - 1.71 3.6 V'"},
+  {"pins": ["21"], "kind": "voltage", "level": "recommended", "min": 1.62, "max": 3.6, "source": "ST STM32G431x6/x8/xB DS12589 Rev 6 p.71 Table 17 General operating conditions, the ADC row (OPAMP needs 2.0 V and VREFBUF 2.4 V; this board uses neither): 'VDDA Analog supply voltage ADC or COMP used 1.62 3.6 V'"},
+  {"pins": ["1"], "kind": "voltage", "level": "recommended", "min": 1.55, "max": 3.6, "source": "ST STM32G431x6/x8/xB DS12589 Rev 6 p.71 Table 17 General operating conditions: 'VBAT Backup operating voltage - 1.55 3.6 V'"},
+  {"pins": ["20"], "kind": "voltage", "level": "recommended", "min": 2, "max": "VDDA", "source": "ST STM32G431x6/x8/xB DS12589 Rev 6 p.22: 'When VDDA ≥ 2 V VREF+ must be between 2 V and VDDA.'"}
+ ]
 }

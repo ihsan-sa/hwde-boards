@@ -75,7 +75,14 @@
     },
     {
       "net": "+3V3",
-      "voltage": 3.465
+      "voltage": 3.465,
+      "min": 3.135
+    },
+    {
+      "net": "VDD_ADC",
+      "voltage": 3.465,
+      "min": 3.134,
+      "_why": "+3V3 after R7, at most 0.6 mV below it (the `power` entry for this net has the sum). Declared so check_ratings holds U1's supply pin to its 2.7 to 3.6 V range."
     }
   ],
 

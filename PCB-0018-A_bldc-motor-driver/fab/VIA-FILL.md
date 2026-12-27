@@ -1,7 +1,7 @@
 # Via process for PCB-0018-A_bldc-motor-driver
 
-- Vias with filling/capping requested: 175
-- Vias inside SMD pads (via-in-pad): 174
+- Vias with filling/capping requested: 174
+- Vias inside SMD pads (via-in-pad): 173
 
 Order option: select **via fill / plugged vias (epoxy filled, capped)** on the quote page. Standard tented vias drain paste from these joints.
 
@@ -76,7 +76,6 @@ Order option: select **via fill / plugged vias (epoxy filled, capped)** on the q
 | C406 | 1 | 54.2 | 58.77 | yes |
 | Q405 | 5 | 74.895 | 53.838 | yes |
 | Q403 | 5 | 59.495 | 52.938 | yes |
-| R435 | 1 | 15.513 | 39.085 | yes |
 | Q405 | 5 | 75.995 | 51.688 | yes |
 | Q401 | 5 | 43.495 | 50.688 | yes |
 | C411 | 1 | 79.8 | 53.57 | yes |
@@ -261,4 +260,4 @@ Info: vias whose annular ring touches an SMD pad but whose drill stays outside i
 | Q402 | 5 | 40.5 | 56.8 |
 | Q402 | 5 | 40.5 | 58.0 |
 | Q402 | 5 | 40.5 | 59.2 |
-| Q401 | 3 | 44.163 | 55.247 |
+| Q401 | 3 | 44.14 | 55.42 |

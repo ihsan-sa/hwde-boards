@@ -1,5 +1,8 @@
 # P4 Schematic digest - sbuck-5v3a
 
+> **2026-12-27:** R5, C2 and C3 have changed since this was written. R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6.
+> The loop and load step numbers below belong to the old values. The new ones are in `kicad/gen/root.py`, section 2.8.
+
 - Gates: `erc` **0 errors / 0 warnings** (2 attempts, both pass; 2nd after the snubber
   rewire). `netlist_audit` exit 0, 0 violations. 15 nets, 44 components, 86/86 pins
   connected. Regen identity confirmed (two builds electrically identical).

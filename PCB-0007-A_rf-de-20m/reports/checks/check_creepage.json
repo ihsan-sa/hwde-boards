@@ -1,0 +1,5466 @@
+{
+ "script": "check_creepage",
+ "status": "violations",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 54,
+  "by_severity": {
+   "warning": 43,
+   "error": 11
+  },
+  "by_source": {
+   "check_creepage": 54
+  }
+ },
+ "violations": [
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    52.6872,
+    81.748
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "U101"
+   ],
+   "msg": "+40V (51 V) to /hk/FB on F.Cu: 0.501 mm copper spacing leaves 0.001 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.049 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "+40V (51 V) to /hk/FB on F.Cu: 0.501 mm copper spacing leaves 0.001 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.049 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+     "pos": [
+      52.6872,
+      81.748
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "/hk/FB",
+   "delta_v": 51.0,
+   "spacing_mm": 0.5005,
+   "required_mm": 0.5,
+   "ipc_mm": 0.5,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "+40V"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "U101",
+    "pad": "5"
+   },
+   "thin_count": 1,
+   "thin_at": [
+    [
+     52.6872,
+     81.748
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_51v_40V_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    55.4783,
+    80.0207
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "R103"
+   ],
+   "msg": "+40V (51 V) to /hk/RON on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (2 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "+40V (51 V) to /hk/RON on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (2 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+     "pos": [
+      55.4783,
+      80.0207
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "/hk/RON",
+   "delta_v": 51.0,
+   "spacing_mm": 0.5005,
+   "required_mm": 0.5,
+   "ipc_mm": 0.5,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "+40V"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "R103",
+    "pad": "1"
+   },
+   "thin_count": 2,
+   "thin_at": [
+    [
+     55.4783,
+     80.0207
+    ],
+    [
+     52.4485,
+     89.1987
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_51v_40V_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    48.2428,
+    49.3952
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "L201"
+   ],
+   "msg": "+40V (51 V) to /stage/L201_MID on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (2 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "+40V (51 V) to /stage/L201_MID on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (2 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+     "pos": [
+      48.2428,
+      49.3952
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "/stage/L201_MID",
+   "delta_v": 51.0,
+   "spacing_mm": 0.5005,
+   "required_mm": 0.5,
+   "ipc_mm": 0.5,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "+40V"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L201",
+    "pad": "2"
+   },
+   "thin_count": 2,
+   "thin_at": [
+    [
+     48.2428,
+     49.3952
+    ],
+    [
+     46.0427,
+     57.645
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_51v_40V_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    34.7652,
+    40.455
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "J201"
+   ],
+   "msg": "+40V (51 V) to GND on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (18 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "+40V (51 V) to GND on F.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 B4/A6 for 51 V), within the 0.05 mm etch tolerance (18 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+     "pos": [
+      34.7652,
+      40.455
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 51.0,
+   "spacing_mm": 0.5005,
+   "required_mm": 0.5,
+   "ipc_mm": 0.5,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "+40V"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "J201",
+    "pad": "2"
+   },
+   "thin_count": 18,
+   "thin_at": [
+    [
+     34.7652,
+     40.455
+    ],
+    [
+     34.7652,
+     45.775
+    ],
+    [
+     49.2379,
+     86.7052
+    ],
+    [
+     21.2177,
+     42.471
+    ],
+    [
+     21.2177,
+     46.471
+    ],
+    [
+     38.9852,
+     41.885
+    ],
+    [
+     38.9852,
+     46.385
+    ],
+    [
+     38.9852,
+     50.885
+    ],
+    [
+     43.9852,
+     41.885
+    ],
+    [
+     43.9852,
+     46.385
+    ],
+    [
+     43.9852,
+     50.885
+    ],
+    [
+     43.735,
+     43.0352
+    ],
+    [
+     43.735,
+     47.5352
+    ],
+    [
+     43.735,
+     52.0352
+    ],
+    [
+     52.8306,
+     75.8074
+    ],
+    [
+     48.6485,
+     89.1987
+    ],
+    [
+     8.9342,
+     82.2504
+    ],
+    [
+     49.4001,
+     90.928
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_51v_40V_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    10.335,
+    75.3447
+   ],
+   "layer": "B.Cu",
+   "net": "+40V",
+   "refs": [
+    "J101"
+   ],
+   "msg": "+40V (51 V) to GND on B.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 A6/B4 for 51 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "+40V (51 V) to GND on B.Cu: 0.500 mm copper spacing leaves 0.000 mm over the 0.50 mm it must hold (IPC-2221 A6/B4 for 51 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_51v_40V_land' (0.50 mm) sits within 0.05 mm of IPC-2221 0.50 mm, so DRC passes every gap routed to it: raise the rule to 0.55 mm and reroute",
+     "pos": [
+      10.335,
+      75.3447
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 51.0,
+   "spacing_mm": 0.5005,
+   "required_mm": 0.5,
+   "ipc_mm": 0.5,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "pad",
+    "ref": "J101",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "zone",
+    "net": "GND"
+   },
+   "thin_count": 1,
+   "thin_at": [
+    [
+     10.335,
+     75.3447
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_51v_40V_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.235,
+    62.01
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+     "pos": [
+      37.235,
+      62.01
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q1",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "1"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.2225,
+    61.885
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.375 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.375 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+     "pos": [
+      37.2225,
+      61.885
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q1",
+   "delta_v": 143.0,
+   "spacing_mm": 0.375,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      36.835,
+      61.885
+     ],
+     [
+      35.835,
+      61.885
+     ]
+    ]
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q201",
+   "scope_ref": "Q201",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.2363,
+    62.119
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.391 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q1 on F.Cu: 0.391 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+     "pos": [
+      37.2363,
+      62.119
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q1",
+   "delta_v": 143.0,
+   "spacing_mm": 0.3909,
+   "required_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      62.235
+     ],
+     [
+      37.535,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "1"
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q201",
+   "scope_ref": "Q201",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.235,
+    66.21
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+     "pos": [
+      37.235,
+      66.21
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q2",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      64.335
+     ],
+     [
+      37.535,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "1"
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q202",
+   "scope_ref": "Q202",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.235,
+    66.21
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+     "pos": [
+      37.235,
+      66.21
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q2",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "1"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    37.2225,
+    66.095
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.375 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/GATE_Q2 on F.Cu: 0.375 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      37.2225,
+      66.095
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/stage/GATE_Q2",
+   "delta_v": 143.0,
+   "spacing_mm": 0.375,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      64.335
+     ],
+     [
+      37.535,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      36.835,
+      66.095
+     ],
+     [
+      35.835,
+      66.095
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    49.126,
+    54.025
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "L202"
+   ],
+   "msg": "/SW (143 V) to /stage/L201_MID on F.Cu: 0.818 mm copper spacing leaves 0.018 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 143 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.032 mm; board rule 'aiee_hv_143v_SW_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to /stage/L201_MID on F.Cu: 0.818 mm copper spacing leaves 0.018 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 143 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.032 mm; board rule 'aiee_hv_143v_SW_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+     "pos": [
+      49.126,
+      54.025
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "/stage/L201_MID",
+   "delta_v": 143.0,
+   "spacing_mm": 0.818,
+   "required_mm": 0.8,
+   "ipc_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.018,
+   "item": {
+    "type": "zone",
+    "net": "/SW"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L202",
+    "pad": "1"
+   },
+   "thin_count": 1,
+   "thin_at": [
+    [
+     49.126,
+     54.025
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_143v_SW_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    37.235,
+    62.455
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      37.235,
+      62.455
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      62.235
+     ],
+     [
+      37.535,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      36.935,
+      62.455
+     ],
+     [
+      36.535,
+      62.455
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.235,
+    66.655
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+     "pos": [
+      37.235,
+      66.655
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      36.935,
+      66.655
+     ],
+     [
+      36.535,
+      66.655
+     ]
+    ]
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q202",
+   "scope_ref": "Q202",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    37.835,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      37.835,
+      62.235
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      62.235
+     ],
+     [
+      37.535,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      38.135,
+      62.235
+     ],
+     [
+      38.135,
+      61.035
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.835,
+    62.585
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+     "pos": [
+      37.835,
+      62.585
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      62.235
+     ],
+     [
+      37.535,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "4"
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q201",
+   "scope_ref": "Q201",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    38.435,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      38.435,
+      66.435
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      64.335
+     ],
+     [
+      38.735,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      38.135,
+      66.435
+     ],
+     [
+      38.135,
+      67.635
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    37.835,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      37.835,
+      66.435
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      64.335
+     ],
+     [
+      37.535,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      38.135,
+      66.435
+     ],
+     [
+      38.135,
+      67.635
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    38.435,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      38.435,
+      62.235
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      62.235
+     ],
+     [
+      38.735,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      38.135,
+      62.235
+     ],
+     [
+      38.135,
+      61.035
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    39.035,
+    62.455
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      39.035,
+      62.455
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      62.235
+     ],
+     [
+      38.735,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      62.455
+     ],
+     [
+      39.785,
+      62.455
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.835,
+    66.785
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+     "pos": [
+      37.835,
+      66.785
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "4"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    38.435,
+    66.785
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+     "pos": [
+      38.435,
+      66.785
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "4"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.835,
+    62.585
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+     "pos": [
+      37.835,
+      62.585
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "4"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    39.035,
+    62.005
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+     "pos": [
+      39.035,
+      62.005
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      62.005
+     ],
+     [
+      39.785,
+      62.005
+     ]
+    ]
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q201",
+   "scope_ref": "Q201",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    39.035,
+    62.01
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+     "pos": [
+      39.035,
+      62.01
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "7"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    38.435,
+    62.585
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q201) - part-selection scope, not layout",
+     "pos": [
+      38.435,
+      62.585
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "4"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    39.035,
+    66.205
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      39.035,
+      66.205
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      64.335
+     ],
+     [
+      38.735,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      66.205
+     ],
+     [
+      39.785,
+      66.205
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    37.235,
+    66.66
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+     "pos": [
+      37.235,
+      66.66
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "3"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    39.035,
+    66.655
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+     "pos": [
+      39.035,
+      66.655
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      66.655
+     ],
+     [
+      39.785,
+      66.655
+     ]
+    ]
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q202",
+   "scope_ref": "Q202",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    39.035,
+    66.66
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 143 V; land-pattern pitch (same footprint Q202) - part-selection scope, not layout",
+     "pos": [
+      39.035,
+      66.66
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "6"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    38.435,
+    66.785
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.350 mm copper spacing < IPC-2221 0.80 mm (A6/B4) for 143 V; at Q202's own pins, where board rule 'aiee_pkg_rating_Q202' sets 0.35 mm (package rating)",
+     "pos": [
+      38.435,
+      66.785
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.35,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "Q202",
+    "pad": "5"
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      38.135,
+      66.435
+     ],
+     [
+      38.135,
+      67.635
+     ]
+    ]
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q202",
+   "scope_ref": "Q202",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    37.2345,
+    66.5437
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.389 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.389 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      37.2345,
+      66.5437
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.3892,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      37.535,
+      64.335
+     ],
+     [
+      37.535,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      36.935,
+      66.655
+     ],
+     [
+      36.535,
+      66.655
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    39.0345,
+    66.5463
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.389 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.389 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      39.0345,
+      66.5463
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.3892,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      64.335
+     ],
+     [
+      38.735,
+      66.435
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      66.655
+     ],
+     [
+      39.785,
+      66.655
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    39.0363,
+    62.126
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.391 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.391 mm copper spacing < IPC-2221 0.80 mm (B4/A6) for 143 V; at Q201's own pins, where board rule 'aiee_pkg_rating_Q201' sets 0.35 mm (package rating)",
+     "pos": [
+      39.0363,
+      62.126
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.3909,
+   "required_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      62.235
+     ],
+     [
+      38.735,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "Q201",
+    "pad": "7"
+   },
+   "waiver_class": "dru_footprint_scope",
+   "dru_rule": "aiee_pkg_rating_Q201",
+   "scope_ref": "Q201",
+   "dru_min_mm": 0.35
+  },
+  {
+   "check": "check_creepage",
+   "severity": "error",
+   "pos": [
+    39.0358,
+    62.122
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.393 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.393 mm copper spacing < IPC-2221 0.40 mm (B4/B4) for 143 V",
+     "pos": [
+      39.0358,
+      62.122
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.3927,
+   "required_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "item": {
+    "type": "track",
+    "ends": [
+     [
+      38.735,
+      62.235
+     ],
+     [
+      38.735,
+      64.335
+     ]
+    ]
+   },
+   "other_item": {
+    "type": "track",
+    "ends": [
+     [
+      39.335,
+      62.005
+     ],
+     [
+      39.785,
+      62.005
+     ]
+    ]
+   }
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    42.712,
+    60.8264
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "C203"
+   ],
+   "msg": "/SW (143 V) to GND on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 143 V), within the 0.05 mm etch tolerance (29 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_143v_SW_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (143 V) to GND on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 143 V), within the 0.05 mm etch tolerance (29 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_143v_SW_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+     "pos": [
+      42.712,
+      60.8264
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 143.0,
+   "spacing_mm": 0.8005,
+   "required_mm": 0.8,
+   "ipc_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "/SW"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "C203",
+    "pad": "2"
+   },
+   "thin_count": 29,
+   "thin_at": [
+    [
+     42.712,
+     60.8264
+    ],
+    [
+     37.873,
+     67.1239
+    ],
+    [
+     38.4729,
+     62.9239
+    ],
+    [
+     38.9922,
+     67.1628
+    ],
+    [
+     37.0123,
+     66.8298
+    ],
+    [
+     40.3733,
+     66.5323
+    ],
+    [
+     43.3581,
+     60.8264
+    ],
+    [
+     39.134,
+     62.9453
+    ],
+    [
+     40.3733,
+     62.1377
+    ],
+    [
+     45.3438,
+     60.8852
+    ],
+    [
+     37.3652,
+     61.4873
+    ],
+    [
+     38.9048,
+     61.4873
+    ],
+    [
+     39.2577,
+     61.8402
+    ],
+    [
+     39.2577,
+     66.8298
+    ],
+    [
+     42.499,
+     67.7823
+    ],
+    [
+     43.571,
+     67.7823
+    ],
+    [
+     37.0097,
+     62.3431
+    ],
+    [
+     39.2602,
+     62.4485
+    ],
+    [
+     37.0097,
+     66.5981
+    ],
+    [
+     39.2602,
+     66.309
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_143v_SW_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    116.8123,
+    100.5967
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/RFOUT",
+   "refs": [
+    "C313"
+   ],
+   "msg": "/tank/RFOUT (145 V) to GND on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 145 V), within the 0.05 mm etch tolerance (24 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_145v_tank_RFOUT_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/RFOUT (145 V) to GND on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 B4/A6 for 145 V), within the 0.05 mm etch tolerance (24 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_145v_tank_RFOUT_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+     "pos": [
+      116.8123,
+      100.5967
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 145.0,
+   "spacing_mm": 0.8005,
+   "required_mm": 0.8,
+   "ipc_mm": 0.8,
+   "rows": [
+    "B4",
+    "A6"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "zone",
+    "net": "/tank/RFOUT"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "C313",
+    "pad": "2"
+   },
+   "thin_count": 24,
+   "thin_at": [
+    [
+     116.8123,
+     100.5967
+    ],
+    [
+     121.3896,
+     102.6518
+    ],
+    [
+     120.495,
+     102.3748
+    ],
+    [
+     123.4895,
+     102.3748
+    ],
+    [
+     114.9068,
+     100.3404
+    ],
+    [
+     114.9068,
+     103.3296
+    ],
+    [
+     120.495,
+     105.625
+    ],
+    [
+     116.7675,
+     108.053
+    ],
+    [
+     116.7675,
+     83.053
+    ],
+    [
+     116.7675,
+     105.617
+    ],
+    [
+     120.495,
+     100.315
+    ],
+    [
+     123.375,
+     100.315
+    ],
+    [
+     121.8588,
+     110.199
+    ],
+    [
+     114.8588,
+     105.199
+    ],
+    [
+     114.8588,
+     110.199
+    ],
+    [
+     114.8588,
+     115.199
+    ],
+    [
+     114.8588,
+     85.199
+    ],
+    [
+     114.8588,
+     90.199
+    ],
+    [
+     114.8588,
+     95.199
+    ],
+    [
+     114.8588,
+     100.199
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_145v_tank_RFOUT_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    111.4478,
+    97.8028
+   ],
+   "layer": "B.Cu",
+   "net": "/tank/RFOUT",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/RFOUT (145 V) to GND on B.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 A6/B4 for 145 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_145v_tank_RFOUT_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/RFOUT (145 V) to GND on B.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 A6/B4 for 145 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_145v_tank_RFOUT_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+     "pos": [
+      111.4478,
+      97.8028
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 145.0,
+   "spacing_mm": 0.8005,
+   "required_mm": 0.8,
+   "ipc_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "other_item": {
+    "type": "zone",
+    "net": "GND"
+   },
+   "thin_count": 1,
+   "thin_at": [
+    [
+     111.4478,
+     97.8028
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_145v_tank_RFOUT_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    98.5479,
+    61.2739
+   ],
+   "layer": "B.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/tank/TANK_A (180 V) to GND on B.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 A6/B4 for 180 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_180v_tank_TANK_A_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_A (180 V) to GND on B.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (IPC-2221 A6/B4 for 180 V), within the 0.05 mm etch tolerance: copper etched that much wide puts the gap under it. Widen it by 0.050 mm; board rule 'aiee_hv_180v_tank_TANK_A_land' (0.80 mm) sits within 0.05 mm of IPC-2221 0.80 mm, so DRC passes every gap routed to it: raise the rule to 0.85 mm and reroute",
+     "pos": [
+      98.5479,
+      61.2739
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "GND",
+   "delta_v": 180.0,
+   "spacing_mm": 0.8005,
+   "required_mm": 0.8,
+   "ipc_mm": 0.8,
+   "rows": [
+    "A6",
+    "B4"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0005,
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "other_item": {
+    "type": "zone",
+    "net": "GND"
+   },
+   "thin_count": 1,
+   "thin_at": [
+    [
+     98.5479,
+     61.2739
+    ]
+   ],
+   "rule_within_tolerance": "aiee_hv_180v_tank_TANK_A_land"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.1244,
+    58.185
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.1244,
+      58.185
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.0,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.196,
+    57.5374
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.278 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.278 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.196,
+      57.5374
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.2781,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.267,
+    56.7984
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.584 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on F.Cu: 0.584 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.267,
+      56.7984
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.5837,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.1244,
+    58.185
+   ],
+   "layer": "B.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.1244,
+      58.185
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.0,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.196,
+    57.5374
+   ],
+   "layer": "B.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.278 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.278 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.196,
+      57.5374
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.2781,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    75.267,
+    56.7984
+   ],
+   "layer": "B.Cu",
+   "net": "/SW",
+   "refs": [
+    "L301"
+   ],
+   "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.584 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/SW (pair 203 V) to /tank/TANK_A on B.Cu: 0.584 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 203 V; land-pattern pitch (same footprint L301) - part-selection scope, not layout",
+     "pos": [
+      75.267,
+      56.7984
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/TANK_A",
+   "delta_v": 203.0,
+   "spacing_mm": 0.5837,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L301",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    67.1537,
+    76.1864
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [],
+   "msg": "/tank/TANK_A (pair 151 V) to /tank/TANK_B on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (board rule 'aiee_hv_151v_tank_TANK_A__tank_TANK_B'), within the 0.05 mm etch tolerance (3 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_A (pair 151 V) to /tank/TANK_B on F.Cu: 0.800 mm copper spacing leaves 0.000 mm over the 0.80 mm it must hold (board rule 'aiee_hv_151v_tank_TANK_A__tank_TANK_B'), within the 0.05 mm etch tolerance (3 such gaps on this layer, this the closest): copper etched that much wide puts the gap under it. Widen it by 0.050 mm",
+     "pos": [
+      67.1537,
+      76.1864
+     ]
+    }
+   ],
+   "kind": "hv_margin_thin",
+   "other_net": "/tank/TANK_B",
+   "delta_v": 151.0,
+   "spacing_mm": 0.8004,
+   "required_mm": 0.8,
+   "ipc_mm": 0.4,
+   "rows": [
+    "B4",
+    "B4"
+   ],
+   "etch_tolerance_mm": 0.05,
+   "margin_mm": 0.0004,
+   "item": {
+    "type": "zone",
+    "net": "/tank/TANK_A"
+   },
+   "other_item": {
+    "type": "zone",
+    "net": "/tank/TANK_B"
+   },
+   "thin_count": 3,
+   "thin_at": [
+    [
+     67.1537,
+     76.1864
+    ],
+    [
+     64.0347,
+     76.442
+    ],
+    [
+     64.559,
+     75.9377
+    ]
+   ],
+   "dru_rule": "aiee_hv_151v_tank_TANK_A__tank_TANK_B"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    84.8675,
+    103.185
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      84.8675,
+      103.185
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.0,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    84.9672,
+    102.5314
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.266 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.266 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      84.9672,
+      102.5314
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.2658,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    85.0259,
+    101.7636
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.538 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on F.Cu: 0.538 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      85.0259,
+      101.7636
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.5378,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    84.8675,
+    103.185
+   ],
+   "layer": "B.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.000 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      84.8675,
+      103.185
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.0,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    84.9672,
+    102.5314
+   ],
+   "layer": "B.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.266 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.266 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      84.9672,
+      102.5314
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.2658,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": [
+    85.0259,
+    101.7636
+   ],
+   "layer": "B.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.538 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "/tank/TANK_B (pair 135 V) to /tank/RFOUT on B.Cu: 0.538 mm copper spacing < IPC-2221 0.80 mm (A6/A6) for 135 V; land-pattern pitch (same footprint L302) - part-selection scope, not layout",
+     "pos": [
+      85.0259,
+      101.7636
+     ]
+    }
+   ],
+   "kind": "creepage",
+   "other_net": "/tank/RFOUT",
+   "delta_v": 135.0,
+   "spacing_mm": 0.5378,
+   "required_mm": 0.8,
+   "rows": [
+    "A6",
+    "A6"
+   ],
+   "item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "1"
+   },
+   "other_item": {
+    "type": "pad",
+    "ref": "L302",
+    "pad": "2"
+   },
+   "same_footprint": true,
+   "waiver_class": "land_pattern_pitch"
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/tank/TANK_A",
+   "refs": [],
+   "msg": "voltage_pairs /tank/TANK_A-/tank/TANK_B declares 151 V, below /tank/TANK_A's own 180 V; the pair overrides the derived difference, so spacing is judged at the lower figure. Raise it, or add a \"why\" saying why the nets never see more",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "voltage_pairs /tank/TANK_A-/tank/TANK_B declares 151 V, below /tank/TANK_A's own 180 V; the pair overrides the derived difference, so spacing is judged at the lower figure. Raise it, or add a \"why\" saying why the nets never see more",
+     "pos": null
+    }
+   ],
+   "kind": "creepage_pair_understated",
+   "other_net": "/tank/TANK_B",
+   "pair_voltage": 151.0,
+   "node_net": "/tank/TANK_A",
+   "node_voltage": 180.0
+  },
+  {
+   "check": "check_creepage",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/tank/TANK_B",
+   "refs": [],
+   "msg": "voltage_pairs /tank/TANK_B-/tank/RFOUT declares 135 V, below /tank/RFOUT's own 145 V; the pair overrides the derived difference, so spacing is judged at the lower figure. Raise it, or add a \"why\" saying why the nets never see more",
+   "source": "check_creepage",
+   "items": [
+    {
+     "msg": "voltage_pairs /tank/TANK_B-/tank/RFOUT declares 135 V, below /tank/RFOUT's own 145 V; the pair overrides the derived difference, so spacing is judged at the lower figure. Raise it, or add a \"why\" saying why the nets never see more",
+     "pos": null
+    }
+   ],
+   "kind": "creepage_pair_understated",
+   "other_net": "/tank/RFOUT",
+   "pair_voltage": 135.0,
+   "node_net": "/tank/RFOUT",
+   "node_voltage": 145.0
+  }
+ ],
+ "checked": [
+  {
+   "net": "+40V",
+   "voltage": 51.0,
+   "pairs_checked": 31,
+   "pairs": [
+    {
+     "other_net": "+5V",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 1960,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In1.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 94,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In2.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 141,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "B.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 1400,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In1.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 94,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In2.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 141,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "B.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 560,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In1.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 94,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In2.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 141,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "B.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BUCK_SW",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 1330,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/FB",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 1120,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 1,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RINJ",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 560,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RON",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 350,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 2,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/VCC",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 420,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 1190,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In1.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 94,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In2.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 141,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "B.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_OFF",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 840,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_ON",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 420,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q1",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 420,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q2",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 420,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/L201_MID",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 210,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 2,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 19320,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 18,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In1.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 8601,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In2.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 8601,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "B.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 9120,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 1,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "",
+     "layer": "F.Cu",
+     "delta_v": 51.0,
+     "pairs_checked": 210,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/SW",
+   "voltage": 143.0,
+   "pairs_checked": 39,
+   "pairs": [
+    {
+     "other_net": "+40V",
+     "layer": "F.Cu",
+     "delta_v": 92.0,
+     "pairs_checked": 2240,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In1.Cu",
+     "delta_v": 92.0,
+     "pairs_checked": 658,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In2.Cu",
+     "delta_v": 92.0,
+     "pairs_checked": 658,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "B.Cu",
+     "delta_v": 92.0,
+     "pairs_checked": 720,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 896,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In1.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In2.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "B.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 640,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In1.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In2.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "B.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 256,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In1.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In2.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "B.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BUCK_SW",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 608,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/FB",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 512,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RINJ",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 256,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RON",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 160,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/VCC",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 192,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 544,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In1.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In2.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "B.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_OFF",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 384,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_ON",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 192,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q1",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 192,
+     "pairs_under_requirement": 3,
+     "same_footprint_under": 1,
+     "dru_footprint_scope_under": 2,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.35,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q2",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 192,
+     "pairs_under_requirement": 4,
+     "same_footprint_under": 1,
+     "dru_footprint_scope_under": 2,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.35,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/L201_MID",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 1,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "F.Cu",
+     "delta_v": 93.0,
+     "pairs_checked": 928,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "In1.Cu",
+     "delta_v": 93.0,
+     "pairs_checked": 196,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "In2.Cu",
+     "delta_v": 93.0,
+     "pairs_checked": 196,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "B.Cu",
+     "delta_v": 93.0,
+     "pairs_checked": 225,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 8832,
+     "pairs_under_requirement": 40,
+     "same_footprint_under": 10,
+     "dru_footprint_scope_under": 20,
+     "under_body_under": 0,
+     "margin_thin": 29,
+     "min_gap_mm": 0.35,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In1.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 2562,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In2.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 2562,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "B.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 2850,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "",
+     "layer": "F.Cu",
+     "delta_v": 143.0,
+     "pairs_checked": 96,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/tank/RFOUT",
+   "voltage": 145.0,
+   "pairs_checked": 35,
+   "pairs": [
+    {
+     "other_net": "+40V",
+     "layer": "F.Cu",
+     "delta_v": 94.0,
+     "pairs_checked": 3570,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In1.Cu",
+     "delta_v": 94.0,
+     "pairs_checked": 1363,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In2.Cu",
+     "delta_v": 94.0,
+     "pairs_checked": 1363,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "B.Cu",
+     "delta_v": 94.0,
+     "pairs_checked": 1440,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 1428,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In1.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In2.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "B.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 1020,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In1.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In2.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "B.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 408,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In1.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In2.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "B.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BUCK_SW",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 969,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/FB",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 816,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RINJ",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 408,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RON",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 255,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/VCC",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 306,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 867,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In1.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In2.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "B.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_OFF",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 612,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_ON",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 306,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q1",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 306,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q2",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 306,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/L201_MID",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 153,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 14076,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 24,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In1.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 5307,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In2.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 5307,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "B.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 5700,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 1,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "",
+     "layer": "F.Cu",
+     "delta_v": 145.0,
+     "pairs_checked": 153,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/tank/TANK_A",
+   "voltage": 180.0,
+   "pairs_checked": 39,
+   "pairs": [
+    {
+     "other_net": "+40V",
+     "layer": "F.Cu",
+     "delta_v": 129.0,
+     "pairs_checked": 3220,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In1.Cu",
+     "delta_v": 129.0,
+     "pairs_checked": 1363,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "In2.Cu",
+     "delta_v": 129.0,
+     "pairs_checked": 1363,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+40V",
+     "layer": "B.Cu",
+     "delta_v": 129.0,
+     "pairs_checked": 1440,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 1288,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In1.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In2.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "B.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 920,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In1.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In2.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "B.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 368,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In1.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In2.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "B.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BUCK_SW",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 874,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/FB",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 736,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RINJ",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 368,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RON",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 230,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/VCC",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 276,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 782,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In1.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 58,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In2.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "B.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 60,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_OFF",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 552,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_ON",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 276,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q1",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 276,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q2",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 276,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/L201_MID",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 138,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "F.Cu",
+     "delta_v": 35.0,
+     "pairs_checked": 2346,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "In1.Cu",
+     "delta_v": 35.0,
+     "pairs_checked": 841,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "In2.Cu",
+     "delta_v": 35.0,
+     "pairs_checked": 841,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "B.Cu",
+     "delta_v": 35.0,
+     "pairs_checked": 900,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 12696,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In1.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 5307,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In2.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 5307,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "B.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 5700,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 1,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "",
+     "layer": "F.Cu",
+     "delta_v": 180.0,
+     "pairs_checked": 138,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/tank/TANK_B",
+   "voltage": 50.0,
+   "pairs_checked": 31,
+   "pairs": [
+    {
+     "other_net": "+5V",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 812,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In1.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "In2.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V",
+     "layer": "B.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 580,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In1.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "In2.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "+5V_DRV",
+     "layer": "B.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 232,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In1.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "In2.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BST",
+     "layer": "B.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/BUCK_SW",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 551,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/FB",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 464,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RINJ",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 232,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/RON",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 145,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/hk/VCC",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 174,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 493,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In1.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 28,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "In2.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 42,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/DRIVE",
+     "layer": "B.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 30,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_OFF",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 348,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_ON",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 174,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q1",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 174,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/GATE_Q2",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 174,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/stage/L201_MID",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 8004,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In1.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 2562,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "In2.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 2562,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "GND",
+     "layer": "B.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 2850,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "",
+     "layer": "F.Cu",
+     "delta_v": 50.0,
+     "pairs_checked": 87,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/SW",
+   "other_net": "/tank/TANK_A",
+   "voltage": 203.0,
+   "voltage_pair": true,
+   "pairs_checked": 4,
+   "pairs": [
+    {
+     "other_net": "/tank/TANK_A",
+     "layer": "F.Cu",
+     "delta_v": 203.0,
+     "pairs_checked": 1472,
+     "pairs_under_requirement": 3,
+     "same_footprint_under": 3,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.0,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_A",
+     "layer": "In1.Cu",
+     "delta_v": 203.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_A",
+     "layer": "In2.Cu",
+     "delta_v": 203.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_A",
+     "layer": "B.Cu",
+     "delta_v": 203.0,
+     "pairs_checked": 450,
+     "pairs_under_requirement": 3,
+     "same_footprint_under": 3,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.0,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/tank/TANK_A",
+   "other_net": "/tank/TANK_B",
+   "voltage": 151.0,
+   "voltage_pair": true,
+   "pairs_checked": 4,
+   "pairs": [
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "F.Cu",
+     "delta_v": 151.0,
+     "pairs_checked": 1334,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 3,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "In1.Cu",
+     "delta_v": 151.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "In2.Cu",
+     "delta_v": 151.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/TANK_B",
+     "layer": "B.Cu",
+     "delta_v": 151.0,
+     "pairs_checked": 450,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    }
+   ]
+  },
+  {
+   "net": "/tank/TANK_B",
+   "other_net": "/tank/RFOUT",
+   "voltage": 135.0,
+   "voltage_pair": true,
+   "pairs_checked": 4,
+   "pairs": [
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "F.Cu",
+     "delta_v": 135.0,
+     "pairs_checked": 1479,
+     "pairs_under_requirement": 3,
+     "same_footprint_under": 3,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.0,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "In1.Cu",
+     "delta_v": 135.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "In2.Cu",
+     "delta_v": 135.0,
+     "pairs_checked": 406,
+     "pairs_under_requirement": 0,
+     "same_footprint_under": 0,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": null,
+     "truncated": false
+    },
+    {
+     "other_net": "/tank/RFOUT",
+     "layer": "B.Cu",
+     "delta_v": 135.0,
+     "pairs_checked": 450,
+     "pairs_under_requirement": 3,
+     "same_footprint_under": 3,
+     "dru_footprint_scope_under": 0,
+     "under_body_under": 0,
+     "margin_thin": 0,
+     "min_gap_mm": 0.0,
+     "truncated": false
+    }
+   ]
+  }
+ ],
+ "skipped_absent_nets": [],
+ "skipped_low_voltage_pairs": [],
+ "coating": "soldermask",
+ "etch_tolerance_mm": 0.05,
+ "dru_footprint_scopes": [
+  {
+   "rule": "aiee_pkg_rating_Q201",
+   "ref": "Q201",
+   "min_mm": 0.35,
+   "courtyard_found": true,
+   "layer": "F.Cu"
+  },
+  {
+   "rule": "aiee_pkg_rating_Q202",
+   "ref": "Q202",
+   "min_mm": 0.35,
+   "courtyard_found": true,
+   "layer": "F.Cu"
+  }
+ ],
+ "not_judged": [
+  "/hk/VCC: a supply with no stated voltage, read as 0 V"
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:07+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

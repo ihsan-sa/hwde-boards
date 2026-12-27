@@ -159,4 +159,13 @@ Task file: PCB-0018-A_bldc-motor-driver/research/tasks/block-half-bridge-inverte
 - One spot stays closer, NRST at the debug header J601. The reason is in `requirements.md`, "GND clearance".
 - A via moved for clearance can land inside a pad. RT501's did, and `VIA-FILL.md` showed it as `NO`. Read that column after every move.
 - Waivers match by position, so nine of them stopped matching when their copper moved by under 1 mm. They point to the new positions now. One more was for a spot that is gone and now covers a new one, and one was added. None has the owner's approval as a release waiver.
-- Open: the snubber nets (SNB_*), the high-side gates (GATE_H*), Q_GATE and VCAP are not in the `voltages` list in `constraints.json`, so no rule holds them to the 0.4 or 0.5 mm that `requirements.md` asks of gate, boot, phase and VM nets. 39 net pairs are closer than 0.4 mm, down to 0.15 mm (SNB_LA to +3V3 is 0.153 mm). That is above the 0.13 mm IPC-2221B figure for coated tracks. Decide before an order: move them, or write them into the exceptions.
+- Done 2026-12-27, see the next section: the snubber nets (SNB_*), the high-side gates (GATE_H*), Q_GATE and VCAP were not in the `voltages` list in `constraints.json`, so no rule held them to 0.4 or 0.5 mm.
+
+## 2026-12-27 [P8][clearance] The snubber, gate, Q_GATE and VCAP nets now have the wide gaps
+- With the 11 nets in `voltages`, KiCad gave 46 errors in 22 net pairs. Now it gives 0. Only gaps to a pad count; track to track stays at 0.15 mm, like the other high-voltage nets.
+- Six parts moved, and none of them is fitted: R432, R434, R435, R436, C432 and C435. R435 was about 45 mm from C435, so that snubber would hardly have worked. Next time: place each snubber R beside its C before routing.
+- Q_GATE and VCAP are entered at 57 V, the same as the boot and gate nets. That is a guess on the safe side: `requirements.md` gives no figure for them.
+- No new exceptions. Six old ones point to new positions because their copper moved. The owner has not approved them as release waivers.
+- Run the place and drc_routed gates on the scratch copy too, before the board is put back. KiCad's check alone missed what they found.
+- `bom_cpl.py` overwrites the priced BOM files. If Digi-Key answers 429, take the priced files back from git.
+- The guide builds with lualatex, run three times in `reports/guide/`, with `TEXINPUTS=.:/opt/pdf-material-builder/references/house-style:`. The fallback style in pcb-flow looks different. Figure 1 is still the picture from before the move.

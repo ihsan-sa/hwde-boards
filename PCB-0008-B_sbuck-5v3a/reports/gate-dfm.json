@@ -3,7 +3,8 @@
   "gate": "dfm",
   "phase": "P9",
   "tool": "dfm",
-  "input": null,
+  "input": "kicad/PCB-0008-B_sbuck-5v3a.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -12,14 +13,393 @@
     "max_count": 0
   },
   "counts": {
-    "total": 16,
+    "total": 8,
     "by_severity": {
-      "warning": 16
+      "info": 2,
+      "warning": 6
     },
     "by_source": {
-      "check.dfm": 16
+      "check.dfm": 8
     }
   },
   "failing_count": 0,
-  "failing": []
+  "failing": [],
+  "warnings_count": 8,
+  "warnings": [
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        39.52,
+        55.025
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C2"
+      ],
+      "msg": "C2 (GND end 1.0 mm of copper leaving it, /COMPZ end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C2 (GND end 1.0 mm of copper leaving it, /COMPZ end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            39.52,
+            55.025
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "2",
+      "heavy_net": "GND",
+      "light_net": "/COMPZ",
+      "heavy_mm": 1.0,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        40.97,
+        57.425
+      ],
+      "layer": "F.Cu",
+      "net": "+VIN",
+      "refs": [
+        "R2"
+      ],
+      "msg": "R2 (+VIN end 3.65 mm of copper leaving it, /EN end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R2 (+VIN end 3.65 mm of copper leaving it, /EN end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            40.97,
+            57.425
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "+VIN",
+      "light_net": "/EN",
+      "heavy_mm": 3.65,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        39.32,
+        50.375
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R4"
+      ],
+      "msg": "the GND pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R4): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R4 (GND end 3.65 mm of copper leaving it, /RT end 0.2 mm)",
+          "pos": [
+            39.32,
+            50.375
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R4",
+          "pad": "2",
+          "heavy_mm": 3.65,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        58.97,
+        69.725
+      ],
+      "layer": "F.Cu",
+      "net": "+5V",
+      "refs": [
+        "R8"
+      ],
+      "msg": "the +5V pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R8): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R8 (+5V end 3.65 mm of copper leaving it, /LEDA end 0.2 mm)",
+          "pos": [
+            58.97,
+            69.725
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R8",
+          "pad": "1",
+          "heavy_mm": 3.65,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        43.47,
+        63.725
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R1"
+      ],
+      "msg": "the GND pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R1): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R1 (GND end 3.65 mm of copper leaving it, /QGATE end 0.2 mm)",
+          "pos": [
+            43.47,
+            63.725
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "R1",
+          "pad": "2",
+          "heavy_mm": 3.65,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        49.5,
+        54.0
+      ],
+      "layer": "F.Cu",
+      "net": "+5V",
+      "refs": [
+        "C3",
+        "R6"
+      ],
+      "msg": "the +5V pour on F.Cu joins one end of 2 0603-or-smaller chip(s) with far more copper than their other end (C3, R6): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C3 (+5V end 1.33 mm of copper leaving it, /FB end 0.2 mm)",
+          "pos": [
+            49.5,
+            54.0
+          ]
+        },
+        {
+          "msg": "R6 (+5V end 3.65 mm of copper leaving it, /FB end 0.4 mm)",
+          "pos": [
+            49.97,
+            52.425
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "C3",
+          "pad": "1",
+          "heavy_mm": 1.33,
+          "light_mm": 0.2
+        },
+        {
+          "ref": "R6",
+          "pad": "1",
+          "heavy_mm": 3.65,
+          "light_mm": 0.4
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        42.42,
+        43.625
+      ],
+      "layer": "F.Cu",
+      "net": "/SW",
+      "refs": [
+        "C1"
+      ],
+      "msg": "the /SW pour on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (C1): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C1 (/SW end 2.88 mm of copper leaving it, /BST end 0.2 mm)",
+          "pos": [
+            42.42,
+            43.625
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone",
+      "zone": null,
+      "parts": [
+        {
+          "ref": "C1",
+          "pad": "2",
+          "heavy_mm": 2.88,
+          "light_mm": 0.2
+        }
+      ]
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        40.0091,
+        51.3
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [],
+      "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+          "pos": [
+            40.0091,
+            51.3
+          ]
+        }
+      ],
+      "kind": "acid_trap",
+      "what": "notch",
+      "count": 1,
+      "angle_deg": 0.0
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "placement_visual",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "ran": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "passed": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
+    "sch": "sexpr_no_uuid:c955ff691aa7e1528fed8d231e8d8554df1b3e586181fadc02d68d5f046a8704",
+    "parts": null,
+    "dfm_waivers": null
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "dfm",
+    "status": "pass",
+    "attempts": 3,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
+      "sch": "sexpr_no_uuid:c955ff691aa7e1528fed8d231e8d8554df1b3e586181fadc02d68d5f046a8704",
+      "parts": null,
+      "dfm_waivers": null
+    }
+  }
 }

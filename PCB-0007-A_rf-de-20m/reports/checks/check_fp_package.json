@@ -1,0 +1,738 @@
+{
+ "script": "check_fp_package",
+ "status": "violations",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 6,
+  "by_severity": {
+   "warning": 5,
+   "error": 1
+  },
+  "by_source": {
+   "check_fp_package": 6
+  }
+ },
+ "violations": [
+  {
+   "check": "check_fp_package",
+   "severity": "warning",
+   "pos": [
+    42.635,
+    42.335
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C208"
+   ],
+   "msg": "C208 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "C208 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+     "pos": [
+      42.635,
+      42.335
+     ]
+    }
+   ],
+   "kind": "dielectric_mismatch",
+   "bought": "X7R",
+   "bought_from": "its model CC0603KRX7R0BB103 (parts.json)",
+   "other_codes": [
+    "C113803"
+   ],
+   "stated": [
+    {
+     "where": "architecture/sheets.md row",
+     "dielectric": [
+      "C0G"
+     ],
+     "text": "| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |"
+    }
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "error",
+   "pos": [
+    30.735,
+    63.91
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "U201 is C6423790 (LMG1020YFFR), a DSBGA-6 (0.8x1.2mm WCSP) part (parts.json; the part number from its parts.json row), but its footprint is aiee:BGA-6_L1.3-W0.8-P0.40-TL_PTMAG3001A2YBGR: the part is WLCSP, the footprint BGA. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "U201 is C6423790 (LMG1020YFFR), a DSBGA-6 (0.8x1.2mm WCSP) part (parts.json; the part number from its parts.json row), but its footprint is aiee:BGA-6_L1.3-W0.8-P0.40-TL_PTMAG3001A2YBGR: the part is WLCSP, the footprint BGA. Fix: the footprint the part's datasheet gives, or the part that fits these pads",
+     "pos": [
+      30.735,
+      63.91
+     ]
+    }
+   ],
+   "kind": "footprint_package_mismatch",
+   "footprint": "aiee:BGA-6_L1.3-W0.8-P0.40-TL_PTMAG3001A2YBGR",
+   "package": "DSBGA-6 (0.8x1.2mm WCSP)",
+   "part": "C6423790",
+   "part_from": "parts.json row",
+   "reasons": [
+    "the part is WLCSP, the footprint BGA"
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "warning",
+   "pos": [
+    37.635,
+    42.335
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C207"
+   ],
+   "msg": "C207 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "C207 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+     "pos": [
+      37.635,
+      42.335
+     ]
+    }
+   ],
+   "kind": "dielectric_mismatch",
+   "bought": "X7R",
+   "bought_from": "its model CC0603KRX7R0BB103 (parts.json)",
+   "other_codes": [
+    "C113803"
+   ],
+   "stated": [
+    {
+     "where": "architecture/sheets.md row",
+     "dielectric": [
+      "C0G"
+     ],
+     "text": "| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |"
+    }
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "warning",
+   "pos": [
+    37.635,
+    46.835
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C209"
+   ],
+   "msg": "C209 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "C209 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+     "pos": [
+      37.635,
+      46.835
+     ]
+    }
+   ],
+   "kind": "dielectric_mismatch",
+   "bought": "X7R",
+   "bought_from": "its model CC0603KRX7R0BB103 (parts.json)",
+   "other_codes": [
+    "C113803"
+   ],
+   "stated": [
+    {
+     "where": "architecture/sheets.md row",
+     "dielectric": [
+      "C0G"
+     ],
+     "text": "| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |"
+    }
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "warning",
+   "pos": [
+    42.635,
+    46.835
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C210"
+   ],
+   "msg": "C210 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "C210 is bought as an X7R part (from its model CC0603KRX7R0BB103 (parts.json)), but its architecture/sheets.md row says C0G (\"| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |\"); its LCSC Part field names another part, C113803, so one of the two codes is stale. A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+     "pos": [
+      42.635,
+      46.835
+     ]
+    }
+   ],
+   "kind": "dielectric_mismatch",
+   "bought": "X7R",
+   "bought_from": "its model CC0603KRX7R0BB103 (parts.json)",
+   "other_codes": [
+    "C113803"
+   ],
+   "stated": [
+    {
+     "where": "architecture/sheets.md row",
+     "dielectric": [
+      "C0G"
+     ],
+     "text": "| C207-C210 | 4x 10 nF / 100 V C0G 0603 | bus HF bank, **within 3 mm of L201's bus-side pad** |"
+    }
+   ]
+  },
+  {
+   "check": "check_fp_package",
+   "severity": "warning",
+   "pos": [
+    30.735,
+    62.335
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C202"
+   ],
+   "msg": "C202 is bought as an X7R part (from its model 0201B103K250NT (parts.json)), but its architecture/sheets.md row says C0G ('| C202 | 10 nF 0201 C0G | second VDD bypass, straddling the ball |'). A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+   "source": "check_fp_package",
+   "items": [
+    {
+     "msg": "C202 is bought as an X7R part (from its model 0201B103K250NT (parts.json)), but its architecture/sheets.md row says C0G ('| C202 | 10 nF 0201 C0G | second VDD bypass, straddling the ball |'). A class-2 part loses capacitance with bias and temperature that a C0G does not, and one class-2 code is not another's. Fix: the part number of the dielectric the design calls for, or the Value, parts.json and sheets.md made to name the one bought",
+     "pos": [
+      30.735,
+      62.335
+     ]
+    }
+   ],
+   "kind": "dielectric_mismatch",
+   "bought": "X7R",
+   "bought_from": "its model 0201B103K250NT (parts.json)",
+   "other_codes": [],
+   "stated": [
+    {
+     "where": "architecture/sheets.md row",
+     "dielectric": [
+      "C0G"
+     ],
+     "text": "| C202 | 10 nF 0201 C0G | second VDD bypass, straddling the ball |"
+    }
+   ]
+  }
+ ],
+ "judged": 60,
+ "not_judged": {
+  "the package names give only a mount": 8
+ },
+ "values_judged": 0,
+ "case_limits_judged": 51,
+ "dielectrics_judged": 45,
+ "parts": [
+  {
+   "ref": "C306",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C311",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C315",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C309",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "FB201",
+   "named": "C79382",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:L0805",
+   "ok": true
+  },
+  {
+   "ref": "C308",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C206",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R104",
+   "named": "C149504",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "C201",
+   "named": "C60474",
+   "from": "parts.json row",
+   "package": "0402",
+   "footprint": "aiee:C0402",
+   "ok": true
+  },
+  {
+   "ref": "C317",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C312",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C307",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C322",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R201",
+   "named": "C421954",
+   "from": "parts.json row",
+   "package": "2010",
+   "footprint": "aiee:R2010",
+   "ok": true
+  },
+  {
+   "ref": "C304",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C314",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C103",
+   "named": "C577211",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C111",
+   "named": "C113803",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C107",
+   "named": "C107059",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C203",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C108",
+   "named": "C22392398",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C104",
+   "named": "C577211",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R203",
+   "named": "C160081",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "C321",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C211",
+   "named": "C113793",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C213",
+   "named": "C106248",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C208",
+   "named": "C107059",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R204",
+   "named": "C160081",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "C305",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "J301",
+   "named": "C22418168",
+   "from": "parts.json row",
+   "package": "SMD, 7.76mm square land envelope, 10.40mm tall body, tape and reel 400/reel",
+   "footprint": "aiee:SMA-SMD_CONSMA001-SMD-G-T",
+   "ok": true
+  },
+  {
+   "ref": "U101",
+   "named": "C34355",
+   "from": "parts.json row",
+   "package": "SOIC-8-EP",
+   "footprint": "aiee:SOIC-8-EP_LM5017_TI-MRA08B",
+   "ok": true
+  },
+  {
+   "ref": "C303",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "U201",
+   "named": "C6423790",
+   "from": "parts.json row",
+   "package": "DSBGA-6 (0.8x1.2mm WCSP)",
+   "footprint": "aiee:BGA-6_L1.3-W0.8-P0.40-TL_PTMAG3001A2YBGR",
+   "ok": false
+  },
+  {
+   "ref": "C318",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C313",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C109",
+   "named": "C113803",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C301",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R101",
+   "named": "C270615",
+   "from": "parts.json row",
+   "package": "0402",
+   "footprint": "aiee:R0402",
+   "ok": true
+  },
+  {
+   "ref": "C207",
+   "named": "C107059",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C310",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C209",
+   "named": "C107059",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C106",
+   "named": "C125847",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:C0805",
+   "ok": true
+  },
+  {
+   "ref": "R202",
+   "named": "C421954",
+   "from": "parts.json row",
+   "package": "2010",
+   "footprint": "aiee:R2010",
+   "ok": true
+  },
+  {
+   "ref": "C105",
+   "named": "C113803",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C205",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C212",
+   "named": "C113793",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C110",
+   "named": "C113793",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "C210",
+   "named": "C107059",
+   "from": "parts.json row",
+   "package": "0603",
+   "footprint": "aiee:C0603",
+   "ok": true
+  },
+  {
+   "ref": "R102",
+   "named": "C25744",
+   "from": "parts.json row",
+   "package": "0402",
+   "footprint": "aiee:R0402",
+   "ok": true
+  },
+  {
+   "ref": "C319",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C316",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C202",
+   "named": "C285010",
+   "from": "parts.json row",
+   "package": "0201",
+   "footprint": "aiee:C0201",
+   "ok": true
+  },
+  {
+   "ref": "C204",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R103",
+   "named": "C149504",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "C320",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C302",
+   "named": "C113875",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "C323",
+   "named": "C541492",
+   "from": "parts.json row",
+   "package": "1206",
+   "footprint": "aiee:C1206",
+   "ok": true
+  },
+  {
+   "ref": "R205",
+   "named": "C160081",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "R206",
+   "named": "C160081",
+   "from": "parts.json row",
+   "package": "0805",
+   "footprint": "aiee:R0805",
+   "ok": true
+  },
+  {
+   "ref": "J201",
+   "named": "C22418168",
+   "from": "parts.json row",
+   "package": "SMD, 7.76mm square land envelope, 10.40mm tall body, tape and reel 400/reel",
+   "footprint": "aiee:SMA-SMD_CONSMA001-SMD-G-T",
+   "ok": true
+  }
+ ],
+ "lookup_errors": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:09+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

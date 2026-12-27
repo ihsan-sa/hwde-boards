@@ -3377,11 +3377,11 @@
    "kind": "undersized_track",
    "net": "/PHASE_A",
    "pos": [
-    44.955,
-    54.475
+    44.935,
+    54.625
    ],
-   "reason": "0.25 mm /PHASE_A track is a Kelvin / gate-return / voltage-sense / snubber tap. The FET pins it leaves also sit in the PHASE_A pour, which carries the phase current; this track carries signal current only.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "reason": "0.25 mm /PHASE_A track is a Kelvin / gate-return / voltage-sense / snubber tap. The FET pins it leaves also sit in the PHASE_A pour, which carries the phase current; this track carries signal current only. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); position updated a2764 2026-12-27"
   },
   {
    "check": "check_current",
@@ -3411,10 +3411,10 @@
    "net": "/PHASE_A",
    "pos": [
     45.73,
-    51.075
+    51.14
    ],
-   "reason": "0.25 mm /PHASE_A track is a Kelvin / gate-return / voltage-sense / snubber tap. The FET pins it leaves also sit in the PHASE_A pour, which carries the phase current; this track carries signal current only.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "reason": "0.25 mm /PHASE_A track is a Kelvin / gate-return / voltage-sense / snubber tap. The FET pins it leaves also sit in the PHASE_A pour, which carries the phase current; this track carries signal current only. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); position updated a2764 2026-12-27"
   },
   {
    "check": "check_current",
@@ -3751,11 +3751,11 @@
    "kind": "insufficient_transition_vias",
    "net": "/PHASE_B",
    "pos": [
-    63.825,
-    42.025
+    63.65,
+    42.95
    ],
-   "reason": "The /PHASE_B B.Cu output pour now runs unbroken from the low-side drain via field onto the THT test pad, at least 3.48 mm wide at every point from y 62 to 82 (measured on the fill after GHC and GLC left it and the pour was widened at the INA240 GND vias). This cluster is a parallel F.Cu stitch near the test pad or a Kelvin / voltage-sense / snubber / In1-hop tap carrying signal current.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "reason": "The /PHASE_B B.Cu output pour now runs unbroken from the low-side drain via field onto the THT test pad, at least 3.48 mm wide at every point from y 62 to 82 (measured on the fill after GHC and GLC left it and the pour was widened at the INA240 GND vias). This cluster is a parallel F.Cu stitch near the test pad or a Kelvin / voltage-sense / snubber / In1-hop tap carrying signal current. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); position updated a2764 2026-12-27"
   },
   {
    "check": "check_current",
@@ -4169,11 +4169,11 @@
    "kind": "insufficient_transition_vias",
    "net": "/power_stage/LS_SRC_A",
    "pos": [
-    39.85,
-    67.71
+    39.6233,
+    67.1067
    ],
-   "reason": "/power_stage/LS_SRC_A Kelvin tap from the low-side source to the gate driver / sense amp (0.45 mm via); the phase current runs FET source -> F.Cu LS_SRC pour -> shunt without changing layer.",
-   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review)"
+   "reason": "/power_stage/LS_SRC_A Kelvin tap from the low-side source to the gate driver / sense amp (0.45 mm via), grouped by the checker with the return via of the unfitted snubber R435/C432, which carries only snubber current; the phase current runs FET source -> F.Cu LS_SRC pour -> shunt without changing layer. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "brief to track bldc-motor-driver 2026-09-28 (planning-session instruction; for owner review); position updated a2764 2026-12-27"
   },
   {
    "check": "check_current",
@@ -4610,11 +4610,11 @@
    "net": "/PHASE_A",
    "refs": [],
    "pos": [
-    44.1632,
-    55.2472
+    44.14,
+    55.42
    ],
-   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): 10 A crosses PHASE_A at 1.22 mohm; the five fullest strips are all on B.Cu, the fullest at 77 % of its rating, and none warms more than 0.7 C. This F.Cu neck between vias is not one of them.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-27 (2 oz outer, 0.5 oz inner copper), 10 A from the phase's test pad to one FET: PHASE_A is 1.09 mohm to the high side and 0.96 mohm to the low side, about 1 % more than before the move. The five fullest strips are all on B.Cu. The fullest is the pour at the test pad (45.18,72.50), 165 % of a long track's rating as before the move, but short, and it warms under 0.1 C. No listed strip warms more than 0.7 C. This F.Cu neck between vias, 1.14 mm, is not one of them. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved); position updated a2764 2026-12-27, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",
@@ -4658,11 +4658,11 @@
    "net": "/PHASE_B",
    "refs": [],
    "pos": [
-    58.4022,
-    75.4291
+    57.9142,
+    75.1975
    ],
-   "reason": "Solved with check_irdrop on the board as laid out 2026-12-25 (2 oz outer, 0.5 oz inner copper): the fullest strip of PHASE_B is near here, 3.8 A on 0.66 mm of B.Cu at (56.50,75.16). That is 122 % of a long track's rating, but the strip is short, sits in wide copper and warms 0.003 C. The hottest listed strip of the net warms 1.4 C.",
-   "approved": "adfbe 2026-12-25, engineering call (not owner-approved)"
+   "reason": "Solved with check_irdrop on the board as laid out 2026-12-27 (2 oz outer, 0.5 oz inner copper), 10 A from the phase's test pad to one FET: PHASE_B is 1.20 mohm to the high side and 1.07 mohm to the low side, about 1 % less than before the move. The listed strip at this neck, 7.4 A on 2.95 mm of B.Cu at (57.68,75.07), is at 74 % of a long track's rating and warms 0.1 C. The fullest strip of the net is at 81 % and the hottest listed one warms 0.4 C. Position moved 2026-12-27: the same copper was shifted for the 57 V gaps.",
+   "approved": "adfbe 2026-12-25, engineering call (not owner-approved); position updated a2764 2026-12-27, engineering call (not owner-approved)"
   },
   {
    "check": "check_current",

@@ -1,0 +1,91 @@
+* u1_loop: the 5 V loop of U1 (AP64350) - phase margin and crossover
+* covers: U1 R5 C2 C3 R6 R7 L1 C10 C11 C12 C13 C14
+* source netlist: kicad/PCB-0008-B_sbuck-5v3a.net
+* rename map: comp = /COMP, z = /COMPZ (R5 to C2), fb = /FB, out = +5V, 0 = GND
+*
+* The loop is cut at COMP. 1 V goes into the power stage, v(comp) is what comes back.
+* Where v(comp) falls through 0 dB, its phase is the phase margin.
+*
+* Power stage: peak current mode, averaged, with the sampling of the current loop (Ridley's He).
+* Our cycle-by-cycle model of the same circuit reads up to 7 degrees less on the P chips and
+* within 4 degrees on the others.
+* U1, from the datasheet DS41976: 0.089 V/A current sense, 500 kHz with R4 = 200k.
+* The datasheet gives two different chips, so both are in here:
+*   P..  the printed numbers: gm 0.15 mS (p.18), ramp 1.87 V per cycle (Fig. 3)
+*   S..  what its load step pictures show (Figs 16 to 18, and one in the evaluation board's guide):
+*        gm 0.26 to 0.36 mS, ramp 0.25 to 0.31 V. Our fit, not a number from the maker.
+*   X..  gm three times the printed number, for chips that vary
+* Output capacitors: C10 to C14 are 5 x 22 uF. At 5 V, hot and aged, 62.7 to 96.8 uF is left
+*   (FINAL-NUMBERS.md, gen/root.py s2.2). C15 (4.7 uF) is left out.
+*
+* Wrong values, tried: what this board had before (R5 = 75k, C2 = 3.3n and 10 pF from COMP to
+* ground, no C3 across R6) gives 26 to 36 degrees on the P chips and 15 to 19 on the S chips at
+* 62.7 uF.  R5 = 75k alone in this deck gives 12 on the S chips and 0 on the X chips.
+.param R5=36k C2=2.2n C3=47p R6=105k R7=20k L1=6.8u
+.param Ts=2u Ri=0.089 Vset=5
+
+.subckt LOOP ctl comp gm=0.15m se=1.87 co=75u vi=12 io=3
+.param fm={1/((vi-Vset)/L1*Ri*Ts+se)}
+* duty = fm * (COMP - Ri * He * coil current); He = 1 - s Ts/2 + (s Ts/pi)^2
+Bcx cx 0 V = v(ctl) - {Ri}*( i(Vil) - {Ts/2/L1}*v(a) + {Ts*Ts/9.8696044/L1*1e6}*i(Vd) )
+Esw sw 0 cx 0 {vi*fm}
+L1 sw k {L1}
+Vil k m 0
+* 18.5 mOhm of the coil, and U1's switches: 75 mOhm on, 45 mOhm off
+Rdcr m out {0.0185+0.045+0.03*Vset/vi}
+Evl a 0 sw k 1
+Cd a b 1u
+Vd b 0 0
+Rload out 0 {Vset/io}
+Resr out y 0.5m
+Cout y 0 {co}
+R6 out fb {R6}
+C3 out fb {C3}
+R7 fb 0 {R7}
+Gea comp 0 fb 0 {gm}
+Rea comp 0 10meg
+Cpin comp 0 5p
+R5 comp z {R5}
+C2 z 0 {C2}
+.ends
+
+Vin ctl 0 DC 0 AC 1
+Xp1 ctl p1 LOOP gm=0.15m se=1.87 co=62.7u vi=7  io=3
+Xp2 ctl p2 LOOP gm=0.15m se=1.87 co=96.8u vi=12 io=3
+Xp3 ctl p3 LOOP gm=0.15m se=1.87 co=62.7u vi=18 io=3
+Xs1 ctl s1 LOOP gm=0.36m se=0.25 co=62.7u vi=7  io=3
+Xs2 ctl s2 LOOP gm=0.36m se=0.25 co=62.7u vi=12 io=3
+Xs3 ctl s3 LOOP gm=0.36m se=0.25 co=62.7u vi=18 io=3
+Xs4 ctl s4 LOOP gm=0.26m se=0.28 co=96.8u vi=12 io=3
+Xs5 ctl s5 LOOP gm=0.36m se=0.31 co=62.7u vi=12 io=1
+Xx1 ctl x1 LOOP gm=0.45m se=0.25 co=62.7u vi=7  io=3
+Xx2 ctl x2 LOOP gm=0.45m se=0.25 co=62.7u vi=12 io=3
+Xx3 ctl x3 LOOP gm=0.45m se=0.25 co=62.7u vi=18 io=3
+
+.ac dec 200 100 400k
+.meas ac fc_p1 WHEN vdb(p1)=0 FALL=LAST
+.meas ac fc_p2 WHEN vdb(p2)=0 FALL=LAST
+.meas ac fc_p3 WHEN vdb(p3)=0 FALL=LAST
+.meas ac fc_s1 WHEN vdb(s1)=0 FALL=LAST
+.meas ac fc_s2 WHEN vdb(s2)=0 FALL=LAST
+.meas ac fc_s3 WHEN vdb(s3)=0 FALL=LAST
+.meas ac fc_s4 WHEN vdb(s4)=0 FALL=LAST
+.meas ac fc_s5 WHEN vdb(s5)=0 FALL=LAST
+.meas ac fc_x1 WHEN vdb(x1)=0 FALL=LAST
+.meas ac fc_x2 WHEN vdb(x2)=0 FALL=LAST
+.meas ac fc_x3 WHEN vdb(x3)=0 FALL=LAST
+.meas ac r_p1 FIND vp(p1) WHEN vdb(p1)=0 FALL=LAST
+.meas ac r_p2 FIND vp(p2) WHEN vdb(p2)=0 FALL=LAST
+.meas ac r_p3 FIND vp(p3) WHEN vdb(p3)=0 FALL=LAST
+.meas ac r_s1 FIND vp(s1) WHEN vdb(s1)=0 FALL=LAST
+.meas ac r_s2 FIND vp(s2) WHEN vdb(s2)=0 FALL=LAST
+.meas ac r_s3 FIND vp(s3) WHEN vdb(s3)=0 FALL=LAST
+.meas ac r_s4 FIND vp(s4) WHEN vdb(s4)=0 FALL=LAST
+.meas ac r_s5 FIND vp(s5) WHEN vdb(s5)=0 FALL=LAST
+.meas ac r_x1 FIND vp(x1) WHEN vdb(x1)=0 FALL=LAST
+.meas ac r_x2 FIND vp(x2) WHEN vdb(x2)=0 FALL=LAST
+.meas ac r_x3 FIND vp(x3) WHEN vdb(x3)=0 FALL=LAST
+.meas ac pm_p param='min(r_p1,min(r_p2,r_p3))*57.29578'
+.meas ac pm_s param='min(r_s1,min(r_s2,min(r_s3,min(r_s4,r_s5))))*57.29578'
+.meas ac pm_x param='min(r_x1,min(r_x2,r_x3))*57.29578'
+.end

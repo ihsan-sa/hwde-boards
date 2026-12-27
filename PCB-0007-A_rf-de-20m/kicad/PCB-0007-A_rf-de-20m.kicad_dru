@@ -30,6 +30,11 @@
 	(constraint text_thickness (min 0.1500mm))
 	(condition "A.Type == 'text' && (A.Layer == 'F.Silkscreen' || A.Layer == 'B.Silkscreen')")
 )
+(rule "aiee_zone_clr_GND_F_Cu"
+	(layer "F.Cu")
+	(constraint clearance (min 0.3300mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && A.Name == ''")
+)
 # *:USB-C-SMD_MC-311D's own pads to its own NPTH pegs (#813): vendor geometry, reference/footprint_waivers.yaml
 (rule "aiee_fpwaive_hole_clearance_USB_C_SMD_MC_311D"
 	(constraint hole_clearance (min 0.1800mm))
@@ -385,6 +390,10 @@
 	(condition "A.intersectsCourtyard('Q202') && B.intersectsCourtyard('Q202') && A.Type != 'Zone' && B.Type != 'Zone'")
 )
 # Pours keep the spacing this board was routed and filled with, so a refill gives the same copper.
+(rule "pour_keep_GND"
+	(constraint clearance (min 0.1016mm))
+	(condition "A.Type == 'Zone' && A.NetName == 'GND' && B.NetName != '+40V' && B.NetName != '/SW' && B.NetName != '/tank/TANK_A' && B.NetName != '/tank/TANK_B' && B.NetName != '/tank/RFOUT'")
+)
 (rule "pour_keep_TANK_B"
 	(constraint clearance (min 0.4000mm))
 	(condition "A.NetName == '/tank/TANK_B' && (A.Type == 'Zone' || B.Type == 'Zone')")

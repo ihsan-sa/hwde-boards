@@ -694,55 +694,29 @@ mm2, the entire south leg is culled and the closure test finds ZERO holes. The r
 still looks like copper in a render, and is no longer a guard. Any change to the clearance floor
 or fab class must re-run the closure proof.
 
-## 2026-08-19 [P8][footprint][silk][review] `CONN-TH_2P-P5.00_WJ500V-5.08-2P` draws its silk entry arrows on the OPPOSITE face from its own 3D model's openings - a render of a footprint cannot outrank the part geometry it draws
+## 2026-08-19 [P8][footprint][silk][review] `CONN-TH_2P-P5.00_WJ500V-5.08-2P` takes its wire at local -y, where its silk arrows are. Measure how far a wire gets in, not whether a face has a hole
 
-J1 (library footprint **`CONN-TH_2P-P5.00_WJ500V-5.08-2P`**, `lib/aiee.pretty`) shipped rotated 180 degrees: its wire throats faced
-EAST, into the board. A render check had "confirmed" the orientation and passed it. The
-render was not misread - the artifact lied.
+Until 2026-12-27 this entry said the opposite, and on 2026-08-19 J1 was turned round because of it. That made the board
+wrong: the wires had to go in from the middle of the board. J1 is back at rot 90 with its wire side on the left edge.
 
-The footprint contradicts itself. Its pads sit on local y = 0 and its body is ASYMMETRIC
-about that pad row: F.Fab spans local y -5.64 .. +4.52 and F.CrtYd -5.5 .. +4.5, so the
-**4.50 mm face is local +y** and that is the wire-entry face on the vendor drawing (two
-3.0 mm openings, z 3.0-9.8, centred x = +/-2.54; the -y face is a solid wall). But the
-two `fp_poly` entry ARROWS on F.Silkscreen are drawn on local **-y** - the solid face.
-Arrows and throats point at opposite faces, so any check that reads the silk concludes
-the exact opposite of the truth, and does so confidently.
+What misled the August review: the 3D model has two 3.0 mm openings, z 3.0 to 9.8 mm, in the +y face, and the -y face
+looks solid in a render. Those openings are windows on the back of the clamp.
 
-THE TEST THAT WORKS. Measure the body asymmetry about the pad row from fab/courtyard
-geometry and match it to the vendor number, then apply the footprint transform yourself.
-At rot 90 KiCad maps local +y -> board +x, so the 4.52 face pointed east (into the board);
-at rot -90 it maps local +y -> board -x. After rotating, the courtyard reads x[19.955,
-30.045] about a pad row at x = 24.500 - west face 4.545 mm, east 5.545 mm - so the 4.50
-wire-entry face now points west, out of the board edge. That is a number, not a picture.
+What settles it:
+- The maker's drawing (WJ500V-5.08-XXP-1Y-00A, rev A, third-angle projection). The front view shows the wire funnels.
+  In the side view beside it the front is on the left, and the 4.50 mm runs from the pins to the right, so to the BACK.
+  The body is 10.00 mm deep, so the funnels are 5.50 mm from the pins. In the footprint that is local -y.
+- The 3D model. A line at wire height, on the pin, runs 8.4 mm in from -y. From +y it stops on metal after 0.8 mm.
+- The library's silk arrows, on -y, pointing in. They were right all along.
 
-CONSEQUENCES BEYOND THE ROTATION. (a) The pads SWAP: a 180-degree rotation of a 2-pin
-connector exchanges the nets at the two positions, so every net on it must be ripped and
-re-routed - here /AIN_RAW moved from y 41.600 to 36.520 and GND took its place. (b)
-place_edit REFUSES a footprint move on a routed board ("rip the affected nets FIRST, then
-move, then route fresh"; --allow-routed to override) - obey it, do not reach for the flag
-first. (c) THE ARROWS ARE PRINTED SILK, not just a library annoyance - they ship in F.SilkS on
-the fabricated board, so a corrected "SIG"/"GND" label and a contradictory arrow end up
-millimetres apart and a user who trusts the arrow is actively misled.
+`check_mating` knows this part now (`WJ500V-` in `reference/connector_mating.yaml`), so place and verify fail a board
+that has it backwards.
 
-FIXING THE ARROWS ON A BOARD INSTANCE IS UNOWNED. No pipeline writer can touch a
-footprint's `fp_poly`: place_swig's silk ops are TEXT only (add_text / remove_text /
-move_text, and remove_text matches `board.GetDrawings()` - board-frame gr_text - so it
-cannot see footprint children); route_edit does tracks/vias; board_edit does Edge.Cuts;
-fpfix takes `--lib <dir>.pretty` and never a board. Corrected here with a minimal SWIG
-worker following place_edit's own contract (stage a copy beside the board, edit under
-bundled python, re-parse + DRC the copy, os.replace only on success). PIPELINE GAP worth
-closing: a `mirror_fp_graphic` / `remove_fp_graphic` op on place_swig.
-
-THE MIRROR AXIS IS THE BODY, NOT THE PAD ROW. J1's silk body lines sit at x 19.855-20.105
-(west) and 30.015-30.265 (east), so the body's own axis is x = 25.06 - mirroring the arrow
-polys about THAT maps them onto the opposite face preserving their exact 0.015 mm abutment
-to the body outline, and reflecting along the arrow's own axis reverses head and tail, so
-the glyph stays a valid arrow pointing inward. Mirroring about the PAD ROW (x = 24.5)
-instead would have overhung the body by ~1 mm and collided with the new "SIG" label.
-Arrows moved x[27.000, 30.000] -> x[20.120, 23.120]; DRC 0, check_silk 0.
-
-The LIBRARY is still wrong and is deliberately NOT patched from here (a re-pull reverts
-it): anyone reusing `CONN-TH_2P-P5.00_WJ500V-5.08-2P` inherits the same trap.
+STILL TRUE FROM AUGUST. (a) Turning a 2-pin part by 180 degrees swaps the nets on its two pads, so both nets have to be
+taken out and routed again: here /AIN_RAW went from y 36.520 back to 41.600, and GND took its place. (b) place_edit
+refuses to move a part on a routed board: rip the nets first, then move, then route. (c) The arrows are printed silk, so
+they reach the finished board. The copy that was mirrored on this board in August is gone, and J1 is as the library
+draws it.
 
 ## 2026-08-19 [P7][guard-ring][silk][drc] Guard-ring leakage is set by what is INSIDE the ring - and the cheapest fix can be re-routing the GUARDED net, not moving the offender
 
@@ -765,6 +739,8 @@ at 4.600 mm total - put the stub on the east side and deleted both paths outrigh
 the via also nudged 0.2 mm west, the two GND conductors inside the ring now measure 0.350
 mm (pin 2, the irreducible pin gap) and 0.556 mm (the via). Scaling review's own 1/d model
 that is roughly 1.20 -> 0.52 mV, i.e. under the 0.78 mV the guard stops.
+(2026-12-27: the via moved 0.25 mm south, off pin 2's pad, so that the board can be ordered without
+filled vias. It is 0.511 mm from the node now, and pin 2 is still the nearest at 0.350 mm.)
 
 Generalise: before moving the offending conductor, check whether the GUARDED net has a
 degenerate spanning tree. Re-routing the victim can be free where moving the offender is
@@ -775,35 +751,13 @@ board setup enforces a 0.8 mm silk minimum. `check_silk` does NOT catch it (it i
 by design and never the oracle); `kicad-cli pcb drc` does. Size every scripted silk string
 at >= the board's own minimum and verify with kc drc.
 
-## 2026-08-19 [P6][P8][library][placement] A footprint can contradict ITSELF, and then a render check certifies the wrong orientation
+## 2026-08-19 [P6][P8][library][placement] When a review and a render disagree about a connector's direction, get the maker's drawing and read which projection it uses
 
-`CONN-TH_2P-P5.00_WJ500V-5.08-2P` in `lib/aiee.pretty` draws its silk wire-entry arrows
-on the OPPOSITE face from its own 3D model's openings. The placement agent did the right
-thing - it explicitly refused to trust the seed rotation and PROVED the mating direction
-with an orthographic side render - and got the wrong answer, because the render faithfully
-rendered a lie. The board went to routing with a screw terminal whose wire throats faced
-INTO the board: the field lead would have had to enter from the interior and lay back
-across the 1 Mohm string and the header ribbon.
+The placement agent put J1 the right way round, by the footprint's arrows and a side render. A fresh reviewer read the
+3D model's openings and called it backwards, and the board was changed to match the reviewer. The reviewer was wrong
+(see the entry on `WJ500V` above). The maker's drawing was open at the time, but its 4.50 mm was taken for the wire
+side. In a third-angle drawing the view to the right of the front view is the part seen from its right, so the front is
+on the left and the 4.50 mm is at the back.
 
-A fresh-context reviewer caught it by going to the 3D model's actual opening geometry
-(two 3.0 mm openings, z 3.0-9.8 mm, on the local +y face; the opposite face solid) and
-applying the rotation transform. The vendor drawing settles it: the body is ASYMMETRIC
-about the pin row, 4.50 mm on one side and 3.14 mm on the other, and the openings are on
-the 4.50 side. That asymmetry is the check - it is a NUMBER, not a picture.
-
-The rule to carry: **a render of a footprint cannot outrank the part geometry it draws.**
-When orientation matters (any connector with a mating direction), verify against a
-dimensioned asymmetry - courtyard or fab-layer extents about the pad row - or against the
-3D model, and treat footprint silk as decoration. Cost here: a full placement round-trip,
-a re-route of two nets, and the discovery that a 180-degree rotation SWAPS THE PADS, so
-"just rotate it" without re-routing would have shipped a differently-wrong board.
-
-Two follow-ons worth having. The library footprint is deliberately NOT patched - a re-pull
-reverts it - so anyone reusing it inherits the trap. And the wrong arrows were also
-PRINTED on the board instance, next to correct SIG/GND text: a user trusting the arrow
-over the text is actively misled by the board. Fixing that exposed a pipeline gap - no
-scripted op owns footprint-instance graphics (`remove_text` matches `board.GetDrawings()`,
-i.e. board-frame `gr_text` only; `route_edit` does copper, `board_edit` does Edge.Cuts,
-`fpfix` takes a `.pretty` and never a board), so it needed a one-off SWIG worker built on
-`place_edit`'s stage-verify-replace contract. A `mirror_fp_graphic` / `remove_fp_graphic`
-op on `place_swig` is the gap worth closing.
+The rule to carry: before turning a connector round, have two sources that agree on the wire or plug side, and make one
+of them the maker's drawing. A 3D model counts only if you measure how far in a wire or plug gets.

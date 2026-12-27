@@ -1,5 +1,12 @@
 """sbuck-5v3a root generator - THE WHOLE SCHEMATIC (one flat root sheet).
 
+*** 2026-12-27: DON'T RUN THIS FILE.  The sheet is drawn by drawing.py now, and
+its nets come from the .kicad_sch itself.  This file has not been run since that
+change, and it would write the old drawing.  It is kept for the sums below.  The
+values and codes in it were edited by hand to match the board.  R5, C2 and C3
+changed on 2026-12-27: section 2.8 is the one that counts, and sections 2.3 to
+2.7 are the design it replaced. ***
+
 7-18 V -> 5.0 V / 3.0 A synchronous buck module.  Architecture decision D8
 (`architecture/decisions.md`): ONE flat root sheet, no hierarchy, so every
 local label exports as `/NAME` and every power symbol exports BARE - the
@@ -44,7 +51,7 @@ them ends in _P/_N/_H/_L/DP/DM/+/- so `rules_gen.detect_diff_pairs` and
 would need a partner net that does not exist here anyway, and
 `constraints.json.diff_pairs` is an explicit empty list):
 
-    /VIN_RAW  J1.1 -> F1.1        (connector to fuse, UNFUSED)
+    /VIN_RAW  J1.2 -> F1.1        (connector to fuse, UNFUSED)
     /COMPZ    R5.2 -> C2.1        (Type-II series-RC internal node)
     /SNUBZ    R9.2 -> C16.1       (DNP snubber internal node)
     /LEDA     R8.2 -> D1.1        (LED anode)
@@ -274,6 +281,67 @@ so the gap class cannot come back silently.
 Also re-sourced by P3 and adopted here (see section 5): the feedback divider
 R6/R7, 115k/22.1k -> 105k/20.0k.
 
+--- 2.8 NEW VALUES, 2026-12-27: R5 36 k, C2 2.2 nF, C3 47 pF ACROSS R6 ---
+WHY.  The datasheet gives two different chips.  Its printed numbers are
+gm 0.15 mS (p.18) and a ramp of 1.87 V per cycle (Fig.3), and sections 2.3 to
+2.6 used the gm and left the ramp out.  Its load step pictures (Figs 16-18, and
+one in the evaluation board's guide) only fit a chip with gm 0.26-0.36 mS and a
+ramp of 0.25-0.31 V.  That is our fit, not the maker's number.  The same goes
+for its loop plot (Fig.29).
+
+With the old values (75 k, 3.3 nF, 10 pF from COMP to ground), at 62.7 uF:
+    a chip with the printed numbers      26 to 36 deg of phase margin
+    a chip like the one in the pictures  15 to 19 deg
+The floor is 45.  The loop was thin.  It was not unstable.
+
+WHAT CHANGED.
+  R5   75 k   -> 36 k    C23147   less gain, so the fast chips cross lower
+  C2   3.3 nF -> 2.2 nF  C1604    zero at 1/(2*pi*36k*2.2n) = 2.0 kHz
+  C3   10 pF  -> 47 pF   C1671    now across R6 (+5V to /FB), where the
+       datasheet has its C4.  Zero at 1/(2*pi*105k*47p) = 32 kHz, pole at
+       1/(2*pi*(105k||20k)*47p) = 202 kHz
+
+RESULTS (kicad/sims/u1_loop.cir and u1_step.cir, ngspice; the worst case has
+R5 1%, C2 10%, C3 5%, R6 and R7 0.1%, L1 20%, COMP pin 5 pF 40%):
+
+    phase margin           typical   worst    crossover, worst to worst
+    printed chip             63       56       12 to 22 kHz
+    chip in the pictures     62       51       34 to 167 kHz
+    gm three times printed   48       35       102 to 201 kHz
+
+    0 to 3 A in 1.2 us, 12 V, 62.7 uF, 200 mV allowed
+                           dip      overshoot at 3 to 0 A
+    chip in the pictures   143-163 mV   137-154 mV
+    chip in the loop plot  194 mV       180 mV   (202 mV with every part at
+                                                  its worst value)
+    printed chip           323 mV       272 mV   outside the 200 mV
+
+After 100 us the dip is back inside 2% on all of them.  With every part at its
+worst value the printed chip reads 4.885 V there, 15 mV short.  No R5, C2 and C3
+that keep the loop stable get a printed chip under 200 mV.
+
+After 3 A to 0 A the output takes 2 to 10 ms to come back inside 2%, not 100 us.
+U1 can't pull the output down, so only the LED's 1 mA does.  That is a sum
+(charge over current), no bench checks it, and no R5, C2 or C3 changes it.
+
+WHY 36 k.  33 k dips 209 mV on the loop plot's chip.  39 k leaves 56 deg where
+36 k leaves 62.
+
+fsw/10 (50 kHz) is not met on a chip like the pictures'.  It crosses at up to
+167 kHz, a third of fsw.  The bench has the sampling of the current loop in it
+(Ridley's He), and a cycle-by-cycle model of the same circuit agrees within 4
+deg on those chips and reads up to 7 deg less on the printed one.
+
+Section 2.4 turned the cap across R6 down because the gain at fsw/2 came out
+too high.  Now it is -29 dB or less on the printed chip and -6.5 to -15 dB on
+the pictures' chips, against the datasheet's -10 dB.  On those the phase runs
+out at 315 to 335 kHz, with the gain at -10 to -20 dB, but an averaged model
+says little above fsw/2.
+
+NOT KNOWN.  Nobody has measured this loop on a board.  Measure it with a
+network analyser before you rely on it.  R5, C2 and C3 are 0603 parts and can be
+changed with an iron.
+
 =====================================================================
 3.  UVLO DIVIDER - re-checked against the datasheet's own equations
 =====================================================================
@@ -364,9 +432,8 @@ stack +/-2% of ratio error on top and miss the 4.90-5.10 V window at the
 corner.  This is the constraint SIM-1 exists to defend - do not let a later
 phase substitute 1% parts to save cents.
 
-The divider is also the ONLY path by which R6/R7 touch the control loop
-(C3 is the COMP-side pole, not a feedforward across R6), and that path is
-the DC feedback factor alone - see the re-measurement in section 2.5.
+Since 2026-12-27 R6 and R7 also set C3's zero and pole (section 2.8), because C3
+sits across R6 again.  Changing them moves the loop as well as the 5 V.
 """
 from __future__ import annotations
 
@@ -399,7 +466,7 @@ S_L1 = "aiee:FAUL1050-6R8MT"
 S_CBULK = "aiee:KNM2100UF35V149EC0055"
 S_C47U = "aiee:1206B475K500NT"          # C5-C8, 4.7uF/50V 1206
 S_C100N = "aiee:CC0603KRX7R9BB104"      # C1, C9
-S_C33N = "aiee:CL10B332KB8NNNC"         # C2 (Ccomp)
+S_C33N = "aiee:CL10B332KB8NNNC"         # not used since 2026-12-27 (C2 was 3.3 nF)
 S_C22U = "aiee:TCC1210X7R226K250MT"     # C10-C14
 S_C47U8 = "aiee:CC0805KKX7R7BB475"      # C15
 S_R100K = "aiee:0603WAF1003T5E"
@@ -452,7 +519,7 @@ LCSC = {
     "R1": "C25803", "D2": "C173427", "C4": "C2982822",
     "C5": "C29823", "C6": "C29823", "C7": "C29823", "C8": "C29823",
     "C9": "C14663", "C1": "C14663", "U1": "C2071691", "R4": "C25811",
-    "C2": "C1613", "R2": "C16840", "R3": "C23352", "L1": "C5298292",
+    "C2": "C1604", "R2": "C16840", "R3": "C23352", "L1": "C5298292",
     "C10": "C49118556", "C11": "C49118556", "C12": "C49118556",
     "C13": "C49118556", "C14": "C49118556", "C15": "C277499",
     "D1": "C2297", "R8": "C4190",
@@ -460,9 +527,9 @@ LCSC = {
     # both 0603 - the 0603 R9 would have burned if ever populated):
     "R9": "C17958",          # 22R 1% 1206 0.25W  (1206W4F220JT5E)
     "C16": "C107177",        # 470pF C0G/NP0 1206 (CC1206JKNPOCBN471)
-    # P4 re-derivations (s2), sourced by P3 after the first P4 pass:
-    "R5": "C23242",          # 75k 1% 0603   (was placeholder 14k C22803)
-    "C3": "C106245",         # 10pF 50V C0G  (was placeholder 47pF C1671)
+    # The loop, 2026-12-27 (s2.8):
+    "R5": "C23147",          # 36k 1% 0603   (was 75k C23242)
+    "C3": "C1671",           # 47pF 50V C0G  (was 10pF C106245)
     # P3 re-source of the feedback divider for an exact 5.0000 V (s5):
     "R6": "C491109",         # 105k 0.1%     (was 115k C1509621)
     "R7": "C723637",         # 20.0k 0.1%    (was 22.1k C723484)
@@ -520,7 +587,7 @@ def build() -> schlib.Sheet:
     # J1/J2 are DNP for JLC assembly (sheets.md s5.8) and hand-soldered;
     # they must still carry pads, a BOM line and a CPL line.
     add(S_J, "J1", "SCREW_5.08_2P", (X0, Y_MAIN), F_CONN,
-        {"1": "VIN_RAW", "2": "GND"}, dnp=True,
+        {"1": "GND", "2": "VIN_RAW"}, dnp=True,
         note="DC INPUT 7-18V, LEFT short edge. DNP for assembly (Q25)")
     # F1: KiCad-stock Device:Fuse + hand-built vendor land (lib/EDITS.md #2).
     # 5 A slow-blow, 63 V, 20 mohm; sized for a shorted HS switch (D5).
@@ -573,7 +640,7 @@ def build() -> schlib.Sheet:
     add(S_L1, "L1", "6.8uH", (266.70, Y_MAIN), F_IND,
         {"1": "SW", "2": "+5V"})
     add(S_J, "J2", "SCREW_5.08_2P", (317.50, Y_MAIN), F_CONN,
-        {"1": "+5V", "2": "GND"}, dnp=True,
+        {"1": "GND", "2": "+5V"}, dnp=True,
         note="DC OUTPUT 5V 3A, RIGHT short edge. DNP for assembly (Q25)")
 
     # ============================================================ B1/B2 row
@@ -601,19 +668,18 @@ def build() -> schlib.Sheet:
     add(S_R200K, "R4", "200k 1%", (_col(1), Y_CONV), F_R0603,
         {"1": "RT", "2": "GND"},
         note="RT[kOhm]=100000/fsw[kHz] (Eq.7) -> 500 kHz")
-    # ---- Type-II compensation, re-derived: see section 2 of this file ----
-    add(S_R, "R5", "75k 1%", (_col(2), Y_CONV), F_R0603,
+    # ---- The loop's three parts: see section 2.8 of this file ----
+    add(S_R, "R5", "36k 1%", (_col(2), Y_CONV), F_R0603,
         {"1": "COMP", "2": "COMPZ"},
-        note="Rcomp, Eq.17 at fc=38kHz/COUT=85.2uF -> 75.4k. RE-DERIVED "
-             "from the vendor's 14k (which was for a 2x22uF bank)")
-    add(S_C33N, "C2", "3.3nF 50V X7R", (_col(3), Y_CONV), F_C0603,
+        note="Rcomp. 33k dips too far in a load step, 39k leaves too little "
+             "phase margin. See gen/root.py s2.8")
+    add(S_C, "C2", "2.2nF 50V X7R", (_col(3), Y_CONV), F_C0603,
         {"1": "COMPZ", "2": "GND"},
-        note="Ccomp, Eq.18 gives 1.9nF; 3.3nF is the sourced part and puts "
-             "the zero 643Hz BELOW the 1121Hz load pole (conservative)")
-    add(S_C, "C3", "10pF 50V C0G", (_col(4), Y_CONV), F_C0603,
-        {"1": "COMP", "2": "GND"},
-        note="Eq.19 COMP HF pole (8.5pF -> 10pF, fp=212kHz). NOT the Eq.20 "
-             "feedforward sheets.md names - see gen/root.py s2.4")
+        note="Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
+    add(S_C, "C3", "47pF 50V C0G", (_col(4), Y_CONV), F_C0603,
+        {"1": "+5V", "2": "FB"},
+        note="Feedforward across R6, where the datasheet has its C4. Zero at "
+             "32 kHz. See gen/root.py s2.8")
     # ---- EN / UVLO: 6.23 V rising, 5.33 V falling.  See section 3. -------
     add(S_R105K, "R2", "105k 1%", (_col(5), Y_CONV), F_R0603,
         {"1": "+VIN", "2": "EN"},

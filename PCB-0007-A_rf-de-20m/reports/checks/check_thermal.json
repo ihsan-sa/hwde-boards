@@ -1,0 +1,736 @@
+{
+ "script": "check_thermal",
+ "status": "violations",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 17,
+  "by_severity": {
+   "error": 7,
+   "warning": 10
+  },
+  "by_source": {
+   "check_thermal": 17
+  }
+ },
+ "violations": [
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    38.135,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "Q201 dissipates 4.78 W into 645 mm2 of GND copper: ~244 C rise (theta_JA ~51 C/W) > 25 C allowed; more vias won't change this reading (the screen already credits the GND inner planes and has no via lever past that): cut the loss, give Q201 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q201 dissipates 4.78 W into 645 mm2 of GND copper: ~244 C rise (theta_JA ~51 C/W) > 25 C allowed; more vias won't change this reading (the screen already credits the GND inner planes and has no via lever past that): cut the loss, give Q201 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+     "pos": [
+      38.135,
+      62.235
+     ]
+    }
+   ],
+   "kind": "thermal_area",
+   "power_w": 4.78,
+   "area_mm2": 645.0,
+   "theta_ja": 51.1055,
+   "rise_c": 244.2845,
+   "dt_allowed_c": 25.0
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    38.135,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "Q201 has 4 thermal via(s) to GND within 2.3 mm of its centre, under the 10 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q201 has 4 thermal via(s) to GND within 2.3 mm of its centre, under the 10 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+     "pos": [
+      38.135,
+      62.235
+     ]
+    }
+   ],
+   "kind": "thermal_vias",
+   "vias": 4,
+   "required": 10,
+   "power_w": 4.78,
+   "explicit": true,
+   "window_mm": 2.2656
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    38.135,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "Q202 dissipates 4.78 W into 645 mm2 of GND copper: ~244 C rise (theta_JA ~51 C/W) > 25 C allowed; more vias won't change this reading (the screen already credits the GND inner planes and has no via lever past that): cut the loss, give Q202 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air; only 3 via(s) near it reach the GND planes (the screen credits them from 4), and on its own F.Cu copper (78 mm2) it rises ~540 C",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q202 dissipates 4.78 W into 645 mm2 of GND copper: ~244 C rise (theta_JA ~51 C/W) > 25 C allowed; more vias won't change this reading (the screen already credits the GND inner planes and has no via lever past that): cut the loss, give Q202 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air; only 3 via(s) near it reach the GND planes (the screen credits them from 4), and on its own F.Cu copper (78 mm2) it rises ~540 C",
+     "pos": [
+      38.135,
+      66.435
+     ]
+    }
+   ],
+   "kind": "thermal_area",
+   "power_w": 4.78,
+   "area_mm2": 645.0,
+   "theta_ja": 51.1055,
+   "rise_c": 244.2845,
+   "dt_allowed_c": 25.0,
+   "rise_side_c": 540.3562
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    38.135,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "Q202 has 3 thermal via(s) to GND within 2.3 mm of its centre, under the 10 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q202 has 3 thermal via(s) to GND within 2.3 mm of its centre, under the 10 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+     "pos": [
+      38.135,
+      66.435
+     ]
+    }
+   ],
+   "kind": "thermal_vias",
+   "vias": 3,
+   "required": 10,
+   "power_w": 4.78,
+   "explicit": true,
+   "window_mm": 2.2656
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    78.6595,
+    56.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [
+    "L301"
+   ],
+   "msg": "L301 dissipates 8.10 W into 256 mm2 of /tank/TANK_A copper: ~624 C rise (theta_JA ~77 C/W) > 70 C allowed; more vias won't change this reading (the screen already credits the /tank/TANK_A inner planes and has no via lever past that): cut the loss, give L301 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L301 dissipates 8.10 W into 256 mm2 of /tank/TANK_A copper: ~624 C rise (theta_JA ~77 C/W) > 70 C allowed; more vias won't change this reading (the screen already credits the /tank/TANK_A inner planes and has no via lever past that): cut the loss, give L301 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+     "pos": [
+      78.6595,
+      56.9472
+     ]
+    }
+   ],
+   "kind": "thermal_area",
+   "power_w": 8.1,
+   "area_mm2": 255.679,
+   "theta_ja": 77.0046,
+   "rise_c": 623.7376,
+   "dt_allowed_c": 70.0
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    78.6595,
+    56.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [
+    "L301"
+   ],
+   "msg": "L301 (8.10 W) needs a thermal-via array to /tank/TANK_A (copper alone reaches ~51 C/W, and its budget is 9), but constraints thermal[L301].min_vias is 0, which switches that check off; it has 19 via(s). Remove the 0, state the count the datasheet asks, or waive it in verify-waivers.json with the reason",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L301 (8.10 W) needs a thermal-via array to /tank/TANK_A (copper alone reaches ~51 C/W, and its budget is 9), but constraints thermal[L301].min_vias is 0, which switches that check off; it has 19 via(s). Remove the 0, state the count the datasheet asks, or waive it in verify-waivers.json with the reason",
+     "pos": [
+      78.6595,
+      56.9472
+     ]
+    }
+   ],
+   "kind": "thermal_vias_suppressed",
+   "vias": 19,
+   "power_w": 8.1
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    90.5371,
+    101.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "L302 dissipates 5.40 W into 601 mm2 of /tank/TANK_B copper: ~283 C rise (theta_JA ~52 C/W) > 70 C allowed; more vias won't change this reading (the screen already credits the /tank/TANK_B inner planes and has no via lever past that): cut the loss, give L302 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L302 dissipates 5.40 W into 601 mm2 of /tank/TANK_B copper: ~283 C rise (theta_JA ~52 C/W) > 70 C allowed; more vias won't change this reading (the screen already credits the /tank/TANK_B inner planes and has no via lever past that): cut the loss, give L302 its datasheet theta_JA (theta_ja_c_w with theta_source), or add a heatsink or forced air",
+     "pos": [
+      90.5371,
+      101.9472
+     ]
+    }
+   ],
+   "kind": "thermal_area",
+   "power_w": 5.4,
+   "area_mm2": 601.0794,
+   "theta_ja": 52.3602,
+   "rise_c": 282.7453,
+   "dt_allowed_c": 70.0
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    90.5371,
+    101.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "L302 (5.40 W) needs a thermal-via array to /tank/TANK_B (copper alone reaches ~51 C/W, and its budget is 13), but constraints thermal[L302].min_vias is 0, which switches that check off; it has 7 via(s). Remove the 0, state the count the datasheet asks, or waive it in verify-waivers.json with the reason",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L302 (5.40 W) needs a thermal-via array to /tank/TANK_B (copper alone reaches ~51 C/W, and its budget is 13), but constraints thermal[L302].min_vias is 0, which switches that check off; it has 7 via(s). Remove the 0, state the count the datasheet asks, or waive it in verify-waivers.json with the reason",
+     "pos": [
+      90.5371,
+      101.9472
+     ]
+    }
+   ],
+   "kind": "thermal_vias_suppressed",
+   "vias": 7,
+   "power_w": 5.4
+  },
+  {
+   "check": "check_thermal",
+   "severity": "error",
+   "pos": [
+    50.635,
+    55.835
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "L202"
+   ],
+   "msg": "L202 has 3 thermal via(s) to +40V within 4.7 mm of its centre, under the 4 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L202 has 3 thermal via(s) to +40V within 4.7 mm of its centre, under the 4 its min_vias asks: add the missing vias (min_vias is the datasheet's floor; lower it only if the datasheet allows fewer)",
+     "pos": [
+      50.635,
+      55.835
+     ]
+    }
+   ],
+   "kind": "thermal_vias",
+   "vias": 3,
+   "required": 4,
+   "power_w": 0.36,
+   "explicit": true,
+   "window_mm": 4.6633
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    50.635,
+    47.335
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "L201",
+    "L202"
+   ],
+   "msg": "L201 passes alone (~22 C rise), but L202 heat the same +40V copper within 14 mm: 0.72 W together gives ~44 C, over the 40 C allowed. Spread the parts apart, give each its own copper, or cut the loss",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L201 passes alone (~22 C rise), but L202 heat the same +40V copper within 14 mm: 0.72 W together gives ~44 C, over the 40 C allowed. Spread the parts apart, give each its own copper, or cut the loss",
+     "pos": [
+      50.635,
+      47.335
+     ]
+    }
+   ],
+   "kind": "thermal_shared_copper",
+   "power_sum_w": 0.72,
+   "rise_shared_c": 44.1842,
+   "dt_allowed_c": 40.0
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    30.735,
+    63.91
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q201",
+    "Q202",
+    "U201"
+   ],
+   "msg": "U201 passes alone (~21 C rise), but Q201, Q202 heat the same GND copper within 14 mm: 9.98 W together gives ~510 C, over the 40 C allowed (its 2128 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "U201 passes alone (~21 C rise), but Q201, Q202 heat the same GND copper within 14 mm: 9.98 W together gives ~510 C, over the 40 C allowed (its 2128 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
+     "pos": [
+      30.735,
+      63.91
+     ]
+    }
+   ],
+   "kind": "thermal_shared_copper",
+   "power_sum_w": 9.98,
+   "rise_shared_c": 510.0329,
+   "dt_allowed_c": 40.0
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    38.135,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q201"
+   ],
+   "msg": "Q201 runs at ~269 C on the bench (25 C air + ~244 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q201 runs at ~269 C on the bench (25 C air + ~244 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      38.135,
+      62.235
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 269.2845
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    38.135,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "Q202"
+   ],
+   "msg": "Q202 runs at ~269 C on the bench (25 C air + ~244 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "Q202 runs at ~269 C on the bench (25 C air + ~244 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      38.135,
+      66.435
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 269.2845
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    78.6595,
+    56.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [
+    "L301"
+   ],
+   "msg": "L301 runs at ~649 C on the bench (25 C air + ~624 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L301 runs at ~649 C on the bench (25 C air + ~624 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      78.6595,
+      56.9472
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 648.7376
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    90.5371,
+    101.9472
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [
+    "L302"
+   ],
+   "msg": "L302 runs at ~308 C on the bench (25 C air + ~283 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L302 runs at ~308 C on the bench (25 C air + ~283 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      90.5371,
+      101.9472
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 307.7453
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    21.635,
+    66.335
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C101",
+    "Q201"
+   ],
+   "msg": "C101 is an electrolytic capacitor, whose life halves every 10 C with heat; Q201 loses 4.78 W (its thermal entry) 8.4 mm away, edge to edge (under 10 mm): move it off, or name it in thermal[Q201].near_ok with the reason",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "C101 is an electrolytic capacitor, whose life halves every 10 C with heat; Q201 loses 4.78 W (its thermal entry) 8.4 mm away, edge to edge (under 10 mm): move it off, or name it in thermal[Q201].near_ok with the reason",
+     "pos": [
+      21.635,
+      66.335
+     ]
+    }
+   ],
+   "kind": "thermal_neighbour",
+   "near": "C101",
+   "near_class": "electrolytic",
+   "gap_mm": 8.375,
+   "power_w": 4.78
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    21.635,
+    66.335
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C101",
+    "Q202"
+   ],
+   "msg": "C101 is an electrolytic capacitor, whose life halves every 10 C with heat; Q202 loses 4.78 W (its thermal entry) 8.4 mm away, edge to edge (under 10 mm): move it off, or name it in thermal[Q202].near_ok with the reason",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "C101 is an electrolytic capacitor, whose life halves every 10 C with heat; Q202 loses 4.78 W (its thermal entry) 8.4 mm away, edge to edge (under 10 mm): move it off, or name it in thermal[Q202].near_ok with the reason",
+     "pos": [
+      21.635,
+      66.335
+     ]
+    }
+   ],
+   "kind": "thermal_neighbour",
+   "near": "C101",
+   "near_class": "electrolytic",
+   "gap_mm": 8.375,
+   "power_w": 4.78
+  }
+ ],
+ "checked": [
+  {
+   "ref": "Q201",
+   "net": "GND",
+   "power_w": 4.78,
+   "power_limit_w": 0.4892,
+   "area_mm2": 645.0,
+   "area_raw_mm2": 2042.7279,
+   "copper_clamped": true,
+   "theta_ja": 51.1055,
+   "rise_c": 244.2845,
+   "dt_allowed_c": 25.0,
+   "vias_near_part": 4,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 1938.3363,
+   "theta_spread_cw": 40.3852,
+   "theta_sheet_cw": 36.1112,
+   "planes_credited": true,
+   "planes_credit_vias": 4,
+   "area_side_mm2": 59.2119,
+   "theta_side_cw": 118.8408,
+   "rise_side_c": 568.059,
+   "power_limit_side_w": 0.2104,
+   "min_vias": 10
+  },
+  {
+   "ref": "Q202",
+   "net": "GND",
+   "power_w": 4.78,
+   "power_limit_w": 0.4892,
+   "area_mm2": 645.0,
+   "area_raw_mm2": 2072.3747,
+   "copper_clamped": true,
+   "theta_ja": 51.1055,
+   "rise_c": 244.2845,
+   "dt_allowed_c": 25.0,
+   "vias_near_part": 3,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 2043.0801,
+   "theta_spread_cw": 40.1214,
+   "theta_sheet_cw": 36.1112,
+   "planes_credited": false,
+   "planes_credit_vias": 4,
+   "area_side_mm2": 78.4205,
+   "theta_side_cw": 113.0452,
+   "rise_side_c": 540.3562,
+   "power_limit_side_w": 0.2212,
+   "min_vias": 10
+  },
+  {
+   "ref": "L301",
+   "net": "/tank/TANK_A",
+   "power_w": 8.1,
+   "power_limit_w": 0.909,
+   "area_mm2": 255.679,
+   "area_raw_mm2": 255.679,
+   "copper_clamped": false,
+   "theta_ja": 77.0046,
+   "rise_c": 623.7376,
+   "dt_allowed_c": 70.0,
+   "vias_near_part": 19,
+   "multilayer": true,
+   "copper_sat_mm2": 2155.6838,
+   "area_far_mm2": 496.8388,
+   "theta_spread_cw": 56.4692,
+   "theta_sheet_cw": 39.4194,
+   "planes_credited": true,
+   "planes_credit_vias": 1,
+   "area_side_mm2": 25.0,
+   "theta_side_cw": 130.4126,
+   "rise_side_c": 1056.3423,
+   "power_limit_side_w": 0.5368,
+   "min_vias": 0
+  },
+  {
+   "ref": "L302",
+   "net": "/tank/TANK_B",
+   "power_w": 5.4,
+   "power_limit_w": 1.3369,
+   "area_mm2": 601.0794,
+   "area_raw_mm2": 601.0794,
+   "copper_clamped": false,
+   "theta_ja": 52.3602,
+   "rise_c": 282.7453,
+   "dt_allowed_c": 70.0,
+   "vias_near_part": 7,
+   "multilayer": true,
+   "copper_sat_mm2": 2170.6633,
+   "area_far_mm2": 565.2285,
+   "theta_spread_cw": 53.5733,
+   "theta_sheet_cw": 39.0324,
+   "planes_credited": true,
+   "planes_credit_vias": 1,
+   "area_side_mm2": 300.5819,
+   "theta_side_cw": 71.4381,
+   "rise_side_c": 385.7655,
+   "power_limit_side_w": 0.9799,
+   "min_vias": 0
+  },
+  {
+   "ref": "L201",
+   "net": "+40V",
+   "power_w": 0.36,
+   "power_limit_w": 0.6518,
+   "area_mm2": 413.2785,
+   "area_raw_mm2": 413.2785,
+   "copper_clamped": false,
+   "theta_ja": 61.367,
+   "rise_c": 22.0921,
+   "dt_allowed_c": 40.0,
+   "vias_near_part": 17,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 534.0837,
+   "theta_spread_cw": 54.7882,
+   "theta_sheet_cw": 36.11,
+   "planes_credited": true,
+   "planes_credit_vias": 4,
+   "area_side_mm2": 257.504,
+   "theta_side_cw": 76.7571,
+   "rise_side_c": 27.6325,
+   "power_limit_side_w": 0.5211,
+   "min_vias": 4,
+   "rise_shared_c": 44.1842
+  },
+  {
+   "ref": "L202",
+   "net": "+40V",
+   "power_w": 0.36,
+   "power_limit_w": 0.6792,
+   "area_mm2": 453.2422,
+   "area_raw_mm2": 453.2422,
+   "copper_clamped": false,
+   "theta_ja": 58.8898,
+   "rise_c": 21.2003,
+   "dt_allowed_c": 40.0,
+   "vias_near_part": 3,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 607.1562,
+   "theta_spread_cw": 52.1724,
+   "theta_sheet_cw": 36.11,
+   "planes_credited": false,
+   "planes_credit_vias": 4,
+   "area_side_mm2": 0.0,
+   "theta_side_cw": 140.0,
+   "rise_side_c": 50.4,
+   "power_limit_side_w": 0.2857,
+   "min_vias": 4,
+   "rise_shared_c": 42.4006
+  },
+  {
+   "ref": "U201",
+   "net": "GND",
+   "power_w": 0.42,
+   "power_limit_w": 0.7827,
+   "area_mm2": 645.0,
+   "area_raw_mm2": 2127.7227,
+   "copper_clamped": true,
+   "theta_ja": 51.1055,
+   "rise_c": 21.4643,
+   "dt_allowed_c": 40.0,
+   "vias_near_part": 3,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 2082.1825,
+   "theta_spread_cw": 40.03,
+   "theta_sheet_cw": 36.1112,
+   "planes_credited": true,
+   "planes_credit_vias": 2,
+   "area_side_mm2": 1.3032,
+   "theta_side_cw": 139.4746,
+   "rise_side_c": 58.5793,
+   "power_limit_side_w": 0.2868,
+   "min_vias": 2,
+   "rise_shared_c": 510.0329
+  },
+  {
+   "ref": "U101",
+   "net": "GND",
+   "power_w": 0.13,
+   "power_limit_w": 0.7827,
+   "area_mm2": 645.0,
+   "area_raw_mm2": 1826.6857,
+   "copper_clamped": true,
+   "theta_ja": 51.1055,
+   "rise_c": 6.6437,
+   "dt_allowed_c": 40.0,
+   "vias_near_part": 6,
+   "multilayer": true,
+   "copper_sat_mm2": 2226.8365,
+   "area_far_mm2": 1734.283,
+   "theta_spread_cw": 40.9937,
+   "theta_sheet_cw": 36.1098,
+   "planes_credited": true,
+   "planes_credit_vias": 4,
+   "area_side_mm2": 85.7042,
+   "theta_side_cw": 110.9686,
+   "rise_side_c": 14.4259,
+   "power_limit_side_w": 0.3605,
+   "min_vias": 4,
+   "rise_shared_c": 6.6437
+  }
+ ],
+ "not_judged": [
+  "L202: ~21 C rise with the +40V inner planes credited, ~50 C on its own F.Cu copper (0.0 mm2), against 40 C allowed; it has 3 thermal via(s) near it, under the 4 the screen needs to credit the planes, so it can't tell which holds (add >= 4 vias to the +40V planes to settle it)"
+ ],
+ "neighbours": [
+  {
+   "ref": "Q201",
+   "near": "C101",
+   "class": "electrolytic",
+   "gap_mm": 8.375,
+   "power_w": 4.78
+  },
+  {
+   "ref": "Q202",
+   "near": "C101",
+   "class": "electrolytic",
+   "gap_mm": 8.375,
+   "power_w": 4.78
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:08+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

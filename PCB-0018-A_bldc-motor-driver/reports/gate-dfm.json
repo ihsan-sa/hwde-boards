@@ -4,7 +4,7 @@
   "phase": "P9",
   "tool": "dfm",
   "input": "kicad/PCB-0018-A_bldc-motor-driver.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:999ba14192bd2676aaa8f66231c47f0f400faf8ab328e613d66fae58d8be1155",
+  "input_digest": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -13,19 +13,19 @@
     "max_count": 0
   },
   "counts": {
-    "total": 34,
+    "total": 35,
     "by_severity": {
-      "info": 10,
+      "info": 11,
       "warning": 24
     },
     "by_source": {
-      "check.dfm": 33,
+      "check.dfm": 34,
       "https://jlcpcb.com/capabilities/pcb-assembly-capabilities": 1
     }
   },
   "failing_count": 0,
   "failing": [],
-  "warnings_count": 34,
+  "warnings_count": 35,
   "warnings": [
     {
       "check": "dfm",
@@ -219,11 +219,11 @@
       "refs": [
         "R422"
       ],
-      "msg": "R422 (/power_stage/LS_SRC_A end 1.57 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "msg": "R422 (/power_stage/LS_SRC_A end 1.94 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
       "source": "check.dfm",
       "items": [
         {
-          "msg": "R422 (/power_stage/LS_SRC_A end 1.57 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "msg": "R422 (/power_stage/LS_SRC_A end 1.94 mm of copper leaving it, /power_stage/GATE_LA end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
           "pos": [
             39.5,
             64.56
@@ -234,7 +234,7 @@
       "pad": "2",
       "heavy_net": "/power_stage/LS_SRC_A",
       "light_net": "/power_stage/GATE_LA",
-      "heavy_mm": 1.57,
+      "heavy_mm": 1.94,
       "light_mm": 0.2
     },
     {
@@ -295,6 +295,36 @@
       "heavy_net": "/PHASE_B",
       "light_net": "/VSENSE_B",
       "heavy_mm": 1.33,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        66.5,
+        84.5
+      ],
+      "layer": "F.Cu",
+      "net": "/PHASE_C",
+      "refs": [
+        "R514"
+      ],
+      "msg": "R514 (/PHASE_C end 0.76 mm of copper leaving it, /VSENSE_C end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R514 (/PHASE_C end 0.76 mm of copper leaving it, /VSENSE_C end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            66.5,
+            84.5
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "/PHASE_C",
+      "light_net": "/VSENSE_C",
+      "heavy_mm": 0.76,
       "light_mm": 0.2
     },
     {
@@ -391,40 +421,6 @@
           "ref": "R205",
           "pad": "2",
           "heavy_mm": 0.79,
-          "light_mm": 0.2
-        }
-      ]
-    },
-    {
-      "check": "dfm",
-      "severity": "warning",
-      "pos": [
-        66.5,
-        84.5
-      ],
-      "layer": "F.Cu",
-      "net": "/PHASE_C",
-      "refs": [
-        "R514"
-      ],
-      "msg": "the /PHASE_C pour 'hopstub_PHASE_C' on F.Cu joins one end of 1 0603-or-smaller chip(s) with far more copper than their other end (R514): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
-      "source": "check.dfm",
-      "items": [
-        {
-          "msg": "R514 (/PHASE_C end 0.76 mm of copper leaving it, /VSENSE_C end 0.2 mm)",
-          "pos": [
-            66.5,
-            84.5
-          ]
-        }
-      ],
-      "kind": "dfm_tombstone",
-      "zone": "hopstub_PHASE_C",
-      "parts": [
-        {
-          "ref": "R514",
-          "pad": "1",
-          "heavy_mm": 0.76,
           "light_mm": 0.2
         }
       ]
@@ -616,7 +612,7 @@
       "source": "check.dfm",
       "items": [
         {
-          "msg": "R421 (/PHASE_A end 3.65 mm of copper leaving it, /power_stage/GATE_HA end 0.26 mm)",
+          "msg": "R421 (/PHASE_A end 3.65 mm of copper leaving it, /power_stage/GATE_HA end 0.19 mm)",
           "pos": [
             38.396,
             59.886
@@ -637,7 +633,7 @@
           "ref": "R421",
           "pad": "2",
           "heavy_mm": 3.65,
-          "light_mm": 0.26
+          "light_mm": 0.19
         },
         {
           "ref": "R510",
@@ -1095,6 +1091,50 @@
         }
       ],
       "kind": "both_sides_needs_panel"
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        18.865,
+        73.76
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C102",
+        "Q101",
+        "R204",
+        "U101"
+      ],
+      "msg": "U101 is close for a soldering iron to Q101 (0.84 mm), R204 (0.96 mm), C102 (1.22 mm), pad to pad; soldered by hand: U101. Leave 1.27 mm (50 mil) or more: an iron's tip and solder reach the next pad below that",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "U101 pad 2 to Q101 pad 5: 0.84 mm",
+          "pos": [
+            18.865,
+            73.76
+          ]
+        },
+        {
+          "msg": "U101 pad 5 to R204 pad 1: 0.96 mm",
+          "pos": [
+            13.26,
+            73.135
+          ]
+        },
+        {
+          "msg": "U101 pad 4 to C102 pad 2: 1.22 mm",
+          "pos": [
+            16.695,
+            72.095
+          ]
+        }
+      ],
+      "kind": "dfm_iron_room",
+      "gap_mm": 0.84,
+      "limit_mm": 1.27
     }
   ],
   "coverage": {
@@ -1115,6 +1155,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -1139,6 +1180,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -1163,6 +1205,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -1180,7 +1223,7 @@
     }
   },
   "input_hashes": {
-    "pcb": "sexpr_no_uuid:999ba14192bd2676aaa8f66231c47f0f400faf8ab328e613d66fae58d8be1155",
+    "pcb": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
     "sch": "sexpr_no_uuid:e3e7c26289f57d4c05bdaf1dc1ffe122a36d1f4630d5fbfc29e875c798d9fb2c",
     "parts": null,
     "dfm_waivers": null
@@ -1188,12 +1231,12 @@
   "record_result": {
     "ok": true,
     "recorded": true,
-    "workspace": ".",
+    "workspace": "PCB-0018-A_bldc-motor-driver",
     "gate": "dfm",
     "status": "pass",
-    "attempts": 12,
+    "attempts": 14,
     "inputs": {
-      "pcb": "sexpr_no_uuid:999ba14192bd2676aaa8f66231c47f0f400faf8ab328e613d66fae58d8be1155",
+      "pcb": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
       "sch": "sexpr_no_uuid:e3e7c26289f57d4c05bdaf1dc1ffe122a36d1f4630d5fbfc29e875c798d9fb2c",
       "parts": null,
       "dfm_waivers": null

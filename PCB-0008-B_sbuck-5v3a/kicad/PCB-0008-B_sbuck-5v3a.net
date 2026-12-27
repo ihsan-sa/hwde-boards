@@ -1,19 +1,19 @@
 (export
 	(version "E")
 	(design
-		(source "sbuck-5v3a\\kicad\\sbuck-5v3a.kicad_sch")
-		(date "2026-08-09T02:20:04")
-		(tool "Eeschema 10.0.3")
+		(source "PCB-0008-B_sbuck-5v3a/kicad/PCB-0008-B_sbuck-5v3a.kicad_sch")
+		(date "2026-12-27T04:42:22")
+		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "sbuck-5v3a  7-18V -> 5.0V 3.0A synchronous buck (AP64350)")
+				(title "5 V, 3 A buck converter")
 				(company "ai-ee")
 				(rev "A")
 				(date "2026-08-09")
-				(source "sbuck-5v3a.kicad_sch")
+				(source "PCB-0008-B_sbuck-5v3a.kicad_sch")
 				(comment
 					(number "1")
 					(value "")
@@ -73,9 +73,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -87,15 +87,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -118,13 +114,13 @@
 		)
 		(comp
 			(ref "C2")
-			(value "3.3nF 50V X7R")
+			(value "2.2nF 50V X7R")
 			(footprint "aiee:C0603")
 			(fields
 				(field
-					(name "LCSC") "C1613")
+					(name "LCSC") "C1604")
 				(field
-					(name "Note") "Ccomp, Eq.18 gives 1.9nF; 3.3nF is the sourced part and puts the zero 643Hz BELOW the 1121Hz load pole (conservative)")
+					(name "Note") "Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
 				(field
 					(name "Footprint") "aiee:C0603")
 				(field
@@ -135,29 +131,25 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
-				(part "CL10B332KB8NNNC")
-				(description "3.3nF (332) ±10% 50V")
+				(lib "drawn")
+				(part "C")
+				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C1613")
+				(value "C1604")
 			)
 			(property
 				(name "Note")
-				(value "Ccomp, Eq.18 gives 1.9nF; 3.3nF is the sourced part and puts the zero 643Hz BELOW the 1121Hz load pole (conservative)")
+				(value "Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -180,13 +172,13 @@
 		)
 		(comp
 			(ref "C3")
-			(value "10pF 50V C0G")
+			(value "47pF 50V C0G")
 			(footprint "aiee:C0603")
 			(fields
 				(field
-					(name "LCSC") "C106245")
+					(name "LCSC") "C1671")
 				(field
-					(name "Note") "Eq.19 COMP HF pole (8.5pF -> 10pF, fp=212kHz). NOT the Eq.20 feedforward sheets.md names - see gen/root.py s2.4")
+					(name "Note") "Feedforward across R6, where the datasheet has its C4. Zero at 32 kHz. See gen/root.py s2.8")
 				(field
 					(name "Footprint") "aiee:C0603")
 				(field
@@ -197,33 +189,25 @@
 				)
 			)
 			(libsource
-				(lib "Device")
+				(lib "drawn")
 				(part "C")
-				(description "Unpolarized capacitor")
+				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C106245")
+				(value "C1671")
 			)
 			(property
 				(name "Note")
-				(value "Eq.19 COMP HF pole (8.5pF -> 10pF, fp=212kHz). NOT the Eq.20 feedforward sheets.md names - see gen/root.py s2.4")
+				(value "Feedforward across R6, where the datasheet has its C4. Zero at 32 kHz. See gen/root.py s2.8")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "cap capacitor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "C_*")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -263,7 +247,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "KNM2100UF35V149EC0055")
 				(description "")
 			)
@@ -277,15 +261,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Solid Polymer Electrolytic Capacitor")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -323,9 +303,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206B475K500NT")
-				(description "4.7uF (475) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -333,15 +313,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -379,9 +355,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206B475K500NT")
-				(description "4.7uF (475) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -389,15 +365,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -435,9 +407,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206B475K500NT")
-				(description "4.7uF (475) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -445,15 +417,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -491,9 +459,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206B475K500NT")
-				(description "4.7uF (475) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -501,15 +469,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -547,9 +511,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -557,15 +521,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -603,7 +563,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "TCC1210X7R226K250MT")
 				(description "")
 			)
@@ -613,11 +573,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -655,7 +615,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "TCC1210X7R226K250MT")
 				(description "")
 			)
@@ -665,11 +625,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -707,7 +667,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "TCC1210X7R226K250MT")
 				(description "")
 			)
@@ -717,11 +677,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -759,7 +719,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "TCC1210X7R226K250MT")
 				(description "")
 			)
@@ -769,11 +729,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -811,7 +771,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "TCC1210X7R226K250MT")
 				(description "")
 			)
@@ -821,11 +781,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -865,7 +825,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0805KKX7R7BB475")
 				(description "")
 			)
@@ -879,15 +839,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -899,10 +855,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -929,7 +885,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC1206JKNPOCBN471")
 				(description "")
 			)
@@ -947,15 +903,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -995,9 +947,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0805G")
-				(description "0805")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1009,15 +961,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Light Emitting Diodes (LED)")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1029,10 +977,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -1057,7 +1005,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "BZT52C15")
 				(description "")
 			)
@@ -1071,15 +1019,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Zener Diodes")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1091,10 +1035,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -1117,9 +1061,9 @@
 				)
 			)
 			(libsource
-				(lib "Device")
+				(lib "drawn")
 				(part "Fuse")
-				(description "Fuse")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1127,19 +1071,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "fuse")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "*Fuse*")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1175,28 +1111,20 @@
 				)
 			)
 			(libsource
-				(lib "Mechanical")
+				(lib "drawn")
 				(part "MountingHole")
-				(description "Mounting Hole without connection")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
 			)
 			(sheetpath
 				(names "/")
@@ -1225,28 +1153,20 @@
 				)
 			)
 			(libsource
-				(lib "Mechanical")
+				(lib "drawn")
 				(part "MountingHole")
-				(description "Mounting Hole without connection")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
 			)
 			(sheetpath
 				(names "/")
@@ -1275,28 +1195,20 @@
 				)
 			)
 			(libsource
-				(lib "Mechanical")
+				(lib "drawn")
 				(part "MountingHole")
-				(description "Mounting Hole without connection")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
 			)
 			(sheetpath
 				(names "/")
@@ -1325,28 +1237,20 @@
 				)
 			)
 			(libsource
-				(lib "Mechanical")
+				(lib "drawn")
 				(part "MountingHole")
-				(description "Mounting Hole without connection")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "mounting hole")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "MountingHole*")
 			)
 			(sheetpath
 				(names "/")
@@ -1381,7 +1285,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "DB128L-5.08-2P")
 				(description "")
 			)
@@ -1399,15 +1303,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Screw terminal")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1419,10 +1319,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -1449,8 +1349,8 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
-				(part "DB128L-5.08-2P")
+				(lib "drawn")
+				(part "DB128L-5.08-2P_2")
 				(description "")
 			)
 			(property
@@ -1467,15 +1367,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Screw terminal")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1487,10 +1383,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -1513,7 +1409,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FAUL1050-6R8MT")
 				(description "")
 			)
@@ -1523,15 +1419,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1571,9 +1463,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "AO4407A")
-				(description "AO4407A")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1585,15 +1477,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1608,25 +1496,25 @@
 							(num "4")
 						)
 						(pin
-							(num "7")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
 							(num "5")
-						)
-						(pin
-							(num "1")
 						)
 						(pin
 							(num "6")
 						)
 						(pin
-							(num "2")
+							(num "7")
 						)
 						(pin
 							(num "8")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
 						)
 					)
 				)
@@ -1651,9 +1539,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1665,15 +1553,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1713,9 +1597,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1053T5E")
-				(description "105KΩ (1053) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1727,15 +1611,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1775,9 +1655,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF2402T5E")
-				(description "24KΩ (2402) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1789,15 +1669,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1837,9 +1713,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF2003T5E")
-				(description "200KΩ (2003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1851,15 +1727,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1882,13 +1754,13 @@
 		)
 		(comp
 			(ref "R5")
-			(value "75k 1%")
+			(value "36k 1%")
 			(footprint "aiee:R0603")
 			(fields
 				(field
-					(name "LCSC") "C23242")
+					(name "LCSC") "C23147")
 				(field
-					(name "Note") "Rcomp, Eq.17 at fc=38kHz/COUT=85.2uF -> 75.4k. RE-DERIVED from the vendor's 14k (which was for a 2x22uF bank)")
+					(name "Note") "Rcomp. 33k dips too far in a load step, 39k leaves too little phase margin. See gen/root.py s2.8")
 				(field
 					(name "Footprint") "aiee:R0603")
 				(field
@@ -1899,33 +1771,25 @@
 				)
 			)
 			(libsource
-				(lib "Device")
+				(lib "drawn")
 				(part "R")
-				(description "Resistor")
+				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C23242")
+				(value "C23147")
 			)
 			(property
 				(name "Note")
-				(value "Rcomp, Eq.17 at fc=38kHz/COUT=85.2uF -> 75.4k. RE-DERIVED from the vendor's 14k (which was for a 2x22uF bank)")
+				(value "Rcomp. 33k dips too far in a load step, 39k leaves too little phase margin. See gen/root.py s2.8")
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -1965,9 +1829,9 @@
 				)
 			)
 			(libsource
-				(lib "Device")
+				(lib "drawn")
 				(part "R")
-				(description "Resistor")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -1979,19 +1843,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -2031,9 +1887,9 @@
 				)
 			)
 			(libsource
-				(lib "Device")
+				(lib "drawn")
 				(part "R")
-				(description "Resistor")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -2045,19 +1901,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -2097,9 +1945,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF2201T5E")
-				(description "2.2KΩ (2201) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -2111,15 +1959,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -2161,9 +2005,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F220JT5E")
-				(description "22Ω (22R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC")
@@ -2179,15 +2023,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -2225,9 +2065,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2235,22 +2075,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2285,9 +2117,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2295,22 +2127,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2345,9 +2169,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2355,22 +2179,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2405,9 +2221,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2415,22 +2231,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2465,9 +2273,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2475,22 +2283,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2525,9 +2325,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2535,22 +2335,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2585,9 +2377,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Note")
@@ -2595,22 +2387,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/")
@@ -2645,7 +2429,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "AP64350SP-13")
 				(description "")
 			)
@@ -2655,15 +2439,11 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "")
+				(value "PCB-0008-B_sbuck-5v3a")
 			)
 			(property
 				(name "Sheetfile")
-				(value "sbuck-5v3a.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "DC-DC Converters")
+				(value "PCB-0008-B_sbuck-5v3a.kicad_sch")
 			)
 			(sheetpath
 				(names "/")
@@ -2675,9 +2455,6 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
-						)
-						(pin
 							(num "2")
 						)
 						(pin
@@ -2687,16 +2464,19 @@
 							(num "4")
 						)
 						(pin
-							(num "9")
-						)
-						(pin
-							(num "8")
+							(num "6")
 						)
 						(pin
 							(num "7")
 						)
 						(pin
-							(num "6")
+							(num "9")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "8")
 						)
 						(pin
 							(num "5")
@@ -2710,181 +2490,22 @@
 	(variants)
 	(libparts
 		(libpart
-			(lib "Connector")
-			(part "TestPoint")
-			(description "test point")
-			(footprints
-				(fp "Pin*")
-				(fp "Test*")
-			)
-			(fields
-				(field
-					(name "Reference") "TP")
-				(field
-					(name "Value") "TestPoint")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "test point")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "C")
-			(description "Unpolarized capacitor")
-			(footprints
-				(fp "C_*")
-			)
-			(fields
-				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "C")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Unpolarized capacitor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "Fuse")
-			(description "Fuse")
-			(footprints
-				(fp "*Fuse*")
-			)
-			(fields
-				(field
-					(name "Reference") "F")
-				(field
-					(name "Value") "Fuse")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Fuse")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Device")
-			(part "R")
-			(description "Resistor")
-			(footprints
-				(fp "R_*")
-			)
-			(fields
-				(field
-					(name "Reference") "R")
-				(field
-					(name "Value") "R")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Resistor")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Mechanical")
-			(part "MountingHole")
-			(description "Mounting Hole without connection")
-			(footprints
-				(fp "MountingHole*")
-			)
-			(fields
-				(field
-					(name "Reference") "H")
-				(field
-					(name "Value") "MountingHole")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Mounting Hole without connection")
-			)
-		)
-		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1003T5E")
-			(description "100KΩ (1003) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100KR-1003-1_C25803.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1003T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100KR-1003-1_C25803.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100KΩ (1003) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1003T5E")
-				(field
-					(name "LCSC Part") "C25803")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -2900,27 +2521,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1053T5E")
-			(description "105KΩ (1053) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_105KR-1053-1_C16840.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1053T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_105KR-1053-1_C16840.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "105KΩ (1053) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1053T5E")
-				(field
-					(name "LCSC Part") "C16840")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -2936,27 +2552,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF2003T5E")
-			(description "200KΩ (2003) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_200KR-2003-1_C25811.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF2003T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_200KR-2003-1_C25811.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "200KΩ (2003) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF2003T5E")
-				(field
-					(name "LCSC Part") "C25811")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -2972,27 +2583,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF2201T5E")
-			(description "2.2KΩ (2201) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_2-2KR-2201-1_C4190.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF2201T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_2-2KR-2201-1_C4190.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "2.2KΩ (2201) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF2201T5E")
-				(field
-					(name "LCSC Part") "C4190")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3008,27 +2614,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF2402T5E")
-			(description "24KΩ (2402) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_24KR-2402-1_C23352.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF2402T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_24KR-2402-1_C23352.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "24KΩ (2402) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF2402T5E")
-				(field
-					(name "LCSC Part") "C23352")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3044,27 +2645,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0805G")
-			(description "0805")
-			(docs "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Green-0805-Highlighted_C2297.html")
 			(fields
 				(field
-					(name "Reference") "LED")
+					(name "Reference") "D")
 				(field
 					(name "Value") "0805G")
 				(field
-					(name "Footprint") "aiee:LED0805-R-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Green-0805-Highlighted_C2297.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "0805")
-				(field
-					(name "Manufacturer") "KENTO")
-				(field
-					(name "MPN") "KT-0805G")
-				(field
-					(name "LCSC Part") "C2297")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3080,27 +2676,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "1206B475K500NT")
-			(description "4.7uF (475) ±10% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_4-7uF-475-10-50V_C29823.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "1206B475K500NT")
 				(field
-					(name "Footprint") "aiee:C1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_4-7uF-475-10-50V_C29823.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "4.7uF (475) ±10% 50V")
-				(field
-					(name "Manufacturer") "FH(风华)")
-				(field
-					(name "MPN") "1206B475K500NT")
-				(field
-					(name "LCSC Part") "C29823")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3116,27 +2707,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "1206W4F220JT5E")
-			(description "22Ω (22R0) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22R-22R0-1_C17958.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "1206W4F220JT5E")
 				(field
-					(name "Footprint") "aiee:R1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22R-22R0-1_C17958.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "22Ω (22R0) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "1206W4F220JT5E")
-				(field
-					(name "LCSC Part") "C17958")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3152,27 +2738,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "AO4407A")
-			(description "AO4407A")
-			(docs "https://lcsc.com/product-detail/MOSFET_AOS_AO4407A_AO4407A_C16072.html")
 			(fields
 				(field
 					(name "Reference") "Q")
 				(field
 					(name "Value") "AO4407A")
 				(field
-					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/MOSFET_AOS_AO4407A_AO4407A_C16072.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "AO4407A")
-				(field
-					(name "Manufacturer") "AOS")
-				(field
-					(name "MPN") "AO4407A")
-				(field
-					(name "LCSC Part") "C16072")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3218,27 +2799,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "AP64350SP-13")
-			(docs "https://www.lcsc.com/datasheet/C2071691.pdf")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "AP64350SP-13")
 				(field
-					(name "Footprint") "aiee:SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C2071691.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "DIODES(美台)")
-				(field
-					(name "MPN") "AP64350SP-13")
-				(field
-					(name "LCSC Part") "C2071691")
 			)
 			(pins
 				(pin
@@ -3289,27 +2865,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "BZT52C15")
-			(docs "https://lcsc.com/product-detail/Zener-Diodes_BZT52C15_C173427.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
 					(name "Value") "BZT52C15")
 				(field
-					(name "Footprint") "aiee:SOD-123_L2.7-W1.6-LS3.7-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Zener-Diodes_BZT52C15_C173427.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "MDD(辰达半导体)")
-				(field
-					(name "MPN") "BZT52C15")
-				(field
-					(name "LCSC Part") "C173427")
 			)
 			(pins
 				(pin
@@ -3325,27 +2896,53 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "C")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "CC0603KRX7R9BB104")
-			(description "100nF (104) ±10% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CC0603KRX7R9BB104")
 				(field
-					(name "Footprint") "aiee:C0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100nF (104) ±10% 50V")
-				(field
-					(name "Manufacturer") "YAGEO(国巨)")
-				(field
-					(name "MPN") "CC0603KRX7R9BB104")
-				(field
-					(name "LCSC Part") "C14663")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -3361,27 +2958,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CC0805KKX7R7BB475")
-			(docs "https://lcsc.com/product-detail/Others_YAGEO-CC0805KKX7R7BB475_C277499.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CC0805KKX7R7BB475")
 				(field
-					(name "Footprint") "aiee:C0805")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Others_YAGEO-CC0805KKX7R7BB475_C277499.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "YAGEO(国巨)")
-				(field
-					(name "MPN") "CC0805KKX7R7BB475")
-				(field
-					(name "LCSC Part") "C277499")
 			)
 			(pins
 				(pin
@@ -3397,27 +2989,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CC1206JKNPOCBN471")
-			(docs "https://lcsc.com/product-detail/High-Voltage-Capacitors_470pF-471-5-1KV_C107177.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CC1206JKNPOCBN471")
 				(field
-					(name "Footprint") "aiee:C1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/High-Voltage-Capacitors_470pF-471-5-1KV_C107177.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "YAGEO(国巨)")
-				(field
-					(name "MPN") "CC1206JKNPOCBN471")
-				(field
-					(name "LCSC Part") "C107177")
 			)
 			(pins
 				(pin
@@ -3433,63 +3020,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
-			(part "CL10B332KB8NNNC")
-			(description "3.3nF (332) ±10% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10B332KB8NNNC_3-3nF-332-10-50V_C1613.html")
-			(fields
-				(field
-					(name "Reference") "C")
-				(field
-					(name "Value") "CL10B332KB8NNNC")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10B332KB8NNNC_3-3nF-332-10-50V_C1613.html")
-				(field
-					(name "Description") "3.3nF (332) ±10% 50V")
-				(field
-					(name "Manufacturer") "SAMSUNG(三星)")
-				(field
-					(name "MPN") "CL10B332KB8NNNC")
-				(field
-					(name "LCSC Part") "C1613")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "2")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "DB128L-5.08-2P")
-			(docs "https://lcsc.com/product-detail/Screw-terminal_DIBO-DB128L-5-08-2P_C395868.html")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "J")
 				(field
 					(name "Value") "DB128L-5.08-2P")
 				(field
-					(name "Footprint") "aiee:CONN-TH_2P-P5.08_DB128L-5.08-2P")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Screw-terminal_DIBO-DB128L-5-08-2P_C395868.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "DORABO(地博电气)")
-				(field
-					(name "MPN") "DB128L-5.08-2P-GN-S")
-				(field
-					(name "LCSC Part") "C395868")
 			)
 			(pins
 				(pin
@@ -3505,27 +3051,53 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
-			(part "FAUL1050-6R8MT")
-			(docs "https://www.lcsc.com/datasheet/C5298292.pdf")
+			(lib "drawn")
+			(part "DB128L-5.08-2P_2")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "J")
+				(field
+					(name "Value") "DB128L-5.08-2P_2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
+			(part "FAUL1050-6R8MT")
+			(fields
+				(field
+					(name "Reference") "L")
 				(field
 					(name "Value") "FAUL1050-6R8MT")
 				(field
-					(name "Footprint") "aiee:IND-SMD_L11.5-W10.0")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C5298292.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "cjiang(长江微电)")
-				(field
-					(name "MPN") "FAUL1050-6R8MT")
-				(field
-					(name "LCSC Part") "C5298292")
 			)
 			(pins
 				(pin
@@ -3541,27 +3113,53 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "Fuse")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "KNM2100UF35V149EC0055")
-			(docs "https://www.lcsc.com/datasheet/C2982822.pdf")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "KNM2100UF35V149EC0055")
 				(field
-					(name "Footprint") "aiee:CAP-SMD_BD6.3-L6.5-W6.5-LS7.2-FD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C2982822.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "KNSCHA(科尼盛)")
-				(field
-					(name "MPN") "KNM2100UF35V149EC0055")
-				(field
-					(name "LCSC Part") "C2982822")
 			)
 			(pins
 				(pin
@@ -3577,27 +3175,72 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "MountingHole")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "MountingHole")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "TCC1210X7R226K250MT")
-			(docs "https://www.lcsc.com/datasheet/C49118556.pdf")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "TCC1210X7R226K250MT")
 				(field
-					(name "Footprint") "aiee:C1210")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C49118556.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "CCTC(三环)")
-				(field
-					(name "MPN") "TCC1210X7R226K250MT")
-				(field
-					(name "LCSC Part") "C49118556")
 			)
 			(pins
 				(pin
@@ -3608,6 +3251,32 @@
 				(pin
 					(num "2")
 					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
+			(part "TestPoint")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
 					(type "passive")
 				)
 			)
@@ -3615,27 +3284,15 @@
 	)
 	(libraries
 		(library
-			(logical "Connector")
-			(uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym")
-		)
-		(library
-			(logical "Device")
-			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
-		)
-		(library
-			(logical "Mechanical")
-			(uri "${KICAD10_SYMBOL_DIR}/Mechanical.kicad_sym")
-		)
-		(library
-			(logical "aiee")
-			(uri "${KIPRJMOD}/../lib/aiee.kicad_sym")
+			(logical "drawn")
+			(uri "${KIPRJMOD}/drawn.kicad_sym")
 		)
 	)
 	(nets
 		(net
 			(code "1")
 			(name "+5V")
-			(class "Default")
+			(class "Pwr_2p055mm")
 			(node
 				(ref "C10")
 				(pin "1")
@@ -3673,9 +3330,14 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J2")
+				(ref "C3")
 				(pin "1")
-				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
@@ -3705,7 +3367,7 @@
 		(net
 			(code "2")
 			(name "+VIN")
-			(class "Default")
+			(class "Pwr_1p52mm")
 			(node
 				(ref "C4")
 				(pin "1")
@@ -3807,11 +3469,6 @@
 			(name "/COMP")
 			(class "Default")
 			(node
-				(ref "C3")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
 				(ref "R5")
 				(pin "1")
 				(pintype "passive")
@@ -3830,7 +3487,6 @@
 			(node
 				(ref "C2")
 				(pin "1")
-				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -3872,6 +3528,11 @@
 			(code "7")
 			(name "/FB")
 			(class "Default")
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "R6")
 				(pin "2")
@@ -3972,7 +3633,7 @@
 		(net
 			(code "12")
 			(name "/SW")
-			(class "Default")
+			(class "Pwr_2p31mm")
 			(node
 				(ref "C1")
 				(pin "2")
@@ -4007,7 +3668,7 @@
 		(net
 			(code "13")
 			(name "/VIN")
-			(class "Default")
+			(class "Pwr_1p52mm")
 			(node
 				(ref "F1")
 				(pin "2")
@@ -4041,7 +3702,7 @@
 		(net
 			(code "14")
 			(name "/VIN_RAW")
-			(class "Default")
+			(class "Pwr_1p52mm")
 			(node
 				(ref "F1")
 				(pin "1")
@@ -4049,15 +3710,15 @@
 			)
 			(node
 				(ref "J1")
-				(pin "1")
-				(pinfunction "1_1")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 		)
 		(net
 			(code "15")
 			(name "GND")
-			(class "Default")
+			(class "Pwr_2p055mm")
 			(node
 				(ref "C10")
 				(pin "2")
@@ -4102,12 +3763,6 @@
 			)
 			(node
 				(ref "C2")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C3")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -4155,14 +3810,14 @@
 			)
 			(node
 				(ref "J1")
-				(pin "2")
-				(pinfunction "2_2")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
 				(ref "J2")
-				(pin "2")
-				(pinfunction "2_2")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node

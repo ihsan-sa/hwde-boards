@@ -1,12 +1,602 @@
 {
  "script": "bom_cpl",
  "status": "pass",
- "board": "bb-adc.kicad_pcb",
+ "board": "PCB-0014-A_bb-adc.kicad_pcb",
  "n_parts": 21,
  "n_placed": 21,
- "bom": "boards\\bb-adc\\fab\\BOM.csv",
- "bom_full": "boards\\bb-adc\\fab\\BOM-full.csv",
- "cpl": "boards\\bb-adc\\fab\\CPL.csv",
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 5,
+ "distributor_boms": {
+  "digikey": "fab/PCB-0014-A_bb-adc_BOM_digikey.csv",
+  "mouser": "fab/PCB-0014-A_bb-adc_BOM_mouser.csv",
+  "cost": null,
+  "boards": 1,
+  "lines": 14,
+  "priced": {
+   "digikey": false,
+   "mouser": false
+  },
+  "missing_mpn": [],
+  "no_stock": [],
+  "warnings": [
+   "digikey: prices not looked up (lookup off)",
+   "mouser: prices not looked up (lookup off)"
+  ]
+ },
+ "assembly_drawing": {
+  "status": "skipped"
+ },
+ "stock": {
+  "status": "pass",
+  "boards": 5,
+  "checked_at": "2026-12-27T06:20:37+00:00",
+  "counts": {
+   "ok": 14
+  },
+  "rows": [
+   {
+    "lcsc": "C15850",
+    "need": 10,
+    "mpn": "CL21A106KAYNNNE",
+    "value": "10uF 25V X5R",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C15850",
+     "model": "CL21A106KAYNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "basic",
+     "stock": 9381907,
+     "can_sell": 7409999,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0805"
+    },
+    "lcsc_record": {
+     "code": "C15850",
+     "model": "CL21A106KAYNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 1770720
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL21A106KAYNNNE vs JLC model CL21A106KAYNNNE"
+    },
+    "available": 7409999,
+    "status": "ok",
+    "why": "7409999 available at JLC, need 10; BOM MPN CL21A106KAYNNNE vs JLC model CL21A106KAYNNNE",
+    "refs": [
+     "C1",
+     "C8"
+    ],
+    "comment": "10uF 25V X5R"
+   },
+   {
+    "lcsc": "C1525",
+    "need": 15,
+    "mpn": "CL05B104KO5NNNC",
+    "value": "100nF 16V X7R",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C1525",
+     "model": "CL05B104KO5NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "basic",
+     "stock": 41876885,
+     "can_sell": 33242466,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "100nF 16V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0402"
+    },
+    "lcsc_record": {
+     "code": "C1525",
+     "model": "CL05B104KO5NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 8786900
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL05B104KO5NNNC vs JLC model CL05B104KO5NNNC"
+    },
+    "available": 33242466,
+    "status": "ok",
+    "why": "33242466 available at JLC, need 15; BOM MPN CL05B104KO5NNNC vs JLC model CL05B104KO5NNNC",
+    "refs": [
+     "C2",
+     "C4",
+     "C6"
+    ],
+    "comment": "100nF 16V X7R"
+   },
+   {
+    "lcsc": "C5440143",
+    "need": 5,
+    "mpn": "CS3225X7R476K160NRL",
+    "value": "47uF 16V X7R",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C5440143",
+     "model": "CS3225X7R476K160NRL",
+     "brand": "Samwha Capacitor",
+     "library": "extended",
+     "stock": 112657,
+     "can_sell": 90093,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "16V 47uF X7R \u00b110% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "1210"
+    },
+    "lcsc_record": {
+     "code": "C5440143",
+     "model": "CS3225X7R476K160NRL",
+     "brand": "SAMWHA",
+     "stock": 61690
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CS3225X7R476K160NRL vs JLC model CS3225X7R476K160NRL"
+    },
+    "available": 90093,
+    "status": "ok",
+    "why": "90093 available at JLC, need 5; BOM MPN CS3225X7R476K160NRL vs JLC model CS3225X7R476K160NRL",
+    "refs": [
+     "C3"
+    ],
+    "comment": "47uF 16V X7R"
+   },
+   {
+    "lcsc": "C513691",
+    "need": 5,
+    "mpn": "CC0603KRX7R6BB225",
+    "value": "2.2uF 10V X7R",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C513691",
+     "model": "CC0603KRX7R6BB225",
+     "brand": "YAGEO",
+     "library": "extended",
+     "stock": 284773,
+     "can_sell": 280774,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10V 2.2uF X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C513691",
+     "model": "CC0603KRX7R6BB225",
+     "brand": "YAGEO",
+     "stock": 284760
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603KRX7R6BB225 vs JLC model CC0603KRX7R6BB225"
+    },
+    "available": 280774,
+    "status": "ok",
+    "why": "280774 available at JLC, need 5; BOM MPN CC0603KRX7R6BB225 vs JLC model CC0603KRX7R6BB225",
+    "refs": [
+     "C5"
+    ],
+    "comment": "2.2uF 10V X7R"
+   },
+   {
+    "lcsc": "C106246",
+    "need": 5,
+    "mpn": "CC0603JRNPO9BN102",
+    "value": "1nF 50V C0G/NP0",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C106246",
+     "model": "CC0603JRNPO9BN102",
+     "brand": "YAGEO",
+     "library": "extended",
+     "stock": 764332,
+     "can_sell": 678749,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "1nF 50V NP0 \u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C106246",
+     "model": "CC0603JRNPO9BN102",
+     "brand": "YAGEO",
+     "stock": 615900
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603JRNPO9BN102 vs JLC model CC0603JRNPO9BN102"
+    },
+    "available": 678749,
+    "status": "ok",
+    "why": "678749 available at JLC, need 5; BOM MPN CC0603JRNPO9BN102 vs JLC model CC0603JRNPO9BN102",
+    "refs": [
+     "C7"
+    ],
+    "comment": "1nF 50V C0G/NP0"
+   },
+   {
+    "lcsc": "C8465",
+    "need": 5,
+    "mpn": "WJ500V-5.08-2P",
+    "value": "WJ500V-5.08-2P",
+    "checked_at": "2026-12-27T06:20:26+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C8465",
+     "model": "WJ500V-5.08-2P",
+     "brand": "Ningbo Kangnex Elec",
+     "library": "extended",
+     "stock": 255578,
+     "can_sell": 248721,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+105\u2103 1 14~30 18A 1x2P 2 2.5 250V 2P 5.08mm Green M2.5 Through Hole \u63d2\u4ef6,P=5.08mm Screw Terminal Blocks ROHS",
+     "package": "Plugin,P=5.08mm"
+    },
+    "lcsc_record": {
+     "code": "C8465",
+     "model": "WJ500V-5.08-2P",
+     "brand": "KANGNEX",
+     "stock": 242790
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value WJ500V-5.08-2P is JLC model WJ500V-5.08-2P"
+    },
+    "available": 248721,
+    "status": "ok",
+    "why": "248721 available at JLC, need 5; BOM value WJ500V-5.08-2P is JLC model WJ500V-5.08-2P",
+    "refs": [
+     "J1"
+    ],
+    "comment": "WJ500V-5.08-2P"
+   },
+   {
+    "lcsc": "C37208",
+    "need": 5,
+    "mpn": "2.54-1x6PStraight pin",
+    "value": "1x6P 2.54mm male header",
+    "checked_at": "2026-12-27T06:20:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C37208",
+     "model": "2.54-1x6PStraight pin",
+     "brand": "BOOMELE(Boom Precision Elec)",
+     "library": "extended",
+     "stock": 123271,
+     "can_sell": 118724,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+105\u2103 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole \u63d2\u4ef6,P=2.54mm Pin Headers ROHS",
+     "package": "Plugin,P=2.54mm"
+    },
+    "lcsc_record": {
+     "code": "C37208",
+     "model": "2.54-1x6P",
+     "brand": "BOOMELE(Boom Precision Elec)",
+     "stock": 115000
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 2.54-1x6PStraight pin vs JLC model 2.54-1x6PStraight pin"
+    },
+    "available": 118724,
+    "status": "ok",
+    "why": "118724 available at JLC, need 5; BOM MPN 2.54-1x6PStraight pin vs JLC model 2.54-1x6PStraight pin",
+    "refs": [
+     "J2"
+    ],
+    "comment": "1x6P 2.54mm male header"
+   },
+   {
+    "lcsc": "C23067436",
+    "need": 25,
+    "mpn": "PTFR0805Q200KN9",
+    "value": "200K 0.02% 10ppm/C",
+    "checked_at": "2026-12-27T06:20:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23067436",
+     "model": "PTFR0805Q200KN9",
+     "brand": "RESI",
+     "library": "extended",
+     "stock": 4376,
+     "can_sell": 4351,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 130mW 150V 200k\u03a9 Thin Film Resistor \u00b10.02% \u00b110ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS",
+     "package": "0805"
+    },
+    "lcsc_record": {
+     "code": "C23067436",
+     "model": "PTFR0805Q200KN9",
+     "brand": "RESI",
+     "stock": 4376
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN PTFR0805Q200KN9 vs JLC model PTFR0805Q200KN9"
+    },
+    "available": 4351,
+    "status": "ok",
+    "why": "4351 available at JLC, need 25; BOM MPN PTFR0805Q200KN9 vs JLC model PTFR0805Q200KN9",
+    "refs": [
+     "R1",
+     "R2",
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "comment": "200K 0.02% 10ppm/C"
+   },
+   {
+    "lcsc": "C23185",
+    "need": 5,
+    "mpn": "0603WAF499JT5E",
+    "value": "49.9 ohm 1%",
+    "checked_at": "2026-12-27T06:20:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23185",
+     "model": "0603WAF499JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 1292115,
+     "can_sell": 1055159,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 49.9\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C23185",
+     "model": "0603WAF499JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 366500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF499JT5E vs JLC model 0603WAF499JT5E"
+    },
+    "available": 1055159,
+    "status": "ok",
+    "why": "1055159 available at JLC, need 5; BOM MPN 0603WAF499JT5E vs JLC model 0603WAF499JT5E",
+    "refs": [
+     "R6"
+    ],
+    "comment": "49.9 ohm 1%"
+   },
+   {
+    "lcsc": "C22859",
+    "need": 5,
+    "mpn": "0603WAF100JT5E",
+    "value": "10 ohm 1%",
+    "checked_at": "2026-12-27T06:20:29+00:00",
+    "notes": [
+     "LCSC shows 0 in stock; JLC's own stock covers the build (3217698)"
+    ],
+    "jlc": {
+     "code": "C22859",
+     "model": "0603WAF100JT5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 4387994,
+     "can_sell": 3217698,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C22859",
+     "model": "0603WAF100JT5E",
+     "brand": "UNI-ROYAL",
+     "stock": 0
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF100JT5E vs JLC model 0603WAF100JT5E"
+    },
+    "available": 3217698,
+    "status": "ok",
+    "why": "3217698 available at JLC, need 5; BOM MPN 0603WAF100JT5E vs JLC model 0603WAF100JT5E",
+    "refs": [
+     "R7"
+    ],
+    "comment": "10 ohm 1%"
+   },
+   {
+    "lcsc": "C21189",
+    "need": 5,
+    "mpn": "0603WAF0000T5E",
+    "value": "0 ohm 1%",
+    "checked_at": "2026-12-27T06:20:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C21189",
+     "model": "0603WAF0000T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 18186218,
+     "can_sell": 15856838,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 0\u03a9 100mW 75V Thick Film Resistor \u00b11% 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603"
+    },
+    "lcsc_record": {
+     "code": "C21189",
+     "model": "0603WAF0000T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 9190200
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF0000T5E vs JLC model 0603WAF0000T5E"
+    },
+    "available": 15856838,
+    "status": "ok",
+    "why": "15856838 available at JLC, need 5; BOM MPN 0603WAF0000T5E vs JLC model 0603WAF0000T5E",
+    "refs": [
+     "R8"
+    ],
+    "comment": "0 ohm 1%"
+   },
+   {
+    "lcsc": "C544731",
+    "need": 5,
+    "mpn": "ADS8326IBDGKR",
+    "value": "ADS8326IB",
+    "checked_at": "2026-12-27T06:20:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C544731",
+     "model": "ADS8326IBDGKR",
+     "brand": "Texas Instruments",
+     "library": "extended",
+     "stock": 2156,
+     "can_sell": 2155,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 1 1.5LSB 16 2.7V~5.5V 200nA 24kHz~6MHz 250kHz 91.5dB External External Power-on reset\u3001Simultaneous sampling SAR SPI Yes MSOP-8 Analog to Digital Converters (ADC) ROHS",
+     "package": "MSOP-8"
+    },
+    "lcsc_record": {
+     "code": "C544731",
+     "model": "ADS8326IBDGKR",
+     "brand": "TI",
+     "stock": 2156
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN ADS8326IBDGKR vs JLC model ADS8326IBDGKR"
+    },
+    "available": 2155,
+    "status": "ok",
+    "why": "2155 available at JLC, need 5; BOM MPN ADS8326IBDGKR vs JLC model ADS8326IBDGKR",
+    "refs": [
+     "U1"
+    ],
+    "comment": "ADS8326IB"
+   },
+   {
+    "lcsc": "C579305",
+    "need": 5,
+    "mpn": "ADR4520BRZ-R7",
+    "value": "ADR4520B",
+    "checked_at": "2026-12-27T06:20:30+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C579305",
+     "model": "ADR4520BRZ-R7",
+     "brand": "Analog Devices",
+     "library": "extended",
+     "stock": 65,
+     "can_sell": 61,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+125\u2103@(Ta) 10mA 1uVp-p 2.048V 2ppm/\u2103 3V~15V 950uA Fixed Series \u00b10.02% SOIC-8 Voltage Reference ROHS",
+     "package": "SOIC-8"
+    },
+    "lcsc_record": {
+     "code": "C579305",
+     "model": "ADR4520BRZ-R7",
+     "brand": "ADI",
+     "stock": 65
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN ADR4520BRZ-R7 vs JLC model ADR4520BRZ-R7"
+    },
+    "available": 61,
+    "status": "ok",
+    "why": "61 available at JLC, need 5; BOM MPN ADR4520BRZ-R7 vs JLC model ADR4520BRZ-R7",
+    "refs": [
+     "U2"
+    ],
+    "comment": "ADR4520B"
+   },
+   {
+    "lcsc": "C92494",
+    "need": 5,
+    "mpn": "OPA320AIDBVR",
+    "value": "OPA320",
+    "checked_at": "2026-12-27T06:20:30+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C92494",
+     "model": "OPA320AIDBVR",
+     "brand": "Texas Instruments",
+     "library": "extended",
+     "stock": 17338,
+     "can_sell": 16925,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-2.75V~-900mV\u3001900mV~2.75V -40\u2103~+125\u2103 0.2pA 0.9pA 1 1.45mA 1.5uV/\u2103 1.8V~5.5V 10V/us 114dB 150uV 20MHz 65mA 7nV/\u221aHz@10kHz EMI filtering/RF suppression\u3001ESD protection\u3001Built-in compensation\u3001Reverse-phase input protection\u3001Enable/shutdown function Rail-to-Rail Input, Rail-to-Rail Output SOT-23-5 Precision Op Amps ROHS",
+     "package": "SOT-23-5"
+    },
+    "lcsc_record": {
+     "code": "C92494",
+     "model": "OPA320AIDBVR",
+     "brand": "TI",
+     "stock": 17050
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN OPA320AIDBVR vs JLC model OPA320AIDBVR"
+    },
+    "available": 16925,
+    "status": "ok",
+    "why": "16925 available at JLC, need 5; BOM MPN OPA320AIDBVR vs JLC model OPA320AIDBVR",
+    "refs": [
+     "U3"
+    ],
+    "comment": "OPA320"
+   }
+  ],
+  "blocking": [],
+  "global_sourcing": [],
+  "ledger": "PCB-0014-A_bb-adc/ledger.json"
+ },
  "bom_rows": [
   {
    "Comment": "10uF 25V X5R",
@@ -93,6 +683,98 @@
    "LCSC": "C92494"
   }
  ],
+ "prebuy_rows": [
+  {
+   "LCSC": "C5440143",
+   "MPN": "CS3225X7R476K160NRL",
+   "Comment": "47uF 16V X7R",
+   "Designator": "C3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C513691",
+   "MPN": "CC0603KRX7R6BB225",
+   "Comment": "2.2uF 10V X7R",
+   "Designator": "C5",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C106246",
+   "MPN": "CC0603JRNPO9BN102",
+   "Comment": "1nF 50V C0G/NP0",
+   "Designator": "C7",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C8465",
+   "MPN": "WJ500V-5.08-2P",
+   "Comment": "WJ500V-5.08-2P",
+   "Designator": "J1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C37208",
+   "MPN": "2.54-1x6PStraight pin",
+   "Comment": "1x6P 2.54mm male header",
+   "Designator": "J2",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C23067436",
+   "MPN": "PTFR0805Q200KN9",
+   "Comment": "200K 0.02% 10ppm/C",
+   "Designator": "R1,R2,R3,R4,R5",
+   "Qty Per Board": "5",
+   "Boards": "5",
+   "Qty To Buy": "25",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C544731",
+   "MPN": "ADS8326IBDGKR",
+   "Comment": "ADS8326IB",
+   "Designator": "U1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C579305",
+   "MPN": "ADR4520BRZ-R7",
+   "Comment": "ADR4520B",
+   "Designator": "U2",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C92494",
+   "MPN": "OPA320AIDBVR",
+   "Comment": "OPA320",
+   "Designator": "U3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  }
+ ],
  "bom_full_rows": [
   {
    "Comment": "10uF 25V X5R",
@@ -141,26 +823,6 @@
    "Footprint": "C0603",
    "MPN": "CC0603JRNPO9BN102",
    "LCSC": "C106246",
-   "Assembly Class": "smt_placed",
-   "Instructions": ""
-  },
-  {
-   "Comment": "WJ500V-5.08-2P",
-   "Designator": "J1",
-   "Qty Per Board": "1",
-   "Footprint": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
-   "MPN": "WJ500V-5.08-2P",
-   "LCSC": "C8465",
-   "Assembly Class": "smt_placed",
-   "Instructions": ""
-  },
-  {
-   "Comment": "1x6P 2.54mm male header",
-   "Designator": "J2",
-   "Qty Per Board": "1",
-   "Footprint": "HDR-TH_6P-P2.54-V-M-1",
-   "MPN": "2.54-1x6PStraight pin",
-   "LCSC": "C37208",
    "Assembly Class": "smt_placed",
    "Instructions": ""
   },
@@ -235,10 +897,30 @@
    "Instructions": ""
   },
   {
-   "Comment": "",
+   "Comment": "WJ500V-5.08-2P",
+   "Designator": "J1",
+   "Qty Per Board": "1",
+   "Footprint": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
+   "MPN": "WJ500V-5.08-2P",
+   "LCSC": "C8465",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "1x6P 2.54mm male header",
+   "Designator": "J2",
+   "Qty Per Board": "1",
+   "Footprint": "HDR-TH_6P-P2.54-V-M-1",
+   "MPN": "2.54-1x6PStraight pin",
+   "LCSC": "C37208",
+   "Assembly Class": "tht",
+   "Instructions": "Through-hole - JLC THT assembly (or hand-solder after reflow); not on the SMT line."
+  },
+  {
+   "Comment": "M3_3.2mm",
    "Designator": "H1,H2,H3,H4",
    "Qty Per Board": "4",
-   "Footprint": "",
+   "Footprint": "MountingHole_3.2mm_M3",
    "MPN": "",
    "LCSC": "",
    "Assembly Class": "board_feature",
@@ -248,7 +930,7 @@
  "cpl_rows": [
   {
    "Designator": "C1",
-   "Mid X": "68.0000",
+   "Mid X": "65.5000",
    "Mid Y": "-34.9200",
    "Layer": "Top",
    "Rotation": "270.0000"
@@ -307,7 +989,7 @@
    "Mid X": "24.5000",
    "Mid Y": "-39.0600",
    "Layer": "Top",
-   "Rotation": "270.0000"
+   "Rotation": "90.0000"
   },
   {
    "Designator": "J2",
@@ -384,14 +1066,14 @@
    "Mid X": "56.0000",
    "Mid Y": "-25.0500",
    "Layer": "Top",
-   "Rotation": "90.0000"
+   "Rotation": "180.0000"
   },
   {
    "Designator": "U3",
    "Mid X": "41.8500",
    "Mid Y": "-37.9000",
    "Layer": "Top",
-   "Rotation": "90.0000"
+   "Rotation": "270.0000"
   }
  ],
  "assembly_classes": {
@@ -407,8 +1089,8 @@
   "H2": "board_feature",
   "H3": "board_feature",
   "H4": "board_feature",
-  "J1": "smt_placed",
-  "J2": "smt_placed",
+  "J1": "tht",
+  "J2": "tht",
   "R1": "smt_placed",
   "R2": "smt_placed",
   "R3": "smt_placed",
@@ -422,7 +1104,8 @@
   "U3": "smt_placed"
  },
  "class_counts": {
-  "smt_placed": 21,
+  "smt_placed": 19,
+  "tht": 2,
   "board_feature": 4
  },
  "not_placed": [],
@@ -434,6 +1117,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -443,6 +1127,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -452,6 +1137,7 @@
    "correction": 0.0,
    "final_rot": 90.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -461,6 +1147,7 @@
    "correction": 0.0,
    "final_rot": 90.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -470,6 +1157,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -479,6 +1167,7 @@
    "correction": 0.0,
    "final_rot": 90.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -488,6 +1177,7 @@
    "correction": 0.0,
    "final_rot": 180.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -497,15 +1187,17 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "J1",
    "package": "CONN-TH_2P-P5.00_WJ500V-5.08-2P",
-   "base_rot": -90.0,
+   "base_rot": 90.0,
    "correction": 0.0,
-   "final_rot": 270.0,
+   "final_rot": 90.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -515,6 +1207,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -524,6 +1217,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -533,6 +1227,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -542,6 +1237,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -551,6 +1247,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -560,6 +1257,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -569,6 +1267,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -578,6 +1277,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -587,6 +1287,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -596,28 +1297,36 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "U2",
    "package": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
    "base_rot": 180.0,
-   "correction": 270.0,
-   "final_rot": 90.0,
-   "matched": "^SOIC-",
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "U3",
    "package": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
    "base_rot": -90.0,
-   "correction": 180.0,
-   "final_rot": 90.0,
-   "matched": "^SOT-23",
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   }
  ],
- "n_rotation_corrections": 2,
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
  "missing_lcsc": [],
  "missing_lcsc_unplaced": [
   "H1",
@@ -629,6 +1338,10 @@
  "off_lcsc": [],
  "unplaced_smt": [],
  "qty_mismatch": [],
+ "attr_mismatch": [],
  "violations": [],
- "bom_complete": true
+ "warnings": [],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
 }

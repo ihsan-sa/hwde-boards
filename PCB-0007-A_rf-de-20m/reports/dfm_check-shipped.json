@@ -1,13 +1,342 @@
 {
  "script": "dfm_check",
  "status": "pass",
- "board": "rf-de-20m.kicad_pcb",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
  "counts": {
-  "total": 0,
-  "by_severity": {},
-  "by_source": {}
+  "total": 5,
+  "by_severity": {
+   "warning": 5
+  },
+  "by_source": {
+   "check.dfm": 5
+  }
  },
- "violations": [],
+ "violations": [
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    36.935,
+    42.335
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [
+    "C207",
+    "C208",
+    "C209",
+    "C210",
+    "C211",
+    "C212"
+   ],
+   "msg": "the +40V pour on F.Cu joins one end of 6 0603-or-smaller chip(s) with far more copper than their other end (C207, C208, C209, C210, C211, C212): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "C207 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      36.935,
+      42.335
+     ]
+    },
+    {
+     "msg": "C208 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      41.935,
+      42.335
+     ]
+    },
+    {
+     "msg": "C209 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      36.935,
+      46.835
+     ]
+    },
+    {
+     "msg": "C210 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      41.935,
+      46.835
+     ]
+    },
+    {
+     "msg": "C211 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      36.935,
+      51.335
+     ]
+    },
+    {
+     "msg": "C212 (+40V end 3.71 mm of copper leaving it, GND end 0.94 mm)",
+     "pos": [
+      41.935,
+      51.335
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone",
+   "zone": null,
+   "parts": [
+    {
+     "ref": "C207",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    },
+    {
+     "ref": "C208",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    },
+    {
+     "ref": "C209",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    },
+    {
+     "ref": "C210",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    },
+    {
+     "ref": "C211",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    },
+    {
+     "ref": "C212",
+     "pad": "1",
+     "heavy_mm": 3.71,
+     "light_mm": 0.94
+    }
+   ]
+  },
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    44.8041,
+    87.4869
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "C109",
+    "C201",
+    "C213",
+    "R102"
+   ],
+   "msg": "the GND pour on F.Cu joins one end of 4 0603-or-smaller chip(s) with far more copper than their other end (C109, C201, C213, R102): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "C109 (GND end 3.71 mm of copper leaving it, +5V end 0.4 mm)",
+     "pos": [
+      44.8041,
+      87.4869
+     ]
+    },
+    {
+     "msg": "C201 (GND end 2.26 mm of copper leaving it, +5V_DRV end 0.4 mm)",
+     "pos": [
+      31.155,
+      61.035
+     ]
+    },
+    {
+     "msg": "C213 (GND end 3.71 mm of copper leaving it, +5V_DRV end 0.4 mm)",
+     "pos": [
+      31.435,
+      59.435
+     ]
+    },
+    {
+     "msg": "R102 (GND end 1.75 mm of copper leaving it, /hk/FB end 0.2 mm)",
+     "pos": [
+      52.2974,
+      76.0774
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone",
+   "zone": null,
+   "parts": [
+    {
+     "ref": "C109",
+     "pad": "2",
+     "heavy_mm": 3.71,
+     "light_mm": 0.4
+    },
+    {
+     "ref": "C201",
+     "pad": "2",
+     "heavy_mm": 2.26,
+     "light_mm": 0.4
+    },
+    {
+     "ref": "C213",
+     "pad": "2",
+     "heavy_mm": 3.71,
+     "light_mm": 0.4
+    },
+    {
+     "ref": "R102",
+     "pad": "2",
+     "heavy_mm": 1.75,
+     "light_mm": 0.2
+    }
+   ]
+  },
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    36.3409,
+    66.635
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [],
+   "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 0 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+     "pos": [
+      36.3409,
+      66.635
+     ]
+    }
+   ],
+   "kind": "acid_trap",
+   "what": "notch",
+   "count": 1,
+   "angle_deg": 0.0
+  },
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    31.135,
+    64.11
+   ],
+   "layer": "F.Cu",
+   "net": "/stage/GATE_ON",
+   "refs": [
+    "U201"
+   ],
+   "msg": "U201 (0.40 mm pitch): a track wider than the pad runs into pad A2 (/stage/GATE_ON, 0.30 mm into 0.20 mm), B2 (/stage/GATE_OFF, 0.30 mm into 0.20 mm). The copper hanging over the pad takes solder and heat its neighbours don't, so a small part can skew or lift at one side, and it narrows the gap to the next pad. Neck the track to the pad's width just before the pad",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "U201.A2 (/stage/GATE_ON, 0.30 mm into 0.20 mm)",
+     "pos": [
+      31.135,
+      64.11
+     ]
+    },
+    {
+     "msg": "U201.B2 (/stage/GATE_OFF, 0.30 mm into 0.20 mm)",
+     "pos": [
+      30.735,
+      64.11
+     ]
+    }
+   ],
+   "kind": "dfm_track_over_pad",
+   "pitch_mm": 0.4,
+   "pads": [
+    {
+     "pad": "A2",
+     "track_mm": 0.3,
+     "pad_mm": 0.2
+    },
+    {
+     "pad": "B2",
+     "track_mm": 0.3,
+     "pad_mm": 0.2
+    }
+   ]
+  },
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U201"
+   ],
+   "msg": "1 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "1 part(s): no pin-1 dot or chamfer (or, on a diode, LED or polarised cap, no cathode bar or \"+\" off centre) found on the part's own silkscreen. JLC can't read the polarity with no mark and confirms by email, which holds the order: add a mark at pin 1, or answer the email (reference/jlc_bga_cpl.md)",
+     "pos": null
+    }
+   ],
+   "kind": "cpl_no_silk_mark"
+  }
+ ],
+ "teardrop": {
+  "required": false,
+  "flex_areas": [],
+  "drops": 0,
+  "items_with_drops": 0,
+  "ring_limit_mm": 0.125,
+  "below_limit": 0
+ },
+ "tombstone": {
+  "small_chips": 16,
+  "unequal": 10
+ },
+ "zone_pieces": 30,
+ "pour_edge": {
+  "pours": 0
+ },
+ "class_fit": {
+  "pads": 268
+ },
+ "parity": {
+  "board_area_mm2": 9600.0,
+  "gerber_area_mm2": 9600.0,
+  "npth_pads": 6
+ },
+ "acid_trap": {
+  "layers": 4,
+  "thermal_pads": 35
+ },
+ "wide_track": {
+  "parts": 3,
+  "pads": 2
+ },
+ "castellated_pads": 0,
+ "castellated_refs": [],
+ "mask_color": null,
+ "netlist": {
+  "source": "package",
+  "file": "PCB-0007-A_rf-de-20m.ipc",
+  "test_points": 498,
+  "nets": 20,
+  "plated_holes": 320,
+  "islands": {
+   "F.Cu": 45,
+   "In1.Cu": 96,
+   "In2.Cu": 91,
+   "B.Cu": 15
+  },
+  "shorts": 0,
+  "opens": 0,
+  "name_clashes": 0,
+  "jumper_splits": 0,
+  "net_ties": 2,
+  "net_tie_opens": 0
+ },
  "layers_present": [
   "B.Cu",
   "F.Cu",
@@ -20,15 +349,1266 @@
  ],
  "n_holes": 326,
  "missing_lcsc": [],
+ "unsourced": [],
+ "off_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "FID1",
+  "FID2",
+  "FID3",
+  "H1",
+  "H2",
+  "H3",
+  "H4",
+  "H5",
+  "H6",
+  "HS1",
+  "L301",
+  "L302"
+ ],
+ "assembly_class_counts": {
+  "smt_placed": 58,
+  "dnp": 9,
+  "tht": 1,
+  "board_feature": 12
+ },
+ "not_placed": [
+  {
+   "ref": "C203",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C205",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C206",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C308",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C309",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C318",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C321",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C322",
+   "class": "dnp",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "C323",
+   "class": "dnp",
+   "source": "parts_ref"
+  }
+ ],
+ "via_fill": {
+  "filled_vias": 0,
+  "in_pad": 87,
+  "note_found": true
+ },
+ "placement": {
+  "cpl": "fab/CPL.csv",
+  "visual": null,
+  "vendor": "jlcpcb",
+  "basis": "jlc",
+  "status": "pass",
+  "not_judged": [],
+  "n_checked": 59,
+  "failed": [],
+  "fetch_failed": [],
+  "rate_limited": null,
+  "parts": [
+   {
+    "ref": "C101",
+    "lcsc": "C51953411",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C102",
+    "lcsc": "C51953411",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C103",
+    "lcsc": "C577211",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C104",
+    "lcsc": "C577211",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C105",
+    "lcsc": "C113803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C106",
+    "lcsc": "C125847",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C107",
+    "lcsc": "C107059",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C108",
+    "lcsc": "C22392398",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C109",
+    "lcsc": "C113803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C110",
+    "lcsc": "C113793",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C111",
+    "lcsc": "C113803",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C201",
+    "lcsc": "C60474",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C202",
+    "lcsc": "C285010",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C204",
+    "lcsc": "C541492",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C207",
+    "lcsc": "C107059",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C208",
+    "lcsc": "C107059",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C209",
+    "lcsc": "C107059",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C210",
+    "lcsc": "C107059",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C211",
+    "lcsc": "C113793",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C212",
+    "lcsc": "C113793",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C213",
+    "lcsc": "C106248",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C301",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C302",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C303",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C304",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C305",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C306",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C307",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C310",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C311",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C312",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C313",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C314",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C315",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C316",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C317",
+    "lcsc": "C113875",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C319",
+    "lcsc": "C541492",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C320",
+    "lcsc": "C541492",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "FB201",
+    "lcsc": "C79382",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J101",
+    "lcsc": "C474952",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J201",
+    "lcsc": "C22418168",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J301",
+    "lcsc": "C22418168",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "L101",
+    "lcsc": "C83472",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "L201",
+    "lcsc": "C167212",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "L202",
+    "lcsc": "C167212",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "Q201",
+    "lcsc": "C2836675",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "Q202",
+    "lcsc": "C2836675",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R101",
+    "lcsc": "C270615",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R102",
+    "lcsc": "C25744",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R103",
+    "lcsc": "C149504",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R104",
+    "lcsc": "C149504",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R201",
+    "lcsc": "C421954",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R202",
+    "lcsc": "C421954",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R203",
+    "lcsc": "C160081",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R204",
+    "lcsc": "C160081",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R205",
+    "lcsc": "C160081",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R206",
+    "lcsc": "C160081",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U101",
+    "lcsc": "C34355",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U201",
+    "lcsc": "C6423790",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "none",
+    "visual": null,
+    "agreement": "not_run"
+   }
+  ]
+ },
+ "panel": {
+  "files": 0
+ },
+ "iron_room": {
+  "hand_built": false,
+  "said": null,
+  "hand_parts": 0,
+  "room_mm": 1.27,
+  "room_from": "https://www.protoexpress.com/kb/manual-soldering/",
+  "pairs": 0
+ },
+ "tht_solder": {
+  "through_hole_refs": 1,
+  "smt_only": null,
+  "hand_solder": "loose cut tape. So this becomes a **hand-assembly order, or a self-supplied-parts order**"
+ },
  "polarity": {
   "status": "checked",
-  "refs_checked": 70
+  "refs_checked": 70,
+  "refs_no_common_pads": [],
+  "refs_only_in_netlist": []
  },
  "capability_key": "4layer_1oz",
+ "material": "fr4",
  "layer_count": 4,
  "copper_oz": 1.0,
  "copper_oz_source": "stackup",
- "gerber_dir": "boards\\rf-de-20m\\fab\\gerbers",
+ "gerber_dir": "fab/gerbers",
  "min_trace_width_mm": 0.2,
- "min_hole_mm": 0.2
+ "min_hole_mm": 0.2,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:14:18+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994",
+ "coverage": {
+  "strict": false,
+  "required": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "placement_visual",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "ran": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "passed": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "failed": [],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {
+   "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+  }
+ }
 }

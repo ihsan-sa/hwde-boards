@@ -1,77 +1,94 @@
 {
  "script": "verify_all",
- "board": "sbuck-5v3a.kicad_pcb",
+ "board": "PCB-0008-B_sbuck-5v3a.kicad_pcb",
  "status": "violations",
  "counts": {
-  "total": 3,
+  "total": 35,
   "by_severity": {
-   "warning": 3
+   "warning": 30,
+   "info": 5
   },
   "by_source": {
-   "check_silk": 3
+   "check_return_path": 3,
+   "check_current": 5,
+   "check_thermal": 2,
+   "check_route_style": 4,
+   "check_ratings": 3,
+   "check_body_clash": 1,
+   "check_bom_sync": 4,
+   "check_dru_probe": 1,
+   "check_esd": 1,
+   "check_fp_geometry": 1,
+   "check_mounting": 4,
+   "pinouts": 2,
+   "mlcc_dcbias": 4
   },
   "by_check": {
-   "check_return_path": 0,
-   "check_current": 0,
+   "check_return_path": 3,
+   "check_current": 5,
    "check_decoupling": 0,
    "check_diffpair": 0,
    "check_creepage": 0,
-   "check_thermal": 0,
-   "check_silk": 3,
-   "check_pdn": 0
+   "check_thermal": 2,
+   "check_silk": 0,
+   "check_route_style": 4,
+   "check_mating": 0,
+   "check_pdn": 0,
+   "check_ratings": 3,
+   "check_amp_input": 0,
+   "check_antenna": 0,
+   "check_backfeed": 0,
+   "check_body_clash": 1,
+   "check_bom_sync": 4,
+   "check_brief": 0,
+   "check_calcs": 0,
+   "check_cap_load": 0,
+   "check_connector_fit": 0,
+   "check_converter": 0,
+   "check_courtyard": 0,
+   "check_crystal": 0,
+   "check_ddr_timing": 0,
+   "check_detours": 0,
+   "check_dru_probe": 1,
+   "check_ep_paste": 0,
+   "check_esd": 1,
+   "check_fp_attr": 0,
+   "check_fp_geometry": 1,
+   "check_fp_package": 0,
+   "check_fw": 0,
+   "check_isolation": 0,
+   "check_keepout": 0,
+   "check_kelvin": 0,
+   "check_ldo_esr": 0,
+   "check_length_groups": 0,
+   "check_mate_pins": 0,
+   "check_model_fit": 0,
+   "check_model_paths": 0,
+   "check_mounting": 4,
+   "check_net_tie": 0,
+   "check_pin_caps": 0,
+   "check_pinouts": 2,
+   "check_power_path": 0,
+   "check_rail_budget": 0,
+   "check_reset_drive": 0,
+   "check_rf_match": 0,
+   "check_si": 0,
+   "check_stackup": 0,
+   "check_straps": 0,
+   "check_surge": 0,
+   "check_testpoints": 0,
+   "check_transformer": 0,
+   "check_usb_phy": 0,
+   "check_via_stubs": 0,
+   "check_vias": 0,
+   "check_wicking": 0,
+   "fp_verify": 0,
+   "mlcc_dcbias": 4,
+   "netlist_audit": 0
   }
  },
  "checks": {
   "check_return_path": {
-   "status": "skipped",
-   "counts": {
-    "total": 0
-   },
-   "report": null,
-   "reason": "no constraints"
-  },
-  "check_current": {
-   "status": "skipped",
-   "counts": {
-    "total": 0
-   },
-   "report": null,
-   "reason": "no constraints"
-  },
-  "check_decoupling": {
-   "status": "skipped",
-   "counts": {
-    "total": 0
-   },
-   "report": null,
-   "reason": "no decoupling"
-  },
-  "check_diffpair": {
-   "status": "pass",
-   "counts": {
-    "total": 0,
-    "by_severity": {},
-    "by_source": {}
-   },
-   "report": "boards\\sbuck-5v3a\\kicad\\reports\\checks\\check_diffpair.json"
-  },
-  "check_creepage": {
-   "status": "skipped",
-   "counts": {
-    "total": 0
-   },
-   "report": null,
-   "reason": "no constraints"
-  },
-  "check_thermal": {
-   "status": "skipped",
-   "counts": {
-    "total": 0
-   },
-   "report": null,
-   "reason": "no constraints"
-  },
-  "check_silk": {
    "status": "violations",
    "counts": {
     "total": 3,
@@ -79,107 +96,3946 @@
      "warning": 3
     },
     "by_source": {
-     "check_silk": 3
+     "check_return_path": 3
     }
    },
-   "report": "boards\\sbuck-5v3a\\kicad\\reports\\checks\\check_silk.json"
+   "report": "reports/checks/check_return_path.json"
+  },
+  "check_current": {
+   "status": "violations",
+   "counts": {
+    "total": 5,
+    "by_severity": {
+     "warning": 5
+    },
+    "by_source": {
+     "check_current": 5
+    }
+   },
+   "report": "reports/checks/check_current.json"
+  },
+  "check_decoupling": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_decoupling.json"
+  },
+  "check_diffpair": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_diffpair.json",
+   "reason": "no routed differential pair"
+  },
+  "check_creepage": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_creepage.json",
+   "reason": "no two nets with copper on one layer are declared more than 30 V apart"
+  },
+  "check_thermal": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "check_thermal": 2
+    }
+   },
+   "report": "reports/checks/check_thermal.json"
+  },
+  "check_silk": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_silk.json"
+  },
+  "check_route_style": {
+   "status": "violations",
+   "counts": {
+    "total": 4,
+    "by_severity": {
+     "warning": 4
+    },
+    "by_source": {
+     "check_route_style": 4
+    }
+   },
+   "report": "reports/checks/check_route_style.json"
+  },
+  "check_mating": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_mating.json"
   },
   "check_pdn": {
-   "status": "skipped",
+   "status": "pass",
    "counts": {
-    "total": 0
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
    },
-   "report": null,
-   "reason": "no constraints/decoupling"
+   "report": "reports/checks/check_pdn.json"
+  },
+  "check_ratings": {
+   "status": "violations",
+   "counts": {
+    "total": 3,
+    "by_severity": {
+     "warning": 3
+    },
+    "by_source": {
+     "check_ratings": 3
+    }
+   },
+   "report": "reports/checks/check_ratings.json"
+  },
+  "check_amp_input": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_amp_input.json",
+   "reason": "no amplifier with a reference/amp_inputs.yaml row"
+  },
+  "check_antenna": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_antenna.json",
+   "reason": "no module reference/rf_modules.yaml knows, and no pcb_antennas row"
+  },
+  "check_backfeed": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_backfeed.json",
+   "reason": "no two rails whose sources are known can be on and off apart"
+  },
+  "check_body_clash": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_body_clash": 1
+    }
+   },
+   "report": "reports/checks/check_body_clash.json"
+  },
+  "check_bom_sync": {
+   "status": "violations",
+   "counts": {
+    "total": 4,
+    "by_severity": {
+     "warning": 4
+    },
+    "by_source": {
+     "check_bom_sync": 4
+    }
+   },
+   "report": "reports/checks/check_bom_sync.json"
+  },
+  "check_brief": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_brief.json"
+  },
+  "check_calcs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_calcs.json",
+   "reason": "no design ledger at kicad/design, and 24 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets"
+  },
+  "check_cap_load": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_cap_load.json",
+   "reason": "no op-amp found"
+  },
+  "check_connector_fit": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_connector_fit.json",
+   "reason": "2 connector(s) on the board, none with an extraction or a stock lead to check against"
+  },
+  "check_converter": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_converter.json"
+  },
+  "check_courtyard": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_courtyard.json"
+  },
+  "check_crystal": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_crystal.json",
+   "reason": "no crystal with both lines on one chip"
+  },
+  "check_ddr_timing": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ddr_timing.json",
+   "reason": "no ddr block in constraints"
+  },
+  "check_detours": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_detours.json"
+  },
+  "check_dru_probe": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_dru_probe": 1
+    }
+   },
+   "report": "reports/checks/check_dru_probe.json"
+  },
+  "check_ep_paste": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ep_paste.json"
+  },
+  "check_esd": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_esd": 1
+    }
+   },
+   "report": "reports/checks/check_esd.json"
+  },
+  "check_fp_attr": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fp_attr.json"
+  },
+  "check_fp_geometry": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "info": 1
+    },
+    "by_source": {
+     "check_fp_geometry": 1
+    }
+   },
+   "report": "reports/checks/check_fp_geometry.json"
+  },
+  "check_fp_package": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fp_package.json"
+  },
+  "check_fw": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fw.json",
+   "reason": "no ESP32 on the board (no part's value, footprint or symbol names one)"
+  },
+  "check_isolation": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_isolation.json",
+   "reason": "no isolation block in constraints"
+  },
+  "check_keepout": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_keepout.json",
+   "reason": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's"
+  },
+  "check_kelvin": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_kelvin.json",
+   "reason": "no shunt read by an amplifier and no sense_pads declared on this board"
+  },
+  "check_ldo_esr": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ldo_esr.json",
+   "reason": "no ESR-compensated regulator from reference/ldo_output_cap.yaml"
+  },
+  "check_length_groups": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_length_groups.json",
+   "reason": "no length_groups in constraints"
+  },
+  "check_mate_pins": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_mate_pins.json",
+   "reason": "no mating_pairs compared, no identical unkeyed connectors, no standard header on B.Cu and no single-row unkeyed connector"
+  },
+  "check_model_fit": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_model_fit.json",
+   "reason": "no 3D model could be read"
+  },
+  "check_model_paths": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_model_paths.json",
+   "reason": "no 3D model on the board"
+  },
+  "check_mounting": {
+   "status": "violations",
+   "counts": {
+    "total": 4,
+    "by_severity": {
+     "warning": 4
+    },
+    "by_source": {
+     "check_mounting": 4
+    }
+   },
+   "report": "reports/checks/check_mounting.json"
+  },
+  "check_net_tie": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_net_tie.json",
+   "reason": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads"
+  },
+  "check_pin_caps": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_pin_caps.json"
+  },
+  "check_pinouts": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "pinouts": 2
+    }
+   },
+   "report": "reports/checks/check_pinouts.json",
+   "reason": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)"
+  },
+  "check_power_path": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_power_path.json"
+  },
+  "check_rail_budget": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_rail_budget.json",
+   "reason": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record"
+  },
+  "check_reset_drive": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_reset_drive.json",
+   "reason": "no MCU on the board"
+  },
+  "check_rf_match": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_rf_match.json",
+   "reason": "no rf_match in constraints"
+  },
+  "check_si": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_si.json",
+   "reason": "no net matches a signal class by name or si.nets"
+  },
+  "check_stackup": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_stackup.json"
+  },
+  "check_straps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_straps.json",
+   "reason": "no MCU on the board"
+  },
+  "check_surge": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_surge.json",
+   "reason": "no surge.ports or surge.regen in constraints"
+  },
+  "check_testpoints": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_testpoints.json"
+  },
+  "check_transformer": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_transformer.json",
+   "reason": "no transformer with a row in reference/transformers.yaml"
+  },
+  "check_usb_phy": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_usb_phy.json",
+   "reason": "no connector with USB-named pins"
+  },
+  "check_via_stubs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_via_stubs.json",
+   "reason": "no via on a declared fast net"
+  },
+  "check_vias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_vias.json"
+  },
+  "check_wicking": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_wicking.json"
+  },
+  "fp_verify": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/fp_verify.json"
+  },
+  "mlcc_dcbias": {
+   "status": "violations",
+   "counts": {
+    "total": 4,
+    "by_severity": {
+     "info": 4
+    },
+    "by_source": {
+     "mlcc_dcbias": 4
+    }
+   },
+   "report": "reports/checks/mlcc_dcbias.json"
+  },
+  "netlist_audit": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/netlist_audit.json"
+  }
+ },
+ "coverage": {
+  "strict": false,
+  "required": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "ran": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "passed": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_converter",
+   "check_courtyard",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_mounting",
+   "check_pin_caps",
+   "check_power_path",
+   "check_stackup",
+   "check_testpoints",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "failed": [],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {},
+  "nothing_to_judge": {
+   "check_diffpair": "no routed differential pair",
+   "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+   "check_amp_input": "no amplifier with a reference/amp_inputs.yaml row",
+   "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+   "check_backfeed": "no two rails whose sources are known can be on and off apart",
+   "check_calcs": "no design ledger at kicad/design, and 24 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+   "check_cap_load": "no op-amp found",
+   "check_connector_fit": "2 connector(s) on the board, none with an extraction or a stock lead to check against",
+   "check_crystal": "no crystal with both lines on one chip",
+   "check_ddr_timing": "no ddr block in constraints",
+   "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+   "check_isolation": "no isolation block in constraints",
+   "check_keepout": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's",
+   "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+   "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+   "check_length_groups": "no length_groups in constraints",
+   "check_mate_pins": "no mating_pairs compared, no identical unkeyed connectors, no standard header on B.Cu and no single-row unkeyed connector",
+   "check_model_fit": "no 3D model could be read",
+   "check_model_paths": "no 3D model on the board",
+   "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
+   "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+   "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
+   "check_reset_drive": "no MCU on the board",
+   "check_rf_match": "no rf_match in constraints",
+   "check_si": "no net matches a signal class by name or si.nets",
+   "check_straps": "no MCU on the board",
+   "check_surge": "no surge.ports or surge.regen in constraints",
+   "check_transformer": "no transformer with a row in reference/transformers.yaml",
+   "check_usb_phy": "no connector with USB-named pins",
+   "check_via_stubs": "no via on a declared fast net"
+  },
+  "not_judged": {
+   "check_creepage": [
+    "/SW: a supply with no stated voltage, read as 0 V"
+   ],
+   "check_ratings": [
+    "+VIN: no lowest voltage stated (constraints `voltages[].min`), so 1 supply pin(s) were not compared at the rail's lowest (U1.2 needs 3.8 V)",
+    "6 other line(s) with no known voltage kept 5 rated part(s) from being compared: /QGATE (D2 15.8 V, could see 26 V), /COMPZ (C2 50 V), /BST (C1 50 V), /FB (C3 50 V), /SW (C1 50 V), /SNUBZ (C16 1e+03 V)"
+   ],
+   "check_backfeed": [
+    "+5V: U1's enable is not tied, pulled or driven by a part this check can read",
+    "+VIN: no source on the board (no regulator, connector or battery feeds it)",
+    "/VIN: fed from +VIN, whose source is unknown"
+   ],
+   "check_body_clash": [
+    "C1",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "D1",
+    "D2",
+    "J1",
+    "J2",
+    "L1",
+    "Q1",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "U1"
+   ],
+   "check_brief": [
+    "requirements.md:36: names thermocouple input in words this check can't read: \"| I3 | Test point VIN | probe | post-reverse-polarity-FET input rail | test pad, see Q13 |\"",
+    "requirements.md:37: names thermocouple input in words this check can't read: \"| I4 | Test point SW | probe | switch node, high dv/dt - short-stub tap only, must not extend SW copper | test pad, see Q13 |\"",
+    "requirements.md:38: names thermocouple input in words this check can't read: \"| I5 | Test point VOUT | probe | regulated output, tapped at the output cap terminal | test pad, see Q13 |\"",
+    "requirements.md:39: names thermocouple input in words this check can't read: \"| I6 | Test point FB | probe | feedback node - high impedance, probe loading must not shift setpoint | test pad, see Q13 |\"",
+    "requirements.md:40: names thermocouple input in words this check can't read: \"| I7 | Test point EN | probe | enable / UVLO node | test pad, see Q13 |\"",
+    "requirements.md:41: names thermocouple input in words this check can't read: \"| I8 | Test point GND | probe | general ground reference | test pad, see Q13 |\"",
+    "requirements.md:42: names thermocouple input in words this check can't read: \"| I9 | Scope ground | probe | dedicated LOW-INDUCTANCE ground point adjacent to the VOUT test point, sized for a scope spring/bayonet ground rather than a groun\"",
+    "requirements.md:119: names layers in words this check can't read: \"| Layer count | 2 or 4, designer's call, must be justified | STATED as a delegated decision - see Q18 |\"",
+    "requirements.md:120: names mounting holes in words this check can't read: \"| Mounting holes | 4x M3 | HARD on count and thread size (STATED).\"",
+    "requirements.md:14: HARD = binds permanently at P5 board_init.",
+    "requirements.md:37: | I4 | Test point SW | probe | switch node, high dv/dt - short-stub tap only, must not extend SW copper | test pad, see Q13 |",
+    "requirements.md:38: | I5 | Test point VOUT | probe | regulated output, tapped at the output cap terminal | test pad, see Q13 |",
+    "requirements.md:39: | I6 | Test point FB | probe | feedback node - high impedance, probe loading must not shift setpoint | test pad, see Q13 |",
+    "requirements.md:40: | I7 | Test point EN | probe | enable / UVLO node | test pad, see Q13 |",
+    "requirements.md:41: | I8 | Test point GND | probe | general ground reference | test pad, see Q13 |",
+    "requirements.md:42: | I9 | Scope ground | probe | dedicated LOW-INDUCTANCE ground point adjacent to the VOUT test point, sized for a scope spring/bayonet ground rather than a ground lead (STATED) | see Q13 |",
+    "requirements.md:46: Footprint must exist and be routable with low inductance even though unstuffed.",
+    "requirements.md:81: This is the thermal budget the 50 C ambient case must close against.",
+    "requirements.md:118: | Max outline | 50.0 x 40.0 mm | HARD (STATED as \"<=50x40mm\").",
+    "requirements.md:119: | Layer count | 2 or 4, designer's call, must be justified | STATED as a delegated decision - see Q18 |",
+    "requirements.md:120: | Mounting holes | 4x M3 | HARD on count and thread size (STATED).",
+    "requirements.md:121: | Max component height | not stated | Q20, default 15 mm |",
+    "requirements.md:122: | Board thickness | not stated | ASSUMED: 1.6 mm FR4, JLCPCB standard |",
+    "requirements.md:123: | Copper weight | not stated | Q21 - 1 oz outer default, 2 oz escalation path if thermals do not close |",
+    "requirements.md:124: | Keepouts / connector clearance | not stated | ASSUMED: screw terminals at board edges with wire entry clear of the mounting hardware |",
+    "requirements.md:131: | Target unit cost | not stated | Q23, default: no hard cap;",
+    "requirements.md:132: | Lifetime / production intent | not stated | ASSUMED: prototype / low-volume bench module, not a mass-production cost-down exercise |",
+    "requirements.md:134: Hard commercial constraint that IS stated: every part must be in stock at LCSC with its part number recorded;",
+    "requirements.md:144: | Footprint rotation | must be checked against JLCPCB's CPL convention, NOT the KiCad default | STATED |",
+    "requirements.md:145: | Process class | must respect JLCPCB minimum trace/space, annular ring and hole size for the selected class | STATED;",
+    "requirements.md:146: | Part tier | LCSC Basic vs Extended not stated | Q28, default: prefer Basic/Preferred for passives, accept Extended where the function demands it (buck IC, inductor, P-FET) |",
+    "requirements.md:154: Per role rules this is NOT guessed: see Q5 (is 3 A the true worst case, or is there a peak/inrush above it), Q7 (overcurrent mechanism and whether an input fuse is required) and Q29 (fault behaviour the board must survive: sustained short circuit on the output).",
+    "requirements.md:160: Behaviour under a bolted output short, and under a reversed or swapped input, must be defined rather than assumed - Q7, Q29, Q30.",
+    "requirements.md:162: A hard-switching buck is a deliberate broadband noise source.",
+    "requirements.md:170: switch-node ringing must still be kept below the chosen IC's absolute max, which is a design check, not a safety-agency flag).",
+    "requirements.md:173: - No intentional RF transmission.",
+    "requirements.md:197: Is 3 A the true worst case, or must the board survive brief peaks above it (e.g. a capacitive or lamp load at turn-on)?",
+    "requirements.md:205: Overcurrent protection mechanism, and is an input fuse required?",
+    "requirements.md:209: Is the IC's internal thermal shutdown sufficient, or is an independent thermal cutout required?",
+    "requirements.md:238: If it is ever boxed, the internal air temperature must be re-stated - a sealed enclosure would likely break the thermal budget.",
+    "requirements.md:260: Default: no hard cap;",
+    "requirements.md:268: Both connector footprints must still be documented in the BOM/CPL as DNP-for-assembly.",
+    "requirements.md:282: Default: the board must survive indefinitely and recover automatically when the short is removed (hiccup-mode current limit), without exceeding component ratings and without the input fuse blowing unless a genuine hard failure has occurred.",
+    "requirements.md:282: Required behaviour under a sustained output short circuit?",
+    "requirements.md:286: Required behaviour if the OUTPUT terminal is back-driven, or if input and output connectors are swapped by the user (they are identical 2-pin 5.08 mm parts)?",
+    "requirements.md:288: Default: no active output reverse-current or back-drive protection is required, but the silkscreen must unambiguously mark IN/OUT and polarity on both connectors, and the board should not be destroyed by a brief 5 V back-feed into the output.",
+    "requirements.md:294: apply the brief's layout rules as best practice, leave the DNP snubber footprint as the mitigation hook, and add no input EMI filter beyond the bulk plus ceramic input capacitance already required.",
+    "requirements.md:297: Default: no hard requirement - choose whatever the selected IC family supports in the roughly 400-800 kHz range, trading inductor size against switching loss and the >88% efficiency floor.",
+    "requirements.md:299: If a specific band must be avoided (e.g. AM broadcast, 530-1710 kHz), say so, since that would rule out several otherwise-suitable 1 MHz-class parts."
+   ],
+   "check_connector_fit": [
+    "J1: no extraction",
+    "J2: no extraction"
+   ],
+   "check_converter": [
+    "L1 on /SW: U1's switching frequency isn't known: no row in reference/converter_fsw.yaml, no buck block with fsw_khz for 5 V"
+   ],
+   "check_fp_geometry": {
+    "a connector: LCSC's models number connectors by their own convention": [
+     "J1",
+     "J2"
+    ],
+    "its LCSC model is not cached (not fetched yet, or EasyEDA has none: fp_geometry_coverage --fill-cache)": [
+     "F1"
+    ]
+   },
+   "check_fp_package": {
+    "the package names give only a mount": 4
+   },
+   "check_mate_pins": [
+    "J1, J2 (CONN-TH_2P-P5.08_DB128L-5.08-2P): no connector family knows this footprint, so a plug in the wrong one was not judged"
+   ],
+   "check_power_path": [
+    {
+     "net": "GND",
+     "why": "ground: check_current judges it"
+    }
+   ],
+   "check_reset_drive": [
+    "U1 EN (AP64350SP-13) on /EN: TP5 on /EN is a driver this check doesn't read"
+   ],
+   "mlcc_dcbias": [
+    "+5V: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+   ]
   }
  },
  "violations": [
   {
-   "check": "check_silk",
+   "check": "check_return_path",
    "severity": "warning",
    "pos": [
-    35.695,
-    48.06
+    72.1165,
+    37.731
    ],
-   "layer": "F.SilkS",
-   "net": null,
-   "refs": [
-    "C9"
-   ],
-   "msg": "refdes \"C9\" sits 2.30 mm beyond its own pads and 0.00 mm from C7 - reads as C7's label; scripted fix: place_edit.py move_text",
-   "source": "check_silk",
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "30 mm2 of GND pour on both F.Cu and In1.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
+   "source": "check_return_path",
    "items": [
     {
-     "msg": "refdes \"C9\" sits 2.30 mm beyond its own pads and 0.00 mm from C7 - reads as C7's label; scripted fix: place_edit.py move_text",
+     "msg": "30 mm2 of GND pour on both F.Cu and In1.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
      "pos": [
-      35.695,
-      48.06
+      72.1165,
+      37.731
      ]
     }
    ],
-   "kind": "silk_misattributed",
-   "ref": "C9",
-   "offset_mm": 2.3,
-   "nearest_ref": "C7",
-   "nearest_mm": 0.0
+   "kind": "stitch_pitch_sparse",
+   "layers": [
+    "F.Cu",
+    "In1.Cu"
+   ],
+   "limit_mm": 15.0,
+   "far_mm2": 29.7684,
+   "fastest_net": "/SW",
+   "polygon": [
+    [
+     67.642,
+     39.706
+    ],
+    [
+     67.647,
+     39.706
+    ],
+    [
+     67.652,
+     39.705
+    ],
+    [
+     67.657,
+     39.704
+    ],
+    [
+     67.661,
+     39.703
+    ],
+    [
+     67.666,
+     39.701
+    ],
+    [
+     67.67,
+     39.699
+    ],
+    [
+     67.674,
+     39.696
+    ],
+    [
+     67.678,
+     39.693
+    ],
+    [
+     67.681,
+     39.69
+    ],
+    [
+     67.685,
+     39.686
+    ],
+    [
+     67.825,
+     39.503
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.998,
+     39.33
+    ],
+    [
+     68.189,
+     39.184
+    ],
+    [
+     68.19,
+     39.183
+    ],
+    [
+     68.19,
+     39.183
+    ],
+    [
+     68.399,
+     39.062
+    ],
+    [
+     68.4,
+     39.062
+    ],
+    [
+     68.401,
+     39.061
+    ],
+    [
+     68.622,
+     38.97
+    ],
+    [
+     68.625,
+     38.969
+    ],
+    [
+     68.857,
+     38.907
+    ],
+    [
+     68.86,
+     38.906
+    ],
+    [
+     69.097,
+     38.875
+    ],
+    [
+     69.1,
+     38.874
+    ],
+    [
+     69.34,
+     38.874
+    ],
+    [
+     69.343,
+     38.875
+    ],
+    [
+     69.581,
+     38.906
+    ],
+    [
+     69.582,
+     38.906
+    ],
+    [
+     69.583,
+     38.906
+    ],
+    [
+     69.815,
+     38.969
+    ],
+    [
+     69.818,
+     38.97
+    ],
+    [
+     70.038,
+     39.061
+    ],
+    [
+     70.039,
+     39.061
+    ],
+    [
+     70.04,
+     39.062
+    ],
+    [
+     70.041,
+     39.062
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.252,
+     39.184
+    ],
+    [
+     70.252,
+     39.184
+    ],
+    [
+     70.252,
+     39.185
+    ],
+    [
+     70.257,
+     39.188
+    ],
+    [
+     70.442,
+     39.33
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.614,
+     39.502
+    ],
+    [
+     70.614,
+     39.502
+    ],
+    [
+     70.615,
+     39.503
+    ],
+    [
+     70.629,
+     39.521
+    ],
+    [
+     70.652,
+     39.551
+    ],
+    [
+     70.761,
+     39.693
+    ],
+    [
+     70.763,
+     39.696
+    ],
+    [
+     70.882,
+     39.903
+    ],
+    [
+     70.884,
+     39.906
+    ],
+    [
+     70.975,
+     40.127
+    ],
+    [
+     70.976,
+     40.13
+    ],
+    [
+     70.983,
+     40.156
+    ],
+    [
+     70.985,
+     40.161
+    ],
+    [
+     70.987,
+     40.165
+    ],
+    [
+     70.989,
+     40.17
+    ],
+    [
+     70.992,
+     40.174
+    ],
+    [
+     70.995,
+     40.177
+    ],
+    [
+     70.998,
+     40.181
+    ],
+    [
+     71.002,
+     40.184
+    ],
+    [
+     71.006,
+     40.186
+    ],
+    [
+     71.01,
+     40.189
+    ],
+    [
+     71.015,
+     40.191
+    ],
+    [
+     71.02,
+     40.192
+    ],
+    [
+     71.573,
+     40.331
+    ],
+    [
+     71.575,
+     40.331
+    ],
+    [
+     72.153,
+     40.538
+    ],
+    [
+     72.158,
+     40.539
+    ],
+    [
+     72.163,
+     40.54
+    ],
+    [
+     72.168,
+     40.541
+    ],
+    [
+     72.173,
+     40.541
+    ],
+    [
+     72.178,
+     40.54
+    ],
+    [
+     72.183,
+     40.539
+    ],
+    [
+     72.188,
+     40.538
+    ],
+    [
+     72.192,
+     40.536
+    ],
+    [
+     72.197,
+     40.533
+    ],
+    [
+     72.201,
+     40.53
+    ],
+    [
+     72.205,
+     40.527
+    ],
+    [
+     72.208,
+     40.523
+    ],
+    [
+     72.211,
+     40.519
+    ],
+    [
+     72.214,
+     40.515
+    ],
+    [
+     72.216,
+     40.511
+    ],
+    [
+     72.218,
+     40.506
+    ],
+    [
+     72.219,
+     40.501
+    ],
+    [
+     72.22,
+     40.496
+    ],
+    [
+     72.22,
+     40.491
+    ],
+    [
+     72.22,
+     37.865
+    ],
+    [
+     72.22,
+     37.86
+    ],
+    [
+     72.218,
+     37.839
+    ],
+    [
+     72.217,
+     37.835
+    ],
+    [
+     72.216,
+     37.831
+    ],
+    [
+     72.214,
+     37.827
+    ],
+    [
+     72.213,
+     37.822
+    ],
+    [
+     72.194,
+     37.785
+    ],
+    [
+     72.191,
+     37.78
+    ],
+    [
+     72.188,
+     37.776
+    ],
+    [
+     72.184,
+     37.772
+    ],
+    [
+     72.18,
+     37.768
+    ],
+    [
+     72.176,
+     37.765
+    ],
+    [
+     72.134,
+     37.738
+    ],
+    [
+     72.13,
+     37.736
+    ],
+    [
+     72.126,
+     37.734
+    ],
+    [
+     72.121,
+     37.732
+    ],
+    [
+     72.117,
+     37.731
+    ],
+    [
+     72.11,
+     37.73
+    ],
+    [
+     72.082,
+     37.726
+    ],
+    [
+     72.075,
+     37.725
+    ],
+    [
+     57.875,
+     37.725
+    ],
+    [
+     57.87,
+     37.725
+    ],
+    [
+     57.866,
+     37.726
+    ],
+    [
+     57.861,
+     37.727
+    ],
+    [
+     57.856,
+     37.729
+    ],
+    [
+     57.852,
+     37.731
+    ],
+    [
+     57.848,
+     37.733
+    ],
+    [
+     57.844,
+     37.736
+    ],
+    [
+     57.84,
+     37.739
+    ],
+    [
+     57.837,
+     37.743
+    ],
+    [
+     57.834,
+     37.746
+    ],
+    [
+     57.832,
+     37.75
+    ],
+    [
+     57.83,
+     37.755
+    ],
+    [
+     57.828,
+     37.759
+    ],
+    [
+     57.827,
+     37.764
+    ],
+    [
+     57.826,
+     37.768
+    ],
+    [
+     57.825,
+     37.773
+    ],
+    [
+     57.825,
+     37.778
+    ],
+    [
+     57.826,
+     37.783
+    ],
+    [
+     57.827,
+     37.787
+    ],
+    [
+     57.828,
+     37.792
+    ],
+    [
+     57.83,
+     37.796
+    ],
+    [
+     57.832,
+     37.801
+    ],
+    [
+     58.328,
+     38.628
+    ],
+    [
+     58.329,
+     38.63
+    ],
+    [
+     58.923,
+     39.886
+    ],
+    [
+     58.925,
+     39.89
+    ],
+    [
+     58.928,
+     39.894
+    ],
+    [
+     58.931,
+     39.898
+    ],
+    [
+     58.935,
+     39.901
+    ],
+    [
+     58.939,
+     39.904
+    ],
+    [
+     58.943,
+     39.907
+    ],
+    [
+     58.947,
+     39.909
+    ],
+    [
+     58.951,
+     39.911
+    ],
+    [
+     58.956,
+     39.913
+    ],
+    [
+     58.961,
+     39.914
+    ],
+    [
+     59.125,
+     39.938
+    ],
+    [
+     59.128,
+     39.939
+    ],
+    [
+     60.553,
+     40.296
+    ],
+    [
+     60.555,
+     40.296
+    ],
+    [
+     61.097,
+     40.49
+    ],
+    [
+     61.101,
+     40.491
+    ],
+    [
+     61.105,
+     40.492
+    ],
+    [
+     61.109,
+     40.493
+    ],
+    [
+     61.114,
+     40.493
+    ],
+    [
+     62.404,
+     40.493
+    ],
+    [
+     62.409,
+     40.493
+    ],
+    [
+     62.413,
+     40.492
+    ],
+    [
+     62.417,
+     40.491
+    ],
+    [
+     62.421,
+     40.49
+    ],
+    [
+     62.865,
+     40.331
+    ],
+    [
+     62.867,
+     40.331
+    ],
+    [
+     64.292,
+     39.974
+    ],
+    [
+     64.295,
+     39.973
+    ],
+    [
+     65.749,
+     39.757
+    ],
+    [
+     65.751,
+     39.757
+    ],
+    [
+     67.219,
+     39.685
+    ],
+    [
+     67.221,
+     39.685
+    ],
+    [
+     67.642,
+     39.706
+    ]
+   ]
   },
   {
-   "check": "check_silk",
+   "check": "check_return_path",
    "severity": "warning",
    "pos": [
-    53.298,
-    55.725
+    72.1029,
+    37.727
    ],
-   "layer": "F.SilkS",
-   "net": null,
-   "refs": [
-    "R7"
-   ],
-   "msg": "refdes \"R7\" sits 2.55 mm beyond its own pads and 0.00 mm from C12 - reads as C12's label; scripted fix: place_edit.py move_text",
-   "source": "check_silk",
+   "layer": "In1.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "30 mm2 of GND pour on both In1.Cu and In2.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
+   "source": "check_return_path",
    "items": [
     {
-     "msg": "refdes \"R7\" sits 2.55 mm beyond its own pads and 0.00 mm from C12 - reads as C12's label; scripted fix: place_edit.py move_text",
+     "msg": "30 mm2 of GND pour on both In1.Cu and In2.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
      "pos": [
-      53.298,
-      55.725
+      72.1029,
+      37.727
      ]
     }
    ],
-   "kind": "silk_misattributed",
-   "ref": "R7",
-   "offset_mm": 2.55,
-   "nearest_ref": "C12",
-   "nearest_mm": 0.0
+   "kind": "stitch_pitch_sparse",
+   "layers": [
+    "In1.Cu",
+    "In2.Cu"
+   ],
+   "limit_mm": 15.0,
+   "far_mm2": 29.9221,
+   "fastest_net": "/SW",
+   "polygon": [
+    [
+     67.642,
+     39.706
+    ],
+    [
+     67.647,
+     39.706
+    ],
+    [
+     67.652,
+     39.705
+    ],
+    [
+     67.657,
+     39.704
+    ],
+    [
+     67.661,
+     39.703
+    ],
+    [
+     67.666,
+     39.701
+    ],
+    [
+     67.67,
+     39.699
+    ],
+    [
+     67.674,
+     39.696
+    ],
+    [
+     67.678,
+     39.693
+    ],
+    [
+     67.681,
+     39.69
+    ],
+    [
+     67.685,
+     39.686
+    ],
+    [
+     67.825,
+     39.503
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.998,
+     39.33
+    ],
+    [
+     68.188,
+     39.184
+    ],
+    [
+     68.191,
+     39.182
+    ],
+    [
+     68.399,
+     39.062
+    ],
+    [
+     68.401,
+     39.061
+    ],
+    [
+     68.622,
+     38.97
+    ],
+    [
+     68.625,
+     38.969
+    ],
+    [
+     68.857,
+     38.907
+    ],
+    [
+     68.86,
+     38.906
+    ],
+    [
+     69.097,
+     38.875
+    ],
+    [
+     69.1,
+     38.874
+    ],
+    [
+     69.34,
+     38.874
+    ],
+    [
+     69.343,
+     38.875
+    ],
+    [
+     69.58,
+     38.906
+    ],
+    [
+     69.583,
+     38.907
+    ],
+    [
+     69.815,
+     38.969
+    ],
+    [
+     69.818,
+     38.97
+    ],
+    [
+     70.039,
+     39.061
+    ],
+    [
+     70.041,
+     39.063
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.251,
+     39.184
+    ],
+    [
+     70.442,
+     39.33
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.613,
+     39.501
+    ],
+    [
+     70.615,
+     39.503
+    ],
+    [
+     70.761,
+     39.693
+    ],
+    [
+     70.763,
+     39.696
+    ],
+    [
+     70.882,
+     39.903
+    ],
+    [
+     70.884,
+     39.906
+    ],
+    [
+     70.975,
+     40.127
+    ],
+    [
+     70.976,
+     40.13
+    ],
+    [
+     70.983,
+     40.156
+    ],
+    [
+     70.985,
+     40.161
+    ],
+    [
+     70.987,
+     40.165
+    ],
+    [
+     70.989,
+     40.17
+    ],
+    [
+     70.992,
+     40.174
+    ],
+    [
+     70.995,
+     40.177
+    ],
+    [
+     70.998,
+     40.181
+    ],
+    [
+     71.002,
+     40.184
+    ],
+    [
+     71.006,
+     40.186
+    ],
+    [
+     71.01,
+     40.189
+    ],
+    [
+     71.015,
+     40.191
+    ],
+    [
+     71.02,
+     40.192
+    ],
+    [
+     71.573,
+     40.331
+    ],
+    [
+     71.575,
+     40.331
+    ],
+    [
+     72.153,
+     40.538
+    ],
+    [
+     72.158,
+     40.539
+    ],
+    [
+     72.163,
+     40.54
+    ],
+    [
+     72.168,
+     40.541
+    ],
+    [
+     72.173,
+     40.541
+    ],
+    [
+     72.178,
+     40.54
+    ],
+    [
+     72.183,
+     40.539
+    ],
+    [
+     72.188,
+     40.538
+    ],
+    [
+     72.192,
+     40.536
+    ],
+    [
+     72.197,
+     40.533
+    ],
+    [
+     72.201,
+     40.53
+    ],
+    [
+     72.205,
+     40.527
+    ],
+    [
+     72.208,
+     40.523
+    ],
+    [
+     72.211,
+     40.519
+    ],
+    [
+     72.214,
+     40.515
+    ],
+    [
+     72.216,
+     40.511
+    ],
+    [
+     72.218,
+     40.506
+    ],
+    [
+     72.219,
+     40.501
+    ],
+    [
+     72.22,
+     40.496
+    ],
+    [
+     72.22,
+     40.491
+    ],
+    [
+     72.22,
+     37.854
+    ],
+    [
+     72.22,
+     37.849
+    ],
+    [
+     72.219,
+     37.844
+    ],
+    [
+     72.212,
+     37.81
+    ],
+    [
+     72.21,
+     37.805
+    ],
+    [
+     72.208,
+     37.8
+    ],
+    [
+     72.206,
+     37.796
+    ],
+    [
+     72.204,
+     37.792
+    ],
+    [
+     72.2,
+     37.788
+    ],
+    [
+     72.173,
+     37.756
+    ],
+    [
+     72.169,
+     37.752
+    ],
+    [
+     72.166,
+     37.749
+    ],
+    [
+     72.162,
+     37.746
+    ],
+    [
+     72.158,
+     37.744
+    ],
+    [
+     72.153,
+     37.742
+    ],
+    [
+     72.149,
+     37.741
+    ],
+    [
+     72.103,
+     37.727
+    ],
+    [
+     72.098,
+     37.726
+    ],
+    [
+     72.094,
+     37.725
+    ],
+    [
+     72.089,
+     37.725
+    ],
+    [
+     57.875,
+     37.725
+    ],
+    [
+     57.87,
+     37.725
+    ],
+    [
+     57.866,
+     37.726
+    ],
+    [
+     57.861,
+     37.727
+    ],
+    [
+     57.856,
+     37.729
+    ],
+    [
+     57.852,
+     37.731
+    ],
+    [
+     57.848,
+     37.733
+    ],
+    [
+     57.844,
+     37.736
+    ],
+    [
+     57.84,
+     37.739
+    ],
+    [
+     57.837,
+     37.743
+    ],
+    [
+     57.834,
+     37.746
+    ],
+    [
+     57.832,
+     37.75
+    ],
+    [
+     57.83,
+     37.755
+    ],
+    [
+     57.828,
+     37.759
+    ],
+    [
+     57.827,
+     37.764
+    ],
+    [
+     57.826,
+     37.768
+    ],
+    [
+     57.825,
+     37.773
+    ],
+    [
+     57.825,
+     37.778
+    ],
+    [
+     57.826,
+     37.783
+    ],
+    [
+     57.827,
+     37.787
+    ],
+    [
+     57.828,
+     37.792
+    ],
+    [
+     57.83,
+     37.796
+    ],
+    [
+     57.832,
+     37.801
+    ],
+    [
+     58.328,
+     38.628
+    ],
+    [
+     58.329,
+     38.63
+    ],
+    [
+     58.923,
+     39.886
+    ],
+    [
+     58.925,
+     39.89
+    ],
+    [
+     58.928,
+     39.894
+    ],
+    [
+     58.931,
+     39.898
+    ],
+    [
+     58.935,
+     39.901
+    ],
+    [
+     58.939,
+     39.904
+    ],
+    [
+     58.943,
+     39.907
+    ],
+    [
+     58.947,
+     39.909
+    ],
+    [
+     58.951,
+     39.911
+    ],
+    [
+     58.956,
+     39.913
+    ],
+    [
+     58.961,
+     39.914
+    ],
+    [
+     59.125,
+     39.938
+    ],
+    [
+     59.128,
+     39.939
+    ],
+    [
+     60.553,
+     40.296
+    ],
+    [
+     60.555,
+     40.296
+    ],
+    [
+     61.742,
+     40.721
+    ],
+    [
+     61.747,
+     40.722
+    ],
+    [
+     61.752,
+     40.723
+    ],
+    [
+     61.756,
+     40.724
+    ],
+    [
+     61.761,
+     40.724
+    ],
+    [
+     61.766,
+     40.723
+    ],
+    [
+     61.771,
+     40.722
+    ],
+    [
+     61.776,
+     40.721
+    ],
+    [
+     62.865,
+     40.331
+    ],
+    [
+     62.867,
+     40.331
+    ],
+    [
+     64.292,
+     39.974
+    ],
+    [
+     64.295,
+     39.973
+    ],
+    [
+     65.749,
+     39.757
+    ],
+    [
+     65.751,
+     39.757
+    ],
+    [
+     67.219,
+     39.685
+    ],
+    [
+     67.221,
+     39.685
+    ],
+    [
+     67.642,
+     39.706
+    ]
+   ]
   },
   {
-   "check": "check_silk",
+   "check": "check_return_path",
    "severity": "warning",
    "pos": [
-    44.995,
-    52.775
+    72.1029,
+    37.727
    ],
-   "layer": "F.SilkS",
-   "net": null,
-   "refs": [
-    "C2"
-   ],
-   "msg": "refdes \"C2\" sits 2.89 mm beyond its own pads and 0.72 mm from C3 - reads as C3's label; scripted fix: place_edit.py move_text",
-   "source": "check_silk",
+   "layer": "In2.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "30 mm2 of GND pour on both In2.Cu and B.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
+   "source": "check_return_path",
    "items": [
     {
-     "msg": "refdes \"C2\" sits 2.89 mm beyond its own pads and 0.72 mm from C3 - reads as C3's label; scripted fix: place_edit.py move_text",
+     "msg": "30 mm2 of GND pour on both In2.Cu and B.Cu is farther than 15.0 mm from a via joining them, up to 18 mm from the nearest via (lambda/20 at the 5 ns edge of /SW): the two planes can resonate there; run stitch_vias.py",
      "pos": [
-      44.995,
-      52.775
+      72.1029,
+      37.727
      ]
     }
    ],
-   "kind": "silk_misattributed",
-   "ref": "C2",
-   "offset_mm": 2.8923,
-   "nearest_ref": "C3",
-   "nearest_mm": 0.725
+   "kind": "stitch_pitch_sparse",
+   "layers": [
+    "In2.Cu",
+    "B.Cu"
+   ],
+   "limit_mm": 15.0,
+   "far_mm2": 29.9221,
+   "fastest_net": "/SW",
+   "polygon": [
+    [
+     67.642,
+     39.706
+    ],
+    [
+     67.647,
+     39.706
+    ],
+    [
+     67.652,
+     39.705
+    ],
+    [
+     67.657,
+     39.704
+    ],
+    [
+     67.661,
+     39.703
+    ],
+    [
+     67.666,
+     39.701
+    ],
+    [
+     67.67,
+     39.699
+    ],
+    [
+     67.674,
+     39.696
+    ],
+    [
+     67.678,
+     39.693
+    ],
+    [
+     67.681,
+     39.69
+    ],
+    [
+     67.685,
+     39.686
+    ],
+    [
+     67.825,
+     39.503
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.826,
+     39.502
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.997,
+     39.331
+    ],
+    [
+     67.998,
+     39.33
+    ],
+    [
+     68.188,
+     39.184
+    ],
+    [
+     68.191,
+     39.182
+    ],
+    [
+     68.399,
+     39.062
+    ],
+    [
+     68.401,
+     39.061
+    ],
+    [
+     68.622,
+     38.97
+    ],
+    [
+     68.625,
+     38.969
+    ],
+    [
+     68.857,
+     38.907
+    ],
+    [
+     68.86,
+     38.906
+    ],
+    [
+     69.097,
+     38.875
+    ],
+    [
+     69.1,
+     38.874
+    ],
+    [
+     69.34,
+     38.874
+    ],
+    [
+     69.343,
+     38.875
+    ],
+    [
+     69.58,
+     38.906
+    ],
+    [
+     69.583,
+     38.907
+    ],
+    [
+     69.815,
+     38.969
+    ],
+    [
+     69.818,
+     38.97
+    ],
+    [
+     70.039,
+     39.061
+    ],
+    [
+     70.041,
+     39.063
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.25,
+     39.183
+    ],
+    [
+     70.251,
+     39.184
+    ],
+    [
+     70.442,
+     39.33
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.443,
+     39.331
+    ],
+    [
+     70.613,
+     39.501
+    ],
+    [
+     70.615,
+     39.503
+    ],
+    [
+     70.761,
+     39.693
+    ],
+    [
+     70.763,
+     39.696
+    ],
+    [
+     70.882,
+     39.903
+    ],
+    [
+     70.884,
+     39.906
+    ],
+    [
+     70.975,
+     40.127
+    ],
+    [
+     70.976,
+     40.13
+    ],
+    [
+     70.983,
+     40.156
+    ],
+    [
+     70.985,
+     40.161
+    ],
+    [
+     70.987,
+     40.165
+    ],
+    [
+     70.989,
+     40.17
+    ],
+    [
+     70.992,
+     40.174
+    ],
+    [
+     70.995,
+     40.177
+    ],
+    [
+     70.998,
+     40.181
+    ],
+    [
+     71.002,
+     40.184
+    ],
+    [
+     71.006,
+     40.186
+    ],
+    [
+     71.01,
+     40.189
+    ],
+    [
+     71.015,
+     40.191
+    ],
+    [
+     71.02,
+     40.192
+    ],
+    [
+     71.573,
+     40.331
+    ],
+    [
+     71.575,
+     40.331
+    ],
+    [
+     72.153,
+     40.538
+    ],
+    [
+     72.158,
+     40.539
+    ],
+    [
+     72.163,
+     40.54
+    ],
+    [
+     72.168,
+     40.541
+    ],
+    [
+     72.173,
+     40.541
+    ],
+    [
+     72.178,
+     40.54
+    ],
+    [
+     72.183,
+     40.539
+    ],
+    [
+     72.188,
+     40.538
+    ],
+    [
+     72.192,
+     40.536
+    ],
+    [
+     72.197,
+     40.533
+    ],
+    [
+     72.201,
+     40.53
+    ],
+    [
+     72.205,
+     40.527
+    ],
+    [
+     72.208,
+     40.523
+    ],
+    [
+     72.211,
+     40.519
+    ],
+    [
+     72.214,
+     40.515
+    ],
+    [
+     72.216,
+     40.511
+    ],
+    [
+     72.218,
+     40.506
+    ],
+    [
+     72.219,
+     40.501
+    ],
+    [
+     72.22,
+     40.496
+    ],
+    [
+     72.22,
+     40.491
+    ],
+    [
+     72.22,
+     37.854
+    ],
+    [
+     72.22,
+     37.849
+    ],
+    [
+     72.219,
+     37.844
+    ],
+    [
+     72.212,
+     37.81
+    ],
+    [
+     72.21,
+     37.805
+    ],
+    [
+     72.208,
+     37.8
+    ],
+    [
+     72.206,
+     37.796
+    ],
+    [
+     72.204,
+     37.792
+    ],
+    [
+     72.2,
+     37.788
+    ],
+    [
+     72.173,
+     37.756
+    ],
+    [
+     72.169,
+     37.752
+    ],
+    [
+     72.166,
+     37.749
+    ],
+    [
+     72.162,
+     37.746
+    ],
+    [
+     72.158,
+     37.744
+    ],
+    [
+     72.153,
+     37.742
+    ],
+    [
+     72.149,
+     37.741
+    ],
+    [
+     72.103,
+     37.727
+    ],
+    [
+     72.098,
+     37.726
+    ],
+    [
+     72.094,
+     37.725
+    ],
+    [
+     72.089,
+     37.725
+    ],
+    [
+     57.875,
+     37.725
+    ],
+    [
+     57.87,
+     37.725
+    ],
+    [
+     57.866,
+     37.726
+    ],
+    [
+     57.861,
+     37.727
+    ],
+    [
+     57.856,
+     37.729
+    ],
+    [
+     57.852,
+     37.731
+    ],
+    [
+     57.848,
+     37.733
+    ],
+    [
+     57.844,
+     37.736
+    ],
+    [
+     57.84,
+     37.739
+    ],
+    [
+     57.837,
+     37.743
+    ],
+    [
+     57.834,
+     37.746
+    ],
+    [
+     57.832,
+     37.75
+    ],
+    [
+     57.83,
+     37.755
+    ],
+    [
+     57.828,
+     37.759
+    ],
+    [
+     57.827,
+     37.764
+    ],
+    [
+     57.826,
+     37.768
+    ],
+    [
+     57.825,
+     37.773
+    ],
+    [
+     57.825,
+     37.778
+    ],
+    [
+     57.826,
+     37.783
+    ],
+    [
+     57.827,
+     37.787
+    ],
+    [
+     57.828,
+     37.792
+    ],
+    [
+     57.83,
+     37.796
+    ],
+    [
+     57.832,
+     37.801
+    ],
+    [
+     58.328,
+     38.628
+    ],
+    [
+     58.329,
+     38.63
+    ],
+    [
+     58.923,
+     39.886
+    ],
+    [
+     58.925,
+     39.89
+    ],
+    [
+     58.928,
+     39.894
+    ],
+    [
+     58.931,
+     39.898
+    ],
+    [
+     58.935,
+     39.901
+    ],
+    [
+     58.939,
+     39.904
+    ],
+    [
+     58.943,
+     39.907
+    ],
+    [
+     58.947,
+     39.909
+    ],
+    [
+     58.951,
+     39.911
+    ],
+    [
+     58.956,
+     39.913
+    ],
+    [
+     58.961,
+     39.914
+    ],
+    [
+     59.125,
+     39.938
+    ],
+    [
+     59.128,
+     39.939
+    ],
+    [
+     60.553,
+     40.296
+    ],
+    [
+     60.555,
+     40.296
+    ],
+    [
+     61.742,
+     40.721
+    ],
+    [
+     61.747,
+     40.722
+    ],
+    [
+     61.752,
+     40.723
+    ],
+    [
+     61.756,
+     40.724
+    ],
+    [
+     61.761,
+     40.724
+    ],
+    [
+     61.766,
+     40.723
+    ],
+    [
+     61.771,
+     40.722
+    ],
+    [
+     61.776,
+     40.721
+    ],
+    [
+     62.865,
+     40.331
+    ],
+    [
+     62.867,
+     40.331
+    ],
+    [
+     64.292,
+     39.974
+    ],
+    [
+     64.295,
+     39.973
+    ],
+    [
+     65.749,
+     39.757
+    ],
+    [
+     65.751,
+     39.757
+    ],
+    [
+     67.219,
+     39.685
+    ],
+    [
+     67.221,
+     39.685
+    ],
+    [
+     67.642,
+     39.706
+    ]
+   ]
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    36.18,
+    54.725
+   ],
+   "layer": "F.Cu",
+   "net": "/VIN_RAW",
+   "refs": [],
+   "msg": "/VIN_RAW track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 2 such tracks on F.Cu) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/VIN_RAW track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 2 such tracks on F.Cu) - widen it by the tolerance",
+     "pos": [
+      36.18,
+      54.725
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 1.52,
+   "etched_mm": 1.47,
+   "required_mm": 1.52,
+   "current_a": 2.6,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 2,
+   "segment": {
+    "start": [
+     36.22,
+     54.765
+    ],
+    "end": [
+     36.14,
+     54.685
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    35.5508,
+    60.825
+   ],
+   "layer": "F.Cu",
+   "net": "/VIN",
+   "refs": [],
+   "msg": "/VIN track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 6 such tracks on F.Cu) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/VIN track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 6 such tracks on F.Cu) - widen it by the tolerance",
+     "pos": [
+      35.5508,
+      60.825
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 1.52,
+   "etched_mm": 1.47,
+   "required_mm": 1.52,
+   "current_a": 2.6,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 6,
+   "segment": {
+    "start": [
+     34.62,
+     60.825
+    ],
+    "end": [
+     36.4817,
+     60.825
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    39.995,
+    57.425
+   ],
+   "layer": "F.Cu",
+   "net": "+VIN",
+   "refs": [],
+   "msg": "+VIN track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 21 such tracks on F.Cu) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "+VIN track 1.520 mm wide on F.Cu meets IPC-2152's 1.520 mm for 2.60 A at dT=10C as drawn, but etches to ~1.470 mm (fab tolerance 0.05 mm) (worst of 21 such tracks on F.Cu) - widen it by the tolerance",
+     "pos": [
+      39.995,
+      57.425
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 1.52,
+   "etched_mm": 1.47,
+   "required_mm": 1.52,
+   "current_a": 2.6,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 21,
+   "segment": {
+    "start": [
+     40.97,
+     57.425
+    ],
+    "end": [
+     39.02,
+     57.425
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    58.8393,
+    67.6184
+   ],
+   "layer": "F.Cu",
+   "net": "+5V",
+   "refs": [],
+   "msg": "+5V track 2.055 mm wide on F.Cu meets IPC-2152's 2.055 mm for 3.30 A at dT=10C as drawn, but etches to ~2.005 mm (fab tolerance 0.05 mm) (worst of 24 such tracks on F.Cu) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "+5V track 2.055 mm wide on F.Cu meets IPC-2152's 2.055 mm for 3.30 A at dT=10C as drawn, but etches to ~2.005 mm (fab tolerance 0.05 mm) (worst of 24 such tracks on F.Cu) - widen it by the tolerance",
+     "pos": [
+      58.8393,
+      67.6184
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 2.055,
+   "etched_mm": 2.005,
+   "required_mm": 2.055,
+   "current_a": 3.3,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 24,
+   "segment": {
+    "start": [
+     58.8393,
+     68.0653
+    ],
+    "end": [
+     58.8393,
+     67.1715
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    40.586,
+    51.5215
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (40.59, 51.52) has 2 via(s) or plated hole(s) joining the same two pours; 3.30 A needs 7 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (40.59, 51.52) has 2 via(s) or plated hole(s) joining the same two pours; 3.30 A needs 7 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      40.586,
+      51.5215
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 2,
+   "required": 7,
+   "stitch": true,
+   "advisory": true
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    44.32,
+    48.6294
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 runs at ~79 C on the bench (25 C air + ~54 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "U1 runs at ~79 C on the bench (25 C air + ~54 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      44.32,
+      48.6294
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 79.1719
+  },
+  {
+   "check": "check_thermal",
+   "severity": "warning",
+   "pos": [
+    55.92,
+    45.225
+   ],
+   "layer": "F.Cu",
+   "net": "+5V",
+   "refs": [
+    "L1"
+   ],
+   "msg": "L1 runs at ~70 C on the bench (25 C air + ~45 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+   "source": "check_thermal",
+   "items": [
+    {
+     "msg": "L1 runs at ~70 C on the bench (25 C air + ~45 C), over the 60 C that burns, and no silk within 10 mm says HOT: add the text or a hot-surface symbol beside it, on either side",
+     "pos": [
+      55.92,
+      45.225
+     ]
+    }
+   ],
+   "kind": "thermal_hot_unmarked",
+   "surface_c": 69.7865
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    64.6767,
+    46.725
+   ],
+   "layer": "F.Cu",
+   "net": "+5V",
+   "refs": [],
+   "msg": "1 place(s) where one straight trace is chopped into pieces on +5V F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "a 1.02 mm piece",
+     "pos": [
+      64.6767,
+      46.725
+     ],
+     "uuid": "d40d4d58-8549-4c4b-aa15-15433b5158b6"
+    }
+   ],
+   "kind": "route_style",
+   "style": "split"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    37.6484,
+    52.9891
+   ],
+   "layer": "F.Cu",
+   "net": "+VIN",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on +VIN F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.677 mm",
+     "pos": [
+      37.6484,
+      52.9891
+     ],
+     "uuid": "1c0bd6a5-2577-478d-a023-a361d28754bc"
+    },
+    {
+     "msg": "sidestep 0.930 mm",
+     "pos": [
+      39.355,
+      67.1983
+     ],
+     "uuid": "138ca013-8b21-4e27-967e-38e49dcc4122"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    48.3716,
+    53.1587
+   ],
+   "layer": "F.Cu",
+   "net": "/FB",
+   "refs": [],
+   "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /FB F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.197 mm",
+     "pos": [
+      48.3716,
+      53.1587
+     ],
+     "uuid": "2cc555ef-4d27-498d-bc8e-d95f8ba53509"
+    },
+    {
+     "msg": "sidestep 0.147 mm",
+     "pos": [
+      48.3967,
+      51.7164
+     ],
+     "uuid": "af815035-60c0-4573-869b-45b756d30e19"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    41.975,
+    63.0847
+   ],
+   "layer": "F.Cu",
+   "net": "/QGATE",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /QGATE F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.010 mm",
+     "pos": [
+      41.975,
+      63.0847
+     ],
+     "uuid": "ecb37dca-e5a4-4504-ba22-a4dc16ca31cd"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "D2"
+   ],
+   "msg": "D2 (BZT52C15): 1 connected pin(s) could not be checked - 1 K: rated against A, whose net has no known voltage (at the board's rails, 0..26 V, it could break the rating)",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "D2 (BZT52C15): 1 connected pin(s) could not be checked - 1 K: rated against A, whose net has no known voltage (at the board's rails, 0..26 V, it could break the rating)",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "1 K: rated against A, whose net has no known voltage (at the board's rails, 0..26 V, it could break the rating)"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/SW",
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1.8 (SW) feeds /SW at 3.6 A (constraints power[]), over its rated 3.5 A [Continuous Output Current [Description/Features, p.1] = 3.5 A]",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U1.8 (SW) feeds /SW at 3.6 A (constraints power[]), over its rated 3.5 A [Continuous Output Current [Description/Features, p.1] = 3.5 A]",
+     "pos": null
+    }
+   ],
+   "kind": "rating_over_current",
+   "pin": "U1.8",
+   "limit_a": 3.5
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "F1",
+    "J1",
+    "J2",
+    "R8"
+   ],
+   "msg": "15 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C10, C11, C12, C13, C14, C15, C4, C5, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "15 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C10, C11, C12, C13, C14, C15, C4, C5, ...). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+     "pos": null
+    }
+   ],
+   "kind": "rating_no_datasheet_read",
+   "pins": [
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "F1",
+    "J1",
+    "J2",
+    "R8"
+   ]
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J1",
+    "J2"
+   ],
+   "msg": "No readable 3D model. J1 J2: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "No readable 3D model. J1 J2: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+     "pos": null
+    }
+   ],
+   "kind": "body_unjudged"
+  },
+  {
+   "check": "check_bom_sync",
+   "severity": "warning",
+   "pos": [
+    42.72,
+    40.425
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "C16"
+   ],
+   "msg": "C16 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+   "source": "check_bom_sync",
+   "items": [
+    {
+     "msg": "C16 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+     "pos": [
+      42.72,
+      40.425
+     ]
+    }
+   ],
+   "kind": "bom_dnp_unflagged",
+   "ref": "C16"
+  },
+  {
+   "check": "check_bom_sync",
+   "severity": "warning",
+   "pos": [
+    28.22,
+    57.225
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+   "source": "check_bom_sync",
+   "items": [
+    {
+     "msg": "J1 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+     "pos": [
+      28.22,
+      57.225
+     ]
+    }
+   ],
+   "kind": "bom_dnp_unflagged",
+   "ref": "J1"
+  },
+  {
+   "check": "check_bom_sync",
+   "severity": "warning",
+   "pos": [
+    67.22,
+    57.225
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+   "source": "check_bom_sync",
+   "items": [
+    {
+     "msg": "J2 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+     "pos": [
+      67.22,
+      57.225
+     ]
+    }
+   ],
+   "kind": "bom_dnp_unflagged",
+   "ref": "J2"
+  },
+  {
+   "check": "check_bom_sync",
+   "severity": "warning",
+   "pos": [
+    47.42,
+    42.425
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [
+    "R9"
+   ],
+   "msg": "R9 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+   "source": "check_bom_sync",
+   "items": [
+    {
+     "msg": "R9 is marked not fitted by its Variant 'DNP' but its symbol lacks (dnp yes): KiCad's BOM and pos exports would still list it; set DNP on the symbol",
+     "pos": [
+      47.42,
+      42.425
+     ]
+    }
+   ],
+   "kind": "bom_dnp_unflagged",
+   "ref": "R9"
+  },
+  {
+   "check": "check_dru_probe",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "PCB-0008-B_sbuck-5v3a.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 12.055 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+   "source": "check_dru_probe",
+   "items": [
+    {
+     "msg": "PCB-0008-B_sbuck-5v3a.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 12.055 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+     "pos": null
+    }
+   ],
+   "kind": "rule_cannot_fire",
+   "rule": "aiee_pwr_width_GND"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    28.22,
+    54.685
+   ],
+   "layer": null,
+   "net": "/VIN_RAW",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 pin 2 (/VIN_RAW) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J1 pin 2 (/VIN_RAW) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+     "pos": [
+      28.22,
+      54.685
+     ]
+    }
+   ],
+   "kind": "esd_unclamped",
+   "power": true
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    44.32,
+    48.625
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (aiee:SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP): against its part record AP64350SP-13 (parts/C2071691.pdf): pad size(s) [[0.6, 1.6]] mm != datasheet [0.802, 1.505] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "U1 (aiee:SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP): against its part record AP64350SP-13 (parts/C2071691.pdf): pad size(s) [[0.6, 1.6]] mm != datasheet [0.802, 1.505] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": [
+      44.32,
+      48.625
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+   "record": "C2071691.json",
+   "drawing": "parts/C2071691.pdf",
+   "expected_mm": [
+    0.802,
+    1.505
+   ],
+   "measured_mm": [
+    [
+     0.6,
+     1.6
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "check_mounting",
+   "severity": "warning",
+   "pos": [
+    69.22,
+    45.375
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C10"
+   ],
+   "msg": "C10, a ceramic capacitor (1210), has a pad 3.2 mm from the board edge and 3.0 mm from the wall of mounting hole H2, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+   "source": "check_mounting",
+   "items": [
+    {
+     "msg": "C10, a ceramic capacitor (1210), has a pad 3.2 mm from the board edge and 3.0 mm from the wall of mounting hole H2, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+     "pos": [
+      69.22,
+      45.375
+     ]
+    }
+   ],
+   "kind": "mlcc_flex_zone",
+   "edge_mm": 3.162,
+   "hole_mm": 3.05,
+   "zone_mm": 5.0
+  },
+  {
+   "check": "check_mounting",
+   "severity": "warning",
+   "pos": [
+    69.5575,
+    48.875
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C11"
+   ],
+   "msg": "C11, a ceramic capacitor (1210), has a pad 3.2 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+   "source": "check_mounting",
+   "items": [
+    {
+     "msg": "C11, a ceramic capacitor (1210), has a pad 3.2 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part; it lies end-on to the edge, and turned a quarter it takes less of the bend",
+     "pos": [
+      69.5575,
+      48.875
+     ]
+    }
+   ],
+   "kind": "mlcc_flex_zone",
+   "edge_mm": 3.162,
+   "hole_mm": 6.55,
+   "zone_mm": 5.0
+  },
+  {
+   "check": "check_mounting",
+   "severity": "warning",
+   "pos": [
+    43.5675,
+    39.561
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C16"
+   ],
+   "msg": "C16, a ceramic capacitor (1206), has a pad 2.3 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+   "source": "check_mounting",
+   "items": [
+    {
+     "msg": "C16, a ceramic capacitor (1206), has a pad 2.3 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+     "pos": [
+      43.5675,
+      39.561
+     ]
+    }
+   ],
+   "kind": "mlcc_flex_zone",
+   "edge_mm": 2.336,
+   "hole_mm": 12.567,
+   "zone_mm": 5.0
+  },
+  {
+   "check": "check_mounting",
+   "severity": "warning",
+   "pos": [
+    36.5675,
+    40.961
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "C5"
+   ],
+   "msg": "C5, a ceramic capacitor (1206), has a pad 3.7 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+   "source": "check_mounting",
+   "items": [
+    {
+     "msg": "C5, a ceramic capacitor (1206), has a pad 3.7 mm from the board edge, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+     "pos": [
+      36.5675,
+      40.961
+     ]
+    }
+   ],
+   "kind": "mlcc_flex_zone",
+   "edge_mm": 3.736,
+   "hole_mm": 5.571,
+   "zone_mm": 5.0
+  },
+  {
+   "check": "check_pinouts",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/VIN_RAW",
+   "refs": [
+    "J1"
+   ],
+   "msg": "J1 is asked for 2.6 A on /VIN_RAW and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+   "source": "pinouts",
+   "items": [
+    {
+     "msg": "J1 is asked for 2.6 A on /VIN_RAW and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+     "pos": null
+    }
+   ],
+   "kind": "connector_unrated",
+   "current_a": 2.6
+  },
+  {
+   "check": "check_pinouts",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+5V",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 is asked for 3.3 A on +5V and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+   "source": "pinouts",
+   "items": [
+    {
+     "msg": "J2 is asked for 3.3 A on +5V and its rating isn't recorded: read it from the maker's drawing and state it in constraints.json pinouts {ref, rated_a, source}",
+     "pos": null
+    }
+   ],
+   "kind": "connector_unrated",
+   "current_a": 3.3
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+VIN",
+   "refs": [
+    "C5"
+   ],
+   "msg": "C5 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C5 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 4.7e-06,
+   "c_eff": 2.3194753986153405e-06,
+   "c_eff_low": 1.7187903589335806e-06,
+   "vdc": 26.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+VIN",
+   "refs": [
+    "C6"
+   ],
+   "msg": "C6 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C6 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 4.7e-06,
+   "c_eff": 2.3194753986153405e-06,
+   "c_eff_low": 1.7187903589335806e-06,
+   "vdc": 26.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+VIN",
+   "refs": [
+    "C7"
+   ],
+   "msg": "C7 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C7 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 4.7e-06,
+   "c_eff": 2.3194753986153405e-06,
+   "c_eff_low": 1.7187903589335806e-06,
+   "vdc": 26.0
+  },
+  {
+   "check": "mlcc_dcbias",
+   "severity": "info",
+   "pos": null,
+   "layer": null,
+   "net": "+VIN",
+   "refs": [
+    "C8"
+   ],
+   "msg": "C8 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+   "source": "mlcc_dcbias",
+   "items": [
+    {
+     "msg": "C8 (4.7uF 50V X7R, 1206 X7R) at 26 V keeps about 49%: 2.32 uF typical, 1.72 uF low (generic curve) (generic 50 % screen, no floor judged here)",
+     "pos": null
+    }
+   ],
+   "kind": "cap_dc_bias_low",
+   "c_nom": 4.7e-06,
+   "c_eff": 2.3194753986153405e-06,
+   "c_eff_low": 1.7187903589335806e-06,
+   "vdc": 26.0
   }
- ]
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T11:50:16+00:00",
+ "input": "kicad/PCB-0008-B_sbuck-5v3a.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
+ "constraints_digest": "json_canonical:03175cfccc4c23e48b062904c678d673a110cbe0ce7723b3c86647204f403852",
+ "netlist": {
+  "source": "given",
+  "path": "kicad/PCB-0008-B_sbuck-5v3a.net"
+ },
+ "constraints_frame_shift": {
+  "severity": "info",
+  "kind": "constraints_frame_shift",
+  "dx": 22.72,
+  "dy": 37.225,
+  "twin": "architecture/constraints.json",
+  "msg": "declared frame shift: kicad/constraints.json is architecture/constraints.json with every rect and region moved by (22.72, 37.225) mm, the board's outline_origin - expected, not drift"
+ }
 }

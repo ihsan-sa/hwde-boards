@@ -2,6 +2,9 @@
 
 Synchronous buck: 7-18 V DC in (12 V nom) -> 5.0 V +/-2% at 3 A. 50 x 40 mm, 4 layer.
 
+**2026-12-27:** R5, C2, C3, J1 and J2 changed. Sections 1, 3 and 4 and the limits at the end were written again for
+that. The sums in section 2 are from August, and none of the five parts is in them.
+
 ---
 
 ## 1. DRC and ERC clean, zero unrouted nets
@@ -9,15 +12,15 @@ Synchronous buck: 7-18 V DC in (12 V nom) -> 5.0 V +/-2% at 3 A. 50 x 40 mm, 4 l
 | Gate | Result |
 |---|---|
 | `erc` | **PASS** - 0 errors, 0 warnings |
+| `sim_due` | **PASS** - 0 findings |
+| `sim` (`kicad/sims/`) | **PASS** - 0 failing, 2 warnings: limit 1 below |
 | `place` | **PASS** - 0 violations |
-| `drc_routed` | **PASS** - 0 errors, 0 warnings, **0 unrouted (71/71, completion 1.00)** |
-| `verify` (8-check suite) | **PASS** - 0 failing, 2 waivers |
-| `dfm` (on exported gerbers) | **PASS** - 0 failing, 16 warnings |
+| `drc_routed` | **PASS** - 0 errors, 0 warnings, **0 unrouted** |
+| `verify` | **PASS** - 0 failing, 30 warnings, 5 notes |
+| `dfm` (on exported gerbers) | **PASS** - 0 failing, 6 warnings, 2 notes |
 
-Two waivers remain, both `check_pdn`, both audited by a fresh-context reviewer who
-confirmed the call and corrected my reasoning: check_pdn never inspects the board, it
-filters `decoupling.json` and errors on an empty list, so it is a true statement that no
-association named +5V or GND. Coverage comes from `check_irdrop` instead (below).
+The warnings are listed in `reports/gate-*.json`. Two waivers from August are still in
+`reports/verify-waivers.json`, both for `check_pdn`. Nothing matches them any more, so they hide nothing.
 
 ## 2. Recomputed from the parts actually chosen
 
@@ -78,31 +81,34 @@ two faces.** An enclosure that blocks one face invalidates this number.
 Efficiency at 12 V / 3 A: **90.1% modelled** (1.646 W loss of the 2.045 W allowed by
 the >88% floor).
 
-## 3. LCSC stock - all 24 distinct parts confirmed in stock
+## 3. LCSC stock - all 24 distinct parts have a JLC part number
 
 `bom_complete: true`, zero missing LCSC codes. Full table in `parts/parts.json` and
-`fab/BOM.csv`. Notable lines:
+`fab/BOM.csv`. These nine were read again on 2026-12-27:
 
 | Ref | Part | LCSC | Tier | Stock |
 |---|---|---|---|---|
-| U1 | AP64350SP-13 | C2071691 | Extended | 11,849 |
-| **L1** | **FAUL1050-6R8MT** | **C5298292** | Extended | **763** |
-| Q1 | AO4407A | C16072 | Extended | 28,272 |
-| F1 | 0685T5000-01 | C3163312 | Extended | 5,032 |
-| J1/J2 | DB128L-5.08-2P-GN-S | C395868 | Extended | 27,058 |
-| C10-C14 | TCC1210X7R226K250MT | C49118556 | Extended | 123,041 |
+| **L1** | **FAUL1050-6R8MT** | **C5298292** | Extended | **152** |
+| U1 | AP64350SP-13 | C2071691 | Extended | 5,840 |
+| Q1 | AO4407A | C16072 | Extended | 28,303 |
+| F1 | 0685T5000-01 | C3163312 | Extended | 4,654 |
+| J1/J2 | DB128L-5.08-2P-GN-S | C395868 | Extended | 25,707 |
+| C10-C14 | TCC1210X7R226K250MT | C49118556 | Extended | 41,202 |
+| R5 | 0603WAF3602T5E | C23147 | Extended | 154,494 |
+| C2 | 0603B222K500NT | C1604 | Basic | 692,098 |
+| C3 | CL10C470JB8NNNC | C1671 | Basic | 495,150 |
 
-**L1 at 763 pcs is the thinnest line on the board and has no true second source** - no
-non-cjiang part meets 6.8 uH / <=25 mOhm-hot / stock together. Re-check before ordering.
-U1 also has no pin-compatible alternate (AP64350 and LMR33630 differ on 4 of 8 pins).
+**L1 is the thinnest line on the board, 152 pcs now and 763 in August, and it has no true second
+source** - no non-cjiang part meets 6.8 uH / <=25 mOhm-hot / stock together. Check it again before
+you order. U1 also has no pin-compatible alternate (AP64350 and LMR33630 differ on 4 of 8 pins).
 
 ## 4. The four geometry numbers
 
 | Deliverable | Measured | Requirement |
 |---|---|---|
 | **Input loop enclosed area** | **2.57 mm^2**, and **ZERO vias inside it** | minimise |
-| **Switch node copper** | **30.44 mm^2**, F.Cu only (0.000 on In1/In2/B.Cu), >=3.0 mm wide, 5.70 mm from the nearest edge, 16.6 mm from J2 | <=40 mm^2 ceiling, >=2.5 mm floor |
-| **Feedback trace** | **2.03 mm** from C12's +5V pad to the tap; 2.21 mm R6->U1 pin 5; **13.3 mm from L1**, 2.94 mm from /SW | short, away from SW/L1, tapped at the OUTPUT CAP |
+| **Switch node copper** | **30.44 mm^2**, F.Cu only (0.000 on In1/In2/B.Cu), >=3.0 mm wide, 5.65 mm from the nearest edge, 15.4 mm from J2's pads | <=40 mm^2 ceiling, >=2.5 mm floor |
+| **Feedback trace** | **2.03 mm** from C12's +5V pad to the tap; 2.95 mm R6->U1 pin 5; 14.6 mm of track in all; **3.45 mm from L1's pads**, 2.94 mm from /SW | short, away from SW/L1, tapped at the OUTPUT CAP |
 | **Thermal vias** | **12** in U1's exposed pad (3x4 at 0.90 mm, hole-gap 0.600 vs JLC's 0.500 floor) **+ 6 ring vias** | 12 (16 is geometrically impossible - see below) |
 
 FB senses at the output capacitor terminal, not the inductor pin, so it regulates the
@@ -119,22 +125,24 @@ only "add as many vias as possible".
 | Net | Current | Resistance | Worst drop | jmax |
 |---|---|---|---|---|
 | +VIN | 2.60 A | 5.36 mOhm | 14.0 mV | 2.65 A/mm |
-| +5V | 3.30 A | 2.71 mOhm | **9.0 mV** (0.18% of 5 V) | 2.41 A/mm |
-| GND | 3.30 A | **0.34 mOhm** | **1.1 mV** | 0.46 A/mm |
+| +5V | 3.30 A | 2.65 mOhm | **8.7 mV** (0.17% of 5 V) | 2.55 A/mm |
+| GND | 3.30 A | **0.40 mOhm** | **1.3 mV** | 0.46 A/mm |
+
+Measured again on 2026-12-27: `reports/p8_irdrop.json`. GND's number still moves 14% when the grid is made
+finer, so read it as about 0.4 mOhm.
 
 ---
 
 ## Honest limits - what is NOT proven
 
-1. **Load step sits AT the 200 mV limit, not inside it.** 148 mV modelled; 200 mV on
-   the corrected reading after the model's vendor calibration was withdrawn (the
-   vendor's published Bode plot has C4 = 33 pF fitted, so the original comparison used
-   the wrong circuit variant). No R5 value clears fc, PM and dV together, and dV is
-   mathematically invariant in Cout, so more capacitance would be pure cost.
-2. **Loop phase margin is UNBOUNDED BY ANALYSIS at the true Cout floor.** PM 45.6-52.8
-   deg on the DC-bias-only band, but stacking hot-X7R derating and aging gives ~62.7 uF
-   and PM ~42-44 deg, under the 45 deg floor. Only a network analyser closes this.
-   **R5/C2/C3 are three adjacent 0603 parts - re-tunable without a respin. Bench item #1.**
+1. **The load step can go past 200 mV.** In the simulation, 0 to 3 A dips the output 143 to 163 mV on a chip
+   like the one in the datasheet's load step pictures. On a chip with the datasheet's printed numbers it dips
+   323 mV and overshoots 272 mV. No value of R5, C2 and C3 fixes that and keeps the loop stable. After 3 A to
+   0 A the output takes 2 to 10 ms to come back inside 2%. The sums are in `kicad/gen/root.py`, section 2.8.
+2. **Nobody has measured the loop on a board.** With 62.7 uF on the output the simulated phase margin is 51 deg
+   or more on both kinds of chip, with every part at its worst value. The values before 2026-12-27 left 15 to
+   36 deg. Measure it with a network analyser. R5, C2 and C3 are 0603 parts and can be changed with an iron.
+   **Bench item #1.**
 3. **No vendor DC-bias curve exists for ANY MLCC on this board.** Every effective-
    capacitance figure is a conventional-industry estimate. This is the dominant
    uncertainty and it propagates into every loop number above.
@@ -142,13 +150,11 @@ only "add as many vias as possible".
    AO4407A datasheet publishes no Ciss/Crss/Coss and no body-diode pulse curve.
 5. **Hot-plug inrush peak is not closed from published data.** Screw terminals are a
    wire-then-power connector, and C4's 80 mOhm ESR is a stated damping requirement.
-6. **3 of 11 refdes labels still name a neighbouring part** (C9->C7, R7->C12, C2->C3).
-   No clean position exists at 1.0 mm text against a 2.5-3.0 mm passive pitch. All
-   FUNCTIONAL legends are correct: "VIN 7-18V", "VOUT 5V 3A", polarity marks, and the
-   TP1-TP7 signal names.
-7. **Min F.Cu island gap is 0.1021 mm against JLC's 0.1016 floor - 0.5 um of margin.**
-   Any future pour edit risks tripping `dfm_clearance`.
-8. **No SPICE was run.** Both nominated benches were DC-tolerance fragments already
-   verified twice analytically; house policy forbids simming the buck switching for
-   lack of vendor models.
+6. **Three part names print nearer to another part than to their own:** C1's is nearer C5, C9's nearer U1 and
+   D1's nearer H4. Ten more are as near to a neighbour as to their own part. "VIN 7-18V", "VOUT 5V 3A", the
+   + and - and the TP1-TP7 names are right.
+7. **The front pours sit about 0.102 mm from other copper in many places, and JLC's floor is 0.1016 mm.** The smallest
+   gap is 0.1019 mm, between +5V and GND beside C12. After any change to the pours, run `drc_routed` and `dfm` again.
+8. **The switching itself isn't simulated.** The loop and the load step are, in `kicad/sims/`, with a model we
+   fitted to the datasheet. We found no maker's model for U1.
 9. **JLCDFM and payment are human steps** - this package is order-READY, not ordered.

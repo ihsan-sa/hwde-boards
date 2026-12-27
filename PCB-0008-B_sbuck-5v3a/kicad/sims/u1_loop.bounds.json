@@ -1,0 +1,43 @@
+{
+ "bounds": [
+  {
+   "measure": "pm_p",
+   "min": 45,
+   "severity": "error",
+   "msg": "phase margin on a chip with the datasheet's printed numbers. 45 degrees is this board's own limit (architecture/blocks.md s3)"
+  },
+  {
+   "measure": "pm_s",
+   "min": 45,
+   "severity": "error",
+   "msg": "phase margin on a chip like the ones in the datasheet's load step pictures. 45 degrees is this board's own limit (architecture/blocks.md s3)"
+  },
+  {
+   "measure": "pm_x",
+   "min": 30,
+   "severity": "error",
+   "msg": "phase margin with the amplifier gain at three times the printed number. 30 degrees is our own limit for such a chip"
+  }
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": [
+   "R5",
+   "C2",
+   "C3",
+   "R6",
+   "R7",
+   "L1",
+   "Cpin"
+  ],
+  "tolerances": {
+   "R5": "1%",
+   "C2": "10%",
+   "C3": "5%",
+   "R6": "0.1%",
+   "R7": "0.1%",
+   "L1": "20%",
+   "Cpin": "40%"
+  }
+ }
+}

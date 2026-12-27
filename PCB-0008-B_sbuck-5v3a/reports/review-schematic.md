@@ -1,5 +1,8 @@
 # P4 schematic review - sbuck-5v3a (adversarial, fresh context)
 
+> **2026-12-27:** R5, C2, C3, J1 and J2 have changed since this was written. R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6. Pin 1 is GND on both connectors.
+> The loop and load step findings below are about the old values. The new numbers are in `kicad/gen/root.py`, section 2.8.
+
 Reviewer: `schematic-reviewer`. Inputs read: `kicad/sbuck-5v3a.kicad_sch`,
 `kicad/sbuck-5v3a.net` (exported netlist, 15 nets / 44 components / 86 pins),
 `kicad/gen/root.py`, `reports/sbuck-5v3a-schematic.pdf`, `parts/C2071691.json`

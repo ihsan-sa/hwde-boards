@@ -31,13 +31,14 @@ These are the CANONICAL names. `constraints.json` matches them literally.
 
 | Canonical net | Kind | Carries |
 |---|---|---|
-| `/VIN` | local label | J1.1 -> F1 -> Q1 drain. **2.44 A at 7 V**, raw and unprotected |
+| `/VIN_RAW` | local label | J1.2 -> F1. **2.44 A at 7 V**, raw and unprotected |
+| `/VIN` | local label | F1 -> Q1 drain. The same 2.44 A |
 | `+VIN` | **power symbol / global label (bare)** | Q1 source -> C4-C9 -> U1 VIN. 2.6 A design, 1.5 A rms in the ceramics |
 | `/SW` | local label | U1 SW -> L1. **3.53 A pk, hard-switched, 500 kHz** |
 | `+5V` | **power symbol / global label (bare)** | L1 -> C10-C15 -> J2. 3.3 A design ceiling |
 | `GND` | **power symbol (bare)** | F.Cu island + In1 + In2 + B.Cu. 3.3 A return |
 | `/EN` | local label | R2/R3 junction -> U1 EN. TP5 |
-| `/FB` | local label | R6/R7 junction -> U1 FB. High-Z, keep away from `/SW` and L1 |
+| `/FB` | local label | R6/R7 junction and C3 -> U1 FB. High-Z, keep away from `/SW` and L1 |
 | `/COMP` | local label | U1 COMP -> R5 -> C2 -> GND |
 | `/BST` | local label | C1 -> U1 BST |
 | `/RT` | local label | U1 RT -> R4 -> GND |
@@ -87,9 +88,9 @@ These are the CANONICAL names. `constraints.json` matches them literally.
 | **U1** | AP64350SP-13 class, SO-8-EP | Single GND pin + exposed pad on the same net. No VCC pin |
 | **C1** | 100 nF / 50 V X7R 0603 | BST to SW. Required, not optional |
 | **R4** | 200k 1% 0603 | RT -> 500 kHz (`RT[kOhm] = 100000/fsw[kHz]`) |
-| **R5** | Rcomp, 0603 | vendor start 14k. **P4 RE-DERIVES against 5x22 uF** |
-| **C2** | Ccomp, 0603 | vendor start 3.3 nF. **P4 re-derives** |
-| **C3** | 10 pF C0G 0603 | **AMENDED at P4.** Eq.19 COMP HF pole, COMP to GND - NOT the Eq.20 feedforward across R6. Measured both: as a feedforward it pushes \|T\| at fsw/2 to -8..-2 dB and breaks the vendor's own <-10 dB gain-margin target; as the Eq.19 pole it costs 8 deg of phase margin (the loop holds 65-72 deg) and buys -16 dB. No net or placement-group impact |
+| **R5** | 36k 1% 0603 | Rcomp. Set again on 2026-12-27 (it was 75k): `kicad/gen/root.py` s2.8 |
+| **C2** | 2.2 nF X7R 0603 | Ccomp. Set again on 2026-12-27 (it was 3.3 nF) |
+| **C3** | 47 pF C0G 0603 | Across R6, from +5V to `/FB`, where the datasheet's own circuit has its C4. Until 2026-12-27 it was 10 pF from COMP to GND |
 | **R2** | **105k 1% 0603** | +VIN -> EN. UVLO top |
 | **R3** | **24.0k 1% 0603** | EN -> GND. UVLO bottom. Target VON 6.2 V / VOFF 5.3 V |
 
@@ -162,6 +163,7 @@ Parts to place by explicit `place_edit` and **lock** before the annealer runs:
    2x 22 uF; the bank is 5x 22 uF. Target fc 25-50 kHz, phase margin >= 45 deg,
    using the AP64350 datasheet's Eqs 12-20. Record the numbers on the schematic.
    If the loop cannot close there, drop to 4x 22 uF and record it.
+   (2026-12-27: done again, and the bank stays at five. `kicad/gen/root.py` s2.8.)
 2. **R6/R7 must be 0.1% parts in the BOM**, not 1% with a 0.1% note. The
    reference tolerance alone spends 60% of the +/-2% window.
 3. **UVLO is 6.2 V / 5.3 V, not the delegate's 6.5 / 6.0.** Use the AP64350

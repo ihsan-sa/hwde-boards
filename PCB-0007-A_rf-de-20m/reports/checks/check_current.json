@@ -1,0 +1,2631 @@
+{
+ "script": "check_current",
+ "status": "violations",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 36,
+  "by_severity": {
+   "error": 5,
+   "warning": 31
+  },
+  "by_source": {
+   "check_current": 36
+  }
+ },
+ "violations": [
+  {
+   "check": "check_current",
+   "severity": "error",
+   "pos": [
+    52.235,
+    52.035
+   ],
+   "layer": "F.Cu",
+   "net": "+40V",
+   "refs": [],
+   "msg": "+40V pour on F.Cu necks to ~4.43 mm between via attachments; IPC-2152 needs 5.500 mm for 7.00 A at dT=10C; if parallel copper shares it, give the entry source_ref and sinks that add up to 7 A to judge it at the current that crosses it",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "+40V pour on F.Cu necks to ~4.43 mm between via attachments; IPC-2152 needs 5.500 mm for 7.00 A at dT=10C",
+     "pos": [
+      52.235,
+      52.035
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 4.4338,
+   "required_mm": 5.5,
+   "current_a": 7.0
+  },
+  {
+   "check": "check_current",
+   "severity": "error",
+   "pos": [
+    37.535,
+    63.285
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+     "pos": [
+      37.535,
+      63.285
+     ]
+    }
+   ],
+   "kind": "undersized_track",
+   "width_mm": 0.25,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "segment": {
+    "start": [
+     37.535,
+     62.235
+    ],
+    "end": [
+     37.535,
+     64.335
+    ]
+   },
+   "bridge": true
+  },
+  {
+   "check": "check_current",
+   "severity": "error",
+   "pos": [
+    38.735,
+    65.385
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+     "pos": [
+      38.735,
+      65.385
+     ]
+    }
+   ],
+   "kind": "undersized_track",
+   "width_mm": 0.25,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "segment": {
+    "start": [
+     38.735,
+     64.335
+    ],
+    "end": [
+     38.735,
+     66.435
+    ]
+   },
+   "bridge": true
+  },
+  {
+   "check": "check_current",
+   "severity": "error",
+   "pos": [
+    37.535,
+    65.385
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+     "pos": [
+      37.535,
+      65.385
+     ]
+    }
+   ],
+   "kind": "undersized_track",
+   "width_mm": 0.25,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "segment": {
+    "start": [
+     37.535,
+     64.335
+    ],
+    "end": [
+     37.535,
+     66.435
+    ]
+   },
+   "bridge": true
+  },
+  {
+   "check": "check_current",
+   "severity": "error",
+   "pos": [
+    38.735,
+    63.285
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/SW track 0.250 mm wide on F.Cu; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C",
+     "pos": [
+      38.735,
+      63.285
+     ]
+    }
+   ],
+   "kind": "undersized_track",
+   "width_mm": 0.25,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "segment": {
+    "start": [
+     38.735,
+     62.235
+    ],
+    "end": [
+     38.735,
+     64.335
+    ]
+   },
+   "bridge": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    58.635,
+    56.935
+   ],
+   "layer": "F.Cu",
+   "net": "/SW",
+   "refs": [],
+   "msg": "/SW track 11.894 mm wide on F.Cu meets IPC-2152's 11.894 mm for 9.20 A at dT=5C as drawn, but etches to ~11.844 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/SW track 11.894 mm wide on F.Cu meets IPC-2152's 11.894 mm for 9.20 A at dT=5C as drawn, but etches to ~11.844 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+     "pos": [
+      58.635,
+      56.935
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 11.8942,
+   "etched_mm": 11.8442,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 1,
+   "segment": {
+    "start": [
+     58.035,
+     56.935
+    ],
+    "end": [
+     59.235,
+     56.935
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    98.885,
+    56.935
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_A",
+   "refs": [],
+   "msg": "/tank/TANK_A track 8.412 mm wide on F.Cu meets IPC-2152's 8.412 mm for 7.00 A at dT=5C as drawn, but etches to ~8.362 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/tank/TANK_A track 8.412 mm wide on F.Cu meets IPC-2152's 8.412 mm for 7.00 A at dT=5C as drawn, but etches to ~8.362 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+     "pos": [
+      98.885,
+      56.935
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 8.4123,
+   "etched_mm": 8.3623,
+   "required_mm": 8.4123,
+   "current_a": 7.0,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 1,
+   "segment": {
+    "start": [
+     98.535,
+     56.935
+    ],
+    "end": [
+     99.235,
+     56.935
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    71.935,
+    101.935
+   ],
+   "layer": "F.Cu",
+   "net": "/tank/TANK_B",
+   "refs": [],
+   "msg": "/tank/TANK_B track 8.412 mm wide on F.Cu meets IPC-2152's 8.412 mm for 7.00 A at dT=5C as drawn, but etches to ~8.362 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "/tank/TANK_B track 8.412 mm wide on F.Cu meets IPC-2152's 8.412 mm for 7.00 A at dT=5C as drawn, but etches to ~8.362 mm (fab tolerance 0.05 mm) - widen it by the tolerance",
+     "pos": [
+      71.935,
+      101.935
+     ]
+    }
+   ],
+   "kind": "etch_derated_track",
+   "width_mm": 8.4123,
+   "etched_mm": 8.3623,
+   "required_mm": 8.4123,
+   "current_a": 7.0,
+   "etch_tolerance_mm": 0.05,
+   "tracks": 1,
+   "segment": {
+    "start": [
+     71.335,
+     101.935
+    ],
+    "end": [
+     72.535,
+     101.935
+    ]
+   }
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    40.185,
+    59.785
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~0.39 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~0.39 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      40.185,
+      59.785
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.3891,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    40.185,
+    67.435
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~0.93 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~0.93 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      40.185,
+      67.435
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.9292,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    32.2,
+    59.344
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      32.2,
+      59.344
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.0,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    36.285,
+    64.835
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~0.42 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~0.42 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      36.285,
+      64.835
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.424,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    116.146,
+    84.604
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~1.59 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~1.59 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      116.146,
+      84.604
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 1.5884,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    36.835,
+    68.835
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~1.11 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~1.11 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      36.835,
+      68.835
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 1.1064,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    36.585,
+    61.135
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~0.59 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~0.59 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      36.585,
+      61.135
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.5895,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    39.035,
+    69.535
+   ],
+   "layer": "F.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on F.Cu necks to ~1.44 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on F.Cu necks to ~1.44 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      39.035,
+      69.535
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 1.4374,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C201",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    99.015,
+    41.777
+   ],
+   "layer": "B.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on B.Cu necks to ~7.63 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on B.Cu necks to ~7.63 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      99.015,
+      41.777
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 7.6255,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    51.904,
+    84.604
+   ],
+   "layer": "B.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on B.Cu necks to ~1.31 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on B.Cu necks to ~1.31 mm between via attachments; IPC-2152 needs 11.894 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      51.904,
+      84.604
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 1.3125,
+   "required_mm": 11.8942,
+   "current_a": 9.2,
+   "advisory": true,
+   "split": [
+    [
+     "C101",
+     "C102",
+     "C103",
+     "C104",
+     "C105",
+     "C106",
+     "C108",
+     "C109",
+     "C202",
+     "C203",
+     "C204",
+     "C205",
+     "C206",
+     "C207",
+     "C208",
+     "C209",
+     "C210",
+     "C211",
+     "C212",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J201",
+     "J301",
+     "Q201",
+     "Q202",
+     "R102",
+     "R201",
+     "R202",
+     "U101",
+     "U201"
+    ],
+    [
+     "C105",
+     "C108",
+     "C109",
+     "C201",
+     "C213",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "HS1",
+     "J101",
+     "J301",
+     "U101"
+    ],
+    [
+     "C105",
+     "C108",
+     "C109",
+     "C310",
+     "C311",
+     "C312",
+     "C313",
+     "C314",
+     "C315",
+     "C316",
+     "C317",
+     "C318",
+     "C319",
+     "C322",
+     "C323",
+     "J101",
+     "J301",
+     "U101"
+    ]
+   ],
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    103.297,
+    41.777
+   ],
+   "layer": "In1.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on In1.Cu necks to ~9.00 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on In1.Cu necks to ~9.00 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      103.297,
+      41.777
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 9.0001,
+   "required_mm": 27.388,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    51.904,
+    84.604
+   ],
+   "layer": "In1.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on In1.Cu necks to ~1.31 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on In1.Cu necks to ~1.31 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      51.904,
+      84.604
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 1.3106,
+   "required_mm": 27.388,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    51.904,
+    84.604
+   ],
+   "layer": "In2.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on In2.Cu necks to ~0.79 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on In2.Cu necks to ~0.79 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      51.904,
+      84.604
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 0.789,
+   "required_mm": 27.388,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    99.015,
+    41.777
+   ],
+   "layer": "In2.Cu",
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour on In2.Cu necks to ~7.62 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour on In2.Cu necks to ~7.62 mm between via attachments; IPC-2152 needs 27.388 mm for 9.20 A at dT=5C; advisory: derived return-net coverage (no declared entry; budget = max declared rail)",
+     "pos": [
+      99.015,
+      41.777
+     ]
+    }
+   ],
+   "kind": "pour_neckdown",
+   "neck_mm": 7.6226,
+   "required_mm": 27.388,
+   "current_a": 9.2,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    47.4094,
+    85.6177
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (47.41, 85.62) has 11 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (47.41, 85.62) has 11 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      47.4094,
+      85.6177
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 11,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    20.2325,
+    47.221
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (20.23, 47.22) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (20.23, 47.22) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      20.2325,
+      47.221
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    38.335,
+    42.285
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (38.34, 42.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (38.34, 42.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      38.335,
+      42.285
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    47.622,
+    76.039
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (47.62, 76.04) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (47.62, 76.04) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      47.622,
+      76.039
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    32.0511,
+    62.5871
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (32.05, 62.59) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (32.05, 62.59) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      32.0511,
+      62.5871
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    43.335,
+    42.285
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (43.34, 42.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (43.34, 42.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      43.335,
+      42.285
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    38.335,
+    51.285
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (38.34, 51.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (38.34, 51.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      38.335,
+      51.285
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    43.335,
+    51.285
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (43.34, 51.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (43.34, 51.28) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      43.335,
+      51.285
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    38.335,
+    46.785
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (38.34, 46.78) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (38.34, 46.78) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      38.335,
+      46.785
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    31.2403,
+    60.1743
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (31.24, 60.17) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (31.24, 60.17) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      31.2403,
+      60.1743
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    30.7771,
+    63.315
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (30.78, 63.31) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (30.78, 63.31) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      30.7771,
+      63.315
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    30.085,
+    64.135
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (30.09, 64.14) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (30.09, 64.14) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      30.085,
+      64.135
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    43.335,
+    46.785
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (43.34, 46.78) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (43.34, 46.78) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      43.335,
+      46.785
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  },
+  {
+   "check": "check_current",
+   "severity": "warning",
+   "pos": [
+    20.2325,
+    43.221
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND pour-to-pour transition near (20.23, 43.22) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+   "source": "check_current",
+   "items": [
+    {
+     "msg": "GND pour-to-pour transition near (20.23, 43.22) has 1 via(s) or plated hole(s) joining the same two pours; 9.20 A needs 19 (>= 1 via per 0.5 A); advisory: plane-fed rail, per-cluster current unattributed (each via is a leaf tap off the plane)",
+     "pos": [
+      20.2325,
+      43.221
+     ]
+    }
+   ],
+   "kind": "insufficient_transition_vias",
+   "vias": 1,
+   "required": 19,
+   "stitch": true,
+   "advisory": true,
+   "derived": true
+  }
+ ],
+ "checked": [
+  {
+   "net": "+40V",
+   "current_a": 7.0,
+   "dt_c": 10.0,
+   "required_mm_by_layer": {
+    "F.Cu": 5.5,
+    "In1.Cu": 12.6645,
+    "In2.Cu": 12.6645,
+    "B.Cu": 5.5
+   },
+   "min_track_mm_by_layer": {},
+   "via_clusters": 2,
+   "stitch_vias": 46,
+   "stitch_bundles": 2
+  },
+  {
+   "net": "+5V",
+   "current_a": 0.3,
+   "dt_c": 10.0,
+   "required_mm_by_layer": {
+    "F.Cu": 0.15,
+    "In1.Cu": 0.3454,
+    "In2.Cu": 0.3454,
+    "B.Cu": 0.15
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 0.2,
+    "In2.Cu": 0.4
+   },
+   "via_clusters": 2
+  },
+  {
+   "net": "+5V_DRV",
+   "current_a": 0.3,
+   "dt_c": 10.0,
+   "required_mm_by_layer": {
+    "F.Cu": 0.15,
+    "In1.Cu": 0.3454,
+    "In2.Cu": 0.3454,
+    "B.Cu": 0.15
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 0.2,
+    "In2.Cu": 0.4
+   },
+   "via_clusters": 1
+  },
+  {
+   "net": "/SW",
+   "current_a": 9.2,
+   "dt_c": 5.0,
+   "required_mm_by_layer": {
+    "F.Cu": 11.8942,
+    "In1.Cu": 27.388,
+    "In2.Cu": 27.388,
+    "B.Cu": 11.8942
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 0.25
+   },
+   "via_clusters": 0,
+   "bridge_labeled": true
+  },
+  {
+   "net": "/tank/TANK_A",
+   "current_a": 7.0,
+   "dt_c": 5.0,
+   "required_mm_by_layer": {
+    "F.Cu": 8.4123,
+    "In1.Cu": 19.3704,
+    "In2.Cu": 19.3704,
+    "B.Cu": 8.4123
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 8.4123
+   },
+   "via_clusters": 0
+  },
+  {
+   "net": "/tank/TANK_B",
+   "current_a": 7.0,
+   "dt_c": 5.0,
+   "required_mm_by_layer": {
+    "F.Cu": 8.4123,
+    "In1.Cu": 19.3704,
+    "In2.Cu": 19.3704,
+    "B.Cu": 8.4123
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 8.4123
+   },
+   "via_clusters": 0
+  },
+  {
+   "net": "/tank/RFOUT",
+   "current_a": 7.0,
+   "dt_c": 5.0,
+   "required_mm_by_layer": {
+    "F.Cu": 8.4123,
+    "In1.Cu": 19.3704,
+    "In2.Cu": 19.3704,
+    "B.Cu": 8.4123
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 7.651
+   },
+   "via_clusters": 0,
+   "pad_exit_necks": [
+    {
+     "pad": "L302.2",
+     "layer": "F.Cu",
+     "pad_width_mm": 2.8,
+     "neck_mm": 7.651,
+     "length_mm": 0.0
+    }
+   ]
+  },
+  {
+   "net": "GND",
+   "current_a": 9.2,
+   "dt_c": 5.0,
+   "required_mm_by_layer": {
+    "F.Cu": 11.8942,
+    "In1.Cu": 27.388,
+    "In2.Cu": 27.388,
+    "B.Cu": 11.8942
+   },
+   "min_track_mm_by_layer": {
+    "F.Cu": 0.25
+   },
+   "via_clusters": 117,
+   "stitch_vias": 176,
+   "stitch_bundles": 18,
+   "pad_exit_necks": [
+    {
+     "pad": "Q201.4",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.665
+    },
+    {
+     "pad": "Q201.2",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2007
+    },
+    {
+     "pad": "Q202.6",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2007
+    },
+    {
+     "pad": "Q201.7",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2007
+    },
+    {
+     "pad": "Q202.2",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2007
+    },
+    {
+     "pad": "Q202.7",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2026
+    },
+    {
+     "pad": "Q202.4",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.665
+    },
+    {
+     "pad": "Q201.6",
+     "layer": "F.Cu",
+     "pad_width_mm": 0.25,
+     "neck_mm": 0.25,
+     "length_mm": 0.2015
+    }
+   ],
+   "plane_fed": true,
+   "advisory_violations": 28,
+   "derived": true
+  }
+ ],
+ "stackup_assumed": false,
+ "planned_planes": [
+  {
+   "net": "GND",
+   "layer": "In1.Cu",
+   "region": [
+    6.635,
+    39.335,
+    57.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9986
+  },
+  {
+   "net": "GND",
+   "layer": "In1.Cu",
+   "region": [
+    102.635,
+    39.335,
+    126.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9999
+  },
+  {
+   "net": "GND",
+   "layer": "In2.Cu",
+   "region": [
+    6.635,
+    39.335,
+    57.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9986
+  },
+  {
+   "net": "GND",
+   "layer": "In2.Cu",
+   "region": [
+    98.635,
+    39.335,
+    126.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9998
+  },
+  {
+   "net": "GND",
+   "layer": "B.Cu",
+   "region": [
+    6.635,
+    39.335,
+    57.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9986
+  },
+  {
+   "net": "GND",
+   "layer": "B.Cu",
+   "region": [
+    98.635,
+    39.335,
+    126.635,
+    119.335
+   ],
+   "outline_cover": 1.0,
+   "fill_cover": 0.9988
+  },
+  {
+   "net": "GND",
+   "layer": "B.Cu",
+   "region": [
+    55.635,
+    69.335,
+    100.635,
+    87.335
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:10+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

@@ -3,8 +3,8 @@
   "gate": "dfm",
   "phase": "P9",
   "tool": "dfm",
-  "input": "boards\\bb-adc\\kicad\\bb-adc.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:e5017d1236b2ade66104b4e002fa9c53f4d72bd8055906f08565fd3b4c19c5ee",
+  "input": "kicad/PCB-0014-A_bb-adc.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:1756ba7fadb86d70ce9817b8c27497b7490f0e0633e812a6a32260d84330cc0b",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -13,76 +13,182 @@
     "max_count": 0
   },
   "counts": {
-    "total": 0,
-    "by_severity": {},
-    "by_source": {}
+    "total": 2,
+    "by_severity": {
+      "info": 2
+    },
+    "by_source": {
+      "check.dfm": 2
+    }
   },
   "failing_count": 0,
   "failing": [],
+  "warnings_count": 2,
+  "warnings": [
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        40.9,
+        34.82
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "C6"
+      ],
+      "msg": "C6 (+3V3 end 1.0 mm of copper leaving it, GND end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C6 (+3V3 end 1.0 mm of copper leaving it, GND end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            40.9,
+            34.82
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "+3V3",
+      "light_net": "GND",
+      "heavy_mm": 1.0,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        63.35,
+        31.25
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "R7"
+      ],
+      "msg": "R7 (+3V3 end 1.0 mm of copper leaving it, VDD_ADC end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "R7 (+3V3 end 1.0 mm of copper leaving it, VDD_ADC end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            63.35,
+            31.25
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "+3V3",
+      "light_net": "VDD_ADC",
+      "heavy_mm": 1.0,
+      "light_mm": 0.2
+    }
+  ],
   "coverage": {
     "strict": false,
     "required": [
       "copper",
       "copper_to_edge",
+      "zone_fill",
       "drill",
       "hole_to_edge",
       "silk",
       "polarity",
+      "placement",
+      "placement_visual",
       "bom",
-      "release"
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
     ],
     "ran": [
       "copper",
       "copper_to_edge",
+      "zone_fill",
       "drill",
       "hole_to_edge",
       "silk",
       "polarity",
-      "release"
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
     ],
     "passed": [
       "copper",
       "copper_to_edge",
+      "zone_fill",
       "drill",
       "hole_to_edge",
       "silk",
       "polarity",
-      "release"
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
     ],
     "failed": [],
     "waived": [],
     "not_applicable": {},
     "skipped_error": {
-      "bom": "no parts.json"
+      "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
     }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:1756ba7fadb86d70ce9817b8c27497b7490f0e0633e812a6a32260d84330cc0b",
+    "sch": "sexpr_no_uuid:70103c425eff7ec3c3150994889cbd8d97f55bf7ca99583d002034ae44a2003c",
+    "parts": null,
+    "dfm_waivers": null
   },
   "record_result": {
     "ok": true,
     "recorded": true,
-    "workspace": "boards/bb-adc",
+    "workspace": ".",
     "gate": "dfm",
     "status": "pass",
-    "attempts": 2,
+    "attempts": 6,
     "inputs": {
-      "pcb": "sexpr_no_uuid:e5017d1236b2ade66104b4e002fa9c53f4d72bd8055906f08565fd3b4c19c5ee",
-      "sch": "sexpr_no_uuid:8e758f7b13b53122e814ab2dae9dcd13a6a5d6b6b657868bdfdbcd2f78bed6b4",
-      "parts": null
+      "pcb": "sexpr_no_uuid:1756ba7fadb86d70ce9817b8c27497b7490f0e0633e812a6a32260d84330cc0b",
+      "sch": "sexpr_no_uuid:70103c425eff7ec3c3150994889cbd8d97f55bf7ca99583d002034ae44a2003c",
+      "parts": null,
+      "dfm_waivers": null
     }
-  },
-  "commit_result": {
-    "committed": true,
-    "ok": true,
-    "commit": "69de6bf",
-    "scope": "boards/bb-adc",
-    "excluded_dirty": [
-      "LEARNINGS.md",
-      "boards/bb-amp/kicad/bb-amp.kicad_pro",
-      "boards/pd-trigger/reports/design_doc/pd-trigger-design-doc.pdf",
-      "boards/pd-trigger/reports/design_doc/pd-trigger-design-doc.tex",
-      "boards/stm32-blinky/reports/design_doc/stm32-blinky-design-doc.pdf",
-      "boards/stm32-blinky/reports/design_doc/stm32-blinky-design-doc.tex",
-      "NUL",
-      "boards/xhp-driver/state.json"
-    ]
   }
 }

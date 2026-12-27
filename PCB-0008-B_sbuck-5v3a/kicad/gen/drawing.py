@@ -6,9 +6,9 @@ def draw(p):
             "PCB-0008-B.  Turns 7 to 18 V into a steady 5 V at up to 3 A.")
 
     s = p.section("input", "1  Power in", "A fuse, then a transistor that blocks a supply wired backwards.")
-    j = s.ic("J1", (0, 0), right="1 - 2", w=4)
-    f = s.put("F1", s.wire(j["1"], j["1"].right(5)), "right")
-    s.name(j["1"].right(0.5))
+    j = s.ic("J1", (0, 0), right="2 - 1", w=4)
+    f = s.put("F1", s.wire(j["2"], j["2"].right(5)), "right")
+    s.name(j["2"].right(0.5))
     q = s.put("Q1", s.wire(f.end, f.end.right(6)), "left", kind="pmos", text="above", pin="5")
     s.name(f.end.right(2.5))
     o = s.wire(q["1"], q["1"].right(4))
@@ -35,11 +35,10 @@ def draw(p):
     c = u["COMP"]
     r = s.chain(s.wire(c, c.left(3)), ["R5", "C2"], gap=2)
     s.name(r[0].end.down(1.5))
-    s.put("C3", s.wire(c.left(3), c.left(11.5)), "down")
     s.name(c.left(2.5))
-    s.put("R4", s.wire(u["RT/CLK"], (c.x - 19, u["RT/CLK"].y), (c.x - 19, c.y)), "down")
+    s.put("R4", s.wire(u["RT/CLK"], (c.x - 11.5, u["RT/CLK"].y), (c.x - 11.5, c.y)), "down")
     s.name(u["RT/CLK"].left(2.5))
-    e = s.wire(u["EN"], (c.x - 27, u["EN"].y))
+    e = s.wire(u["EN"], (c.x - 19.5, u["EN"].y))
     s.name(u["EN"].left(2.5))
     s.put("R3", s.wire(e, e.to_y(c)), "down")
     r = s.put("R2", e, "up")
@@ -51,8 +50,8 @@ def draw(p):
     s.note("100 000 / R4 in k = 100 000 / 200 = 500 kHz", "Switching speed", side="right")
     s.note("It turns on at 6.23 V and off at 5.33 V.\nOff: 1.09 + 1.1 x R2/R3 - 5.5 uA x R2\n"
            "= 1.09 + 4.81 - 0.58 = 5.33 V", "When it starts: R2 and R3", side="right")
-    s.note("R5, C2 and C3 keep the 5 V steady when the\nload changes. Aimed at a 38 kHz bandwidth.\n"
-           "Worked out, not measured on a board.", "Loop", side="right")
+    s.note("R5 and C2 here and C3 in box 4 keep the 5 V\nsteady when the load changes. When it jumps from\n"
+           "0 to 3 A, the 5 V dips 0.14 to 0.32 V and is back\nwithin 2 % in 100 us. Worked out, not measured\non a board.", "Loop", side="right")
     s.note("C1 lifts the supply of the upper switch\nin U1 above +VIN, so it can turn on fully.", "C1", side="right")
 
     s = p.section("filter", "5  Output filter", "The coil and capacitors turn the pulses on SW into a smooth 5 V.")
@@ -76,16 +75,19 @@ def draw(p):
     r = s.chain((0, 0), ["R6", "R7"], gap=2)
     m = r[0].end.down(1)
     s.power(r[0].start)
-    s.label(s.wire(m, m.right(3)), "right")
+    c = s.put("C3", s.wire(r[0].start, r[0].start.right(8)), "down")
+    s.wire(m, m.right(8), c.end)
+    s.label(s.wire(m.right(8), m.right(12)), "right")
     s.put("TP4", s.wire(m, m.left(3)), "down", text="left")
-    s.note("0.8 V x (1 + R6 / R7)\n= 0.8 x (1 + 105 / 20) = 5.00 V\nBoth are 0.1 % parts.", side="right")
+    s.note("0.8 V x (1 + R6 / R7)\n= 0.8 x (1 + 105 / 20) = 5.00 V\nBoth are 0.1 % parts.\n\n"
+           "C3 passes quick dips in the 5 V\nto FB at nearly full size.", side="right")
 
     s = p.section("output", "6  5 V out", "The light shows that the 5 V is there.")
-    j = s.ic("J2", (12, 0), left="1 - 2", w=4)
-    r = s.chain(s.wire(j["1"], j["1"].left(10)), ["R8", "D1"], gap=2, text="left")
+    j = s.ic("J2", (12, 0), left="2 - 1", w=4)
+    r = s.chain(s.wire(j["2"], j["2"].left(10)), ["R8", "D1"], gap=2, text="left")
     s.power(r[0].start)
     s.name(r[0].end.down(1.5))
-    s.put("TP3", j["1"].left(5), "up")
+    s.put("TP3", j["2"].left(5), "up")
     s.note("(5 - 2.8) V / 2.2 k = 1 mA in D1\n\nJ1 and J2 look the same.\nThe supply goes in J1 only.", side="right")
 
     s = p.section("mech", "7  Ground points and holes", "TP7 sits next to the +5 V pad, for a scope's ground clip.")

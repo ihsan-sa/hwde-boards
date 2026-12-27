@@ -1,0 +1,66 @@
+{
+  "script": "gate",
+  "gate": "sim_due",
+  "phase": "P4",
+  "tool": "sim_due",
+  "input": "kicad/PCB-0014-A_bb-adc.kicad_sch",
+  "input_digest": "sexpr_no_uuid:70103c425eff7ec3c3150994889cbd8d97f55bf7ca99583d002034ae44a2003c",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 1,
+    "by_severity": {
+      "warning": 1
+    },
+    "by_source": {
+      "sim.due": 1
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 1,
+  "warnings": [
+    {
+      "check": "bench_value_drift",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "R2"
+      ],
+      "msg": "reference-kickback.cir: Rr2 is 5 ohm but the schematic's R2 is 200K 0.02% 10ppm/C: the bench checks another value than the board has. Take the netlist's value and run it again, rename it if it isn't the board's R2, or end the line with `; not schematic: <why>`",
+      "source": "sim.due",
+      "items": [
+        {
+          "msg": "reference-kickback.cir: Rr2 is 5 ohm but the schematic's R2 is 200K 0.02% 10ppm/C: the bench checks another value than the board has. Take the netlist's value and run it again, rename it if it isn't the board's R2, or end the line with `; not schematic: <why>`",
+          "pos": null
+        }
+      ],
+      "testbench": "reference-kickback.cir",
+      "bench_value": 5.0,
+      "schematic_value": 200000.0
+    }
+  ],
+  "input_hashes": {
+    "sch": "sexpr_no_uuid:70103c425eff7ec3c3150994889cbd8d97f55bf7ca99583d002034ae44a2003c",
+    "sims": "dir_text:226881296665ec615f98bc9d260c5a07fd8944ddc4f21953c479a90e74178651"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "sim_due",
+    "status": "pass",
+    "attempts": 3,
+    "inputs": {
+      "sch": "sexpr_no_uuid:70103c425eff7ec3c3150994889cbd8d97f55bf7ca99583d002034ae44a2003c",
+      "sims": "dir_text:226881296665ec615f98bc9d260c5a07fd8944ddc4f21953c479a90e74178651"
+    }
+  }
+}

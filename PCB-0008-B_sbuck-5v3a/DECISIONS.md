@@ -8,7 +8,7 @@ yourself. Do not ask clarifying questions."), so all 33 requirements questions a
 all five human checkpoints were answered as DELEGATE. Nothing here was approved by
 a human; the record exists so each call can be audited and overturned.
 
-**68 decisions recorded.** Several record a LIMIT OF KNOWLEDGE rather than a choice -
+**72 decisions recorded.** The last four, from 2026-12-27, replace earlier ones, and those are marked. Several record a LIMIT OF KNOWLEDGE rather than a choice -
 those are the ones worth reading first, and they are marked in place.
 
 ---
@@ -150,6 +150,8 @@ those are the ones worth reading first, and they are marked in place.
 **C3 refitted as the Eq.19 COMP HF pole (COMP->GND) at 10pF, NOT the Eq.20 feedforward across R6; sheets.md s3 to be amended**
 
 > Measured both: as feedforward it pushes |T| at fsw/2 to -8..-2 dB and breaks the vendor's own <-10 dB gain-margin target; as the Eq.19 pole it costs 8 deg of PM (we hold 65-72 deg) and buys -16 dB
+>
+> **2026-12-27: replaced.** C3 is 47 pF across R6 now. See the last section.
 
 **Feedback divider 115k/22.1k -> 105k/20.0k**
 
@@ -186,6 +188,8 @@ those are the ones worth reading first, and they are marked in place.
 **Load step accepted AT the 200 mV limit on the corrected reading (148 mV modelled); R5=75k stands, no rework**
 
 > Measured R5 sweep shows no value clears fc, PM and dV together - 82k and 91k FAIL phase margin, the binding requirement; and dV is mathematically invariant in COUT (fc scales 1/COUT so fc*COUT is constant), so buying more output capacitance would be pure cost for zero transient gain
+>
+> **2026-12-27: replaced.** R5 is 36 k now. See the last section.
 
 **The fc 25-50 kHz target was an ORCHESTRATOR proxy, not a requirement - the 24.4 kHz floor is not a miss**
 
@@ -214,6 +218,8 @@ those are the ones worth reading first, and they are marked in place.
 **J1/J2 rotations corrected in placement.edges: J1=270, J2=90 (were 0 and 180)**
 
 > The declared rotations pointed BOTH screw-terminal wire entries into the board; proven by orthographic side render, because the mouth is the SHORTER plastic face on this part and the WRL bbox alone would have misled
+>
+> **2026-12-27: wrong.** This turned both connectors backwards. J1 is at 90 and J2 at 270 now. See the last section.
 
 **Anneal candidates REJECTED on merit; hand structure kept**
 
@@ -286,6 +292,8 @@ those are the ones worth reading first, and they are marked in place.
 **SPICE sim gate NOT run - deliberate scope call, recorded as a deviation**
 
 > P2 nominated only SIM-1 (FB divider setpoint) and SIM-2 (EN/UVLO thresholds), both static DC-tolerance fragments already verified TWICE analytically with exact numbers by the P4 author and independently by the fresh-context reviewer (who showed 1% parts miss by 32-36mV); house policy forbids simming the buck switching for lack of vendor models, so SPICE would restate arithmetic rather than test anything new
+>
+> **2026-12-27:** the loop and the load step have been run in ngspice since, with a model of our own. The benches are in `kicad/sims/`.
 
 **CRITICAL FIX: D2 cathode marker was on the anode end; moved (41.720,59.125) -> (45.900,59.000)**
 
@@ -294,6 +302,8 @@ those are the ones worth reading first, and they are marked in place.
 **ACCEPT 3 residual misattributed refdes labels (C9->C7, R7->C12, C2->C3); 8 fixed**
 
 > At 1.0mm refdes size the inked label is 2.6-3.2mm wide against a 2.5-3.0mm passive pitch, so no attribution-clean position exists at any legal clearance; 0.8mm text would clear two but move_text has no size field. Mitigation: all FUNCTIONAL legends are correct (VIN/VOUT/polarity/TP names), SMT is machine-placed from the CPL not from silk, and only J1/J2 are hand-soldered - their legends are correct
+>
+> **2026-12-27:** measured again to the outlines as they are now. The names C1, C9 and D1 print nearer to C5, U1 and H4 than to their own part. C2 and R7 are right.
 
 **KEEP the fixer's remove_text addition to place_edit.py/place_swig.py (out-of-protocol skill change)**
 
@@ -325,3 +335,22 @@ those are the ones worth reading first, and they are marked in place.
 
 ---
 
+## 2026-12-27 changes  (4)
+
+**R5 75k -> 36k, C2 3.3nF -> 2.2nF, C3 10pF from COMP to GND -> 47pF across R6**
+
+> The datasheet's printed numbers and its load step pictures describe two different chips, and the old values were only checked on the first. Simulated with 62.7 uF on the output, the old values leave 26 to 36 deg of phase margin on a chip with the printed numbers and 15 to 19 deg on one like the pictures. The new ones leave at least 56 and 51 deg with every part at its worst value. A 3 A step dips 143 to 163 mV on the pictures' chip, and 323 mV on the printed one, past the 200 mV allowed. No value of these three parts fixes that. Nobody has measured the loop on a board yet. The sums are in kicad/gen/root.py, section 2.8
+
+**J1 270 -> 90, J2 90 -> 270: both screw terminals were backwards**
+
+> The maker's drawing and the 3D model both have the wire holes on the side that now faces off the board. Before, the wires went in from over the board. Turning them swaps the pins, so pin 1 is GND on both and pin 2 is the supply. The + and - printed on the board, and the copper up to the pads, are where they were
+
+**Part outlines go round the pads now, and U1's solder paste is in 16 windows**
+
+> The outlines that came with the parts were body size, so two parts could overlap without a check seeing it. U1's exposed pad had one paste opening over the whole pad, and that much paste can float the chip. lib/EDITS.md, Edit 7
+
+**KEEP R5, C2 and C3 at 0603, one of each, with no spare pads**
+
+> They can be changed with an iron if the loop measures badly. A spare part position would add copper to /FB and /COMP
+
+---

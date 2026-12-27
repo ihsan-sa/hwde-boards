@@ -80,14 +80,14 @@ A net spelled differently in the schematic surfaces as `missing_net` (error).
 | `R4` `R5` | attenuator BOTTOM arm, 2 x the same 200 kohm part | `/AIN_DIV`-`/ATT_C`-`GND` |
 | `R6` | ADC input isolation, 20-100 ohm (sim benches 2/3 set it) | `/AIN_BUF` / `/AIN_ADC` |
 | `R7` | **converter rail-entry isolation, 5-10 ohm (10 ohm class), 0402/0603 thick film** - per the ADS8326's own recommended application circuit | `+3V3` / `VDD_ADC` |
-| `C1` | 10 uF X7R bulk, **at the J2 entry, not at the converter** | `+3V3` / `GND` |
+| `C1` | 10 uF X5R bulk, **at the J2 entry, not at the converter** | `+3V3` / `GND` |
 | `C2` | 100 nF X7R, converter VDD - **the SMALLER of the pair, so it sits closest to the pin** | `VDD_ADC` / `GND` |
 | `C3` | converter VREF bypass - **47 uF class low-ESR** per the ADS8326's reference-input section, which is inside the ADR4520's 1-100 uF stable window (see `C5`) | `VREF` / `GND` |
 | `C4` | 100 nF X7R, reference IN | `+3V3` / `GND` |
 | `C5` | reference OUT cap - **MANDATORY and >= 1 uF.** NOT a DNP candidate | `VREF` / `GND` |
 | `C6` | 100 nF X7R, buffer V+ | `+3V3` / `GND` |
 | `C7` | 1-2.2 nF **C0G/NP0** at the converter input pin | `/AIN_ADC` / `GND` |
-| `C8` | **10 uF X7R at the converter VDD pin**, beside `C2` and behind `R7` | `VDD_ADC` / `GND` |
+| `C8` | **10 uF X5R at the converter VDD pin**, beside `C2` and behind `R7` | `VDD_ADC` / `GND` |
 | `J1` | 2-pole 5.08 mm THT screw terminal, silk-marked SIG and GND | 1=`/AIN_RAW`, 2=`GND` |
 | `J2` | 6-pin 2.54 mm single-row male THT header | 1=`+3V3`, 2=`GND`, 3=`/CS`, 4=`/SCLK`, 5=`/DOUT`, 6=`GND` |
 | `H1`-`H4` | M3 clearance holes, 3.2 mm | mechanical (no net) |

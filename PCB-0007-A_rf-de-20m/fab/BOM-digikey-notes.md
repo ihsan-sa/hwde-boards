@@ -53,7 +53,7 @@ stands, unchanged:
 | **POFV (resin-filled, capped vias)** | mandatory - 17 GND vias are open at both ends |
 
 Those three order-time options exist **only if a human ticks them**. None is expressible in
-a gerber. Upload `rf-de-20m_gerbers.zip` as before.
+a gerber. Upload `PCB-0007-A_rf-de-20m_gerbers.zip` as before.
 
 ## 2.2 Assembly is now YOUR problem, and it is genuinely hard
 

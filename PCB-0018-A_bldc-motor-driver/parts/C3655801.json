@@ -1,6 +1,7 @@
 {
  "mpn": "DRV8300DRGER",
  "lcsc": "C3655801",
+  "gate_r_min": [],
  "package": "VQFN-24 (RGE0024B, 4x4mm, exposed thermal pad)",
  "description": "100-V three-phase BLDC gate driver, DRV8300D variant with integrated bootstrap diodes, VQFN-24 with adjustable deadtime (DT pin) and MODE pin.",
  "pinout": [
@@ -290,5 +291,8 @@
   {"pins": ["BSTA"], "rising_max_v": 4.8, "ref": "SHA", "source": "TI SLVSFG5D (Rev. D) p.9, VBSTUV (VBSTx - VSHx): supply rising, max"},
   {"pins": ["BSTB"], "rising_max_v": 4.8, "ref": "SHB", "source": "TI SLVSFG5D (Rev. D) p.9, VBSTUV (VBSTx - VSHx): supply rising, max"},
   {"pins": ["BSTC"], "rising_max_v": 4.8, "ref": "SHC", "source": "TI SLVSFG5D (Rev. D) p.9, VBSTUV (VBSTx - VSHx): supply rising, max"}
+ ],
+ "pin_ratings": [
+  {"pins": ["4"], "kind": "voltage", "level": "recommended", "min": 5, "max": 20, "source": "TI DRV8300 ZHCSMX4D (rev. March 2022, English SLVSFG5) p.6 7.3 Recommended Operating Conditions: 'VGVDD Power supply voltage GVDD 5 20 V'"}
  ]
 }

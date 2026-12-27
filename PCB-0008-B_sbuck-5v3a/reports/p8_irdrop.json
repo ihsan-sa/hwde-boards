@@ -1,13 +1,36 @@
 {
  "script": "check_irdrop",
- "status": "pass",
- "board": "sbuck-5v3a.kicad_pcb",
+ "status": "violations",
+ "board": "PCB-0008-B_sbuck-5v3a.kicad_pcb",
  "counts": {
-  "total": 0,
-  "by_severity": {},
-  "by_source": {}
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_irdrop": 1
+  }
  },
- "violations": [],
+ "violations": [
+  {
+   "check": "check_irdrop",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "GND",
+   "refs": [],
+   "msg": "GND IR-drop grid not converged: source->worst-sink resistance moved 13.8% between 0.3330 and 0.1665 mm grids (0.454 -> 0.399 mOhm)",
+   "source": "check_irdrop",
+   "items": [
+    {
+     "msg": "GND IR-drop grid not converged: source->worst-sink resistance moved 13.8% between 0.3330 and 0.1665 mm grids (0.454 -> 0.399 mOhm)",
+     "pos": null
+    }
+   ],
+   "kind": "grid_unconverged",
+   "richardson_delta": 0.1381
+  }
+ ],
  "checked": [
   {
    "net": "/VIN_RAW",
@@ -34,7 +57,15 @@
     "cells_across_min_feature": 16.0,
     "refine": "doubled",
     "cell_mm_pair": 0.19,
-    "cells_pair": 2230
+    "cells_pair": 2230,
+    "solver": {
+     "method": "direct",
+     "unknowns": 8469
+    },
+    "solver_pair": {
+     "method": "direct",
+     "unknowns": 2104
+    }
    },
    "resistance_mohm": 5.3618,
    "resistance_pair_mohm": [
@@ -97,6 +128,33 @@
      "layer": "F.Cu"
     }
    ],
+   "strips": [
+    {
+     "layer": "F.Cu",
+     "pos": [
+      42.9075,
+      66.4975
+     ],
+     "width_mm": 1.52,
+     "amps": 2.0056,
+     "rated_a": 2.6,
+     "share": 0.7714,
+     "rise_c": 0.6868
+    },
+    {
+     "layer": "F.Cu",
+     "pos": [
+      43.5725,
+      60.0375
+     ],
+     "width_mm": 1.5225,
+     "amps": 1.7584,
+     "rated_a": 2.6036,
+     "share": 0.6754,
+     "rise_c": 0.0436
+    }
+   ],
+   "strips_cool": 0,
    "vias": {
     "used": 0,
     "skipped": 0
@@ -112,7 +170,7 @@
    "injected_a": 3.3,
    "source_ref": "L1",
    "source_mode": "largest_pad_area",
-   "sink_pads": 10,
+   "sink_pads": 11,
    "layers": [
     "F.Cu",
     "In1.Cu",
@@ -122,73 +180,96 @@
    "min_feature_mm": 2.055,
    "grid": {
     "cell_mm": 0.12844,
-    "cells": 12878,
+    "cells": 12897,
     "cells_across_min_feature": 16.0,
     "refine": "doubled",
     "cell_mm_pair": 0.25688,
-    "cells_pair": 3215
+    "cells_pair": 3223,
+    "solver": {
+     "method": "direct",
+     "unknowns": 12141
+    },
+    "solver_pair": {
+     "method": "direct",
+     "unknowns": 3027
+    }
    },
-   "resistance_mohm": 2.7101,
+   "resistance_mohm": 2.6451,
    "resistance_pair_mohm": [
-    2.7101,
-    2.7949
+    2.6451,
+    2.7204
    ],
-   "richardson_delta": 0.0313,
-   "worst_drop_mv": 8.9569,
+   "richardson_delta": 0.0285,
+   "worst_drop_mv": 8.7409,
    "worst_sink": {
     "ref": "R8",
-    "drop_mv": 8.9433
+    "drop_mv": 8.729
    },
    "jmax": {
-    "a_per_mm": 2.4144,
+    "a_per_mm": 2.548,
     "pos": [
-     60.7667,
+     60.802,
      47.343
     ],
     "layer": "F.Cu"
    },
    "necks": [
     {
-     "a_per_mm": 2.4144,
+     "a_per_mm": 2.548,
      "pos": [
-      60.7667,
+      60.802,
       47.343
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 1.9604,
+     "a_per_mm": 2.0114,
      "pos": [
-      58.5833,
-      52.0952
+      58.6186,
+      51.9667
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 1.4376,
+     "a_per_mm": 1.5341,
      "pos": [
-      58.7117,
-      54.1502
-     ],
-     "layer": "F.Cu"
-    },
-    {
-     "a_per_mm": 1.397,
-     "pos": [
-      56.7852,
+      56.8205,
       51.3245
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 1.3563,
+     "a_per_mm": 1.4484,
      "pos": [
-      59.7392,
+      59.7745,
       48.4989
+     ],
+     "layer": "F.Cu"
+    },
+    {
+     "a_per_mm": 1.4287,
+     "pos": [
+      59.6461,
+      50.8108
      ],
      "layer": "F.Cu"
     }
    ],
+   "strips": [
+    {
+     "layer": "F.Cu",
+     "pos": [
+      60.6736,
+      48.6273
+     ],
+     "width_mm": 2.0587,
+     "amps": 2.7651,
+     "rated_a": 3.3043,
+     "share": 0.8368,
+     "rise_c": 0.3413
+    }
+   ],
+   "strips_cool": 0,
    "vias": {
     "used": 1,
     "skipped": 0
@@ -200,7 +281,7 @@
    "injected_a": 3.3,
    "source_ref": "U1",
    "source_mode": "largest_pad_area",
-   "sink_pads": 24,
+   "sink_pads": 23,
    "layers": [
     "F.Cu",
     "In1.Cu",
@@ -209,76 +290,92 @@
    ],
    "min_feature_mm": 0.6,
    "grid": {
-    "cell_mm": 0.16649,
-    "cells": 249473,
+    "cell_mm": 0.16651,
+    "cells": 249512,
     "cells_across_min_feature": 3.6,
     "refine": "coarsened",
-    "cell_mm_pair": 0.33298,
-    "cells_pair": 62248
+    "cell_mm_pair": 0.33303,
+    "cells_pair": 62277,
+    "solver": {
+     "method": "multigrid_cg",
+     "levels": 5,
+     "iterations": 27,
+     "relres": 2.7e-11,
+     "unknowns": 249148
+    },
+    "solver_pair": {
+     "method": "multigrid_cg",
+     "levels": 4,
+     "iterations": 27,
+     "relres": 2.1e-11,
+     "unknowns": 62180
+    }
    },
-   "resistance_mohm": 0.3438,
+   "resistance_mohm": 0.3993,
    "resistance_pair_mohm": [
-    0.3438,
-    0.3597
+    0.3993,
+    0.4545
    ],
-   "richardson_delta": 0.0462,
-   "worst_drop_mv": 1.1453,
+   "richardson_delta": 0.1381,
+   "worst_drop_mv": 1.3291,
    "worst_sink": {
-    "ref": "R3",
-    "drop_mv": 1.1346
+    "ref": "R7",
+    "drop_mv": 1.3179
    },
    "jmax": {
-    "a_per_mm": 0.4577,
+    "a_per_mm": 0.4586,
     "pos": [
-     41.6172,
-     44.1349
+     49.9455,
+     54.7927
     ],
     "layer": "F.Cu"
    },
    "necks": [
     {
-     "a_per_mm": 0.4577,
+     "a_per_mm": 0.4586,
      "pos": [
-      41.6172,
-      44.1349
+      49.9455,
+      54.7927
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 0.4317,
+     "a_per_mm": 0.454,
      "pos": [
-      49.1093,
-      51.9599
+      49.1129,
+      52.7945
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 0.3871,
+     "a_per_mm": 0.4012,
      "pos": [
-      40.6182,
-      47.1317
+      41.6198,
+      44.1358
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 0.3574,
+     "a_per_mm": 0.3549,
      "pos": [
-      42.2832,
-      47.4647
+      40.6207,
+      47.133
      ],
      "layer": "F.Cu"
     },
     {
-     "a_per_mm": 0.3402,
+     "a_per_mm": 0.3302,
      "pos": [
-      68.2557,
-      53.6248
+      42.2858,
+      47.4661
      ],
      "layer": "F.Cu"
     }
    ],
+   "strips": [],
+   "strips_cool": 0,
    "vias": {
-    "used": 30,
+    "used": 34,
     "skipped": 0
    }
   }
@@ -288,6 +385,13 @@
   "kind": "2.5D resistor-grid FDM",
   "rho_cu_ohm_m": 1.72e-08,
   "via_plating_mm": 0.025,
-  "injection": "worst-case uniform per pad unless source_ref/sinks given"
- }
+  "injection": "worst-case uniform per pad unless source_ref/sinks given",
+  "solver": "sparse LU up to 50000 unknowns, multigrid-preconditioned CG (rtol 1e-10) above"
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T11:19:47+00:00",
+ "input": "kicad/PCB-0008-B_sbuck-5v3a.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
+ "constraints_digest": "json_canonical:03175cfccc4c23e48b062904c678d673a110cbe0ce7723b3c86647204f403852"
 }

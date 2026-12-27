@@ -16,7 +16,7 @@
    "dt_c": 10,
    "via_amps": 0.5,
    "pdn": false,
-   "_note": "Same physical conductor as /VIN, split by P4 into the J1.1->F1.1 segment when the fuse was given its own node. The architect's /VIN entry says 'J1 -> F1 -> Q1 drain', so this restores that intent across the split: identical 2.6 A, dT=10, pdn false. Without it check_current would not size the first segment of the highest-current net on the board."
+   "_note": "Same physical conductor as /VIN, split by P4 into the J1.2->F1.1 segment when the fuse was given its own node. The architect's /VIN entry says 'J1 -> F1 -> Q1 drain', so this restores that intent across the split: identical 2.6 A, dT=10, pdn false. Without it check_current would not size the first segment of the highest-current net on the board."
   },
   {
    "net": "/VIN",
@@ -99,15 +99,15 @@
     "ref": "J1",
     "edge": "left",
     "pos": 0.5,
-    "rot": 0,
-    "_note": "DC input on the LEFT short edge (the board is 50 wide by 40 tall, so left/right are the 40 mm short edges). Straight-through power flow to J2 on the opposite edge maximises the separation between the noisy input loop and the output terminal, and is delegate Q10. P6/P8 MUST VERIFY ON THE RENDER that the screw-terminal wire entry faces OFF-BOARD (-x here); rot 0 assumes the footprint's native entry direction is -x and that assumption is not verified until a footprint exists."
+    "rot": 90,
+    "_note": "DC input on the LEFT short edge (the board is 50 wide by 40 tall, so left/right are the 40 mm short edges). Straight-through power flow to J2 on the opposite edge maximises the separation between the noisy input loop and the output terminal, and is delegate Q10. At rot 90 the wires go in from off the board (-x). The maker's drawing and the 3D model both put the wire holes there. It was at 270 until 2026-12-27, with the wires going in from over the board."
    },
    {
     "ref": "J2",
     "edge": "right",
     "pos": 0.5,
-    "rot": 180,
-    "_note": "DC output on the RIGHT short edge, entry facing +x. Same verification caveat as J1. J1 and J2 are the SAME PART, which makes a user swap a real failure mode with no active protection (delegate Q30) - the only mitigation is silkscreen, so the two terminals must be unambiguously marked."
+    "rot": 270,
+    "_note": "DC output on the RIGHT short edge. At rot 270 the wires go in from off the board (+x), checked the same way as J1. J1 and J2 are the SAME PART, which makes a user swap a real failure mode with no active protection (delegate Q30) - the only mitigation is silkscreen, so the two terminals must be unambiguously marked."
    }
   ],
   "groups": [
@@ -134,7 +134,7 @@
      "R5",
      "C2"
     ],
-    "_note": "FB divider (R6/R7, 0.1%) plus the Type-II compensation (R5/C2) and the optional feedforward C3. Tight to U1's FB/COMP pins and on the OPPOSITE side of U1 from /SW and L1 - an explicit rule in all three candidate vendor layout sections. The /FB node is high impedance and probe loading must not shift the setpoint (interface I6)."
+    "_note": "FB divider (R6/R7, 0.1%) plus the compensation: R5 and C2 on COMP, and C3 across R6. Tight to U1's FB/COMP pins and on the OPPOSITE side of U1 from /SW and L1 - an explicit rule in all three candidate vendor layout sections. The /FB node is high impedance and probe loading must not shift the setpoint (interface I6)."
    },
    {
     "name": "uvlo",

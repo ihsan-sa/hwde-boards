@@ -1,0 +1,117 @@
+{
+ "script": "check_brief",
+ "status": "pass",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "checked": [
+  {
+   "requirements": "requirements.md",
+   "notes": [],
+   "counts": [],
+   "said": [],
+   "facts": {
+    "layers": 4
+   },
+   "mounting_holes": [
+    [
+     "H4",
+     9.635,
+     116.335
+    ],
+    [
+     "H5",
+     32.885,
+     50.685
+    ],
+    [
+     "H6",
+     32.785,
+     76.135
+    ],
+    [
+     "H1",
+     9.635,
+     42.335
+    ],
+    [
+     "H3",
+     123.635,
+     116.335
+    ],
+    [
+     "H2",
+     123.635,
+     42.335
+    ]
+   ]
+  }
+ ],
+ "not_judged": [
+  "requirements.md:116: names outline in words this check can't read: \"- Copper pours for the tank and power loop must be wide (skin depth in Cu at 20 MHz is 14.6 um;\"",
+  "requirements.md:119: names outline in words this check can't read: \"WARNING: any outline cap answered as HARD binds permanently at P5 board_init and cannot be relaxed later without restarting layout.\"",
+  "requirements.md:33: - The 50 ohm output trace must be controlled-impedance all the way to the output connector.",
+  "requirements.md:34: - MUST-RESOLVE at design time: verify the LMG1020 input accepts a 50 ohm-terminated logic-level SMA signal directly;",
+  "requirements.md:36: No status LEDs, no buttons, no debug/telemetry header are required by the brief.",
+  "requirements.md:58: Must be a buck, NOT an LDO: gate-charge draw is Qgf ~ 0.1 A, so a 40 V -> 5 V LDO would burn (40-5)0.1 = 3.5 W.",
+  "requirements.md:62: - If an onboard buck is used it must be LCSC-stocked and rated for a 40 V input (see Q9).",
+  "requirements.md:82: Binding design constraints on that network (from the brief's MUST-RESOLVE list):",
+  "requirements.md:83: - The output inductor is the hottest component on the board (~7 W at Q=150), hotter than the GaN.",
+  "requirements.md:84: Size L and C by DISSIPATION and Q, not by current rating. If no LCSC RF inductor carries 6.6 A",
+  "requirements.md:85: rms at high Q: parallel several (splits current AND ESR), or use a PCB air-core spiral",
+  "requirements.md:86: (JLC-native, free in BOM, costs board area).",
+  "requirements.md:87: - Parallel several C0G caps for C_s and C_shunt to split ripple current. Tank L/C see ~215 V peak",
+  "requirements.md:88: -> specify >=250 V, ideally 500 V C0G. No X7R anywhere in the tank.",
+  "requirements.md:89: - The drain-feed RF choke must be a real RF choke with self-resonance well above 20 MHz.",
+  "requirements.md:97: Ingress protection: none required.",
+  "requirements.md:100: - Cooling: 35-50 W of dissipation must leave the board.",
+  "requirements.md:111: - 4-layer stackup is MANDATORY (non-negotiable at 20 MHz).",
+  "requirements.md:111: L2 must be an unbroken GND plane directly under the power loop.",
+  "requirements.md:114: A tight HARD outline cap could remove that fallback.",
+  "requirements.md:116: - Copper pours for the tank and power loop must be wide (skin depth in Cu at 20 MHz is 14.6 um;",
+  "requirements.md:119: WARNING: any outline cap answered as HARD binds permanently at P5 board_init and cannot be relaxed later without restarting layout.",
+  "requirements.md:120: Answer HARD only if it is a real physical constraint.",
+  "requirements.md:126: The only budget guidance given is directional: \"minimise spend by reducing SCOPE, never by reducing quality.\" Known BOM anchors: EPC2019 ~$2.17, LMG1020YFFR ~$0.36.",
+  "requirements.md:132: Every part must be LCSC/JLC stocked.",
+  "requirements.md:133: This is a HARD constraint.",
+  "requirements.md:140: - The two connectors (I1, I2) and the DC input (I3) must be JLC-assemblable parts, which constrains the connector choices in Q5 and Q10.",
+  "requirements.md:149: Consequences: creepage/clearance on the drain net and tank must be sized for >=215 V peak (tank L/C see ~215 V pk);",
+  "requirements.md:154: Conductor sizing must account for skin effect at 20 MHz (14.6 um skin depth), not DC ampacity.",
+  "requirements.md:159: EMC implications: a Class E stage is a hard-switched square-wave source, so harmonics at 40, 60, 80 MHz+ are strong and the only suppression is the output tank/match.",
+  "requirements.md:162: This board is for operation into a matched dummy load or a properly licensed/shielded setup only - it is not a certifiable transmitter and must not be connected to an antenna without an appropriate licence and additional filtering.",
+  "requirements.md:186: If yes, give width x height in mm, and say whether that limit is HARD (a real physical constraint, e.g. it must fit an existing fixture - this binds permanently and cannot be changed later) or soft (a preference).",
+  "requirements.md:188: (Default: soft guidance of about 100 x 80 mm, no hard cap.)",
+  "requirements.md:195: It must carry ~6 A continuously.",
+  "requirements.md:196: (a) a screw terminal block, (b) a high-current 2-pin header, (c) solder lugs/pads for",
+  "requirements.md:197: ring-terminal wires, (d) a banana-jack pair. Also: do you already have a 40 V supply that can",
+  "requirements.md:198: deliver 6 A, and what does its output cable terminate in?",
+  "requirements.md:199: (Default: (a) a 2-position screw terminal rated >=10 A.)",
+  "requirements.md:201: Options: (a) bare board on the bench with no heatsink (this will get very hot and may not be survivable at continuous 200 W), (b) a heatsink bolted to the bottom of the board under the GaN FET, (c) a fan blowing across the top of the board, (d) both (b) and (c).",
+  "requirements.md:204: Your answer decides whether the bottom copper must be left clear and flat, so it also fixes whether assembly is single- or double-sided.",
+  "requirements.md:232: (No default - this must be answered.)",
+  "requirements.md:250: minimise spend by reducing scope, never quality (default taken) |",
+  "requirements.md:250: | 2 | No hard cost ceiling;",
+  "requirements.md:251: Deliberately NOT hard-capped so the PCB air-core spiral inductor fallback stays reachable |",
+  "requirements.md:251: | 3 | Outline ~100 x 80 mm, SOFT - no hard cap (default taken).",
+  "requirements.md:252: | 4 | **4x M3** mounting holes at corners (default taken) |",
+  "requirements.md:253: | 5 | 40 V bus via **2-position screw terminal, >=10 A** (default taken) |",
+  "requirements.md:254: | 6 | **OWNER: continuous 200 W + bottom-side heatsink + forced air.** Bottom copper stays clear and flat as a heatsink face -> **single-sided (top) assembly** |",
+  "requirements.md:255: | 7 | Ambient **25 C bench, margin to 40 C** (default taken) |",
+  "requirements.md:256: | 8 | **OWNER: continuous 200 W.** Worst case; thermal drives the layout |",
+  "requirements.md:257: | 9 | **5 V from an onboard buck** off the 40 V bus - one cable (default taken) |",
+  "requirements.md:258: | 10 | **OWNER: keep SMA.** 100 Vrms / 2 Arms at 20 MHz is within SMA HF limits; N-type would break the 100% JLC PCBA rule |",
+  "requirements.md:259: | 11 | **OWNER SAFETY ACK: confirmed.** No VSWR / OCP / OVP / thermal protection of any kind. Operated into a proper 50 ohm matched or dummy load ONLY. Owner accepts that an open, short or bad mismatch at 200 W will likely destroy the FET |",
+  "requirements.md:260: Closes brief MUST-RESOLVE #4 |",
+  "requirements.md:270: do not pass a hard --outline cap that would foreclose a PCB spiral inductor."
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:08+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

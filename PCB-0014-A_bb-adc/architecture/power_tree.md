@@ -10,7 +10,7 @@ is called out.
 ```mermaid
 flowchart LR
   HOST["HOST 3.3 V rail<br/>3.135-3.465 V<br/>&gt;=50 mA, tens of mV noise"] -->|"J2 pin 1"| P3V3["+3V3<br/>DIRECT - no regulator<br/>0.75 mA typ / 3.0 mA pk"]
-  P3V3 --> C1["C1 10 uF X7R<br/>AT THE J2 ENTRY"]
+  P3V3 --> C1["C1 10 uF X5R<br/>AT THE J2 ENTRY"]
   P3V3 --> U1["U1 converter VDD<br/>0.30 / 1.5 mA"]
   P3V3 --> U2["U2 reference IN<br/>0.10 / 0.5 mA"]
   P3V3 --> U3["U3 buffer V+<br/>0.03 / 0.2 mA"]
@@ -65,7 +65,7 @@ reflex, because reflex filtering is what the scope tier excludes.
 
 | Where | What | Why |
 |---|---|---|
-| `+3V3` at the J2 entry (C1) | 1-10 uF X7R, **10 uF preferred** | The host feeds this board through ~0.5-1 uH of lead and header. A 1 mA step in 100 ns across 1 uH is `L di/dt` = 10 mV on the rail; the same step into a 10 uF local reservoir is `dQ/C` = 10 uV - ~600x better, one part. The same cap gives ~30-45 dB at 1 MHz, taking 30 mVpp of host ripple to ~1 mVpp at the board |
+| `+3V3` at the J2 entry (C1) | 1-10 uF X5R or X7R, **10 uF preferred** | The host feeds this board through ~0.5-1 uH of lead and header. A 1 mA step in 100 ns across 1 uH is `L di/dt` = 10 mV on the rail; the same step into a 10 uF local reservoir is `dQ/C` = 10 uV - ~600x better, one part. The same cap gives ~30-45 dB at 1 MHz, taking 30 mVpp of host ripple to ~1 mVpp at the board |
 | converter VDD pin (C2) | 100 nF X7R 0402/0603, <= 2 mm from the pin, own via to the pour | ADI MT-031: low-inductance ceramic 0.01-0.1 uF, mounted as close to the converter as possible. This cap IS the SPI drivers' current loop (D3) |
 | converter VREF pin (C3) | per the ADS8326 datasheet's recommended circuit; **P3 reads it**, floor 100 nF X7R, <= 2.5 mm from the pin, SAME layer, no via between pad and cap | A SAR redistributes charge onto its reference every bit trial. The cap is the reservoir; the reference IC cannot supply that transient |
 | reference IN pin (C4) | 100 nF X7R (or the ADR4520 datasheet's value) | It is the reference's only HF rejection above its own loop bandwidth |

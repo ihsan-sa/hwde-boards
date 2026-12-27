@@ -1,7 +1,7 @@
 version: 1
 board: bb-adc
 source: LEARNINGS.md
-compiled: '2026-08-19'
+compiled: '2026-12-27'
 entries:
 - entry: 2026-08-16-a-blockquoted-brief-silently-disables-the-entire
   line: 8
@@ -17,7 +17,13 @@ entries:
   targets:
   - scripts/check_requirements.py
   - scripts/state.py
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: A code or gate defect, not a prompt or doc lesson; tracked as a code issue (Lesson issue on
+      pcb-flow, or filed upstream at the time) rather than as a promotion.
+    date: '2026-11-13'
 - entry: 2026-08-16-jlc-s-external-reference-attribute-lies-for
   line: 33
   date: '2026-08-16'
@@ -29,9 +35,15 @@ entries:
   - adc
   - jlc
   stage: P1
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-a-12-bit-part-s-5-lsb
   line: 58
   date: '2026-08-16'
@@ -43,9 +55,15 @@ entries:
   - adc
   - accuracy
   stage: P2
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-one-lcsc-search-term-returns-six-clone
   line: 81
   date: '2026-08-16'
@@ -57,9 +75,15 @@ entries:
   - jlc
   - sourcing
   stage: P1
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-source-impedance-and-divider-total-resistance-are
   line: 100
   date: '2026-08-16'
@@ -71,9 +95,15 @@ entries:
   - accuracy
   - divider
   stage: P1
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-a-reference-family-s-dropout-is-per
   line: 127
   date: '2026-08-16'
@@ -85,9 +115,15 @@ entries:
   - reference
   - analog
   stage: P2
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-analog-com-and-mouser-com-time-out
   line: 175
   date: '2026-08-16'
@@ -99,10 +135,16 @@ entries:
   - research
   - env
   stage: P1
-  proposed_level: null
+  proposed_level: L0
   targets:
   - scripts/research.py
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/researcher.md
+    reason: 'Lesson added to agents/researcher.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-research-task-block-resistive-attenuator-1-6
   line: 200
   date: '2026-08-16'
@@ -122,7 +164,13 @@ entries:
   - boards/bb-adc/research/records/resistive-attenuator-ratio-from-relative-specs.yaml
   - boards/bb-adc/research/records/resistive-attenuator-self-heating-and-gradient.yaml
   - boards/bb-adc/research/records/resistive-attenuator-tcr-tracking-not-absolute-tcr.yaml
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-08-16-the-session-scratchpad-is-shared-across-concurrently
   line: 221
   date: '2026-08-16'
@@ -134,9 +182,15 @@ entries:
   - parallel
   - pipeline
   stage: P2
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/researcher.md
+    reason: 'Lesson added to agents/researcher.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-a-second-reader-s-non-binding-blemish
   line: 244
   date: '2026-08-16'
@@ -148,9 +202,16 @@ entries:
   - agents
   - pipeline
   stage: P2
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/research-second-reader.md
+    reason: 'Lesson added to agents/research-second-reader.md under "Traps found on boards" (pcb-flow
+      #965).'
+    date: '2026-11-13'
 - entry: 2026-08-16-research-task-block-series-voltage-reference-1
   line: 275
   date: '2026-08-16'
@@ -171,7 +232,13 @@ entries:
   - boards/bb-adc/research/records/series-voltage-reference-solder-shift-and-grade.yaml
   - boards/bb-adc/research/records/series-voltage-reference-switched-cap-load.yaml
   - boards/bb-adc/research/records/series-voltage-reference-tempco-box-and-hysteresis.yaml
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-08-16-research-task-block-sar-adc-1-10
   line: 297
   date: '2026-08-16'
@@ -192,7 +259,13 @@ entries:
   - boards/bb-adc/research/records/sar-adc-high-z-node-vs-digital-aggressors.yaml
   - boards/bb-adc/research/records/sar-adc-input-settling-and-source-impedance.yaml
   - boards/bb-adc/research/records/sar-adc-reference-bypass-and-recharge.yaml
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-08-16-research-task-block-precision-buffer-1-9
   line: 322
   date: '2026-08-16'
@@ -213,7 +286,13 @@ entries:
   - boards/bb-adc/research/records/precision-buffer-riso-settling-stability-collision.yaml
   - boards/bb-adc/research/records/precision-buffer-sar-charge-bucket-interface.yaml
   - boards/bb-adc/research/records/precision-buffer-settles-not-bandwidth.yaml
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-08-16-lcsc-s-own-datasheet-url-can-resolve
   line: 346
   date: '2026-08-16'
@@ -225,10 +304,16 @@ entries:
   - jlc
   - sourcing
   stage: P3
-  proposed_level: null
+  proposed_level: L0
   targets:
   - scripts/parts_search.py
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/part-sourcer.md
+    reason: 'Lesson added to agents/part-sourcer.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-17-place-ic-with-decoupling-s-default-caps
   line: 376
   date: '2026-08-17'
@@ -239,9 +324,15 @@ entries:
   - schlib
   - python
   stage: P4
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/schematic-block.md
+    reason: 'Lesson added to agents/schematic-block.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-17-kicad-10-0-3-erc-is-indifferent
   line: 394
   date: '2026-08-17'
@@ -252,10 +343,16 @@ entries:
   - schematic
   - erc
   stage: P4
-  proposed_level: null
+  proposed_level: L0
   targets:
   - scripts/kc.py
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/schematic-block.md
+    reason: 'Lesson added to agents/schematic-block.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-17-schlib-guards-labels-landing-on-wires-a
   line: 412
   date: '2026-08-17'
@@ -266,9 +363,15 @@ entries:
   - schematic
   - analog
   stage: P4
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/schematic-block.md
+    reason: 'Lesson added to agents/schematic-block.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-18-supersedes-the-2026-08-17-sense-run
   line: 431
   date: '2026-08-18'
@@ -280,9 +383,15 @@ entries:
   - analog
   - layout
   stage: P4
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/schematic-block.md
+    reason: 'Lesson added to agents/schematic-block.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-18-a-freshly-pulled-symbol-comes-back-with
   line: 464
   date: '2026-08-18'
@@ -294,12 +403,18 @@ entries:
   - lib_pull
   - erc
   stage: P4
-  proposed_level: null
+  proposed_level: L0
   targets:
   - scripts/lib_pin_types.py
   - scripts/lib_pull.py
   - scripts/schlib.py
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/schematic-block.md
+    reason: 'Lesson added to agents/schematic-block.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-meas-param-rejects-braces-and-the-measure
   line: 485
   date: '2026-08-19'
@@ -310,10 +425,16 @@ entries:
   - sim
   - ngspice
   stage: P8
-  proposed_level: null
+  proposed_level: L0
   targets:
   - scripts/sim_run.py
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/sim-analyst.md
+    reason: 'Lesson added to agents/sim-analyst.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-mixing-clamped-and-unclamped-output-stages-in
   line: 506
   date: '2026-08-19'
@@ -324,9 +445,15 @@ entries:
   - ngspice
   - opamp
   stage: P8
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/sim-analyst.md
+    reason: 'Lesson added to agents/sim-analyst.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-18-seeding-a-rejected-part-as-the-deliberate
   line: 527
   date: '2026-08-18'
@@ -337,9 +464,15 @@ entries:
   - sim
   - analog
   stage: P8
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/sim-analyst.md
+    reason: 'Lesson added to agents/sim-analyst.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-stitch-vias-hole-to-hole-model-is
   line: 552
   date: '2026-08-19'
@@ -351,9 +484,15 @@ entries:
   - drc
   - kicad
   stage: P7
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Lesson added to agents/router.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-a-driven-guard-ring-is-a-planes
   line: 589
   date: '2026-08-19'
@@ -365,9 +504,15 @@ entries:
   - guard-ring
   - analog
   stage: P7
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Lesson added to agents/router.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-verify-fill-is-broken-by-a-missing
   line: 627
   date: '2026-08-19'
@@ -379,9 +524,15 @@ entries:
   - geom
   - kicad
   stage: P8
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Lesson added to agents/router.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-an-unavoidable-layer-change-crossing-stops-being
   line: 660
   date: '2026-08-19'
@@ -392,25 +543,38 @@ entries:
   - check_return_path
   - routing
   stage: P7
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Lesson added to agents/router.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-conn-th-2p-p5-00-wj500v-5
   line: 697
   date: '2026-08-19'
-  title: '`CONN-TH_2P-P5.00_WJ500V-5.08-2P` draws its silk entry arrows on the OPPOSITE face from its
-    own 3D model''s openings - a render of a footprint cannot outrank the part geometry it draws'
+  title: '`CONN-TH_2P-P5.00_WJ500V-5.08-2P` takes its wire at local -y, where its silk arrows are. Measure
+    how far a wire gets in, not whether a face has a hole'
   tags:
   - P8
   - footprint
   - silk
   - review
   stage: P8
-  proposed_level: null
-  targets: []
-  status: pending
+  proposed_level: L0
+  targets:
+  - reference/connector_mating.yaml
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/librarian.md
+    reason: 'Lesson added to agents/librarian.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
 - entry: 2026-08-19-guard-ring-leakage-is-set-by-what
-  line: 747
+  line: 721
   date: '2026-08-19'
   title: Guard-ring leakage is set by what is INSIDE the ring - and the cheapest fix can be re-routing
     the GUARDED net, not moving the offender
@@ -420,13 +584,20 @@ entries:
   - silk
   - drc
   stage: P7
-  proposed_level: null
+  proposed_level: L0
   targets: []
-  status: pending
-- entry: 2026-08-19-a-footprint-can-contradict-itself-and-then
-  line: 778
+  status: promoted
+  resolution:
+    kind: prompt_line
+    artifacts:
+    - agents/router.md
+    reason: 'Lesson added to agents/router.md under "Traps found on boards" (pcb-flow #965).'
+    date: '2026-11-13'
+- entry: 2026-08-19-when-a-review-and-a-render-disagree
+  line: 754
   date: '2026-08-19'
-  title: A footprint can contradict ITSELF, and then a render check certifies the wrong orientation
+  title: When a review and a render disagree about a connector's direction, get the maker's drawing and
+    read which projection it uses
   tags:
   - P6
   - P8

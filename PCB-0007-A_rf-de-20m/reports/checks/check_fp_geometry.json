@@ -1,0 +1,264 @@
+{
+ "script": "check_fp_geometry",
+ "status": "violations",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 6,
+  "by_severity": {
+   "info": 6
+  },
+  "by_source": {
+   "check_fp_geometry": 6
+  }
+ },
+ "violations": [
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    38.135,
+    66.435
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "Q202"
+   ],
+   "msg": "Q202 (aiee:TRS-SMD_EPC2019): against its part record EPC2019 (boards/rf-de-20m/parts/C2836675.pdf): pad size(s) [[0.25, 0.25]] mm != datasheet [0.25, 0.7] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "Q202 (aiee:TRS-SMD_EPC2019): against its part record EPC2019 (boards/rf-de-20m/parts/C2836675.pdf): pad size(s) [[0.25, 0.25]] mm != datasheet [0.25, 0.7] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": [
+      38.135,
+      66.435
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:TRS-SMD_EPC2019",
+   "record": "C2836675.json",
+   "drawing": "boards/rf-de-20m/parts/C2836675.pdf",
+   "expected_mm": [
+    0.25,
+    0.7
+   ],
+   "measured_mm": [
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    121.935,
+    101.335
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "J301"
+   ],
+   "msg": "J301 (aiee:SMA-SMD_CONSMA001-SMD-G-T): against its part record CONSMA001-SMD-G-T (parts/C22418168_TE_customer_drawing.pdf): pad size(s) [[2.05, 2.05]] mm != datasheet [2.44, 2.44] mm (tol 0.1; min/max of 2 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "J301 (aiee:SMA-SMD_CONSMA001-SMD-G-T): against its part record CONSMA001-SMD-G-T (parts/C22418168_TE_customer_drawing.pdf): pad size(s) [[2.05, 2.05]] mm != datasheet [2.44, 2.44] mm (tol 0.1; min/max of 2 distinct sizes)",
+     "pos": [
+      121.935,
+      101.335
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:SMA-SMD_CONSMA001-SMD-G-T",
+   "record": "C22418168.json",
+   "drawing": "parts/C22418168_TE_customer_drawing.pdf",
+   "expected_mm": [
+    2.44,
+    2.44
+   ],
+   "measured_mm": [
+    [
+     2.05,
+     2.05
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    50.25,
+    85.25
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U101"
+   ],
+   "msg": "U101 (aiee:SOIC-8-EP_LM5017_TI-MRA08B): against its part record LM5017MRX/NOPB (boards/rf-de-20m/parts/C34355.pdf): 9 pad numbers against the record's 8: the record leaves out the exposed pad 9",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "U101 (aiee:SOIC-8-EP_LM5017_TI-MRA08B): against its part record LM5017MRX/NOPB (boards/rf-de-20m/parts/C34355.pdf): 9 pad numbers against the record's 8: the record leaves out the exposed pad 9",
+     "pos": [
+      50.25,
+      85.25
+     ]
+    }
+   ],
+   "kind": "fp_pad_count_vs_record",
+   "footprint": "aiee:SOIC-8-EP_LM5017_TI-MRA08B",
+   "record": "C34355.json",
+   "drawing": "boards/rf-de-20m/parts/C34355.pdf",
+   "expected": 8,
+   "measured": 9,
+   "exposed": [
+    "9"
+   ]
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    50.25,
+    85.25
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U101"
+   ],
+   "msg": "U101 (aiee:SOIC-8-EP_LM5017_TI-MRA08B): against its part record LM5017MRX/NOPB (boards/rf-de-20m/parts/C34355.pdf): pad size(s) [[0.574, 2.038]] mm != datasheet [0.61, 1.91] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "U101 (aiee:SOIC-8-EP_LM5017_TI-MRA08B): against its part record LM5017MRX/NOPB (boards/rf-de-20m/parts/C34355.pdf): pad size(s) [[0.574, 2.038]] mm != datasheet [0.61, 1.91] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": [
+      50.25,
+      85.25
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:SOIC-8-EP_LM5017_TI-MRA08B",
+   "record": "C34355.json",
+   "drawing": "boards/rf-de-20m/parts/C34355.pdf",
+   "expected_mm": [
+    0.61,
+    1.91
+   ],
+   "measured_mm": [
+    [
+     0.574,
+     2.038
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    38.135,
+    62.235
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "Q201"
+   ],
+   "msg": "Q201 (aiee:TRS-SMD_EPC2019): against its part record EPC2019 (boards/rf-de-20m/parts/C2836675.pdf): pad size(s) [[0.25, 0.25]] mm != datasheet [0.25, 0.7] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "Q201 (aiee:TRS-SMD_EPC2019): against its part record EPC2019 (boards/rf-de-20m/parts/C2836675.pdf): pad size(s) [[0.25, 0.25]] mm != datasheet [0.25, 0.7] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": [
+      38.135,
+      62.235
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:TRS-SMD_EPC2019",
+   "record": "C2836675.json",
+   "drawing": "boards/rf-de-20m/parts/C2836675.pdf",
+   "expected_mm": [
+    0.25,
+    0.7
+   ],
+   "measured_mm": [
+    [
+     0.25,
+     0.25
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    30.635,
+    44.335
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "J201"
+   ],
+   "msg": "J201 (aiee:SMA-SMD_CONSMA001-SMD-G-T): against its part record CONSMA001-SMD-G-T (parts/C22418168_TE_customer_drawing.pdf): pad size(s) [[2.05, 2.05]] mm != datasheet [2.44, 2.44] mm (tol 0.1; min/max of 2 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "J201 (aiee:SMA-SMD_CONSMA001-SMD-G-T): against its part record CONSMA001-SMD-G-T (parts/C22418168_TE_customer_drawing.pdf): pad size(s) [[2.05, 2.05]] mm != datasheet [2.44, 2.44] mm (tol 0.1; min/max of 2 distinct sizes)",
+     "pos": [
+      30.635,
+      44.335
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:SMA-SMD_CONSMA001-SMD-G-T",
+   "record": "C22418168.json",
+   "drawing": "parts/C22418168_TE_customer_drawing.pdf",
+   "expected_mm": [
+    2.44,
+    2.44
+   ],
+   "measured_mm": [
+    [
+     2.05,
+     2.05
+    ]
+   ],
+   "basis": "sorted"
+  }
+ ],
+ "judged": {
+  "drawing": 49,
+  "model": 12,
+  "record": 6
+ },
+ "not_judged": {
+  "no land pattern row, part record, stock footprint of its name, LCSC number, pitch in its name": [
+   "L302",
+   "L301"
+  ],
+  "a connector: LCSC's models number connectors by their own convention": [
+   "J101"
+  ]
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:10+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

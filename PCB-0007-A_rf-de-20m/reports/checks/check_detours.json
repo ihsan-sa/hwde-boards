@@ -1,0 +1,69 @@
+{
+ "script": "check_detours",
+ "status": "pass",
+ "board": "PCB-0007-A_rf-de-20m.kicad_pcb",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "judged": 13,
+ "unjudged": [
+  {
+   "net": "+40V",
+   "reason": "no tracks",
+   "length_mm": 0.0
+  },
+  {
+   "net": "/SW",
+   "reason": "its zones reach or lie under every pad",
+   "length_mm": 9.6
+  },
+  {
+   "net": "/stage/GATE_ON",
+   "reason": "tracks cover under half the ideal: not routed by tracks",
+   "length_mm": 2.08
+  },
+  {
+   "net": "/tank/RFOUT",
+   "reason": "its zones reach or lie under every pad",
+   "length_mm": 0.02
+  },
+  {
+   "net": "/tank/TANK_A",
+   "reason": "its zones reach or lie under every pad",
+   "length_mm": 0.7
+  },
+  {
+   "net": "/tank/TANK_B",
+   "reason": "its zones reach or lie under every pad",
+   "length_mm": 1.2
+  },
+  {
+   "net": "GND",
+   "reason": "its zones reach or lie under every pad",
+   "length_mm": 5.0
+  }
+ ],
+ "declared": [],
+ "rails_long": [
+  {
+   "net": "+5V",
+   "length_mm": 74.3005,
+   "ideal_mm": 44.9587
+  }
+ ],
+ "limits": {
+  "fail_ratio": 2.0,
+  "fail_mm": 20.0,
+  "warn_ratio": 1.5,
+  "warn_mm": 10.0
+ },
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T08:08:09+00:00",
+ "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc",
+ "constraints_digest": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994"
+}

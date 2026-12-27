@@ -130,7 +130,8 @@ Orchestrator-approved edits only.
   `0603WAF1402T5E` (old R5/Rcomp, 14 k), `CL10C470JB8NNNC` (old C3, 47 pF).
 - **Safety check performed before removing anything:** confirmed all four LCSC ids
   (C1509621, C723484, C22803, C1671) are absent from the current `parts.json` (already
-  retired there). Then grepped `sbuck-5v3a.kicad_sch` directly for all four symbol names
+  retired there; C1671 came back as C3 on 2026-12-27, and the sheet draws it with
+  `kicad/drawn.kicad_sym`, so its symbol wasn't needed here). Then grepped `sbuck-5v3a.kicad_sch` directly for all four symbol names
   - **zero hits**, neither as a placed `lib_id` instance nor as a leftover cached
   `lib_symbols` entry. Their shared footprints (`R0603`, `C0603`) stay in active use by
   other still-live parts, so nothing is orphaned on the footprint side either.
@@ -304,3 +305,33 @@ after** - confirms nothing else on the board moved, connected, or disconnected.
   test-point centre. `gate.py --gate drc_routed` 0/0. `gate.py --gate verify` PASS: check_silk
   findings 10 -> 3 (the 7 waived `silk_over_pad` entries no longer exist at all, so those 7 waivers
   in `reports/verify-waivers.json` are now MOOT and should be pruned; waived_count 9 -> 2).
+
+## Edit 7. 2026-12-27: outlines round the pads, U1's paste in windows, silk lines 0.15 mm or wider
+
+- **Who:** agent a47e5. No orchestrator signed this one.
+- **Pads:** no copper pad moved or changed size.
+- **Outlines:** the F.CrtYd outlines that came with the parts were body size, so pads stuck out of them and two parts could
+  overlap without a check seeing it. Each one below is now clear of every pad and goes round the body.
+- **U1's paste:** pad 9 had one paste opening over the whole 3.502 x 2.613 mm. It is 16 windows now. The 12 heat vias are
+  between them.
+- **Silk:** the lines and dots that were 0.06 to 0.13 mm wide are 0.15 mm, or gone where the part has no pin 1. C4's and
+  the LED's 0.25 mm lines were thinned to clear their pads.
+- **Type:** C1210 and L1's footprint said `through_hole`. They say `smd`.
+- `lib_pull.py --overwrite` undoes all of this, so make it again from here if a part is pulled again.
+
+| Footprint | On | Outline before (mm) | Outline after (mm) |
+|---|---|---|---|
+| C0603 | C1, C2, C3, C9 | 1.60 x 0.80 | 2.70 x 1.40 |
+| C0805 | C15 | 2.00 x 1.24 | 4.00 x 1.90 |
+| C1206 | C5 to C8, C16 | 3.20 x 1.60 | 5.20 x 2.30 |
+| C1210 | C10 to C14 | 3.20 x 2.50 | 5.20 x 3.20 |
+| CAP-SMD_BD6.3-L6.5-W6.5-LS7.2-FD | C4 | 6.50 x 6.50 | 9.40 x 6.50 |
+| IND-SMD_L11.5-W10.0 | L1 | 11.50 x 10.00 | 14.40 x 10.00 |
+| LED0805-R-RD | D1 | 2.00 x 1.25 | 3.60 x 1.90 |
+| R0603 | R1 to R8 | 1.60 x 0.80 | 2.90 x 1.40 |
+| R1206 | R9 | 3.10 x 1.58 | 4.70 x 2.30 |
+| SO-8_L4.9-W3.9-P1.27-LS6.0-BL-EP | U1 | 5.00 x 4.00 | 5.00 x 8.10 |
+| SOD-123_L2.7-W1.6-LS3.7-RD | D2 | 2.70 x 1.60 | 4.70 x 1.80 |
+| SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL | Q1 | 4.90 x 3.90 | 4.90 x 7.50 |
+
+J1's, J2's and F1's outlines were big enough already. No two outlines on the board overlap.

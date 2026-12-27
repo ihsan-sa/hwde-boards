@@ -916,6 +916,30 @@
 	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/power_in/VM_IN'")
 )
+(rule "aiee_hv_45v_power_stage_SNB_HA"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_HA'")
+)
+(rule "aiee_hv_45v_power_stage_SNB_HB"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_HB'")
+)
+(rule "aiee_hv_45v_power_stage_SNB_HC"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_HC'")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LA"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_LA'")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LB"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_LB'")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LC"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/SNB_LC'")
+)
 (rule "aiee_hv_45v_regulators_BUCK_SW"
 	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/regulators/BUCK_SW'")
@@ -948,6 +972,26 @@
 	(constraint clearance (min 0.1500mm))
 	(condition "A.NetName == '/gate_driver/BSTC'")
 )
+(rule "aiee_hv_57v_power_in_Q_GATE"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_in/Q_GATE'")
+)
+(rule "aiee_hv_57v_power_in_VCAP"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_in/VCAP'")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HA"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/GATE_HA'")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HB"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/GATE_HB'")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HC"
+	(constraint clearance (min 0.1500mm))
+	(condition "A.NetName == '/power_stage/GATE_HC'")
+)
 (rule "aiee_hv_45v_PHASE_A_land"
 	(layer outer)
 	(constraint clearance (min 0.4000mm))
@@ -972,6 +1016,36 @@
 	(layer outer)
 	(constraint clearance (min 0.4000mm))
 	(condition "A.NetName == '/power_in/VM_IN' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_HA_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_HA' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_HB_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_HB' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_HC_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_HC' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LA_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_LA' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LB_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_LB' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_45v_power_stage_SNB_LC_land"
+	(layer outer)
+	(constraint clearance (min 0.4000mm))
+	(condition "A.NetName == '/power_stage/SNB_LC' && (A.Type == 'Pad' || B.Type == 'Pad')")
 )
 (rule "aiee_hv_45v_regulators_BUCK_SW_land"
 	(layer outer)
@@ -1012,6 +1086,31 @@
 	(layer outer)
 	(constraint clearance (min 0.5000mm))
 	(condition "A.NetName == '/gate_driver/BSTC' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_power_in_Q_GATE_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/power_in/Q_GATE' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_power_in_VCAP_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/power_in/VCAP' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HA_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/GATE_HA' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HB_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/GATE_HB' && (A.Type == 'Pad' || B.Type == 'Pad')")
+)
+(rule "aiee_hv_57v_power_stage_GATE_HC_land"
+	(layer outer)
+	(constraint clearance (min 0.5000mm))
+	(condition "A.NetName == '/power_stage/GATE_HC' && (A.Type == 'Pad' || B.Type == 'Pad')")
 )
 # HV clearance scope (owner answer, planning 2026-09-28). Hand-written, below the
 # generated rules so it wins; re-add if rules_gen rewrites this file.

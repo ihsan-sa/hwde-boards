@@ -2,7 +2,9 @@
   "parts": [
     {
       "ref_prefix_hint": "U",
-      "refdes": ["U1"],
+      "refdes": [
+        "U1"
+      ],
       "block": "converter",
       "mpn": "ADS8326IBDGKR",
       "lcsc": "C544731",
@@ -14,19 +16,104 @@
       "stock": 2304,
       "price": 12.3895,
       "price_breaks": [
-        {"qty": 1, "price": 12.3895},
-        {"qty": 10, "price": 10.5918},
-        {"qty": 30, "price": 9.4948},
-        {"qty": 100, "price": 8.5757}
+        {
+          "qty": 1,
+          "price": 12.3895
+        },
+        {
+          "qty": 10,
+          "price": 10.5918
+        },
+        {
+          "qty": 30,
+          "price": 9.4948
+        },
+        {
+          "qty": 100,
+          "price": 8.5757
+        }
       ],
       "datasheet": "https://datasheet.lcsc.com/lcsc/2303021130_Texas-Instruments-ADS8326IBDGKR_C544731.pdf",
       "alternates": [],
       "role": "16-bit SPI SAR converter, external VREF, offset/gain/INL specified as MAXIMA (IB grade) - see decision log. Price confirms architect's ~$12.39 quote exactly.",
-      "risk_note": "SINGLE-SOURCE, no genuine alternate. The datasheet's own pin-compatible family (ADS7816/7822/7826/7827/7829/ADS8320/ADS8325) is mechanically drop-in but electrically inferior - mostly 12-bit with TYPICAL-only offset/gain specs - and none closes this board's 0.1% error budget (this is exactly why MCP3201 was overruled at P2). The plain ADS8326I grade (same pinout) is also disqualified: its offset/gain spec is 3x looser and spends 96% of the 25 C RSS budget alone (recorded decision, P2). ADS8326IB is therefore the only part that satisfies the requirement; treat stock (2304, 92x the 25-piece floor) as the only cushion."
+      "risk_note": "SINGLE-SOURCE, no genuine alternate. The datasheet's own pin-compatible family (ADS7816/7822/7826/7827/7829/ADS8320/ADS8325) is mechanically drop-in but electrically inferior - mostly 12-bit with TYPICAL-only offset/gain specs - and none closes this board's 0.1% error budget (this is exactly why MCP3201 was overruled at P2). The plain ADS8326I grade (same pinout) is also disqualified: its offset/gain spec is 3x looser and spends 96% of the 25 C RSS budget alone (recorded decision, P2). ADS8326IB is therefore the only part that satisfies the requirement; treat stock (2304, 92x the 25-piece floor) as the only cushion.",
+      "attributes": [
+        {
+          "name": "Clock Frequency",
+          "value": "24kHz~6MHz"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+85℃"
+        },
+        {
+          "name": "Clock/Oscillator",
+          "value": "External"
+        },
+        {
+          "name": "Programmable Gain",
+          "value": "Not supported"
+        },
+        {
+          "name": "differential input",
+          "value": "Yes"
+        },
+        {
+          "name": "DNL (LSB)",
+          "value": "0.4LSB"
+        },
+        {
+          "name": "Signal-to-Noise Ratio",
+          "value": "91.5dB"
+        },
+        {
+          "name": "Integral non - linearity",
+          "value": "1.5LSB"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "2.7V~5.5V"
+        },
+        {
+          "name": "Quiescent Current (Iq)",
+          "value": "200nA"
+        },
+        {
+          "name": "ADC architecture",
+          "value": "SAR"
+        },
+        {
+          "name": "Sampling Rate",
+          "value": "250kHz"
+        },
+        {
+          "name": "Features",
+          "value": "Power-on reset、Simultaneous sampling"
+        },
+        {
+          "name": "number of channels",
+          "value": "1"
+        },
+        {
+          "name": "Voltage Reference",
+          "value": "External"
+        },
+        {
+          "name": "Resolution (Bits)",
+          "value": "16"
+        },
+        {
+          "name": "Interface",
+          "value": "SPI"
+        }
+      ],
+      "description": "-40℃~+85℃ 1 1.5LSB 16 2.7V~5.5V 200nA 24kHz~6MHz 250kHz 91.5dB External External Power-on reset、Simultaneous sampling SAR SPI Yes MSOP-8 Analog to Digital Converters (ADC) ROHS"
     },
     {
       "ref_prefix_hint": "U",
-      "refdes": ["U2"],
+      "refdes": [
+        "U2"
+      ],
       "block": "reference",
       "mpn": "ADR4520BRZ-R7",
       "lcsc": "C579305",
@@ -38,21 +125,83 @@
       "stock": 314,
       "price": 12.7649,
       "price_breaks": [
-        {"qty": 1, "price": 12.7649},
-        {"qty": 10, "price": 11.2471},
-        {"qty": 30, "price": 10.3216},
-        {"qty": 100, "price": 9.5449}
+        {
+          "qty": 1,
+          "price": 12.7649
+        },
+        {
+          "qty": 10,
+          "price": 11.2471
+        },
+        {
+          "qty": 30,
+          "price": 10.3216
+        },
+        {
+          "qty": 100,
+          "price": 9.5449
+        }
       ],
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Analog-Devices-ADR4520BRZ-R7_C579305.pdf",
       "alternates": [
-        {"mpn": "ADR4520ARZ-R7", "lcsc": "C659578", "brand": "Analog Devices", "note": "A-grade fallback (0.04%/4ppm vs B-grade 0.02%/2ppm), $5.75 cheaper, 908 pcs stock (2.9x deeper than B). Still closes RSS (3.66/3.90 mV) but its worst-case sum (12.04 mV) just MISSES the 12 mV over-temperature target the B grade clears at 10.29 mV - recorded fallback only if B stock lapses before order."}
+        {
+          "mpn": "ADR4520ARZ-R7",
+          "lcsc": "C659578",
+          "brand": "Analog Devices",
+          "note": "A-grade fallback (0.04%/4ppm vs B-grade 0.02%/2ppm), $5.75 cheaper, 908 pcs stock (2.9x deeper than B). Still closes RSS (3.66/3.90 mV) but its worst-case sum (12.04 mV) just MISSES the 12 mV over-temperature target the B grade clears at 10.29 mV - recorded fallback only if B stock lapses before order."
+        }
       ],
       "role": "2.048V series voltage reference, B grade (0.02% initial, 2ppm/C max), feeds converter VREF only. VDO and load-cap window RE-VERIFIED this session against the current datasheet - see SUMMARY verification item 1.",
-      "reject_note": "CLONE REJECTED: LCSC also lists ADR4520ARZ-R7(TOKMAS) (brand Tokmas, ~$1.06) under a near-identical MPN. Its own attributes disagree with the genuine ADI part on supply range (2.8-40V vs ADI's 3-15V), output current (20mA vs 10mA) and tempco (8ppm/C vs ADI's 4ppm/C for A-grade) - not a drop-in, not used."
+      "reject_note": "CLONE REJECTED: LCSC also lists ADR4520ARZ-R7(TOKMAS) (brand Tokmas, ~$1.06) under a near-identical MPN. Its own attributes disagree with the genuine ADI part on supply range (2.8-40V vs ADI's 3-15V), output current (20mA vs 10mA) and tempco (8ppm/C vs ADI's 4ppm/C for A-grade) - not a drop-in, not used.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Noise - 1/10Hz to 10Hz",
+          "value": "1uVp-p"
+        },
+        {
+          "name": "Voltage - Supply",
+          "value": "3V~15V"
+        },
+        {
+          "name": "Output Type",
+          "value": "Fixed"
+        },
+        {
+          "name": "Output Current",
+          "value": "10mA"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±0.02%"
+        },
+        {
+          "name": "Quiescent Current",
+          "value": "950uA"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "2ppm/℃"
+        },
+        {
+          "name": "Output Voltage",
+          "value": "2.048V"
+        },
+        {
+          "name": "Reference Type",
+          "value": "Series"
+        }
+      ],
+      "description": "-40℃~+125℃@(Ta) 10mA 1uVp-p 2.048V 2ppm/℃ 3V~15V 950uA Fixed Series ±0.02% SOIC-8 Voltage Reference ROHS"
     },
     {
       "ref_prefix_hint": "U",
-      "refdes": ["U3"],
+      "refdes": [
+        "U3"
+      ],
       "block": "buffer",
       "mpn": "OPA320AIDBVR",
       "lcsc": "C92494",
@@ -64,20 +213,110 @@
       "stock": 2089,
       "price": 1.5032,
       "price_breaks": [
-        {"qty": 1, "price": 1.5032},
-        {"qty": 10, "price": 1.2718},
-        {"qty": 30, "price": 1.1456},
-        {"qty": 100, "price": 0.9482}
+        {
+          "qty": 1,
+          "price": 1.5032
+        },
+        {
+          "qty": 10,
+          "price": 1.2718
+        },
+        {
+          "qty": 30,
+          "price": 1.1456
+        },
+        {
+          "qty": 100,
+          "price": 0.9482
+        }
       ],
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1809251712_Texas-Instruments-OPA320AIDBVR_C92494.pdf",
       "alternates": [
-        {"mpn": "OPA333AIDBVR", "lcsc": "C30878", "brand": "Texas Instruments", "note": "Same SOT-23-5 footprint. 30x lower drift (0.05 vs 5 uV/C) but REJECTED for this converter/rate combination at ANY legal DCLOCK - see SUMMARY verification item 2: even the slowest fDCLOCK that still sustains 10kSa/s (~220kHz) only stretches t_acq to ~20.5us, and OPA333's own measured settling curve needs ~40-55us to this board's ~7.6ppm target. Not a DCLOCK-tuning fix. Stock 8380, deepest of any buffer candidate; kept as the documented second source."}
+        {
+          "mpn": "OPA333AIDBVR",
+          "lcsc": "C30878",
+          "brand": "Texas Instruments",
+          "note": "Same SOT-23-5 footprint. 30x lower drift (0.05 vs 5 uV/C) but REJECTED for this converter/rate combination at ANY legal DCLOCK - see SUMMARY verification item 2: even the slowest fDCLOCK that still sustains 10kSa/s (~220kHz) only stretches t_acq to ~20.5us, and OPA333's own measured settling curve needs ~40-55us to this board's ~7.6ppm target. Not a DCLOCK-tuning fix. Stock 8380, deepest of any buffer candidate; kept as the documented second source."
+        }
       ],
-      "role": "Unity-gain follower, CMOS RRIO, buffers the 240 kohm attenuator Thevenin into the SAR's switched-cap input. Baseline per blocks.md s8.3/s8.4 and state.json decisions #31/#46 (OPA333 fails settling at t_acq=9us on two independent legs)."
+      "role": "Unity-gain follower, CMOS RRIO, buffers the 240 kohm attenuator Thevenin into the SAR's switched-cap input. Baseline per blocks.md s8.3/s8.4 and state.json decisions #31/#46 (OPA333 fails settling at t_acq=9us on two independent legs).",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+125℃"
+        },
+        {
+          "name": "Vos - Input Offset Voltage",
+          "value": "150uV"
+        },
+        {
+          "name": "Input Offset Current(Ios)",
+          "value": "0.9pA"
+        },
+        {
+          "name": "Output Current",
+          "value": "65mA"
+        },
+        {
+          "name": "Input Offset Voltage Drift(Vos TC)",
+          "value": "1.5uV/℃"
+        },
+        {
+          "name": "Single Supply",
+          "value": "1.8V~5.5V"
+        },
+        {
+          "name": "Slew Rate",
+          "value": "10V/us"
+        },
+        {
+          "name": "Gain Bandwidth Product",
+          "value": "20MHz"
+        },
+        {
+          "name": "Quiescent Current(Iq)",
+          "value": "1.45mA"
+        },
+        {
+          "name": "Common Mode Rejection Ratio(CMRR)",
+          "value": "114dB"
+        },
+        {
+          "name": "Rail to Rail",
+          "value": "Rail-to-Rail Input, Rail-to-Rail Output"
+        },
+        {
+          "name": "Number of Channels",
+          "value": "Single-channel"
+        },
+        {
+          "name": "Input Voltage Noise Density",
+          "value": "7nV/√Hz@10kHz"
+        },
+        {
+          "name": "Features",
+          "value": "EMI filtering/RF suppression、ESD Protection、Built-in compensation、Reverse-phase input protection、Enable/shutdown function"
+        },
+        {
+          "name": "Ib - Input Bias Current",
+          "value": "0.2pA"
+        },
+        {
+          "name": "Dual Supply",
+          "value": "-2.75V~-900mV、900mV~2.75V"
+        }
+      ],
+      "description": "-2.75V~-900mV、900mV~2.75V -40℃~+125℃ 0.2pA 0.9pA 1 1.45mA 1.5uV/℃ 1.8V~5.5V 10V/us 114dB 150uV 20MHz 65mA 7nV/√Hz@10kHz EMI filtering/RF suppression、ESD protection、Built-in compensation、Reverse-phase input protection、Enable/shutdown function Rail-to-Rail Input, Rail-to-Rail Output SOT-23-5 Precision Op Amps ROHS"
     },
     {
       "ref_prefix_hint": "R",
-      "refdes": ["R1", "R2", "R3", "R4", "R5"],
+      "refdes": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
       "qty_per_board": 5,
       "block": "attenuator",
       "mpn": "PTFR0805Q200KN9",
@@ -90,19 +329,64 @@
       "stock": 6235,
       "price": 0.7136,
       "price_breaks": [
-        {"qty": 1, "price": 0.7136},
-        {"qty": 10, "price": 0.5777},
-        {"qty": 30, "price": 0.5097},
-        {"qty": 100, "price": 0.4434}
+        {
+          "qty": 1,
+          "price": 0.7136
+        },
+        {
+          "qty": 10,
+          "price": 0.5777
+        },
+        {
+          "qty": 30,
+          "price": 0.5097
+        },
+        {
+          "qty": 100,
+          "price": 0.4434
+        }
       ],
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2409280131_RESI-PTFR0805Q200KN9_C23067436.pdf",
       "alternates": [],
       "role": "Attenuator string, ONE part in all five positions (R1-R5), 3:2 tap. This is the board's accuracy bottleneck (blocks.md s3.2/s3.3). 25 pieces needed at qty 5; stock 6235 = 249x the 125-piece floor.",
-      "package_note": "PACKAGE DEVIATION from the P2 research assumption (0603): the 0603 row at this exact grade (PTFR0603Q200KN9, C53099873, same stock 4150, same price ~$0.60) returns an EMPTY datasheet/url field on live search - unfetchable, so unverified per this role's own rule. The 0805 row (C23067436) is electrically identical (same RESI PTFR-Q series, same 0.02%/10ppm spec) with a live, fetchable datasheet and deeper stock. Purely mechanical (0805 vs 0603 footprint); placement corridors are already specified at 3-5mm width so this does not tighten anything. Flagged for P4/P6 footprint choice."
+      "package_note": "PACKAGE DEVIATION from the P2 research assumption (0603): the 0603 row at this exact grade (PTFR0603Q200KN9, C53099873, same stock 4150, same price ~$0.60) returns an EMPTY datasheet/url field on live search - unfetchable, so unverified per this role's own rule. The 0805 row (C23067436) is electrically identical (same RESI PTFR-Q series, same 0.02%/10ppm spec) with a live, fetchable datasheet and deeper stock. Purely mechanical (0805 vs 0603 footprint); placement corridors are already specified at 3-5mm width so this does not tighten anything. Flagged for P4/P6 footprint choice.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "200kΩ"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "130mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thin Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "150V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±0.02%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±10ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 130mW 150V 200kΩ Thin Film Resistor ±0.02% ±10ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
-      "refdes": ["R6"],
+      "refdes": [
+        "R6"
+      ],
       "block": "attenuator",
       "mpn": "0603WAF499JT5E",
       "lcsc": "C23185",
@@ -115,11 +399,44 @@
       "price": 0.0031,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF499JT5E_C23185.pdf",
       "alternates": [],
-      "role": "ADC input isolation resistor, provisional mid-range pick inside the 20-100 ohm window sheets.md states. NOT a final value - the P8 sim benches (acquisition-settling, buffer-stability) set the real number; Basic-tier 1% E96 stock is dense across that whole range so a resim-driven value change is a like-for-like swap, not a sourcing risk."
+      "role": "ADC input isolation resistor, provisional mid-range pick inside the 20-100 ohm window sheets.md states. NOT a final value - the P8 sim benches (acquisition-settling, buffer-stability) set the real number; Basic-tier 1% E96 stock is dense across that whole range so a resim-driven value change is a like-for-like swap, not a sourcing risk.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "49.9Ω"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±100ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 49.9Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
-      "refdes": ["R7"],
+      "refdes": [
+        "R7"
+      ],
       "block": "converter",
       "mpn": "0603WAF100JT5E",
       "lcsc": "C22859",
@@ -132,11 +449,44 @@
       "price": 0.0108,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF100JT5E_C22859.pdf",
       "alternates": [],
-      "role": "Converter rail-entry isolation resistor, 10 ohm class per the ADS8326's own recommended application circuit (figs 44/45)."
+      "role": "Converter rail-entry isolation resistor, 10 ohm class per the ADS8326's own recommended application circuit (figs 44/45).",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "10Ω"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "±400ppm/℃"
+        }
+      ],
+      "description": "-55℃~+155℃ 100mW 10Ω 75V Thick Film Resistor ±1% ±400ppm/℃ 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "R",
-      "refdes": ["R8"],
+      "refdes": [
+        "R8"
+      ],
       "block": "attenuator",
       "mpn": "0603WAF0000T5E",
       "lcsc": "C21189",
@@ -150,11 +500,40 @@
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf",
       "alternates": [],
       "role": "THE SINGLE-POINT REFERENCE TIE. 0 ohm link from /AGND_SENSE (the attenuator string's bottom node and U1's -IN sense) to GND, placed at the string bottom. It exists to make the sense a SEPARATE NET so the B.Cu GND pour cannot thermal-connect U1 pin 3 the way it connects pin 4 - which would reference the measurement to the pour AT THE CONVERTER and reinstate the error the sense exists to cancel (P4 adversarial review E1). A placement corridor is a keep-clear swath, not a connectivity rule, so nothing but a distinct net carries this past P4.",
-      "package_note": "Same UNI-ROYAL 0603WAF family, package and tier as R6/R7, so it adds no new supplier, no new footprint and no new reel. Basic, 24.6M stock, live fetchable datasheet. Bulk resistance is the link's own few tens of milliohms; the string current through it is 5 uA (5 V / 1.00 Mohm), i.e. ~0.25 uV of offset - six orders inside the ADS8326's -0.3 V / +0.5 V -IN common-mode window."
+      "package_note": "Same UNI-ROYAL 0603WAF family, package and tier as R6/R7, so it adds no new supplier, no new footprint and no new reel. Basic, 24.6M stock, live fetchable datasheet. Bulk resistance is the link's own few tens of milliohms; the string current through it is 5 uA (5 V / 1.00 Mohm), i.e. ~0.25 uV of offset - six orders inside the ADS8326's -0.3 V / +0.5 V -IN common-mode window.",
+      "attributes": [
+        {
+          "name": "Resistance",
+          "value": "0Ω"
+        },
+        {
+          "name": "Operating Temperature",
+          "value": "-55℃~+155℃"
+        },
+        {
+          "name": "Power(Watts)",
+          "value": "100mW"
+        },
+        {
+          "name": "Type",
+          "value": "Thick Film Resistor"
+        },
+        {
+          "name": "Voltage-Supply(Max)",
+          "value": "75V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±1%"
+        }
+      ],
+      "description": "-55℃~+155℃ 0Ω 100mW 75V Thick Film Resistor ±1% 0603 Chip Resistor - Surface Mount ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C1"],
+      "refdes": [
+        "C1"
+      ],
       "block": "entry",
       "mpn": "CL21A106KAYNNNE",
       "lcsc": "C15850",
@@ -168,11 +547,32 @@
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf",
       "alternates": [],
       "role": "Bulk reservoir cap at the J2 rail entry.",
-      "dielectric_note": "sheets.md calls X7R; no Basic X7R 10uF/0805 row was live at search time so this is X5R (Basic, deep-stocked). X5R vs X7R only matters for capacitance-vs-temperature stability, not for a bulk DC reservoir cap holding a rail supplied at 3.135-3.465V well under its 25V rating - electrically equivalent here."
+      "dielectric_note": "sheets.md calls X7R; no Basic X7R 10uF/0805 row was live at search time so this is X5R (Basic, deep-stocked). X5R vs X7R only matters for capacitance-vs-temperature stability, not for a bulk DC reservoir cap holding a rail supplied at 3.135-3.465V well under its 25V rating - electrically equivalent here.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "25V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "10uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X5R"
+        }
+      ],
+      "description": "10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C2"],
+      "refdes": [
+        "C2"
+      ],
       "block": "converter",
       "mpn": "CL05B104KO5NNNC",
       "lcsc": "C1525",
@@ -185,11 +585,32 @@
       "price": 0.0054,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf",
       "alternates": [],
-      "role": "Converter VDD_ADC decoupling, smaller cap closest to the pin, ahead of C8."
+      "role": "Converter VDD_ADC decoupling, smaller cap closest to the pin, ahead of C8.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "16V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "100nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C3"],
+      "refdes": [
+        "C3"
+      ],
       "block": "converter",
       "mpn": "CS3225X7R476K160NRL",
       "lcsc": "C5440143",
@@ -201,18 +622,48 @@
       "stock": 166960,
       "price": 0.3262,
       "price_breaks": [
-        {"qty": 1, "price": 0.3262},
-        {"qty": 50, "price": 0.2631},
-        {"qty": 150, "price": 0.2324}
+        {
+          "qty": 1,
+          "price": 0.3262
+        },
+        {
+          "qty": 50,
+          "price": 0.2631
+        },
+        {
+          "qty": 150,
+          "price": 0.2324
+        }
       ],
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2411201415_Samwha-Capacitor-CS3225X7R476K160NRL_C5440143.pdf",
       "alternates": [],
       "role": "Converter REF-pin charge reservoir, 47uF class per the ADS8326's reference-input section. Sits inside the ADR4520's verified 1-100uF stable window (see SUMMARY item 1).",
-      "esr_note": "X7R ceramic MLCC, not the tantalum ADS8326 fig 42 shows as an example - ceramic has LOWER ESR than tantalum at this value/frequency and no tantalum wear-out/short-fail mode, and the reference's stability window (series-voltage-reference-output-cap-window record) is a value+ESR window, not a dielectric-technology requirement. 16V rating against a 2.048V operating point keeps ceramic DC-bias capacitance derating negligible."
+      "esr_note": "X7R ceramic MLCC, not the tantalum ADS8326 fig 42 shows as an example - ceramic has LOWER ESR than tantalum at this value/frequency and no tantalum wear-out/short-fail mode, and the reference's stability window (series-voltage-reference-output-cap-window record) is a value+ESR window, not a dielectric-technology requirement. 16V rating against a 2.048V operating point keeps ceramic DC-bias capacitance derating negligible.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "16V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "47uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "16V 47uF X7R ±10% 1210 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C4"],
+      "refdes": [
+        "C4"
+      ],
       "block": "reference",
       "mpn": "CL05B104KO5NNNC",
       "lcsc": "C1525",
@@ -225,11 +676,32 @@
       "price": 0.0054,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf",
       "alternates": [],
-      "role": "Reference IN-pin bypass (same part as C2/C6)."
+      "role": "Reference IN-pin bypass (same part as C2/C6).",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "16V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "100nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C5"],
+      "refdes": [
+        "C5"
+      ],
       "block": "reference",
       "mpn": "CC0603KRX7R6BB225",
       "lcsc": "C513691",
@@ -242,11 +714,32 @@
       "price": 0.0585,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2004231434_YAGEO-CC0603KRX7R6BB225_C513691.pdf",
       "alternates": [],
-      "role": "MANDATORY reference output/compensation cap. 2.2uF gives margin above the ADR4520's verified 1uF stability-window floor (see SUMMARY item 1) even after ceramic DC-bias derating at 2.048V on a 10V-rated part. NOT a DNP candidate."
+      "role": "MANDATORY reference output/compensation cap. 2.2uF gives margin above the ADR4520's verified 1uF stability-window floor (see SUMMARY item 1) even after ceramic DC-bias derating at 2.048V on a 10V-rated part. NOT a DNP candidate.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "10V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "2.2uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "10V 2.2uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C6"],
+      "refdes": [
+        "C6"
+      ],
       "block": "attenuator",
       "mpn": "CL05B104KO5NNNC",
       "lcsc": "C1525",
@@ -259,11 +752,32 @@
       "price": 0.0054,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL05B104KO5NNNC_C1525.pdf",
       "alternates": [],
-      "role": "Buffer (U3) supply-pin bypass, placed close across V+/V- per the precision-buffer-pin-decoupling knowledge record (same part as C2/C4)."
+      "role": "Buffer (U3) supply-pin bypass, placed close across V+/V- per the precision-buffer-pin-decoupling knowledge record (same part as C2/C4).",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "16V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "100nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X7R"
+        }
+      ],
+      "description": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C7"],
+      "refdes": [
+        "C7"
+      ],
       "block": "attenuator",
       "mpn": "CC0603JRNPO9BN102",
       "lcsc": "C106246",
@@ -276,11 +790,32 @@
       "price": 0.0178,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1811021411_YAGEO-CC0603JRNPO9BN102_C106246.pdf",
       "alternates": [],
-      "role": "ADC input charge-bucket cap at U1 +IN, C0G/NP0 as sheets.md requires (no DC-bias/temperature drift, unlike X7R). 1nF is inside the 1-2.2nF window and above the 20xC_SH=960pF floor; exact value is P8 sim territory alongside R6."
+      "role": "ADC input charge-bucket cap at U1 +IN, C0G/NP0 as sheets.md requires (no DC-bias/temperature drift, unlike X7R). 1nF is inside the 1-2.2nF window and above the 20xC_SH=960pF floor; exact value is P8 sim territory alongside R6.",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "50V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±5%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "1nF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "NP0"
+        }
+      ],
+      "description": "1nF 50V NP0 ±5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "C",
-      "refdes": ["C8"],
+      "refdes": [
+        "C8"
+      ],
       "block": "converter",
       "mpn": "CL21A106KAYNNNE",
       "lcsc": "C15850",
@@ -293,11 +828,32 @@
       "price": 0.0997,
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf",
       "alternates": [],
-      "role": "Converter VDD_ADC bulk cap, behind R7 (same part as C1; same X5R-for-X7R substitution rationale)."
+      "role": "Converter VDD_ADC bulk cap, behind R7 (same part as C1; same X5R-for-X7R substitution rationale).",
+      "attributes": [
+        {
+          "name": "Voltage Rating",
+          "value": "25V"
+        },
+        {
+          "name": "Tolerance",
+          "value": "±10%"
+        },
+        {
+          "name": "Capacitance",
+          "value": "10uF"
+        },
+        {
+          "name": "Temperature Coefficient",
+          "value": "X5R"
+        }
+      ],
+      "description": "10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
     },
     {
       "ref_prefix_hint": "J",
-      "refdes": ["J1"],
+      "refdes": [
+        "J1"
+      ],
       "block": "io",
       "mpn": "WJ500V-5.08-2P",
       "lcsc": "C8465",
@@ -309,19 +865,94 @@
       "stock": 274381,
       "price": 0.1331,
       "price_breaks": [
-        {"qty": 1, "price": 0.1331},
-        {"qty": 50, "price": 0.1072},
-        {"qty": 150, "price": 0.0939}
+        {
+          "qty": 1,
+          "price": 0.1331
+        },
+        {
+          "qty": 50,
+          "price": 0.1072
+        },
+        {
+          "qty": 150,
+          "price": 0.0939
+        }
       ],
       "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1912251636_Ningbo-Kangnex-Elec-WJ500V-5-08-2P_C8465.pdf",
       "alternates": [
-        {"mpn": "KF128-5.08-2P-AA", "lcsc": "C474952", "brand": "Cixi Kefa Elec", "note": "Same form factor, 24A/250V, stock 54315 - functionally interchangeable second source."}
+        {
+          "mpn": "KF128-5.08-2P-AA",
+          "lcsc": "C474952",
+          "brand": "Cixi Kefa Elec",
+          "note": "Same form factor, 24A/250V, stock 54315 - functionally interchangeable second source."
+        }
       ],
-      "role": "J1 analog input, 2-pole 5.08mm THT screw terminal, fixed one-piece block (not the pluggable 2-part style)."
+      "role": "J1 analog input, 2-pole 5.08mm THT screw terminal, fixed one-piece block (not the pluggable 2-part style).",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+105℃"
+        },
+        {
+          "name": "Number of Positions or Pins",
+          "value": "1x2P"
+        },
+        {
+          "name": "Voltage Rating (Max)",
+          "value": "250V"
+        },
+        {
+          "name": "Number of Rows",
+          "value": "1"
+        },
+        {
+          "name": "Color",
+          "value": "Green"
+        },
+        {
+          "name": "Current Rating",
+          "value": "18A"
+        },
+        {
+          "name": "Wire Gauge - AWG",
+          "value": "14~30"
+        },
+        {
+          "name": "Wire Gauge - mm2",
+          "value": "2.5"
+        },
+        {
+          "name": "Height Above Board",
+          "value": "14.07mm"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Through Hole"
+        },
+        {
+          "name": "Screw Specification",
+          "value": "M2.5"
+        },
+        {
+          "name": "Number of Pins",
+          "value": "2P"
+        },
+        {
+          "name": "Pitch",
+          "value": "5.08mm"
+        },
+        {
+          "name": "Number of PINs Per Row",
+          "value": "2"
+        }
+      ],
+      "description": "-40℃~+105℃ 1 14~30 18A 1x2P 2 2.5 250V 2P 5.08mm Green M2.5 Through Hole 插件,P=5.08mm Screw Terminal Blocks ROHS"
     },
     {
       "ref_prefix_hint": "J",
-      "refdes": ["J2"],
+      "refdes": [
+        "J2"
+      ],
       "block": "io",
       "mpn": "2.54-1x6PStraight pin",
       "lcsc": "C37208",
@@ -335,7 +966,66 @@
       "datasheet": "",
       "alternates": [],
       "role": "J2 host header, 6-pin single-row 2.54mm male THT, pin order +3V3/GND/CS/SCLK/DOUT/GND per sheets.md.",
-      "risk_note": "No datasheet URL on this generic pin-header listing (common for commodity THT headers - mechanical part, no electrical spec at risk). Extended tier but stock is 14.6x the 25-piece floor at qty1 pricing already near the volume-break floor."
+      "risk_note": "No datasheet URL on this generic pin-header listing (common for commodity THT headers - mechanical part, no electrical spec at risk). Extended tier but stock is 14.6x the 25-piece floor at qty1 pricing already near the volume-break floor.",
+      "attributes": [
+        {
+          "name": "Operating Temperature",
+          "value": "-40℃~+105℃"
+        },
+        {
+          "name": "Number of Rows",
+          "value": "1"
+        },
+        {
+          "name": "Insulation Height",
+          "value": "2.5mm"
+        },
+        {
+          "name": "Length of End Connection Pin",
+          "value": "3mm"
+        },
+        {
+          "name": "Color",
+          "value": "Black"
+        },
+        {
+          "name": "Current Rating",
+          "value": "3A"
+        },
+        {
+          "name": "Mounting Type",
+          "value": "Through Hole"
+        },
+        {
+          "name": "Contact Plating",
+          "value": "Gold"
+        },
+        {
+          "name": "Number of Pins",
+          "value": "6P"
+        },
+        {
+          "name": "Pitch",
+          "value": "2.54mm"
+        },
+        {
+          "name": "Contact Material",
+          "value": "Brass"
+        },
+        {
+          "name": "Pin Structure",
+          "value": "1x6P"
+        },
+        {
+          "name": "Length of Mating Pin",
+          "value": "5.7mm"
+        },
+        {
+          "name": "Circluar Pins/Square Pins",
+          "value": "Square pin"
+        }
+      ],
+      "description": "-40℃~+105℃ 1 1x6P 2.54mm 2.5mm 3A 3mm 6P 6mm Black Brass Gold Pin Header Through Hole 插件,P=2.54mm Pin Headers ROHS"
     }
   ]
 }

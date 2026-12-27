@@ -1,0 +1,1504 @@
+{
+ "script": "verify_all",
+ "board": "PCB-0014-A_bb-adc.kicad_pcb",
+ "status": "violations",
+ "counts": {
+  "total": 14,
+  "by_severity": {
+   "error": 1,
+   "warning": 11,
+   "info": 2
+  },
+  "by_source": {
+   "check_return_path": 1,
+   "check_route_style": 1,
+   "check_ratings": 3,
+   "check_body_clash": 1,
+   "check_cap_load": 1,
+   "check_esd": 1,
+   "check_fp_geometry": 2,
+   "check_mate_pins": 2,
+   "audit.netlist": 1,
+   "verify_all": 1
+  },
+  "by_check": {
+   "check_return_path": 1,
+   "check_current": 0,
+   "check_decoupling": 0,
+   "check_diffpair": 0,
+   "check_creepage": 0,
+   "check_thermal": 0,
+   "check_silk": 0,
+   "check_route_style": 1,
+   "check_mating": 0,
+   "check_pdn": 0,
+   "check_ratings": 3,
+   "check_amp_input": 0,
+   "check_antenna": 0,
+   "check_backfeed": 0,
+   "check_body_clash": 1,
+   "check_bom_sync": 0,
+   "check_brief": 0,
+   "check_calcs": 0,
+   "check_cap_load": 1,
+   "check_connector_fit": 0,
+   "check_converter": 0,
+   "check_courtyard": 0,
+   "check_crystal": 0,
+   "check_ddr_timing": 0,
+   "check_detours": 0,
+   "check_dru_probe": 0,
+   "check_ep_paste": 0,
+   "check_esd": 1,
+   "check_fp_attr": 0,
+   "check_fp_geometry": 2,
+   "check_fp_package": 0,
+   "check_fw": 0,
+   "check_isolation": 0,
+   "check_keepout": 0,
+   "check_kelvin": 0,
+   "check_ldo_esr": 0,
+   "check_length_groups": 0,
+   "check_mate_pins": 2,
+   "check_model_fit": 0,
+   "check_model_paths": 0,
+   "check_mounting": 0,
+   "check_net_tie": 0,
+   "check_pin_caps": 0,
+   "check_pinouts": 0,
+   "check_power_path": 0,
+   "check_rail_budget": 0,
+   "check_reset_drive": 0,
+   "check_rf_match": 0,
+   "check_si": 0,
+   "check_stackup": 0,
+   "check_straps": 0,
+   "check_surge": 0,
+   "check_testpoints": 0,
+   "check_transformer": 0,
+   "check_usb_phy": 0,
+   "check_via_stubs": 0,
+   "check_vias": 0,
+   "check_wicking": 0,
+   "fp_verify": 0,
+   "mlcc_dcbias": 0,
+   "netlist_audit": 1,
+   "verify_all": 1
+  }
+ },
+ "checks": {
+  "check_return_path": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "error": 1
+    },
+    "by_source": {
+     "check_return_path": 1
+    }
+   },
+   "report": "reports/checks/check_return_path.json"
+  },
+  "check_current": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_current.json"
+  },
+  "check_decoupling": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_decoupling.json"
+  },
+  "check_diffpair": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_diffpair.json",
+   "reason": "no routed differential pair"
+  },
+  "check_creepage": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_creepage.json",
+   "reason": "no two nets with copper on one layer are declared more than 30 V apart"
+  },
+  "check_thermal": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_thermal.json",
+   "reason": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows"
+  },
+  "check_silk": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_silk.json"
+  },
+  "check_route_style": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_route_style": 1
+    }
+   },
+   "report": "reports/checks/check_route_style.json"
+  },
+  "check_mating": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_mating.json"
+  },
+  "check_pdn": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_pdn.json"
+  },
+  "check_ratings": {
+   "status": "violations",
+   "counts": {
+    "total": 3,
+    "by_severity": {
+     "warning": 3
+    },
+    "by_source": {
+     "check_ratings": 3
+    }
+   },
+   "report": "reports/checks/check_ratings.json"
+  },
+  "check_amp_input": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_amp_input.json",
+   "reason": "no amplifier with a reference/amp_inputs.yaml row"
+  },
+  "check_antenna": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_antenna.json",
+   "reason": "no module reference/rf_modules.yaml knows, and no pcb_antennas row"
+  },
+  "check_backfeed": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_backfeed.json"
+  },
+  "check_body_clash": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_body_clash": 1
+    }
+   },
+   "report": "reports/checks/check_body_clash.json",
+   "reason": "no 3D model could be read"
+  },
+  "check_bom_sync": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_bom_sync.json"
+  },
+  "check_brief": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_brief.json"
+  },
+  "check_calcs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_calcs.json",
+   "reason": "no design ledger at kicad/design, and 13 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets"
+  },
+  "check_cap_load": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_cap_load": 1
+    }
+   },
+   "report": "reports/checks/check_cap_load.json"
+  },
+  "check_connector_fit": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_connector_fit.json"
+  },
+  "check_converter": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_converter.json",
+   "reason": "no inductor on a switch node driven by one switcher IC"
+  },
+  "check_courtyard": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_courtyard.json"
+  },
+  "check_crystal": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_crystal.json",
+   "reason": "no crystal with both lines on one chip"
+  },
+  "check_ddr_timing": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ddr_timing.json",
+   "reason": "no ddr block in constraints"
+  },
+  "check_detours": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_detours.json"
+  },
+  "check_dru_probe": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_dru_probe.json"
+  },
+  "check_ep_paste": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ep_paste.json"
+  },
+  "check_esd": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_esd": 1
+    }
+   },
+   "report": "reports/checks/check_esd.json"
+  },
+  "check_fp_attr": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fp_attr.json"
+  },
+  "check_fp_geometry": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "info": 2
+    },
+    "by_source": {
+     "check_fp_geometry": 2
+    }
+   },
+   "report": "reports/checks/check_fp_geometry.json"
+  },
+  "check_fp_package": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fp_package.json"
+  },
+  "check_fw": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_fw.json",
+   "reason": "no ESP32 on the board (no part's value, footprint or symbol names one)"
+  },
+  "check_isolation": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_isolation.json",
+   "reason": "no isolation block in constraints"
+  },
+  "check_keepout": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_keepout.json",
+   "reason": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's"
+  },
+  "check_kelvin": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_kelvin.json",
+   "reason": "no shunt read by an amplifier and no sense_pads declared on this board"
+  },
+  "check_ldo_esr": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_ldo_esr.json",
+   "reason": "no ESR-compensated regulator from reference/ldo_output_cap.yaml"
+  },
+  "check_length_groups": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_length_groups.json",
+   "reason": "no length_groups in constraints"
+  },
+  "check_mate_pins": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "check_mate_pins": 2
+    }
+   },
+   "report": "reports/checks/check_mate_pins.json"
+  },
+  "check_model_fit": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_model_fit.json",
+   "reason": "no 3D model could be read"
+  },
+  "check_model_paths": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_model_paths.json",
+   "reason": "no 3D model on the board"
+  },
+  "check_mounting": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_mounting.json"
+  },
+  "check_net_tie": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_net_tie.json",
+   "reason": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads"
+  },
+  "check_pin_caps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_pin_caps.json",
+   "reason": "no pin named as a chip's own supply, timing or analog input with a capacitor on it"
+  },
+  "check_pinouts": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_pinouts.json",
+   "reason": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)"
+  },
+  "check_power_path": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_power_path.json",
+   "reason": "no power path found to judge"
+  },
+  "check_rail_budget": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_rail_budget.json",
+   "reason": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record"
+  },
+  "check_reset_drive": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_reset_drive.json",
+   "reason": "no MCU on the board"
+  },
+  "check_rf_match": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_rf_match.json",
+   "reason": "no rf_match in constraints"
+  },
+  "check_si": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_si.json"
+  },
+  "check_stackup": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_stackup.json"
+  },
+  "check_straps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_straps.json",
+   "reason": "no MCU on the board"
+  },
+  "check_surge": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_surge.json",
+   "reason": "no surge.ports or surge.regen in constraints"
+  },
+  "check_testpoints": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_testpoints.json"
+  },
+  "check_transformer": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_transformer.json",
+   "reason": "no transformer with a row in reference/transformers.yaml"
+  },
+  "check_usb_phy": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_usb_phy.json",
+   "reason": "no connector with USB-named pins"
+  },
+  "check_via_stubs": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_via_stubs.json"
+  },
+  "check_vias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_vias.json"
+  },
+  "check_wicking": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/check_wicking.json"
+  },
+  "fp_verify": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/fp_verify.json"
+  },
+  "mlcc_dcbias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "reports/checks/mlcc_dcbias.json"
+  },
+  "netlist_audit": {
+   "status": "pass",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "audit.netlist": 1
+    }
+   },
+   "report": "reports/checks/netlist_audit.json"
+  }
+ },
+ "coverage": {
+  "strict": false,
+  "required": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "ran": [
+   "check_return_path",
+   "check_current",
+   "check_decoupling",
+   "check_diffpair",
+   "check_creepage",
+   "check_thermal",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "passed": [
+   "check_current",
+   "check_decoupling",
+   "check_silk",
+   "check_route_style",
+   "check_mating",
+   "check_pdn",
+   "check_ratings",
+   "check_backfeed",
+   "check_bom_sync",
+   "check_brief",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_courtyard",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_mate_pins",
+   "check_mounting",
+   "check_si",
+   "check_stackup",
+   "check_testpoints",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
+  ],
+  "failed": [
+   "check_return_path"
+  ],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {},
+  "nothing_to_judge": {
+   "check_diffpair": "no routed differential pair",
+   "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+   "check_thermal": "no thermal or ripple entries in constraints, and no power IC reference/thermal_parts.yaml knows",
+   "check_amp_input": "no amplifier with a reference/amp_inputs.yaml row",
+   "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+   "check_body_clash": "no 3D model could be read",
+   "check_calcs": "no design ledger at kicad/design, and 13 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+   "check_converter": "no inductor on a switch node driven by one switcher IC",
+   "check_crystal": "no crystal with both lines on one chip",
+   "check_ddr_timing": "no ddr block in constraints",
+   "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+   "check_isolation": "no isolation block in constraints",
+   "check_keepout": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's",
+   "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+   "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+   "check_length_groups": "no length_groups in constraints",
+   "check_model_fit": "no 3D model could be read",
+   "check_model_paths": "no 3D model on the board",
+   "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
+   "check_pin_caps": "no pin named as a chip's own supply, timing or analog input with a capacitor on it",
+   "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+   "check_power_path": "no power path found to judge",
+   "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
+   "check_reset_drive": "no MCU on the board",
+   "check_rf_match": "no rf_match in constraints",
+   "check_straps": "no MCU on the board",
+   "check_surge": "no surge.ports or surge.regen in constraints",
+   "check_transformer": "no transformer with a row in reference/transformers.yaml",
+   "check_usb_phy": "no connector with USB-named pins"
+  },
+  "not_judged": {
+   "check_creepage": [
+    "VREF: a supply with no stated voltage, read as 0 V"
+   ],
+   "check_ratings": [
+    "VDD_ADC: no known voltage, so 1 supply pin(s) were not compared (U1.8)",
+    "+3V3: no lowest voltage stated (constraints `voltages[].min`), so 2 supply pin(s) were not compared at the rail's lowest (U2.2 needs 3 V, U3.5 needs 1.8 V)",
+    "VREF: looks like a supply, and nothing states its voltage, so 2 rated part(s) on it were not compared (C3 16 V, C5 10 V); state it in constraints `voltages`",
+    "1 other line(s) with no known voltage kept 1 rated part(s) from being compared: /AIN_ADC (C7 50 V)",
+    "J2 (C37208): no ratings row - no datasheet extraction, so it was not judged"
+   ],
+   "check_body_clash": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "J1",
+    "J2",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "U1",
+    "U2",
+    "U3"
+   ],
+   "check_brief": [
+    "requirements.md:28: names mounting holes in words this check can't read: \"Protection of every kind, filtering the datasheet does not require, indicators, config straps, test points beyond the block's own measurement need, any second r\"",
+    "requirements.md:62: names mounting holes in words this check can't read: \"ASSUMED: 2-pole through-hole terminal block, 5.08 mm pitch - signal and its ground return - rated far above anything this board carries;\"",
+    "requirements.md:74: names mounting holes in words this check can't read: \"ASSUMED: single-row, through-hole male pin header, one row, on a board edge.\"",
+    "requirements.md:145: names outline in words this check can't read: \"No planning dimension is written here on purpose: bb-buck recorded a \"for planning only\" figure, a number reached the CLI two checkpoints later, and placement o\"",
+    "requirements.md:152: names outline in words this check can't read: \"P5 board_init --outline auto - generous provisional room.\"",
+    "requirements.md:155: names outline in words this check can't read: \"P6 close: board_edit --outline fit --margin M - the board becomes what the placement needs.\"",
+    "requirements.md:164: names outline in words this check can't read: \"If the earned outline is too small for four, two on opposite corners is acceptable.\"",
+    "requirements.md:166: names outline in words this check can't read: \"The board is open on a bench with no enclosure, and the screw terminal itself stands roughly 10-12 mm tall with wire fitted, so a height cap would be arbitrary.\"",
+    "requirements.md:24: The block under study is the ADC signal chain itself: the converter, exactly the support parts its datasheet requires for correct operation at the stated operating point, one input interface (the screw terminal) and one output interface (the host header), plus what the fab needs to build the board and the bench needs to hold it.",
+    "requirements.md:28: Protection of every kind, filtering the datasheet does not require, indicators, config straps, test points beyond the block's own measurement need, any second rail or second IC the block does not need in order to work, and mechanical/enclosure features beyond mounting the bare board are OUT by MODE, not by engineering judgment - and must never be recorded as generally unnecessary.",
+    "requirements.md:46: Two consequences that must travel with the tension:",
+    "requirements.md:49: - It touches a MODE BOUNDARY. `block-only` excludes \"any second rail the block",
+    "requirements.md:50: does not need in order to work\"; if P1 concludes the block DOES need one to",
+    "requirements.md:51: work at the stated operating point, that is support, not a feature, and the",
+    "requirements.md:52: call belongs at H1 with the owner, recorded as a decision.",
+    "requirements.md:53: Whatever sits between the terminal and the converter is inside the DC error budget, so the topology choice and the accuracy number have to be settled together.",
+    "requirements.md:54: between the terminal and the converter is inside the DC error budget, so the",
+    "requirements.md:55: topology choice and the accuracy number have to be settled together.",
+    "requirements.md:78: ASSUMED once the protocol is known: 3.3 V CMOS levels, referenced to the same ground the header supplies, host acts as the bus master and the board is a slave/peripheral - it never drives the interface unasked.",
+    "requirements.md:86: Any rate from single-shot on demand up to 10 kSa/s must work;",
+    "requirements.md:87: Low risk to assume, since a lower rate never makes a DC-accurate converter harder.",
+    "requirements.md:134: Clean analog return geometry is still required because it is what makes the block correct, not because a test demands it.",
+    "requirements.md:143: - Outline: no HARD cap.",
+    "requirements.md:169: - Connector placement: ASSUMED the screw terminal and the host header sit on different board edges with their openings facing outward, so the analog input wiring does not have to cross the digital header to reach the bench.",
+    "requirements.md:180: - Cost: minimal, with no hard per-unit cap.",
+    "requirements.md:181: Extended is allowed for the converter and for a precision voltage reference, where Basic stock in the required accuracy class is thin.",
+    "requirements.md:244: the owner should know the input must share the host's ground reference.",
+    "requirements.md:249: Question 1 is safety-relevant and has no safe default for the hazardous case - it must be answered, not defaulted past.",
+    "requirements.md:265: | 8 | 3.3 V only | The 0-5 V span MUST be scaled into the 3.3 V domain;",
+    "requirements.md:266: | 9 | Source <=1 kohm, board >=100 kohm (default) - NARROWED AT P2, see below | The board must not load the source appreciably |",
+    "requirements.md:282: If the real source ever falls outside that envelope, section 8 is wrong and the board must not be connected to it: it has no isolation and no protection, and its input ground is the host's ground.",
+    "requirements.md:290: A 0.1 % class result must be delivered through an attenuator that brings 0-5 V into a 3.3 V domain, so the attenuator's ratio error and its tempco are first-class terms in the error budget alongside the reference.",
+    "requirements.md:292: That combination - not the converter's bit count - is what P1/P2 have to solve.",
+    "requirements.md:309: It does not necessarily stop the board, but it changes the requirements and this section has to be rewritten before the design proceeds.",
+    "requirements.md:312: How accurate does \"DC accuracy matters\" actually have to be?",
+    "requirements.md:324: This is a precision-metrology requirement: it forces a high-grade external reference, 16 bits or more, and low-drift resistors, and it will dominate the parts cost.",
+    "requirements.md:331: at 10 kSa/s continuous, I2C would need to run at 400 kHz or faster.",
+    "requirements.md:333: Related, answer only if it is not the default: is gap-free streaming at the full 10 kSa/s required, or is 10 kSa/s a maximum the host will rarely sustain?",
+    "requirements.md:339: Answer \"differential\" only if the two wires from your source do not share the host's ground, or if you need to reject a voltage common to both.",
+    "requirements.md:350: Also DEFAULT: the signal stays strictly within 0 to 5 V in normal use - it never sits slightly below zero (as some sensors do at their zero point), so the design does not have to resolve negative inputs.",
+    "requirements.md:355: 6. **What should the host header look like physically?** Pin count, pin order",
+    "requirements.md:376: What is driving the terminal, electrically - can it supply a little current, or is it a high-impedance source that must not be loaded?"
+   ],
+   "check_connector_fit": [
+    "J1: no extraction",
+    "J2: no extraction"
+   ],
+   "check_esd": [
+    "J1 pin 1 (/AIN_RAW): high series R, rating unknown"
+   ],
+   "check_fp_geometry": {
+    "a connector: LCSC's models number connectors by their own convention": [
+     "J2",
+     "J1"
+    ]
+   },
+   "check_fp_package": {
+    "the package names give only a mount": 2
+   },
+   "check_power_path": [
+    {
+     "net": "VREF",
+     "why": "no part here looks like the rail's source"
+    },
+    {
+     "net": "VDD_ADC",
+     "why": "no part here looks like the rail's source"
+    },
+    {
+     "net": "GND",
+     "why": "ground: check_current judges it"
+    }
+   ]
+  }
+ },
+ "violations": [
+  {
+   "check": "check_return_path",
+   "severity": "error",
+   "pos": [
+    66.0,
+    40.015
+   ],
+   "layer": "F.Cu",
+   "net": "/CS",
+   "refs": [],
+   "msg": "return corridor of /CS (B.Cu) leaves continuous GND copper on F.Cu: 0.20 mm2 deficit, 0.03 mm of trace crossing",
+   "source": "check_return_path",
+   "items": [
+    {
+     "msg": "return corridor of /CS (B.Cu) leaves continuous GND copper on F.Cu: 0.20 mm2 deficit, 0.03 mm of trace crossing",
+     "pos": [
+      66.0,
+      40.015
+     ]
+    }
+   ],
+   "kind": "corridor_void",
+   "signal_layer": "B.Cu",
+   "reference_net": "GND",
+   "crossing_len_mm": 0.03,
+   "area_mm2": 0.2017,
+   "polygon": [
+    [
+     65.4,
+     40.245
+    ],
+    [
+     65.422,
+     40.226
+    ],
+    [
+     65.525,
+     40.157
+    ],
+    [
+     65.636,
+     40.102
+    ],
+    [
+     65.754,
+     40.062
+    ],
+    [
+     65.876,
+     40.038
+    ],
+    [
+     66.0,
+     40.03
+    ],
+    [
+     66.124,
+     40.038
+    ],
+    [
+     66.246,
+     40.062
+    ],
+    [
+     66.364,
+     40.102
+    ],
+    [
+     66.475,
+     40.157
+    ],
+    [
+     66.578,
+     40.226
+    ],
+    [
+     66.6,
+     40.245
+    ],
+    [
+     66.6,
+     39.785
+    ],
+    [
+     66.578,
+     39.804
+    ],
+    [
+     66.475,
+     39.873
+    ],
+    [
+     66.364,
+     39.928
+    ],
+    [
+     66.246,
+     39.968
+    ],
+    [
+     66.124,
+     39.992
+    ],
+    [
+     66.0,
+     40.0
+    ],
+    [
+     65.876,
+     39.992
+    ],
+    [
+     65.754,
+     39.968
+    ],
+    [
+     65.636,
+     39.928
+    ],
+    [
+     65.525,
+     39.873
+    ],
+    [
+     65.422,
+     39.804
+    ],
+    [
+     65.4,
+     39.785
+    ],
+    [
+     65.4,
+     40.245
+    ]
+   ]
+  },
+  {
+   "check": "check_route_style",
+   "severity": "warning",
+   "pos": [
+    62.3663,
+    38.935
+   ],
+   "layer": "F.Cu",
+   "net": "VDD_ADC",
+   "refs": [],
+   "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on VDD_ADC F.Cu",
+   "source": "check_route_style",
+   "items": [
+    {
+     "msg": "sidestep 0.170 mm",
+     "pos": [
+      62.3663,
+      38.935
+     ],
+     "uuid": "499267fa-2e43-4883-9527-c5c8c83e1c14"
+    }
+   ],
+   "kind": "route_style",
+   "style": "jog"
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 (C37208): no datasheet extraction",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "J2 (C37208): no datasheet extraction",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "no datasheet extraction"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (ADS8326IBDGKR): 1 connected pin(s) could not be checked - 6 DOUT: no rating names it",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "U1 (ADS8326IBDGKR): 1 connected pin(s) could not be checked - 6 DOUT: no rating names it",
+     "pos": null
+    }
+   ],
+   "kind": "rating_unrated",
+   "pins": [
+    "6 DOUT: no rating names it"
+   ]
+  },
+  {
+   "check": "check_ratings",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J1",
+    "R7"
+   ],
+   "msg": "2 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, R7). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+   "source": "check_ratings",
+   "items": [
+    {
+     "msg": "2 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, R7). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+     "pos": null
+    }
+   ],
+   "kind": "rating_no_datasheet_read",
+   "pins": [
+    "J1",
+    "R7"
+   ]
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J1",
+    "J2"
+   ],
+   "msg": "No readable 3D model. J1 J2: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "No readable 3D model. J1 J2: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+     "pos": null
+    }
+   ],
+   "kind": "body_unjudged"
+  },
+  {
+   "check": "check_cap_load",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "/DOUT",
+   "refs": [
+    "J2",
+    "U1"
+   ],
+   "msg": "U1.6 (DOUT) drives 1 nF (J2 cable 1 nF) with no build-out resistor but the op-amp has no row in reference/opamp_drive.yaml (GBW, open-loop Ro), so its phase margin wasn't computed: add the row from the datasheet",
+   "source": "check_cap_load",
+   "items": [
+    {
+     "msg": "U1.6 (DOUT) drives 1 nF (J2 cable 1 nF) with no build-out resistor but the op-amp has no row in reference/opamp_drive.yaml (GBW, open-loop Ro), so its phase margin wasn't computed: add the row from the datasheet",
+     "pos": null
+    }
+   ],
+   "kind": "cap_load_unknown",
+   "pin": "6",
+   "cl_pf": 1000.0
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    70.5,
+    38.73
+   ],
+   "layer": null,
+   "net": "/CS",
+   "refs": [
+    "J2",
+    "U1"
+   ],
+   "msg": "J2: 3 signal pin(s) of this header go straight to an IC with no ESD clamp: CS (pin 3, U1), SCLK (pin 4, U1), DOUT (pin 5, U1). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J2: 3 signal pin(s) of this header go straight to an IC with no ESD clamp: CS (pin 3, U1), SCLK (pin 4, U1), DOUT (pin 5, U1). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+     "pos": [
+      70.5,
+      38.73
+     ]
+    }
+   ],
+   "kind": "esd_header_unclamped",
+   "nets": [
+    "/CS",
+    "/SCLK",
+    "/DOUT"
+   ]
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    59.0,
+    40.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL): against its part record ADS8326IBDGKR (boards/bb-adc/parts/C544731.pdf): pad row spacing 4.260 mm != datasheet 4.4 mm (tol 0.1, centre to centre): the rows may miss the lead feet (its pads cover 100% of the maker's land along the lead, so the rows still catch the feet: the spacing differs by the choice of land)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "U1 (aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL): against its part record ADS8326IBDGKR (boards/bb-adc/parts/C544731.pdf): pad row spacing 4.260 mm != datasheet 4.4 mm (tol 0.1, centre to centre): the rows may miss the lead feet (its pads cover 100% of the maker's land along the lead, so the rows still catch the feet: the spacing differs by the choice of land)",
+     "pos": [
+      59.0,
+      40.0
+     ]
+    }
+   ],
+   "kind": "fp_row_spacing_vs_record",
+   "footprint": "aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+   "record": "C544731.json",
+   "drawing": "boards/bb-adc/parts/C544731.pdf",
+   "expected_mm": 4.4,
+   "measured_mm": [
+    4.26
+   ],
+   "cover": 1.0
+  },
+  {
+   "check": "check_fp_geometry",
+   "severity": "info",
+   "pos": [
+    59.0,
+    40.0
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [
+    "U1"
+   ],
+   "msg": "U1 (aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL): against its part record ADS8326IBDGKR (boards/bb-adc/parts/C544731.pdf): pad size(s) [[0.364, 1.662]] mm != datasheet [0.45, 1.4] mm (tol 0.1; min/max of 1 distinct sizes)",
+   "source": "check_fp_geometry",
+   "items": [
+    {
+     "msg": "U1 (aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL): against its part record ADS8326IBDGKR (boards/bb-adc/parts/C544731.pdf): pad size(s) [[0.364, 1.662]] mm != datasheet [0.45, 1.4] mm (tol 0.1; min/max of 1 distinct sizes)",
+     "pos": [
+      59.0,
+      40.0
+     ]
+    }
+   ],
+   "kind": "fp_pad_size_vs_record",
+   "footprint": "aiee:VSSOP-8_L3.0-W3.0-P0.65-LS5.0-BL",
+   "record": "C544731.json",
+   "drawing": "boards/bb-adc/parts/C544731.pdf",
+   "expected_mm": [
+    0.45,
+    1.4
+   ],
+   "measured_mm": [
+    [
+     0.364,
+     1.662
+    ]
+   ],
+   "basis": "sorted"
+  },
+  {
+   "check": "mate_pins",
+   "severity": "warning",
+   "pos": [
+    70.5,
+    33.65
+   ],
+   "layer": null,
+   "net": "+3V3",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 (HDR-TH_6P-P2.54-V-M-1) is an unkeyed single row: a plug put on one pin over meets pin 1 (+3V3) on pin 2 (GND): a rail shorted to ground. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J2\", \"shift\": ...}",
+   "source": "check_mate_pins",
+   "items": [
+    {
+     "msg": "J2 (HDR-TH_6P-P2.54-V-M-1) is an unkeyed single row: a plug put on one pin over meets pin 1 (+3V3) on pin 2 (GND): a rail shorted to ground. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J2\", \"shift\": ...}",
+     "pos": [
+      70.5,
+      33.65
+     ]
+    }
+   ],
+   "kind": "mate_shift_hazard",
+   "connector": "J2",
+   "pairs": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  },
+  {
+   "check": "mate_pins",
+   "severity": "warning",
+   "pos": [
+    70.5,
+    33.65
+   ],
+   "layer": null,
+   "net": "+3V3",
+   "refs": [
+    "J2"
+   ],
+   "msg": "J2 (HDR-TH_6P-P2.54-V-M-1) is an unkeyed single row: a plug turned round meets pin 1 (+3V3) on pin 6 (GND): a rail shorted to ground. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J2\", \"reverse\": ...}",
+   "source": "check_mate_pins",
+   "items": [
+    {
+     "msg": "J2 (HDR-TH_6P-P2.54-V-M-1) is an unkeyed single row: a plug turned round meets pin 1 (+3V3) on pin 6 (GND): a rail shorted to ground. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J2\", \"reverse\": ...}",
+     "pos": [
+      70.5,
+      33.65
+     ]
+    }
+   ],
+   "kind": "mate_reverse_hazard",
+   "connector": "J2",
+   "pairs": [
+    [
+     "1",
+     "6"
+    ]
+   ]
+  },
+  {
+   "check": "netlist_audit",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "VREF",
+   "refs": [
+    "C3",
+    "C5",
+    "U1",
+    "U2"
+   ],
+   "msg": "declared power net 'VREF' feeds no power_in pin",
+   "source": "audit.netlist",
+   "items": [
+    {
+     "msg": "declared power net 'VREF' feeds no power_in pin",
+     "pos": null
+    }
+   ],
+   "kind": "power_no_consumers"
+  },
+  {
+   "check": "verify_all",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "architecture/constraints.json diverges from constraints.json in kicad/; checks ran against the latter - reconcile or delete the stale twin",
+   "source": "verify_all",
+   "kind": "constraints_drift",
+   "twin": "architecture/constraints.json",
+   "items": [
+    {
+     "msg": "constraints twin drift",
+     "pos": null
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T11:52:54+00:00",
+ "input": "kicad/PCB-0014-A_bb-adc.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:1756ba7fadb86d70ce9817b8c27497b7490f0e0633e812a6a32260d84330cc0b",
+ "constraints_digest": "json_canonical:2cacbf7f01ddd424da4cc8c88b4419175b88653a7a5ca8fa7771cd0a02bc0748",
+ "netlist": {
+  "source": "given",
+  "path": "kicad/PCB-0014-A_bb-adc.net"
+ }
+}

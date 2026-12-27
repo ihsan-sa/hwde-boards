@@ -270,7 +270,7 @@
    "alternates": [
     {"mpn": "LMR33630ADDAR", "lcsc": "C841384", "note": "SAME PACKAGE CLASS ONLY (8-pin exposed-pad SO/HSOIC), NOT pin-compatible - pinout confirmed by datasheet comparison: AP64350 pin1=BST/pin4=RT-CLK/pin6=COMP/pin7=GND vs LMR33630 pin1=PGND/pin4=PG/pin6=VCC/pin7=BOOT. LMR33630 is also internally compensated (no COMP pin) vs AP64350's external Type-II network (R5/C2/C3) - a swap needs a new schematic, not a footprint drop-in. Rejected at P2 (decisions.md D1) on guaranteed-vs-typical Rds(on): its typical conduction loss is +260mW vs AP64350's guaranteed max, worth ~4.9C of Tj on a board that closes with ~7C of margin. Stock re-verified live: 5558, clears the 500pc floor."}
    ],
-   "role": "U1 buck IC. VERIFY-LATER ITEM CLOSED: theta_JC(bottom-equivalent, the SO-8EP's exposed-pad path) datasheet-confirmed at EXACTLY 5 C/W (Thermal Resistance table, p.4) - passes the <=5 C/W requirement but with ZERO margin, so this is a residual risk to flag forward, not a clean pass. AP64350 datasheet's own Typical Application Circuit (Fig.1, p.2) independently corroborates every P2-derived passive value used elsewhere in this file: RT=200k (R4), Rcomp=14k/Ccomp=3.3nF/Cff=47pF (R5/C2/C3), and R1=115k/R2=22.1k for a 5V output (see R6/R7 below) - strong evidence the substitutions below are sound, not just stock-driven guesses."
+   "role": "U1 buck IC. VERIFY-LATER ITEM CLOSED: theta_JC(bottom-equivalent, the SO-8EP's exposed-pad path) datasheet-confirmed at EXACTLY 5 C/W (Thermal Resistance table, p.4) - passes the <=5 C/W requirement but with ZERO margin, so this is a residual risk to flag forward, not a clean pass. AP64350 datasheet's own Typical Application Circuit (Fig.1, p.2) independently corroborates every P2-derived passive value used elsewhere in this file: RT=200k (R4), Rcomp=14k/Ccomp=3.3nF/Cff=47pF (R5/C2/C3), and R1=115k/R2=22.1k for a 5V output (see R6/R7 below) - strong evidence the substitutions below are sound, not just stock-driven guesses. (2026-12-27: R5 is 36k and C2 is 2.2nF now, and C3 is 47pF across R6, as in that figure.)"
   },
   {
    "ref_prefix_hint": "R",
@@ -298,89 +298,90 @@
   {
    "ref_prefix_hint": "R",
    "block": "converter",
-   "mpn": "0603WAF7502T5E",
-   "lcsc": "C23242",
-   "value": "75k 1% (Rcomp, P4-derived)",
-   "qty_per_board": 1,
-   "package": "0603",
-   "basic": true,
-   "stock": 981709,
-   "price": 0.006,
-   "price_breaks": [
-    {"qty": 1, "price": 0.006},
-    {"qty": 1000, "price": 0.0052},
-    {"qty": 5000, "price": 0.0048},
-    {"qty": 10000, "price": 0.0046},
-    {"qty": 50000, "price": 0.0043},
-    {"qty": 50200, "price": 0.0043}
-   ],
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF7502T5E_C23242.pdf",
-   "brand": "UNI-ROYAL(Uniroyal Elec)",
-   "attributes": [
-    {"name": "Resistance", "value": "75kOhm"},
-    {"name": "Tolerance", "value": "+/-1%"}
-   ],
-   "alternates": [],
-   "role": "R5, Rcomp - P4 UPDATE: superseded the old 14k vendor-Table-1 placeholder (C22803, retired) with P4's re-derived value against the real 5x22uF Cout bank (decisions.md D6). 75k is a standard E24 value and Basic tier at JLC - a cleaner sourcing outcome than the placeholder it replaces, and deep stock (981709)."
-  },
-  {
-   "ref_prefix_hint": "C",
-   "block": "converter",
-   "mpn": "CL10B332KB8NNNC",
-   "lcsc": "C1613",
-   "value": "3.3nF/50V X7R (Ccomp, P4-confirmed final)",
-   "qty_per_board": 1,
-   "package": "0603",
-   "basic": true,
-   "stock": 416540,
-   "price": 0.0065,
-   "price_breaks": [
-    {"qty": 1, "price": 0.0065},
-    {"qty": 200, "price": 0.0054},
-    {"qty": 600, "price": 0.0049},
-    {"qty": 4000, "price": 0.0045},
-    {"qty": 8000, "price": 0.0042},
-    {"qty": 20000, "price": 0.004}
-   ],
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL10B332KB8NNNC_C1613.pdf",
-   "brand": "Samsung Electro-Mechanics",
-   "attributes": [
-    {"name": "Capacitance", "value": "3.3nF"},
-    {"name": "Voltage Rating", "value": "50V"},
-    {"name": "Temperature Coefficient", "value": "X7R"}
-   ],
-   "alternates": [],
-   "role": "C2, Ccomp. P4 UPDATE: P4's re-derivation against the real 5x22uF Cout bank kept this value unchanged (only Rcomp/R5 moved, 14k->75k, and C3's role changed) - retained as the final Ccomp, not a placeholder anymore. X7R clears the board's all-MLCC-X7R rule. Basic tier."
-  },
-  {
-   "ref_prefix_hint": "C",
-   "block": "converter",
-   "mpn": "CC0603JRNPO9BN100",
-   "lcsc": "C106245",
-   "value": "10pF/50V C0G/NP0 (COMP HF pole, P4-derived)",
+   "mpn": "0603WAF3602T5E",
+   "lcsc": "C23147",
+   "value": "36k 1% (Rcomp, 2026-12-27)",
    "qty_per_board": 1,
    "package": "0603",
    "basic": false,
-   "stock": 3332940,
-   "price": 0.0077,
+   "stock": 154494,
+   "price": 0.0017,
    "price_breaks": [
-    {"qty": 1, "price": 0.0077},
-    {"qty": 1000, "price": 0.007},
-    {"qty": 4000, "price": 0.0066},
-    {"qty": 8000, "price": 0.0064},
-    {"qty": 48000, "price": 0.0063},
-    {"qty": 48200, "price": 0.0063}
+    {"qty": 1, "price": 0.0017},
+    {"qty": 1000, "price": 0.0013},
+    {"qty": 5000, "price": 0.0011},
+    {"qty": 10000, "price": 0.001},
+    {"qty": 50000, "price": 0.0009},
+    {"qty": 50200, "price": 0.0009}
    ],
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603JRNPO9BN100_C106245.pdf",
-   "brand": "YAGEO",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF3602T5E_C23147.pdf",
+   "brand": "UNI-ROYAL(Uniroyal Elec)",
    "attributes": [
-    {"name": "Capacitance", "value": "10pF"},
-    {"name": "Voltage Rating", "value": "50V (clears the >=25V P4 spec with 2x margin)"},
-    {"name": "Temperature Coefficient", "value": "NP0 (=C0G)"},
+    {"name": "Resistance", "value": "36kOhm"},
+    {"name": "Tolerance", "value": "+/-1%"}
+   ],
+   "alternates": [],
+   "role": "R5, Rcomp. It was 75k (C23242) until 2026-12-27 and 14k before that. 33k dips too far in a load step and 39k leaves less phase margin: kicad/gen/root.py s2.8. Extended tier. Stock and price read from JLC on 2026-12-27."
+  },
+  {
+   "ref_prefix_hint": "C",
+   "block": "converter",
+   "mpn": "0603B222K500NT",
+   "lcsc": "C1604",
+   "value": "2.2nF/50V X7R (Ccomp, 2026-12-27)",
+   "qty_per_board": 1,
+   "package": "0603",
+   "basic": true,
+   "stock": 692098,
+   "price": 0.0043,
+   "price_breaks": [
+    {"qty": 1, "price": 0.0043},
+    {"qty": 1000, "price": 0.0033},
+    {"qty": 4000, "price": 0.0026},
+    {"qty": 8000, "price": 0.0024},
+    {"qty": 48000, "price": 0.0021},
+    {"qty": 48200, "price": 0.0021}
+   ],
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0603B222K500NT_C1604.pdf",
+   "brand": "FH (Guangdong Fenghua Advanced Tech)",
+   "attributes": [
+    {"name": "Capacitance", "value": "2.2nF"},
+    {"name": "Voltage Rating", "value": "50V"},
+    {"name": "Temperature Coefficient", "value": "X7R"},
+    {"name": "Tolerance", "value": "+/-10%"}
+   ],
+   "alternates": [],
+   "role": "C2, Ccomp. It was 3.3nF (C1613) until 2026-12-27. With R5 at 36k it puts the zero at 2.0 kHz: kicad/gen/root.py s2.8. Basic tier. Stock and price read from JLC on 2026-12-27."
+  },
+  {
+   "ref_prefix_hint": "C",
+   "block": "converter",
+   "mpn": "CL10C470JB8NNNC",
+   "lcsc": "C1671",
+   "value": "47pF/50V C0G/NP0 (feedforward across R6, 2026-12-27)",
+   "qty_per_board": 1,
+   "package": "0603",
+   "basic": true,
+   "stock": 495150,
+   "price": 0.0057,
+   "price_breaks": [
+    {"qty": 1, "price": 0.0057},
+    {"qty": 1000, "price": 0.0046},
+    {"qty": 4000, "price": 0.0039},
+    {"qty": 8000, "price": 0.0035},
+    {"qty": 48000, "price": 0.0032},
+    {"qty": 100000, "price": 0.003}
+   ],
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL10C470JB8NNNC_C1671.pdf",
+   "brand": "Samsung Electro-Mechanics",
+   "attributes": [
+    {"name": "Capacitance", "value": "47pF"},
+    {"name": "Voltage Rating", "value": "50V"},
+    {"name": "Temperature Coefficient", "value": "C0G"},
     {"name": "Tolerance", "value": "+/-5%"}
    ],
    "alternates": [],
-   "role": "C3, P4 UPDATE: role changed from the old 47pF Eq.20 optional feedforward (C1671, retired - that part's role no longer exists in the re-derived network) to the Eq.19 COMP HF-pole cap at 10pF. C0G/NP0 is correct and required here (not X7R): this is a compensation pole, and X7R's voltage/temperature coefficient would move it - the board-wide X7R rule is scoped to bulk/bypass MLCCs only, sheets.md already calls C3 out as C0G. 50V rating clears the >=25V floor with 2x margin. Extended tier (no Basic 10pF C0G 0603 found at LCSC), but stock is 3.3M - a non-issue."
+   "role": "C3, across R6, from +5V to /FB, where the datasheet's own circuit has its C4. It was 10pF (C106245) from COMP to GND until 2026-12-27. Zero at 32 kHz, pole at 202 kHz: kicad/gen/root.py s2.8. C0G because the loop needs a value that doesn't move with voltage or heat. Basic tier. Stock and price read from JLC on 2026-12-27."
   },
   {
    "ref_prefix_hint": "R",

@@ -173,6 +173,9 @@ the real bank with the datasheet's Eqs 12-20, targeting **fc 25-50 kHz with
 phase margin >= 45 deg**, and record the numbers. If the loop cannot be closed
 there, drop to 4x 22 uF and record that instead.
 
+**2026-12-27:** R5 is 36k, C2 is 2.2nF and C3 is 47pF across R6. The bank stays at
+five. The numbers are in `kicad/gen/root.py`, section 2.8.
+
 ## D7. Stackup: **JLC04161H-1080B**, 4 layer, In1 and In2 both solid GND.
 
 Layer count was already fixed at P0 (delegate Q18) and is not re-opened. The
@@ -245,4 +248,5 @@ bias - algebra, not a simulation, and the answer is already in
   every effective-capacitance figure is a conventional estimate, and the Cout
   bank count depends on it.
 - **P4:** re-derive the compensation (D6). This is the one number in the design
-  that cannot be checked before fab.
+  that cannot be checked before fab. (2026-12-27: it has been simulated since. It still
+  has to be measured on a board.)

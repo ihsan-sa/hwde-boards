@@ -651,6 +651,22 @@ pad pair at 0.391 mm. Now that the package rule covers pads, the same spot is
 listed as a track to track pair at 0.393 mm against 0.40 mm. All 11 creepage findings are
 escape tracks inside the two EPC2019 land patterns, at 0.35 to 0.393 mm.
 
-The gerbers in `fab/` are older than this change.
+The gerbers in `fab/` were exported again after this change (s19).
 
 [1] https://epc-co.com/epc/Portals/0/epc/documents/datasheets/EPC2019_datasheet.pdf
+
+---
+
+## 19. New factory files, and a rule for the GND pour (2026-12-27)
+
+`fab/` is exported again from the board of s18. The copper gerbers match a
+plain `kicad-cli` export of the same board, line for line. Compared with the
+August package only the copper and the job file differ. Masks, paste,
+silkscreen, outline and the 326 holes are the same.
+
+`rules_gen` now writes a 0.33 mm gap for the GND pour on F.Cu. A refill with
+that rule alone opens four GND connections. The hand rule `pour_keep_GND` keeps
+the gap at 0.1016 mm, so a refill leaves them closed. `.kicad_dru` has both
+rules, and `drc_routed` passes with 0 findings. The `.kicad_pcb` is unchanged.
+
+`verify` still fails with 138 findings, the same number as in s18.

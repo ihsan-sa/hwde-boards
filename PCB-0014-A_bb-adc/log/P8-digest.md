@@ -15,8 +15,8 @@
   3-cycle, so the crossing is topologically forced). Refused to shorten the tunnel
   0.09 mm to close it - no physics, ~0.04 mm of DRC margin.
 - Board review (fresh context) 5 errors / 5 warnings. ALL FIVE ERRORS FIXED:
-  E1 J1 was BACKWARDS - throats faced into the board; rotated, re-routed (a 180 deg
-  rotation swaps the pads). E5 GND inside the guard ring - fixed by re-routing the
+  E1 J1 was called BACKWARDS; rotated, re-routed (a 180 deg rotation swaps the pads).
+  (E1 was wrong. J1 was turned back on 2026-12-27: see LEARNINGS.md, `WJ500V`.) E5 GND inside the guard ring - fixed by re-routing the
   GUARDED net's spanning tree, not the intruder: 1.20 -> 0.52 mV. E2/E3/E4 silk:
   J2 pin-1 mark outside the body, J1 SIG/GND, and both impedance numbers.
 - Guard ring re-proved CLOSED after every refill (1 polygon, 1 hole containing all

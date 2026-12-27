@@ -21,6 +21,12 @@ not a finding, so it carries no entry in `review-board.json`.)
 
 ## E1 - J1's wire entry faces INTO the board. The terminal is 180 degrees out.
 
+> **This finding is wrong (2026-12-27).** The wire goes in at footprint y = -5.50, the face with the silk arrows, so J1
+> was right at rot 90. The two openings at y = +4.50 are windows on the back of the clamp. The maker's drawing and a
+> line through the 3D model at wire height both say so: see `LEARNINGS.md`, the entry on `WJ500V`. J1 was turned to
+> rot -90 for this finding in August, and turned back on 2026-12-27. The pictures in `reports/renders` were drawn again
+> from the board as it is now, so they don't show what is described below.
+
 `reports/renders/bb-adc_top.png` - the two dark throats in the green terminal
 body are on its EAST face, pointing at R1. The west face, 1.0 mm from the board
 edge, is a closed wall.
@@ -188,6 +194,8 @@ Split of the fix:
   south of U3.2, i.e. on the pin-3 side. Moving it north or west of the pad, or
   outside the ring entirely, restores 0.227 -> >0.5 mm. **This is the part to
   fix.**
+  (2026-12-27: it is at (41.650, 40.100) now, off the pad and 0.511 mm from
+  `/AIN_DIV`.)
 - The U3 pin2/pin3 0.350 mm channel is irreducible in SOT-23-5 at the fab
   floor: a guard trace needs 0.127 + 2 x 0.127 = 0.381 mm and only 0.350 mm
   exists. It has to be re-stated in row 9, not fixed in copper. (Also note that
@@ -303,6 +311,8 @@ sync the document so the artifact set stops disagreeing with itself.
 
 ## W6 - the J1 footprint's silk insertion arrows are on the wrong face
 
+> **This finding is wrong too (2026-12-27).** The arrows are on the wire side. See E1.
+
 `CONN-TH_2P-P5.00_WJ500V-5.08-2P.kicad_mod` draws two filled arrow polygons at
 local x -3.0..-2.0 and +2.08..+3.08, running from local y -5.5 to -2.5 and
 pointing inward - i.e. on the y = -5.64 face. The wire throats are in the
@@ -366,7 +376,7 @@ Recorded so a later reader knows these were checked, not skipped.
 
 ## Open - what I could not settle
 
-- E1's wire-entry direction rests on the vendor 3D model plus the pin-offset
+- (Settled on 2026-12-27, the other way: see E1.) E1's wire-entry direction rests on the vendor 3D model plus the pin-offset
   geometry, not on a vendor mechanical drawing I fetched. The two sources
   inside the footprint disagree with each other, so confirm against the
   WJ500V-5.08-2P drawing before rotating the part. Either way the footprint is

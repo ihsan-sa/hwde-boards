@@ -23,7 +23,7 @@ flowchart LR
   CIN["B2 C5-C8 4x 4.7 uF 50 V X7R<br/>+ C9 100 nF at the VIN pin<br/>1.5 A rms"]
   UV["B4 R2 105k / R3 24.0k<br/>UVLO 6.2 V on / 5.3 V off"]
   U1["B3 U1 sync buck<br/>AP64350SP-13 class<br/>SO-8-EP, 500 kHz<br/>1.06 W worst"]
-  COMP["B3 R5/C2/C3<br/>Type-II comp<br/>P4 re-derives"]
+  COMP["B3 R5 36k + C2 2.2nF on COMP<br/>C3 47pF across R6"]
   L1["B5 L1 6.8 uH molded<br/>FAUL1050-6R8MT class<br/>18.5 mOhm, 0.45 W worst"]
   COUT["B5 C10-C14 5x 22 uF 25 V X7R<br/>+ C15 4.7 uF"]
   FB["B6 R6/R7 0.1%<br/>ratio 6.249"]
@@ -129,6 +129,12 @@ load step in 100 us. Target: **fc 25-50 kHz (fsw/20 to fsw/10), phase margin
 >= 45 deg**. Authorised escape if the loop cannot be closed there: drop Cout to
 4x 22 uF (see B5). This is the riskiest remaining design item on the board.
 
+**2026-12-27, as built:** `R5` 36k, `C2` 2.2nF, `C3` 47pF across `R6`, and the bank
+stays at five. In the simulation the phase margin is 51 deg or more on both kinds of
+chip the datasheet describes. The crossover is 12 to 167 kHz, so it leaves the 25-50 kHz
+target at both ends. `kicad/gen/root.py` section 2.8 has the numbers. Nobody has measured
+the loop on a board yet.
+
 ## 4. B4 - EN / UVLO divider
 
 `R2` (105k, +VIN to EN) and `R3` (24.0k, EN to GND) set **VON ~ 6.2 V rising /
@@ -176,6 +182,8 @@ not the ripple**: 50 mV of ripple needs only 4.5 uF, while a 3 A step at the
 **Authorised reduction: 4x 22 uF (77.4 uF effective, 198 mV at the 200 mV
 limit) if and only if the compensation cannot reach fc >= 25 kHz at 5x.
 3x is NOT authorised** - it fails the 7 V load step at 264 mV.
+
+2026-12-27: not used. The board has all five.
 
 ## 6. B6 - feedback
 

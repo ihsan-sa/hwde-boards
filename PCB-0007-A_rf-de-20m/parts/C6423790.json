@@ -1,6 +1,10 @@
 {
   "mpn": "LMG1020YFFR",
   "lcsc": "C6423790",
+  "gate_r_min": [
+    {"pins": ["OUTH"], "min_ohm": 2, "source": "TI SNOSD45B Sec 8.2: at least a 2 ohm resistor at each OUTH and OUTL"},
+    {"pins": ["OUTL"], "min_ohm": 2, "optional": true, "source": "TI SNOSD45B Sec 8.2: same sentence; R2 can be shorted and OUTL directly connected to the gate"}
+  ],
   "package": "DSBGA / WCSP-6 (TI package code YFF0006), die-size ball grid array, 0.8mm x 1.2mm x 0.625mm max height",
   "description": "LMG1020YFFR - TI single-channel, low-side gate driver for enhancement-mode GaN FETs and logic-level Si FETs, in a 0.8mm x 1.2mm 6-ball DSBGA/WCSP (YFF0006), chosen specifically to minimize gate-loop parasitic inductance (Sec 7.1). Split OUTH (pull-up/source-only) and OUTL (pull-down/sink-only) outputs, each independently resistor-set, for independent turn-on/turn-off slew control. 7A peak source / 5A peak sink. Two single-ended logic inputs (IN+, IN-) combined through an internal AND function (output follows IN+ AND NOT IN-) with Schmitt-trigger hysteresis and opposite internal bias (IN+ pulled down to GND, IN- pulled up to VDD) - NOT usable as a true differential pair (Sec 7.3.1). 1 ns minimum input pulse width, up to 60 MHz operation, 2.5 ns typ / 4.5 ns max propagation delay, 400 ps typical rise/fall time (Sec 1 Features; Sec 6.6 Switching Characteristics). 5V nominal supply (4.75-5.4V recommended, 5.75V absolute max), UVLO (~4.06-4.33V rising) and over-temperature (170 degC) protection built in. Datasheet-listed applications: LiDAR, time-of-flight laser drivers, facial recognition, Class-E wireless chargers, VHF resonant power converters, GaN-based synchronous rectifiers, augmented reality.",
   "pinout": [

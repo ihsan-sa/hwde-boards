@@ -1,23 +1,23 @@
 # rf-de-20m - FAB PACKAGE (P9)
 
 20 MHz Class E GaN RF power amplifier. 4-layer, 120.000 x 80.000 mm.
-Built 2026-08-09 from `kicad/rf-de-20m.kicad_pcb`
-(`sexpr_no_uuid:95c6b6e0943fdb0ea1148babff0a2b80917adbd9ac2666104ec1c9cc8df89e1d`).
+Built 2026-12-27 from `kicad/PCB-0007-A_rf-de-20m.kicad_pcb`
+(`sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc`).
 
-Gates at the time of export: `erc` pass, `drc_routed` 55 (all owner-approved
-waiver classes, `reports/route-notes.md` s13), `verify` **PASS** (0 failing /
-189, 31 waived at checkpoint H4), `dfm` **PASS (0 errors, 0 warnings)**.
+Gates at the time of export: `erc` pass, `drc_routed` **PASS** (0 findings),
+`dfm` **PASS** (0 errors, 5 warnings, s7), `verify` **FAIL** (138 failing,
+10 waived). The package was exported with `--allow-unreleased`.
 
 ---
 
 # 1. DO NOT ORDER YET
 
-**These gerbers are older than the board file.** On 2026-12-26 the board
-changed to clear the 55 `drc_routed` findings (`reports/route-notes.md` s18).
-Export them again before ordering. `verify` also has to pass first: it has 138
-findings with today's checks.
+**`verify` has to pass first.** It has 138 findings with today's checks
+(`reports/gate-verify.json`). The gerbers themselves match the board file:
+they were exported again on 2026-12-27 (`reports/route-notes.md` s19).
 
-**EPC2019 (LCSC `C2836675`, Q201/Q202) is OUT OF STOCK at LCSC.** The order is
+**EPC2019 (LCSC `C2836675`, Q201/Q202) was OUT OF STOCK at LCSC on
+2026-08-09, and nobody has checked since.** The order is
 deliberately held. This package exists so that the moment stock returns the
 order is a transcription, not a rebuild. Ordering is P10's job, not P9's.
 
@@ -101,11 +101,11 @@ a part classed `smt_placed` has no placement, or if a placed part has neither
 an LCSC number nor a distributor line. `dfm_check.py --fab-dir fab/` then reads
 the files in THIS directory and errors if any of the nine appears in them.
 
-## 2.5 `rf-de-20m-pos.csv` IS NOT THE UPLOAD
+## 2.5 `PCB-0007-A_rf-de-20m-pos.csv` IS NOT THE UPLOAD
 
 It is `fab_export.py`'s raw KiCad pos export and `bom_cpl.py`'s input. It still
 contains **all 68 placements including the nine DNP sites**, on purpose (it is
-hashed in the export manifest). **Upload `CPL.csv`, never `rf-de-20m-pos.csv`.**
+hashed in the export manifest). **Upload `CPL.csv`, never `PCB-0007-A_rf-de-20m-pos.csv`.**
 
 ## 2.6 The stencil still has apertures at the nine sites
 
@@ -179,7 +179,7 @@ nevertheless still required, for two reasons that ARE built:
 | Unique BOM lines | **25** |
 | THT | **1** - J101 (KF128-5.08-2P screw terminal), a pre-approved exception |
 | Files | **UPLOAD** `BOM.csv` (Comment / Designator / Footprint / LCSC) + `CPL.csv` (Designator / Mid X / Mid Y / Layer / Rotation, mm). **DO NOT UPLOAD** `BOM-full.csv` - it is the BOM of record and deliberately includes the nine DNP sites and the board features |
-| Rotation corrections applied | **1**: U101 `SOIC-8-EP_LM5017_TI-MRA08B`, matched `^SOIC-`, final **0 deg**, from the part's LCSC footprint model (corrected 2026-12-25; it was 270 from `reference/jlc_rotations.csv`) |
+| Rotation corrections applied | **none**. U101 is at **0 deg**, from the part's LCSC footprint model |
 | Missing LCSC numbers | **none** |
 | Polarity | **70 refs checked pad-by-pad against the schematic, 0 mismatches** - no part is mounted backwards |
 
@@ -199,7 +199,7 @@ flatness. Carried to P9 three times: `reports/route-notes.md` s10, s16.2, s17.
 **Verified on this export, three independent ways:**
 
 1. The board sets `(tenting (front yes) (back yes))` at board level
-   (`rf-de-20m.kicad_pcb` line 99).
+   (`PCB-0007-A_rf-de-20m.kicad_pcb`).
 2. **Zero of the 230 vias carries a per-via `(tenting ...)` override**, so the
    board-level setting governs every one of them. Nothing can silently untent a
    subset.
@@ -297,7 +297,7 @@ Not collinear, spread over three corners of the assembly area.
 
 # 7. DFM RESULT
 
-    gate.py --gate dfm  ->  PASS,  0 failing,  0 findings of any severity
+    gate.py --gate dfm  ->  PASS,  0 failing,  5 warnings
 
 Run twice, agreeing: once by `gate.py` on its own scratch re-export
 (`reports/gate-dfm.json`), and once by `dfm_check.py --fab-dir fab/` **on the
@@ -320,8 +320,15 @@ board-file check the pipeline runs.
 | BOM completeness | 0 missing LCSC | - | - |
 | layer completeness | all 4 copper + 2 mask + 2 silk + closed Edge.Cuts | - | - |
 
-**Zero warnings is unusual and is real** - this board's silk was already
-regenerated at 0.15 mm, so KiCad's stock 0.12 mm advisory never fires.
+**The 5 warnings:**
+
+| where | warning |
+|---|---|
+| C207-C212 | The +40V pour heats one end slower than the other. A chip can stand up at reflow. |
+| C109, C201, C213, R102 | The same, from the GND pour. |
+| F.Cu at 36.341, 66.635 | One sharp notch in the copper. |
+| U201 pads A2, B2 | A 0.30 mm track runs into a 0.20 mm pad. |
+| U201 | No pin-1 mark on its silkscreen. JLC will ask by email. |
 
 **Two things at the floor, both deliberate, both fine but worth knowing:**
 
@@ -333,21 +340,8 @@ regenerated at 0.15 mm, so KiCad's stock 0.12 mm advisory never fires.
 - **0.150 mm silk stroke.** Exactly the minimum. Legible, but do not expect
   crisp small text.
 
-**The known waiver classes did NOT resurface in gerber form**, and that is
-expected rather than lucky - all three are rules this board sets on ITSELF,
-tighter than JLC's:
-
-| class | board rule | JLC floor | gerber verdict |
-|---|---|---|---|
-| EPC2019 die-pitch spacing (31 + 13 + 4 `clearance`) | `aiee_hv_143v_SW` 0.8 mm | 0.1016 mm | 0.350 mm passes JLC with 3.4x |
-| Spiral inner-layer bridge pads (2 `padstack`) | "SMD pad has no outer layers" | n/a | inner-only pads are legal copper; nothing to report |
-| Pour fan-in track widths (4 `track_width`) | `aiee_pwr_width_*` 8.4-11.9 mm | 0.1016 mm | 0.25-7.65 mm all pass JLC |
-
-Those waivers remain owner-approved at H4 in `reports/verify-waivers.json`;
-this gate simply had no reason to raise them.
-
-**No rule and no check was weakened anywhere in P9.** `jlc_capabilities.yaml`,
-the `.kicad_dru`, the netclasses and `constraints.json` are untouched.
+The 55 `drc_routed` findings that were waived at H4 are cleared
+(`reports/route-notes.md` s18).
 
 ---
 
@@ -356,7 +350,7 @@ the `.kicad_dru`, the netclasses and `constraints.json` are untouched.
 The local engine covers the big classes so that this step finds nothing new -
 **not so it can be skipped.** JLCDFM has no public API.
 
-1. Upload `rf-de-20m_gerbers.zip` to **jlcdfm.com** and to the JLC order
+1. Upload `PCB-0007-A_rf-de-20m_gerbers.zip` to **jlcdfm.com** and to the JLC order
    viewer. Eyeball: rendering sane, 4 copper layers present and in order, board
    reads 120 x 80 mm.
 2. **Confirm the bottom side shows one large bare-copper land, not mask.** If
@@ -411,35 +405,37 @@ it.
 
 | file | sha256 | bytes |
 |---|---|---|
-| `rf-de-20m_gerbers.zip` | `7c6adf4e697c1d0b6a5d09b0ea4f3a0b24030817df35aa35fc5f18a16ae677cd` | 165232 |
-| `BOM.csv` (upload; 59 designators) | `7fbf8861602c5b8354cc342416e35b0204864567c1607836f1c4f75e5de448df` | 1438 |
-| `BOM-full.csv` (BOM of record; **not** an upload) | `6f0ff0867bd46214b3ecd32dae2dc39d53f78ca96281fbf0408af4c2901ef740` | 3536 |
-| `CPL.csv` (59 rows) | `4ce10f04dbdab7f954c55252265d121bceb0dab22f5f1696d8318a095cf54d93` | 2074 |
-| `rf-de-20m-pos.csv` (**raw, all 68 placements, NOT an upload**) | `9e8a2b6a47d5ad86dcac283b83931bc03dade3c91008bcb411291497b19b729c` | 5201 |
+| `PCB-0007-A_rf-de-20m_gerbers.zip` | `692d5d29506e65a5609a51530c265184b1fa8e00930a48b990aa0f6f4ed98396` | 161381 |
+| `BOM.csv` (upload; 59 designators) | `458039db46b5abb9b4322ec96cbc4020ac8b62c61230c5ba2b48120d9ff8aabf` | 1445 |
+| `BOM-full.csv` (BOM of record; **not** an upload) | `dc4280d6719c83f7e71df34d8fb10e50edb5cd9886d4afe0b70d911a77d93c74` | 4065 |
+| `CPL.csv` (upload; 59 rows) | `477561127ca574ee90e7723d2da5cf4b3ae55526c6629e47d89554d680cf3e24` | 2072 |
+| `PCB-0007-A_rf-de-20m-pos.csv` (**raw, all 68 placements, NOT an upload**) | `9afff1d1abbb25ad8c8a380adfbe2ac73093ee8d3c5e78d1fa4a49a9d4d10aad` | 5132 |
+| `PCB-0007-A_rf-de-20m_assembly.pdf` (assembly drawing) | `65f134880232bd2958d7a27b35df4cd661c0f8a00e52b15f4395fe453ddc1668` | 210434 |
+| `prebuy.csv` (parts to buy for 5 boards) | `d835cf6edb1083c7e3884072da08543ffac5bd8c56f4e209057572e7fd2c4c9e` | 4921 |
 
-`CPL.csv` is byte-for-byte the file the retired filter produced. `BOM.csv` has
-the identical 25 rows; only the ordering of the `C113875` line moved, because
-the generator now sorts by the line's first POPULATED designator (C301) instead
-of by a designator it had just deleted (C203).
+`BOM.csv` and `CPL.csv` have the same rows as the August files.
+`bom_cpl.py` has one finding: LCSC had none of C201 (`C60474`) to sell on
+2026-12-27, and 5 boards need 5.
 
-Inside `rf-de-20m_gerbers.zip` / `gerbers/` (13 files, per-file sha256 in
+Inside `PCB-0007-A_rf-de-20m_gerbers.zip` / `gerbers/` (14 files, per-file sha256 in
 `reports/fab_export.json`):
 
 | file | layer |
 |---|---|
-| `rf-de-20m-F_Cu.gtl` | F.Cu (1 oz) |
-| `rf-de-20m-In1_Cu.g1` | In1.Cu (0.5 oz) - GND |
-| `rf-de-20m-In2_Cu.g2` | In2.Cu (0.5 oz) - GND |
-| `rf-de-20m-B_Cu.gbl` | B.Cu (1 oz) - GND + heatsink land |
-| `rf-de-20m-F_Silkscreen.gto` | F.Silkscreen |
-| `rf-de-20m-B_Silkscreen.gbo` | B.Silkscreen (empty by design) |
-| `rf-de-20m-F_Mask.gts` | F.Mask (172 openings) |
-| `rf-de-20m-B_Mask.gbs` | B.Mask (11 openings - see s4) |
-| `rf-de-20m-F_Paste.gtp` | F.Paste (161 apertures) |
-| `rf-de-20m-B_Paste.gbp` | B.Paste (**0 apertures**) |
-| `rf-de-20m-Edge_Cuts.gm1` | Edge.Cuts (closed, 120 x 80 mm) |
-| `rf-de-20m.drl` | Excellon, metric, mixed plating, 326 holes |
-| `rf-de-20m-job.gbrjob` | Gerber job file |
+| `PCB-0007-A_rf-de-20m-F_Cu.gtl` | F.Cu (1 oz) |
+| `PCB-0007-A_rf-de-20m-In1_Cu.g1` | In1.Cu (0.5 oz) - GND |
+| `PCB-0007-A_rf-de-20m-In2_Cu.g2` | In2.Cu (0.5 oz) - GND |
+| `PCB-0007-A_rf-de-20m-B_Cu.gbl` | B.Cu (1 oz) - GND + heatsink land |
+| `PCB-0007-A_rf-de-20m-F_Silkscreen.gto` | F.Silkscreen |
+| `PCB-0007-A_rf-de-20m-B_Silkscreen.gbo` | B.Silkscreen (empty by design) |
+| `PCB-0007-A_rf-de-20m-F_Mask.gts` | F.Mask (172 openings) |
+| `PCB-0007-A_rf-de-20m-B_Mask.gbs` | B.Mask (11 openings - see s4) |
+| `PCB-0007-A_rf-de-20m-F_Paste.gtp` | F.Paste (161 apertures) |
+| `PCB-0007-A_rf-de-20m-B_Paste.gbp` | B.Paste (**0 apertures**) |
+| `PCB-0007-A_rf-de-20m-Edge_Cuts.gm1` | Edge.Cuts (closed, 120 x 80 mm) |
+| `PCB-0007-A_rf-de-20m.drl` | Excellon, metric, mixed plating, 326 holes |
+| `PCB-0007-A_rf-de-20m-job.gbrjob` | Gerber job file |
+| `PCB-0007-A_rf-de-20m.ipc` | IPC-D-356 netlist |
 
 Layer order in the export is **physical stackup order** (F.Cu, In1.Cu, In2.Cu,
 B.Cu), not KiCad's raw layer ids.
@@ -448,30 +444,17 @@ B.Cu), not KiCad's raw layer ids.
 
 # 11. REPRODUCE
 
-    .venv/Scripts/python .claude/skills/ai-ee/scripts/fab_export.py \
-        --pcb boards/rf-de-20m/kicad/rf-de-20m.kicad_pcb \
-        --out-dir boards/rf-de-20m/fab \
-        --out boards/rf-de-20m/reports/fab_export.json
+Run from this board's folder. `$M` is pcb-flow's `scripts/`.
 
-    # --pos pins the raw export already in this directory so a rerun cannot
-    # perturb the hashed pos file; drop it to re-export from the board.
-    .venv/Scripts/python .claude/skills/ai-ee/scripts/bom_cpl.py \
-        --pcb boards/rf-de-20m/kicad/rf-de-20m.kicad_pcb \
-        --out-dir boards/rf-de-20m/fab \
-        --pos boards/rf-de-20m/fab/rf-de-20m-pos.csv \
-        --parts boards/rf-de-20m/parts/parts.json \
-        --out boards/rf-de-20m/reports/bom_cpl.json
+    python $M/gate.py --gate verify kicad/PCB-0007-A_rf-de-20m.kicad_pcb \
+        --waivers reports/verify-waivers.json --out reports/gate-verify.json
+    python $M/fab_export.py --pcb kicad/PCB-0007-A_rf-de-20m.kicad_pcb --out-dir fab \
+        --out reports/fab_export.json --allow-unreleased
+    python $M/bom_cpl.py --pcb kicad/PCB-0007-A_rf-de-20m.kicad_pcb --out-dir fab \
+        --parts parts/parts.json --out reports/bom_cpl.json
+    python $M/dfm_check.py --pcb kicad/PCB-0007-A_rf-de-20m.kicad_pcb --fab-dir fab \
+        --parts parts/parts.json --schematic kicad/PCB-0007-A_rf-de-20m.kicad_sch \
+        --out reports/dfm_check-shipped.json
 
-    .venv/Scripts/python .claude/skills/ai-ee/scripts/gate.py --gate dfm \
-        boards/rf-de-20m/kicad/rf-de-20m.kicad_pcb \
-        --out boards/rf-de-20m/reports/gate-dfm.json
-
-    # the shipped-package audit + the BOM-completeness leg the gate cannot run
-    # (gate.py looks for parts.json BESIDE the board; this workspace keeps it
-    #  at parts/parts.json - workspace LEARNINGS 2026-08-09)
-    .venv/Scripts/python .claude/skills/ai-ee/scripts/dfm_check.py \
-        --pcb boards/rf-de-20m/kicad/rf-de-20m.kicad_pcb \
-        --fab-dir boards/rf-de-20m/fab \
-        --parts boards/rf-de-20m/parts/parts.json \
-        --schematic boards/rf-de-20m/kicad/rf-de-20m.kicad_sch \
-        --out boards/rf-de-20m/reports/dfm_check-shipped.json
+`fab_export.py` refuses if the recorded gates are older than the board, so run
+the gates first. Drop `--allow-unreleased` once `verify` passes.

@@ -1,5 +1,8 @@
 # P6 Placement digest - sbuck-5v3a
 
+> **2026-12-27:** the turn of J1 and J2 described below was wrong. It put the wires in from over the board. J1 is at 90 and
+> J2 at 270 now. The /FB copper from R6 to U1 is 2.95 mm now, since C3 sits beside it.
+
 Gate `place`: **PASS, 0 violations.** Final DRC: 2 warnings (a footprint defect,
 not placement) + 71 unconnected (P7's). 8 of 8 edit iterations used.
 
