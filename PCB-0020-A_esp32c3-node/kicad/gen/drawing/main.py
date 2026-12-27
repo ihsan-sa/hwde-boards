@@ -35,7 +35,7 @@ def draw(p):
     s = p.section("light", "5  Light", "On when IO10 is high.")
     c = s.chain((0, 0), ["R16", "D10"], gap=1)
     s.label(c[0].start, "right")
-    s.note("1 k sets about 1 mA.")
+    s.note("1 k keeps it under 1 mA.")
 
     s = p.section("sensor", "6  Air sensor", "Temperature, humidity and pressure.")
     u = s.ic("U5", (0, 0), left="8 6 2 - 3 4", right="5 - 1 7", w=8)

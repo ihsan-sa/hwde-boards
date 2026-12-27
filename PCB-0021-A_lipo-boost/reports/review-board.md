@@ -4,7 +4,7 @@ This board is a from-scratch recreation of Adafruit's PowerBoost 1000C (designed
 
 ### What is the same as the PowerBoost 1000C
 
-- A load-sharing charger: USB 5 V charges a 1S LiPo at 0.89 A, and the output keeps running while USB is plugged in.
+- A load-sharing charger: USB 5 V charges a 1S LiPo at 0.49 A, and the output keeps running while USB is plugged in.
 - A 5 V / 1 A synchronous boost from the cell.
 - An EN pin on a header that turns the output off when pulled low.
 - A low-battery LED (LBO), plus charge and done LEDs.
@@ -29,10 +29,10 @@ Stock and prices in this list are from 2026-10-01.
 
 One check fails without an exception (reports/verify-waivers.json). An agent proposed it on 2026-10-01 and corrected its figures on 2026-12-27. It is PROVISIONAL: nobody has approved it, and the verify gate passes only with it.
 
-- **U1 gets too hot (check_thermal).** At 5.0 V in, with a 3.4 V cell and a small load on the output, U1 turns 1.7 W into heat (TI's equation 11, SLUS810N p.42). The check puts U1 at about 109 C over the room. This board declares 40 C. With nothing on the output it is 1.42 W and about 92 C.
-  - What happens: at 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. By these sums that starts in a 33 C room with nothing on the output, and in a 16 C room with a load on it. TI advises against relying on this in normal use (p.42).
-  - More copper does not fix it: the check gives about 65 C for the best 2-layer board.
-  - A higher R3 helps. With 1.8 k it charges at 0.49 A, turns 1.3 W into heat, and stays under 125 C in a room of up to 41 C.
+- **U1 gets too hot (check_thermal).** At 5.0 V in, with a 3.4 V cell and a small load on the output, U1 turns 1.3 W into heat (TI's equation 11, SLUS810N p.42). The check puts U1 at about 84 C over the room. This board declares 40 C. With nothing on the output it is 0.79 W and about 51 C.
+  - What happens: at 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. By these sums that starts in a room of 41 C with a load on the output. From a USB supply that gives 5.25 V it is 1.6 W, and that starts at 20 C. TI advises against relying on this in normal use (p.42).
+  - More copper does not fix it on a board this size. With the most copper the check counts on 2 layers it gives about 50 C. To reach 40 C it asks for about 2138 mm2 of ground on both sides, and the whole board is about 2090 mm2.
+  - R3 was 1 k until 2026-12-27: 0.89 A, 1.7 W and about 109 C over the room. It is 1.8 k now. A still higher R3 charges slower and runs cooler.
 
 Known limits, found by hand on 2026-12-27:
 
@@ -51,7 +51,7 @@ Warnings left as they are, none of them waived (15 from verify, 4 from dfm; the 
 - D1, D2, J3 and J4 have no ratings read from a datasheet. J1, J2, R5, R6, R7, R8 and R9 were rated from the shop's listing. The check could not read the 3D models of J1, J2, J3 and J4.
 - Ten 0603 resistors (R1 to R9 and R11) have more copper on one end than on the other, so one could stand up in the oven. J1 has two plated slots of 1.1 x 0.7 mm, shorter than JLC likes.
 
-The earlier provisional P2 decisions also wait on the owner: no fuse or TVS at the input, no reverse-battery FET, no 5 V limiter, and the default 0.89 A charge current. That is 1C for a 900 mAh cell. A smaller cell needs a higher R3.
+The earlier provisional P2 decisions also wait on the owner: no fuse or TVS at the input, no reverse-battery FET, no 5 V limiter, and the 0.49 A charge current. It can reach 0.55 A, which is 1C for a 550 mAh cell. A smaller cell needs a higher R3. R4 stops a charge after 6.7 hours at the least, 9.1 typically, which is enough for a cell of about 2.5 Ah. If it stops one, the orange LED flashes until USB is unplugged and plugged in again.
 
 ### Route style
 

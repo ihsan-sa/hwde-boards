@@ -13,7 +13,7 @@
 \hssection{\leftmark}
 \begin{document}
 \sloppy
-\hstitleblock{PCB-0021-A \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-12-27 11:27}%
+\hstitleblock{PCB-0021-A \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-12-27 18:28}%
 {lipo-boost \textemdash{} Design Document}%
 {Phase P9; all 8 recorded gates pass (findings waived: verify 1).}
 \tableofcontents
@@ -31,7 +31,7 @@ workspace & \texttt{PCB-0021-A\_lipo-boost} \\
 phase & P9 \\
 gate status & all 8 recorded gates pass (findings waived: verify 1) \\
 state created & 2026-10-01T05:34:53 \\
-state updated & 2026-12-27T11:04:04 \\
+state updated & 2026-12-27T18:21:37 \\
 design spend & not recorded \\
 \hline
 \end{longtable}
@@ -64,9 +64,9 @@ A small 2-layer board that runs a 5 V / 1 A USB gadget from a single-cell LiPo a
 \end{itemize}
 \subsubsection*{3. Power}
 \begin{itemize}
-\item Input: USB 5 V (4.5-5.5 V), up to \textasciitilde{}1.5 A draw (1 A charge plus load).
+\item Input: USB 5 V (4.5-5.5 V), up to \textasciitilde{}1.5 A draw (the charge current plus the load).
 \item Cell: 1S LiPo 3.0-4.2 V, assumed protected (own protection circuit).
-\item Charge current: 1 A default (Answers Q2), CC/CV 4.2 V, termination \textasciitilde{}10\% of set current.
+\item Charge current: 0.49 A typical, 0.44 to 0.55 A (R3 = 1.8 k, Answers Q2), CC/CV 4.2 V, termination \textasciitilde{}10\% of set current. For a cell of 550 mAh to about 2.5 Ah.
 \item Output: 5 V at 1 A continuous from a synchronous boost; at 3.2 V cell that is \textasciitilde{}2 A input, GUESS peak switch current \textasciitilde{}3 A.
 \item Load sharing: output stays up when USB present (ideal-diode / power-path, Answers Q4).
 \item Low-battery threshold \textasciitilde{}3.2 V (Answers Q5). Rail budget guesses: LED current \textasciitilde{}1-2 mA each.
@@ -88,7 +88,7 @@ JLCPCB PCBA, single-sided assembly preferred (top), prefer basic/preferred libra
 
 \subsubsection*{8. Compliance/safety flags}
 \begin{itemize}
-\item Battery: 1S LiPo, 4.2 V charge, up to 1 A charge current: YES. Cell assumed protected; board gives no cell protection beyond charger limits.
+\item Battery: 1S LiPo, 4.2 V charge, up to 0.55 A charge current: YES. Cell assumed protected; board gives no cell protection beyond charger limits.
 \item High current: boost input \textasciitilde{}2-3 A peak: below the 3 A flag in steady state but near it; layout must use wide power traces.
 \item NTC thermistor: absent (Answers Q6).
 \item No mains, no motors, no \textgreater{}30 V, no RF.
@@ -98,7 +98,7 @@ JLCPCB PCBA, single-sided assembly preferred (top), prefer basic/preferred libra
 All answered below as PROVISIONAL delegate answers (owner delegated all choices, unattended run). No question remains for the owner: 1. Micro-B or USB-C input? 2. Charge current? 3. Cell protected / polarity? 4. Power-path type? 5. Low-battery threshold? 6. NTC? 7. EN polarity/default? 8. Output USB-A data lines? 9. Output current limit? 10. Mounting holes?
 
 \subsubsection*{Answers}
-All PROVISIONAL (delegate answers, owner not asked). 1. Input connector: micro-B, cheaper and reference-like; no CC resistors needed. PROVISIONAL. 2. Charge current: 1 A default, set by a programming resistor on the charger. PROVISIONAL. 3. Cell: assumed to have its own protection circuit (PCM); JST-PH polarity per Adafruit convention (pin 1 +, to be stated in the design and silk-marked). PROVISIONAL. 4. Load sharing: ideal-diode/power-path via a P-MOSFET or Schottky from the charger/cell node, choice left to architecture. PROVISIONAL. 5. Low-battery LED lights at about 3.2 V cell. PROVISIONAL. 6. NTC: optional and absent (charger temperature pin tied to a fixed resistor/divider as in the reference). PROVISIONAL. 7. EN: active-high, pulled up on board so output is on by default; pull to GND turns it off. PROVISIONAL. 8. USB-A D+/D-: joined by R12 (0 Ohm), so a phone sees a charger and takes more than 0.5 A. No data. PROVISIONAL. 9. Output current: 1 A rated; boost limit about 2 A; no extra eFuse. PROVISIONAL. 10. Mounting holes: none. PROVISIONAL.
+All PROVISIONAL (delegate answers, owner not asked). 1. Input connector: micro-B, cheaper and reference-like; no CC resistors needed. PROVISIONAL. 2. Charge current: 0.49 A, set by R3 on the charger. It was 1 A in the first answer and 0.89 A as first drawn. Lowered on 2026-12-27, because the charger got too hot. PROVISIONAL. 3. Cell: assumed to have its own protection circuit (PCM); JST-PH polarity per Adafruit convention (pin 1 +, to be stated in the design and silk-marked). PROVISIONAL. 4. Load sharing: ideal-diode/power-path via a P-MOSFET or Schottky from the charger/cell node, choice left to architecture. PROVISIONAL. 5. Low-battery LED lights at about 3.2 V cell. PROVISIONAL. 6. NTC: optional and absent (charger temperature pin tied to a fixed resistor/divider as in the reference). PROVISIONAL. 7. EN: active-high, pulled up on board so output is on by default; pull to GND turns it off. PROVISIONAL. 8. USB-A D+/D-: joined by R12 (0 Ohm), so a phone sees a charger and takes more than 0.5 A. No data. PROVISIONAL. 9. Output current: 1 A rated; boost limit about 2 A; no extra eFuse. PROVISIONAL. 10. Mounting holes: none. PROVISIONAL.
 
 \section{Architecture}
 \subsection*{Decisions of record (state.json)}
@@ -140,6 +140,8 @@ P9 & No ESD clamp on /USB\_DM and /USB\_DP (constraints esd.exempt\_nets) & J4 d
 P9 & Five simulations added in kicad/sims (u1\_plug, u1\_set, u2\_coil, u2\_set, u3\_lbo). The U2 control loop is not simulated & the sim gate asks for them. U2 is an ideal switch with a fixed on-time in u2\_coil, so its loop is not in there \\
 P9 & Four provisional exceptions for check\_current dropped from reports/verify-waivers.json & the new routing passes check\_current without them \\
 P9 & run closed over 6 unverified research record(s): boost-fb-divider-and-feedforward, boost-thermal-copper-and-vias, linear-charger-ilim-iset-programming, linear-charger-pin-caps-ts-and-leds, linear-charger-single-point-ground-and-current-paths, linear-charger-thermal-dissipation-and-pad & the second reader never verified them, so they never injected - this board was designed without that knowledge \\
+P9 & R3 is 1.8 k (C4177), was 1 k: U1 charges the cell at 0.49 A, was 0.89 A & at 0.89 A U1 could make 1.7 W at 5.0 V in and 2.0 W at 5.25 V, about 109 C over the room or more, so it lowered its own current in an ordinary room. At 0.49 A it is 1.3 W and about 84 C over the room by check\_thermal. The 40 C limit is still missed, and that exception is still unsigned \\
+P9 & R4 is 68 k (C23231), was 51 k: U1 stops a charge after 6.7 hours at the least, 9.1 typically & a slower charge takes longer. With 51 k a 2.5 Ah cell could have been stopped after 5.0 hours, before it was full. TI allows 18 k to 72 k on that pin (SLUS810N) \\
 \hline
 \end{longtable}
 }
@@ -153,25 +155,25 @@ Blocks: U2 TPS61023, L1, FB divider, EN pull-up, Cin/Cout, J4 USB-A (+R\_DCP 0 R
 
 Full architecture narrative (not inlined; see the artifact index): \texttt{architecture/blocks.md}, \texttt{architecture/power\_tree.md}, \texttt{architecture/stackup.md}.
 \section{Schematic}
-Gate \texttt{erc} (phase P4): \textbf{pass} after 6 attempt(s); last 2026-12-27T10:58:22, failing 0 of 0.
+Gate \texttt{erc} (phase P4): \textbf{pass} after 7 attempt(s); last 2026-12-27T18:10:46, failing 0 of 0.
 \subsection*{Review waivers}
 \subsection*{ERC waivers PCB-0021-A}
 ERC gate passed with 0 failing. The review warnings (no input fuse/TVS, no reverse-battery FET, no 5 V limit, timer spread) are accepted per the PROVISIONAL P2 decision 'no PTC/eFuse on 5V, no reverse-battery FET'; see review-schematic.json.
 
 \subsubsection*{P8 verify waivers (PROVISIONAL; the list itself is reports/verify-waivers.json)}
 \begin{itemize}
-\item U1 thermal (check\_thermal, 1.7 W -\textgreater{} about 109 C over the room, 40 C declared). Agent-proposed 2026-10-01, figures corrected 2026-12-27, not approved by anyone. The best 2-layer board would give about 65 C by the same check. At 125 C inside, the BQ24074 lowers its own charge current. Risk: slower charging of an empty cell in a warm room or with a load on the output.
+\item U1 thermal (check\_thermal, 1.3 W -\textgreater{} about 84 C over the room, 40 C declared). Agent-proposed 2026-10-01, figures corrected 2026-12-27, not approved by anyone. The best 2-layer board would give about 50 C by the same check. At 125 C inside, the BQ24074 lowers its own charge current. Risk: slower charging of an empty cell in a warm room or with a load on the output.
 \item Four check\_current waivers from 2026-10-01 were taken out on 2026-12-27. The board has changed since and they match no finding: U1 has 5 thermal vias now, and the necks on +SYS and GND no longer come up.
 \item The warnings that are left, none of them waived, are listed in reports/review-board.md.
 \end{itemize}
 The full schematic PDF follows.
 \includepdf[pages=-]{reports/schematic.pdf}
 \section{Layout}
-Gate \texttt{place} (phase P6): \textbf{pass} after 28 attempt(s); last 2026-12-27T10:58:02, failing 0 of 0.
+Gate \texttt{place} (phase P6): \textbf{pass} after 29 attempt(s); last 2026-12-27T18:12:24, failing 0 of 0.
 
-Gate \texttt{drc\_routed} (phase P7): \textbf{pass} after 10 attempt(s); last 2026-12-27T10:58:06, failing 0 of 0.
+Gate \texttt{drc\_routed} (phase P7): \textbf{pass} after 11 attempt(s); last 2026-12-27T18:12:57, failing 0 of 0.
 
-Routing: ROUTED: drc\_routed passed on this version (2026-12-27T10:58:06); verify passed on this version (2026-12-27T10:59:03), but 11 check(s) could not judge everything: check\_body\_clash (33), check\_brief (6), check\_connector\_fit (4), check\_converter (1) and 7 more; 27 check(s) found nothing to judge.
+Routing: ROUTED: drc\_routed passed on this version (2026-12-27T18:12:57); verify passed on this version (2026-12-27T18:21:37), but 11 check(s) could not judge everything: check\_body\_clash (33), check\_brief (6), check\_connector\_fit (4), check\_converter (1) and 7 more; 27 check(s) found nothing to judge.
 \begin{center}
 \includegraphics[width=0.72\textwidth]{reports/renders/PCB-0021-A_lipo-boost_top.png}\\
 {\small\texttt{reports/renders/PCB-0021-A\_lipo-boost\_top.png}}
@@ -185,7 +187,7 @@ Routing: ROUTED: drc\_routed passed on this version (2026-12-27T10:58:06); verif
 {\small\texttt{reports/renders/PCB-0021-A\_lipo-boost\_iso.png}}
 \end{center}
 \section{Verification}
-Gate \texttt{verify} (phase P8): \textbf{pass} after 6 attempt(s); last 2026-12-27T10:59:03, failing 0 of 16.
+Gate \texttt{verify} (phase P8): \textbf{pass} after 9 attempt(s); last 2026-12-27T18:21:37, failing 0 of 16.
 \subsection*{Verification checks}
 {\small
 \begin{longtable}{llcp{6cm}}
@@ -262,7 +264,7 @@ Gate \texttt{verify} (phase P8): \textbf{pass} after 6 attempt(s); last 2026-12-
 
 \begin{itemize}
 \item \textbf{check\_thermal / thermal\_area} on net GND, refs U1. \par
-Reason: U1 turns up to 1.7 W into heat at 5.0 V in (TI's equation 11, SLUS810N p.42: 3.4 V cell, 0.89 A charge, 1.34 A from USB). The check gives about 109 C over the room, 40 C is declared, and the best 2-layer board would give about 65 C, so more copper cannot reach it. At 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. TI advises against relying on that in normal use (p.42). With R3 = 1.8k it would charge at 0.49 A and stay under 125 C in a 41 C room. Figures corrected 2026-12-27. \par
+Reason: U1 turns up to 1.3 W into heat at 5.0 V in (TI's equation 11, SLUS810N p.42: 3.4 V cell, 0.49 A charge, 1.34 A from USB). The check gives about 84 C over the room, 40 C is declared, and the most copper the check counts on 2 layers would give about 50 C. To reach 40 C it asks for about 2138 mm2 of ground on both sides, and this whole board is about 2090 mm2. At 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. TI advises against relying on that in normal use (p.42). It stays under 125 C in a room of up to 41 C, or 20 C from a supply that gives 5.25 V. R3 went from 1k to 1.8k on 2026-12-27, and these figures with it. \par
 Accepted: PROVISIONAL (agent-proposed 2026-10-01, pending owner approval)
 \end{itemize}
 \subsection*{Design review of record}
@@ -271,7 +273,7 @@ This board is a from-scratch recreation of Adafruit's PowerBoost 1000C (designed
 
 \paragraph*{What is the same as the PowerBoost 1000C}
 \begin{itemize}
-\item A load-sharing charger: USB 5 V charges a 1S LiPo at 0.89 A, and the output keeps running while USB is plugged in.
+\item A load-sharing charger: USB 5 V charges a 1S LiPo at 0.49 A, and the output keeps running while USB is plugged in.
 \item A 5 V / 1 A synchronous boost from the cell.
 \item An EN pin on a header that turns the output off when pulled low.
 \item A low-battery LED (LBO), plus charge and done LEDs.
@@ -296,11 +298,11 @@ Stock and prices in this list are from 2026-10-01.
 One check fails without an exception (reports/verify-waivers.json). An agent proposed it on 2026-10-01 and corrected its figures on 2026-12-27. It is PROVISIONAL: nobody has approved it, and the verify gate passes only with it.
 
 \begin{itemize}
-\item \textbf{U1 gets too hot (check\_thermal).} At 5.0 V in, with a 3.4 V cell and a small load on the output, U1 turns 1.7 W into heat (TI's equation 11, SLUS810N p.42). The check puts U1 at about 109 C over the room. This board declares 40 C. With nothing on the output it is 1.42 W and about 92 C.
+\item \textbf{U1 gets too hot (check\_thermal).} At 5.0 V in, with a 3.4 V cell and a small load on the output, U1 turns 1.3 W into heat (TI's equation 11, SLUS810N p.42). The check puts U1 at about 84 C over the room. This board declares 40 C. With nothing on the output it is 0.79 W and about 51 C.
 \begin{itemize}
-\item What happens: at 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. By these sums that starts in a 33 C room with nothing on the output, and in a 16 C room with a load on it. TI advises against relying on this in normal use (p.42).
-\item More copper does not fix it: the check gives about 65 C for the best 2-layer board.
-\item A higher R3 helps. With 1.8 k it charges at 0.49 A, turns 1.3 W into heat, and stays under 125 C in a room of up to 41 C.
+\item What happens: at 125 C inside, U1 lowers its own charge current (p.28), so an empty cell charges slower. By these sums that starts in a room of 41 C with a load on the output. From a USB supply that gives 5.25 V it is 1.6 W, and that starts at 20 C. TI advises against relying on this in normal use (p.42).
+\item More copper does not fix it on a board this size. With the most copper the check counts on 2 layers it gives about 50 C. To reach 40 C it asks for about 2138 mm2 of ground on both sides, and the whole board is about 2090 mm2.
+\item R3 was 1 k until 2026-12-27: 0.89 A, 1.7 W and about 109 C over the room. It is 1.8 k now. A still higher R3 charges slower and runs cooler.
 \end{itemize}
 \end{itemize}
 Known limits, found by hand on 2026-12-27:
@@ -322,13 +324,13 @@ Warnings left as they are, none of them waived (15 from verify, 4 from dfm; the 
 \item D1, D2, J3 and J4 have no ratings read from a datasheet. J1, J2, R5, R6, R7, R8 and R9 were rated from the shop's listing. The check could not read the 3D models of J1, J2, J3 and J4.
 \item Ten 0603 resistors (R1 to R9 and R11) have more copper on one end than on the other, so one could stand up in the oven. J1 has two plated slots of 1.1 x 0.7 mm, shorter than JLC likes.
 \end{itemize}
-The earlier provisional P2 decisions also wait on the owner: no fuse or TVS at the input, no reverse-battery FET, no 5 V limiter, and the default 0.89 A charge current. That is 1C for a 900 mAh cell. A smaller cell needs a higher R3.
+The earlier provisional P2 decisions also wait on the owner: no fuse or TVS at the input, no reverse-battery FET, no 5 V limiter, and the 0.49 A charge current. It can reach 0.55 A, which is 1C for a 550 mAh cell. A smaller cell needs a higher R3. R4 stops a charge after 6.7 hours at the least, 9.1 typically, which is enough for a cell of about 2.5 Ah. If it stops one, the orange LED flashes until USB is unplugged and plugged in again.
 
 \paragraph*{Route style}
 The route style check finds 85 track segments, 0 arcs and 0 off-angle segments. It raises one warning, a 0.6 mm sidestep on +5V (F.Cu, near 57.5, 35.3). Style score 0.988. It has no electrical effect.
 
 \section{DFM and Fabrication}
-Gate \texttt{dfm} (phase P9): \textbf{pass} after 7 attempt(s); last 2026-12-27T10:58:21, failing 0 of 11.
+Gate \texttt{dfm} (phase P9): \textbf{pass} after 9 attempt(s); last 2026-12-27T18:20:50, failing 0 of 11.
 DFM findings by severity: info: 7, warning: 4.
 \subsection*{Fabrication outputs}
 Exported layers: F.Cu, B.Cu, F.Silkscreen, B.Silkscreen, F.Mask, B.Mask, F.Paste, B.Paste, Edge.Cuts.
@@ -355,8 +357,9 @@ Type-A-AF90 & J4 & USB-A-TH\_U-A-24DD-Y-13 & C53207796 \\
 2N7002 & Q1 & SOT-23-3\_L2.9-W1.3-P1.90-LS2.4-BR & C8545 \\
 10k & R1 & R0603 & C25804 \\
 1.2k & R2 & R0603 & C22765 \\
-1k & R3,R5,R7 & R0603 & C21190 \\
-51k & R4 & R0603 & C23196 \\
+1.8k & R3 & R0603 & C4177 \\
+68k & R4 & R0603 & C23231 \\
+1k & R5,R7 & R0603 & C21190 \\
 470R & R6 & R0603 & C23179 \\
 100k & R8,R9 & R0603 & C25803 \\
 200k & R10 & R0603 & C25811 \\
@@ -500,6 +503,17 @@ MSXC61CN3302MR & U3 & SOT-23-3\_L2.9-W1.6-P1.90-LS2.8-BR & C45367187 \\
 2026-12-27T10:58:39 & sim & pass & 0/1 \\
 2026-12-27T10:59:03 & verify & pass & 0/16 \\
 2026-12-27T11:04:04 & drc & pass & 0/0 \\
+2026-12-27T18:10:46 & erc & pass & 0/0 \\
+2026-12-27T18:11:18 & sim\_due & pass & 0/0 \\
+2026-12-27T18:12:01 & sim & pass & 0/1 \\
+2026-12-27T18:12:24 & place & pass & 0/0 \\
+2026-12-27T18:12:57 & drc\_routed & pass & 0/0 \\
+2026-12-27T18:13:51 & verify & pass & 0/16 \\
+2026-12-27T18:14:48 & dfm & pass & 0/11 \\
+2026-12-27T18:14:54 & drc & pass & 0/0 \\
+2026-12-27T18:17:21 & verify & pass & 0/16 \\
+2026-12-27T18:20:50 & dfm & pass & 0/11 \\
+2026-12-27T18:21:37 & verify & pass & 0/16 \\
 \hline
 \end{longtable}
 }
@@ -529,52 +543,52 @@ MSXC61CN3302MR & U3 & SOT-23-3\_L2.9-W1.6-P1.90-LS2.8-BR & C45367187 \\
 \hshead{File} & \hshead{Size} & \hshead{Note} \\
 \hline
 \endhead
-\texttt{state.json} & 70,499 B &  \\
-\texttt{kicad/PCB-0021-A\_lipo-boost.kicad\_pcb} & 351,489 B &  \\
-\texttt{kicad/PCB-0021-A\_lipo-boost.kicad\_sch} & 149,361 B &  \\
-\texttt{fab/PCB-0021-A\_lipo-boost\_gerbers.zip} & 78,915 B &  \\
-\texttt{fab/BOM.csv} & 988 B &  \\
+\texttt{state.json} & 83,446 B &  \\
+\texttt{kicad/PCB-0021-A\_lipo-boost.kicad\_pcb} & 351,490 B &  \\
+\texttt{kicad/PCB-0021-A\_lipo-boost.kicad\_sch} & 150,450 B &  \\
+\texttt{fab/PCB-0021-A\_lipo-boost\_gerbers.zip} & 78,917 B &  \\
+\texttt{fab/BOM.csv} & 1,006 B &  \\
 \texttt{fab/CPL.csv} & 1,138 B &  \\
 \texttt{brief/brief.md} & 705 B &  \\
-\texttt{requirements.md} & 4,033 B &  \\
-\texttt{architecture/blocks.md} & 2,600 B &  \\
+\texttt{requirements.md} & 4,207 B &  \\
+\texttt{architecture/blocks.md} & 2,610 B &  \\
 \texttt{architecture/constraints.json} & 2,853 B &  \\
-\texttt{architecture/power\_tree.md} & 827 B &  \\
+\texttt{architecture/power\_tree.md} & 933 B &  \\
 \texttt{architecture/sheets.md} & 996 B &  \\
 \texttt{architecture/stackup.md} & 880 B &  \\
 \texttt{reports/C45367187-fp.svg} & 1,502 B &  \\
 \texttt{reports/C54313-fp.svg} & 6,577 B &  \\
 \texttt{reports/C919459-fp.svg} & 2,543 B &  \\
-\texttt{reports/bom\_cpl.json} & 51,088 B &  \\
-\texttt{reports/erc-waivers.md} & 1,017 B &  \\
-\texttt{reports/erc.json} & 1,324 B &  \\
+\texttt{reports/bom\_cpl.json} & 66,152 B &  \\
+\texttt{reports/erc-waivers.md} & 1,016 B &  \\
+\texttt{reports/erc.json} & 966 B &  \\
 \texttt{reports/fab\_export.json} & 2,785 B &  \\
 \texttt{reports/fp\_verify-C45367187.json} & 939 B &  \\
 \texttt{reports/fp\_verify-C54313.json} & 939 B &  \\
 \texttt{reports/fp\_verify-C919459.json} & 972 B &  \\
 \texttt{reports/gate-dfm.json} & 13,596 B &  \\
-\texttt{reports/gate-drc.json} & 1,505 B &  \\
+\texttt{reports/gate-drc.json} & 1,463 B &  \\
 \texttt{reports/gate-drc\_routed.json} & 1,456 B &  \\
 \texttt{reports/gate-erc.json} & 1,324 B &  \\
 \texttt{reports/gate-place.json} & 2,353 B &  \\
 \texttt{reports/gate-sim.json} & 1,726 B &  \\
 \texttt{reports/gate-sim\_due.json} & 1,060 B &  \\
-\texttt{reports/gate-verify.json} & 28,780 B &  \\
+\texttt{reports/gate-verify.json} & 28,573 B &  \\
 \texttt{reports/layer\_views.json} & 439 B &  \\
-\texttt{reports/netlist\_audit.json} & 3,527 B &  \\
+\texttt{reports/netlist\_audit.json} & 3,625 B &  \\
 \texttt{reports/p3-screen.json} & 7,460 B &  \\
 \texttt{reports/place\_edit.json} & 410 B &  \\
 \texttt{reports/render.json} & 666 B &  \\
-\texttt{reports/review-board.md} & 6,161 B &  \\
-\texttt{reports/review-schematic.json} & 1,410 B &  \\
-\texttt{reports/review-schematic.md} & 1,077 B &  \\
+\texttt{reports/review-board.md} & 6,565 B &  \\
+\texttt{reports/review-schematic.json} & 1,400 B &  \\
+\texttt{reports/review-schematic.md} & 1,079 B &  \\
 \texttt{reports/route\_edit.json} & 527 B &  \\
 \texttt{reports/route\_style.json} & 1,346 B &  \\
-\texttt{reports/schematic.pdf} & 174,653 B &  \\
+\texttt{reports/schematic.pdf} & 174,651 B &  \\
 \texttt{reports/silk\_place.json} & 1,223 B &  \\
-\texttt{reports/verify-waivers.json} & 747 B &  \\
-\texttt{reports/verify.json} & 38,642 B &  \\
-\texttt{reports/verify\_all.json} & 38,642 B &  \\
+\texttt{reports/verify-waivers.json} & 887 B &  \\
+\texttt{reports/verify.json} & 38,857 B &  \\
+\texttt{reports/verify\_all.json} & 38,857 B &  \\
 \hline
 \end{longtable}
 }

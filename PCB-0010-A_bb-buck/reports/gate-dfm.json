@@ -4,7 +4,7 @@
   "phase": "P9",
   "tool": "dfm",
   "input": "kicad/PCB-0010-A_bb-buck.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
+  "input_digest": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -68,11 +68,11 @@
       "refs": [
         "R1"
       ],
-      "msg": "R1 (+5V end 3.35 mm of copper leaving it, /FB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "msg": "R1 (+5V end 3.55 mm of copper leaving it, /FB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
       "source": "check.dfm",
       "items": [
         {
-          "msg": "R1 (+5V end 3.35 mm of copper leaving it, /FB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "msg": "R1 (+5V end 3.55 mm of copper leaving it, /FB end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
           "pos": [
             40.37,
             46.91
@@ -83,7 +83,7 @@
       "pad": "1",
       "heavy_net": "+5V",
       "light_net": "/FB",
-      "heavy_mm": 3.35,
+      "heavy_mm": 3.55,
       "light_mm": 0.2
     },
     {
@@ -99,7 +99,7 @@
         "C7",
         "R2"
       ],
-      "msg": "the GND pour on F.Cu joins one end of 2 0603-or-smaller chip(s) with far more copper than their other end (C7, R2): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (zone connect thermal), or match the other end",
+      "msg": "the GND pour on F.Cu joins one end of 2 0603-or-smaller chip(s) with far more copper than their other end (C7, R2): the pour pulls heat from that end at reflow and the part can stand up on the other - give those pads a thermal relief (place_edit set_pad zone_connection thermal with --refill, which refuses one that starves the pad or splits the pour; then rerun check_current, as the pour can get narrower), or match the other end",
       "source": "check.dfm",
       "items": [
         {
@@ -179,6 +179,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -203,6 +204,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -227,6 +229,7 @@
       "netlist",
       "teardrop",
       "tombstone",
+      "iron_room",
       "dead_island",
       "tht_solder",
       "pour_edge",
@@ -244,9 +247,10 @@
     }
   },
   "input_hashes": {
-    "pcb": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
-    "sch": "sexpr_no_uuid:4a43cba5ce548d95efb63506dc8d2ff9f22d2ddb4148c94aa3e163979b020f6e",
-    "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59"
+    "pcb": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
+    "sch": "sexpr_no_uuid:364658341078579e6753f7261d1be7381608b174bcdc23f7c5b3d9860b24fc97",
+    "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59",
+    "dfm_waivers": null
   },
   "record_result": {
     "ok": true,
@@ -254,11 +258,12 @@
     "workspace": "PCB-0010-A_bb-buck",
     "gate": "dfm",
     "status": "pass",
-    "attempts": 7,
+    "attempts": 9,
     "inputs": {
-      "pcb": "sexpr_no_uuid:b9fe6b932913228306c174257fb070427dca2fad5067acf54c06de3b67b5088e",
-      "sch": "sexpr_no_uuid:4a43cba5ce548d95efb63506dc8d2ff9f22d2ddb4148c94aa3e163979b020f6e",
-      "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59"
+      "pcb": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
+      "sch": "sexpr_no_uuid:364658341078579e6753f7261d1be7381608b174bcdc23f7c5b3d9860b24fc97",
+      "parts": "json_canonical:56a82bc730a78c60bb401456010ecbfd6db8308242ac2488fa27fae5205b8e59",
+      "dfm_waivers": null
     }
   }
 }

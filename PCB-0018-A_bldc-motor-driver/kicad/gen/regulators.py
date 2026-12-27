@@ -142,7 +142,7 @@ def build() -> schlib.Sheet:
     # Type-3 ripple injection (LM5164 DS 6.3.1: COT needs >=20 mV in-phase
     # ripple at FB; an all-ceramic output gives ~1-2 mV). RA/CA filter the
     # inductor voltage, CB couples it onto FB. tau = 100k * 2.2nF = 220 us:
-    # (VIN-VOUT)*tON/tau = 28 mV at VM 10 V, 45 mV at 28 V, 49 mV at 45 V.
+    # (VIN-VOUT)*tON/tau = 29 mV at VM 10 V, 47 mV at 28 V, 49 mV at 45 V.
     sh.add_component(f"{FP}:0603WAF1003T5E", "R206", "100k",
                      at=(215.9, 50.8), footprint=R0603)
     sh.wire_pins("R206", {"1": "BUCK_SW", "2": "RIPPLE_INJ"})

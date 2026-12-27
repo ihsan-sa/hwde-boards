@@ -19,7 +19,7 @@ def draw(p):
     s.wire(d["4"].left(1), d["5"].left(1), d["6"].left(1))
     s.wire(d["5"], d["5"].left(1))
     s.wire(d["6"], d["6"].left(1))
-    e = s.ic("D7", v.right(8).down(7), left="1 2", right="3", w=6, pin="1", says={"1": "CC1", "2": "CC2", "3": "GND"})
+    e = s.pair("D7", v.right(8).down(7), ends="1 2", joined="3", kind="tvs")
     for pin, to, out in (("A5", "1", 3), ("B5", "2", 2)):
         turn = j[pin].right(out)
         s.wire(j[pin], turn, turn.to_y(e[to]), e[to])

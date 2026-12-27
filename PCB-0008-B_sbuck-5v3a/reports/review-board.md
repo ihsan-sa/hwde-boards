@@ -1,11 +1,11 @@
 # P8 board review - sbuck-5v3a (fresh context, adversarial)
 
-> **2026-12-27:** R5, C2, C3, J1 and J2 have changed since this was written, and the pictures in `renders/` were drawn again. What is no longer true below:
+> **2026-12-27:** C2, C3, C14, J1 and J2 have changed since this was written, and the pictures in `renders/` were drawn again. What is no longer true below:
 >
 > - The review calls the wire side of J1 and J2 right. It was backwards. J1 is at 90 and J2 at 270 now, and pin 1 is GND
 >   on both. The + and - printed on the board didn't move.
-> - R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6, beside R6 now. The loop and load step numbers are about the old
->   values. The new ones are in `kicad/gen/root.py`, section 2.8.
+> - C2 is 2.2nF, C3 is 10pF across R6, beside R6 now, and C14 is a 220 uF polymer on its own land. The loop and load
+>   step numbers are about the old parts. The new ones are in `kicad/gen/root.py`, section 2.9.
 > - The IR drop was measured again: `reports/p8_irdrop.json`.
 
 Reviewer did not place, route or fix this board. Every geometric number below was

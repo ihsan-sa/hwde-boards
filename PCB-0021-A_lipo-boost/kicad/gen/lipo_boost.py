@@ -25,7 +25,8 @@ s = schlib.Sheet(NAME, title="PCB-0021-A lipo-boost", paper="A3", pwr_base=100)
 
 R = {  # value -> (lib symbol, lcsc)
     "10k": ("0603WAF1002T5E", "C25804"), "1k": ("0603WAF1001T5E", "C21190"),
-    "1.2k": ("0603WAF1201T5E", "C22765"), "51k": ("0603WAF5102T5E", "C23196"),
+    "1.8k": ("0603WAF1801T5E", "C4177"),
+    "1.2k": ("0603WAF1201T5E", "C22765"), "68k": ("0603WAF6802T5E", "C23231"),
     "470R": ("0603WAF4700T5E", "C23179"), "100k": ("0603WAF1003T5E", "C25803"),
     "200k": ("0603WAF2003T5E", "C25811"), "27k": ("0603WAF2702T5E", "C22967"),
     "0R": ("0603WAF0000T5E", "C21189"),
@@ -81,8 +82,8 @@ s.place_ic_with_decoupling(
             "16": "ISET", "10": "OUT", "2": "BAT", "8": "VSS"})
 res("R1", "10k", 177.8, 127.0, "TS", "GND")     # no NTC: fixed 10k
 res("R2", "1.2k", 203.2, 127.0, "ILIM", "GND")   # ILIM mode input limit
-res("R3", "1k", 228.6, 127.0, "ISET", "GND")     # fast charge ~0.89 A
-res("R4", "51k", 254.0, 127.0, "TMR", "GND")     # safety timers
+res("R3", "1.8k", 228.6, 127.0, "ISET", "GND")   # fast charge ~0.49 A (1k, 0.89 A, until 2026-12-27: U1 got too hot)
+res("R4", "68k", 254.0, 127.0, "TMR", "GND")     # safety timers: 9.1 h for a charge (51k, 6.8 h, until 2026-12-27)
 
 # ---- U2 TPS61023 boost ----
 LCSC["U2"] = "C919459"

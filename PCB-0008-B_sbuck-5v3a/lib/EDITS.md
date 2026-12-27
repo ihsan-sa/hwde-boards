@@ -130,8 +130,7 @@ Orchestrator-approved edits only.
   `0603WAF1402T5E` (old R5/Rcomp, 14 k), `CL10C470JB8NNNC` (old C3, 47 pF).
 - **Safety check performed before removing anything:** confirmed all four LCSC ids
   (C1509621, C723484, C22803, C1671) are absent from the current `parts.json` (already
-  retired there; C1671 came back as C3 on 2026-12-27, and the sheet draws it with
-  `kicad/drawn.kicad_sym`, so its symbol wasn't needed here). Then grepped `sbuck-5v3a.kicad_sch` directly for all four symbol names
+  retired there). Then grepped `sbuck-5v3a.kicad_sch` directly for all four symbol names
   - **zero hits**, neither as a placed `lib_id` instance nor as a leftover cached
   `lib_symbols` entry. Their shared footprints (`R0603`, `C0603`) stay in active use by
   other still-live parts, so nothing is orphaned on the footprint side either.
@@ -324,7 +323,7 @@ after** - confirms nothing else on the board moved, connected, or disconnected.
 | C0603 | C1, C2, C3, C9 | 1.60 x 0.80 | 2.70 x 1.40 |
 | C0805 | C15 | 2.00 x 1.24 | 4.00 x 1.90 |
 | C1206 | C5 to C8, C16 | 3.20 x 1.60 | 5.20 x 2.30 |
-| C1210 | C10 to C14 | 3.20 x 2.50 | 5.20 x 3.20 |
+| C1210 | C10 to C13 | 3.20 x 2.50 | 5.20 x 3.20 |
 | CAP-SMD_BD6.3-L6.5-W6.5-LS7.2-FD | C4 | 6.50 x 6.50 | 9.40 x 6.50 |
 | IND-SMD_L11.5-W10.0 | L1 | 11.50 x 10.00 | 14.40 x 10.00 |
 | LED0805-R-RD | D1 | 2.00 x 1.25 | 3.60 x 1.90 |
@@ -335,3 +334,16 @@ after** - confirms nothing else on the board moved, connected, or disconnected.
 | SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL | Q1 | 4.90 x 3.90 | 4.90 x 7.50 |
 
 J1's, J2's and F1's outlines were big enough already. No two outlines on the board overlap.
+
+## Edit 8. 2026-12-27: C14's own land, `CP_3528-21_T520B_KemetLand`
+
+- **Who:** agent a47e5. No orchestrator signed this one.
+- **Why:** C14 was the fifth 22 uF ceramic, in a 1210 case. It is a 220 uF polymer now, KEMET T520B227M006ATE035
+  (LCSC C212685), in KEMET's case B (EIA 3528-21).
+- **Where the numbers come from:** KEMET's own drawing, T2076_T52X-530 of 2026-12-03, p. 37, table 2, density level B.
+  W is 2.23, L is 1.80, S is 1.12 and the outline is 5.22 x 3.50 mm. So the pads are 1.80 x 2.23 mm and their centres
+  are 2.92 mm apart.
+- **Which way round:** pin 1 is +, and the silk marks it. On the board pin 1 is on +5V and pin 2 is on GND.
+- It was drawn by hand. `lib_pull.py` on C212685 brings EasyEDA's land, not this one.
+- **3D model:** KiCad's own, `CP_EIA-3528-21_Kemet-B`, named and not copied. Its stripe is over pin 1. KEMET's stripe
+  marks + (same datasheet, p. 43).

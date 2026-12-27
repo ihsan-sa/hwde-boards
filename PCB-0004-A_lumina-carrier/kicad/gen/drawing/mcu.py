@@ -43,7 +43,7 @@ def draw(p):
     s = p.section("light", "5  Status light", "On when STATUS is high.")
     c = s.chain((0, 0), ["R102", "D30"], gap=1)
     s.label(c[0].start, "right")
-    s.note("(3.3 V - 2.1 V) / 330R = 3.6 mA.")
+    s.note("(3.3 V - 2.8 V) / 330R = 1.5 mA.")
 
     s = p.section("prot", "6  Pin protection", "These wires leave the board or come from the 48 V switch.")
     for y, r, d in ((0, "R103", "D31"), (8, "R104", "D32"), (16, "R105", None)):

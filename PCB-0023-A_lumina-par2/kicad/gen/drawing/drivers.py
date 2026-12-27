@@ -107,10 +107,10 @@ def draw(p):
     t = off_time(12)
     s.table([("What", "Sum", "Where the numbers come from"),
              ("Peak current", f"4.94 V x 1k / 4.9k = 1.008 V.  1.008 V / 5 / 0.25 ohm = {PEAK:.2f} A", "1/5: datasheet. 0.25 ohm: R100 to R103 in parallel"),
-             ("Off time, 12 V LED", f"52.1k x 120 pF x ln(11.0 / 9.8) = {t:.2f} us", "52.1k: R108 and R109. 120 pF: C103 + 20 pF in the chip. 11.0 V: what they pull to"),
+             ("Off time, 12 V LED", f"52.1k x 120 pF x ln(11.0 / 9.76) = {t:.2f} us", "52.1k: R108 and R109. 120 pF: C103 + 20 pF in the chip. 11.0 V: what they pull to"),
              ("Ripple, 12 V LED", f"(12 V + 0.5 V) x {t:.2f} us / 47 uH = {ripple(12):.2f} A", "0.5 V: about what a diode drops"),
              ("Average, 12 V LED", f"{PEAK:.2f} A - {ripple(12):.2f} A / 2 = {PEAK - ripple(12) / 2:.2f} A", ""),
              ("Starts, stops", "1.243 V x 130k / 10k = 16.2 V.  16.2 V - 22 uA x 120k = 13.5 V", "1.243 V and 22 uA: datasheet"),
-             ("350 mA instead of 700", "Change R110 to 7.5k (LED under 3 V) or 8.2k (3 V and more)", "design notes")], title="Sums")
+             ("350 mA instead of 700", "Change R110 to 6.2k (LED under 3 V) or 7.5k (3 V and more)", "design notes. The values printed at R110 are older")], title="Sums")
     xs = [2 + 0.25 * i for i in range(41)]
     p.rows(["ch1", "ch2"], ["ch3", "ch4"], ["j", "how"])

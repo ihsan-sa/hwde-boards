@@ -9,7 +9,9 @@
 * Every switching cycle is simulated: the clock turns the top switch on, and it goes off when
 * coil current x 0.089 V/A + ramp reaches COMP. At light load the bottom switch stops at zero
 * current and the chip skips pulses while COMP sits on its lower limit.
-* 62.7 uF is what is left of C10 to C14 (5 x 22 uF) at 5 V, hot and aged (FINAL-NUMBERS.md).
+* Output capacitors (co, cp and rp below): C10 to C13 are 4 x 22 uF, and at 5 V, hot and aged,
+* 50.2 to 77.4 uF is left. C14 is a 220 uF polymer, 141 to 370 uF and 8 to 70 mOhm over its life.
+* u1_loop.cir says where these come from. Each chip has the ones that are worst for it.
 * C15 (4.7 uF) and the LED are left out. The output is read through 1 us.
 * U1, from the datasheet DS41976: 0.089 V/A, 500 kHz with R4 = 200k, 75 and 45 mOhm switches.
 * The datasheet gives different chips, so each one is in here:
@@ -18,18 +20,26 @@
 *         24 uA. Our fit, not numbers from the maker.
 *   F     our fit to its loop plot (Fig. 29): gm 0.26 mS, ramp 0.28 V
 *   P     the printed numbers: gm 0.15 mS (p.18), ramp 1.87 V per cycle (Fig. 3)
+*   Q     P again, with the largest capacitors. They make it the slowest to come back.
 *
-* Read it like this:
-*   A, B, F  dip and overshoot stay under 200 mV, and the dip is back inside 2 % in 100 us.
-*            With every part at its worst value F dips 202 mV, A and B 165 (run apart from this
-*            deck: sim_run's own worst case run does not load the latch models used here).
-*   P        misses the 200 mV: 323 mV down, 272 up. No R5, C2, C3 that keeps the loop stable
-*            gets a chip like that under it, so its two limits only warn.
-*   3 A to 0 A, all chips: U1 cannot pull the output down. After the overshoot only the LED (1 mA)
-*            does, so it takes milliseconds to be back inside 2 %, not 100 us. No R5, C2 or C3
-*            changes that. No limit here checks it.
-* Wrong value, tried: R5 = 14k, the datasheet's own row for 2 x 22 uF, trips the 200 mV.
-.param R5=36k C2=2.2n C3=47p R6=105k R7=20k L1=6.8u
+* What it gives, in mV down and up:
+*   as drawn                         A  86/81   B  87/79   F  99/102   P 157/157
+*   every part at its worst value    A  94/92   B  95/89   F 105/108   P 174/166
+* The second row is 256 runs apart from this deck: sim_run's own worst case run does not load the
+* latch models used here.
+* Back within 2 %: A, B and F in 55 us at most. Q in 99 us, and in 115 us with every part at its
+* worst value. That is 15 us over the 100 us. The 5 V is at 4.89 V then.
+* 3 A to 0 A: A, B and F stay under 5.10 V, the 2 %. P and Q go up to 5.148 V. U1 cannot pull the
+* output down, only the LED (1 mA) does, so they take up to 10 ms to be back under 5.10 V, not
+* 100 us. No value of R5, C2 or C3 changes that, and no limit here checks it.
+* requirements.md asks for the 200 mV at 12 V in. At 7 V in, A, B and F dip 143 mV at most, and 158
+* with their worst parts. P dips 402 mV, and 430 with its worst parts: COMP has to rise 0.83 V to
+* give 3 A there, against 0.26 V at 12 V, because the ramp runs for three quarters of the cycle. As
+* drawn, P is under 200 mV from 11 V up. At 18 V in every chip is under 100 mV.
+* Wrong parts, tried: R5 = 36k with C3 = 47p, the values until today, gives P 238/251. C14 missing
+* gives P 279/246. R5 = 14k, C2 = 3.3n, C3 = 47p, the datasheet's own row for 2 x 22 uF, gives
+* A 281/226.
+.param R5=75k C2=2.2n C3=10p R6=105k R7=20k L1=6.8u
 .param Ri=0.089 Ts=2u
 
 Vin vin 0 12
@@ -46,7 +56,7 @@ Vrp rp 0 PULSE(0 1 0 1.99u 4n 1n 2u)
 .model NAN2 d_nand(rise_delay=1n fall_delay=1n)
 .model INV d_inverter(rise_delay=1n fall_delay=1n)
 
-.subckt CHIP vin ck rp o gm=0.15m se=1.87 lo=0.846 im=1 co=62.7u
+.subckt CHIP vin ck rp o gm=0.15m se=1.87 lo=0.846 im=1 co=50.2u cp=141u rp=8m
 Sh vin sw g 0 SWH
 Dl 0 sw DID
 L1 sw k {L1} ic=0
@@ -54,6 +64,8 @@ Vil k m 0
 Rdcr m out 18.5m
 Resr out y 0.5m
 Cout y 0 {co} ic=5
+Rpol out yp {rp}
+C14 yp 0 {cp} ic=5
 Iload out 0 PWL(0 0 300u 0 301.2u 3 800u 3 801.2u 0)
 R6 out fb {R6}
 C3 out fb {C3} ic=4.2
@@ -80,10 +92,11 @@ Rf out o 1k
 Cf o 0 1n ic=5
 .ends
 
-XA vin ck rp a CHIP gm=0.311m se=0.253 lo=0.054 im=21.4u
-XB vin ck rp b CHIP gm=0.360m se=0.306 lo=0.080 im=23.8u
+XA vin ck rp a CHIP gm=0.311m se=0.253 lo=0.054 im=21.4u  rp=70m
+XB vin ck rp b CHIP gm=0.360m se=0.306 lo=0.080 im=23.8u  rp=70m
 XF vin ck rp f CHIP gm=0.264m se=0.278 lo=0.058 im=202.7u
 XP vin ck rp p CHIP gm=0.150m se=1.87 lo=0.846 im=1
+XQ vin ck rp q CHIP gm=0.150m se=1.87 lo=0.846 im=1  co=77.4u cp=370u
 
 .options method=gear reltol=1e-3 abstol=1n vntol=10u
 .tran 50n 1300u 0 10n uic
@@ -123,4 +136,5 @@ XP vin ck rp p CHIP gm=0.150m se=1.87 lo=0.846 im=1
 .meas tran hi_p MAX v(p) from=901u to=1299u
 .meas tran hu_p MAX v(p) from=400u to=799u
 .meas tran lu_p MIN v(p) from=901u to=1299u
+.meas tran lo_q MIN v(q) from=400u to=799u
 .end

@@ -11,9 +11,9 @@ A small 2-layer board that runs a 5 V / 1 A USB gadget from a single-cell LiPo a
 - LEDs: charge (CHG), done (DONE), low-battery (LBO).
 
 ## 3. Power
-- Input: USB 5 V (4.5-5.5 V), up to ~1.5 A draw (1 A charge plus load).
+- Input: USB 5 V (4.5-5.5 V), up to ~1.5 A draw (the charge current plus the load).
 - Cell: 1S LiPo 3.0-4.2 V, assumed protected (own protection circuit).
-- Charge current: 1 A default (Answers Q2), CC/CV 4.2 V, termination ~10% of set current.
+- Charge current: 0.49 A typical, 0.44 to 0.55 A (R3 = 1.8 k, Answers Q2), CC/CV 4.2 V, termination ~10% of set current. For a cell of 550 mAh to about 2.5 Ah.
 - Output: 5 V at 1 A continuous from a synchronous boost; at 3.2 V cell that is ~2 A input, GUESS peak switch current ~3 A.
 - Load sharing: output stays up when USB present (ideal-diode / power-path, Answers Q4).
 - Low-battery threshold ~3.2 V (Answers Q5). Rail budget guesses: LED current ~1-2 mA each.
@@ -33,7 +33,7 @@ Quantity 5 boards (ASSUMED, prototype). Target unit cost under about USD 8 assem
 JLCPCB PCBA, single-sided assembly preferred (top), prefer basic/preferred library parts; through-hole USB-A and JST may be hand-fitted or JLC THT.
 
 ## 8. Compliance/safety flags
-- Battery: 1S LiPo, 4.2 V charge, up to 1 A charge current: YES. Cell assumed protected; board gives no cell protection beyond charger limits.
+- Battery: 1S LiPo, 4.2 V charge, up to 0.55 A charge current: YES. Cell assumed protected; board gives no cell protection beyond charger limits.
 - High current: boost input ~2-3 A peak: below the 3 A flag in steady state but near it; layout must use wide power traces.
 - NTC thermistor: absent (Answers Q6).
 - No mains, no motors, no >30 V, no RF.
@@ -46,7 +46,7 @@ All answered below as PROVISIONAL delegate answers (owner delegated all choices,
 ## Answers
 All PROVISIONAL (delegate answers, owner not asked).
 1. Input connector: micro-B, cheaper and reference-like; no CC resistors needed. PROVISIONAL.
-2. Charge current: 1 A default, set by a programming resistor on the charger. PROVISIONAL.
+2. Charge current: 0.49 A, set by R3 on the charger. It was 1 A in the first answer and 0.89 A as first drawn. Lowered on 2026-12-27, because the charger got too hot. PROVISIONAL.
 3. Cell: assumed to have its own protection circuit (PCM); JST-PH polarity per Adafruit convention (pin 1 +, to be stated in the design and silk-marked). PROVISIONAL.
 4. Load sharing: ideal-diode/power-path via a P-MOSFET or Schottky from the charger/cell node, choice left to architecture. PROVISIONAL.
 5. Low-battery LED lights at about 3.2 V cell. PROVISIONAL.

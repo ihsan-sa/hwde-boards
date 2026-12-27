@@ -4,7 +4,7 @@
   "phase": "P8",
   "tool": "verify",
   "input": "kicad/PCB-0008-B_sbuck-5v3a.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
+  "input_digest": "sexpr_no_uuid:5f64fd2d31eb40e1d0f36f7392d08e0062f564386a22c0e369a6bdc9cec943ae",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -2406,7 +2406,7 @@
         }
       ],
       "kind": "thermal_hot_unmarked",
-      "surface_c": 69.7865
+      "surface_c": 69.7958
     },
     {
       "check": "check_route_style",
@@ -3071,36 +3071,6 @@
   ],
   "waived_count": 0,
   "waived": [],
-  "waivers_unmatched": [
-    {
-      "index": 0,
-      "waiver": {
-        "check": "check_pdn",
-        "kind": null,
-        "net": "+5V",
-        "refs": null,
-        "pos": null,
-        "split": null
-      },
-      "problem": "waiver 0 [check=check_pdn net=+5V] matches no finding; the report has no finding of that check/kind"
-    },
-    {
-      "index": 1,
-      "waiver": {
-        "check": "check_pdn",
-        "kind": null,
-        "net": "GND",
-        "refs": null,
-        "pos": null,
-        "split": null
-      },
-      "problem": "waiver 1 [check=check_pdn net=GND] matches no finding; the report has no finding of that check/kind"
-    }
-  ],
-  "waivers_not_release_ready": [
-    0,
-    1
-  ],
   "coverage": {
     "strict": false,
     "required": [
@@ -3251,6 +3221,8 @@
       "check_fp_attr",
       "check_fp_geometry",
       "check_fp_package",
+      "check_model_fit",
+      "check_model_paths",
       "check_mounting",
       "check_pin_caps",
       "check_power_path",
@@ -3284,8 +3256,6 @@
       "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
       "check_length_groups": "no length_groups in constraints",
       "check_mate_pins": "no mating_pairs compared, no identical unkeyed connectors, no standard header on B.Cu and no single-row unkeyed connector",
-      "check_model_fit": "no 3D model could be read",
-      "check_model_paths": "no 3D model on the board",
       "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
       "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
       "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
@@ -3317,7 +3287,6 @@
         "C11",
         "C12",
         "C13",
-        "C14",
         "C15",
         "C16",
         "C2",
@@ -3413,7 +3382,8 @@
         ]
       },
       "check_fp_package": {
-        "the package names give only a mount": 4
+        "the package names give only a mount": 4,
+        "the part's package name is not read": 1
       },
       "check_mate_pins": [
         "J1, J2 (CONN-TH_2P-P5.08_DB128L-5.08-2P): no connector family knows this footprint, so a plug in the wrong one was not judged"
@@ -3433,43 +3403,43 @@
     }
   },
   "input_hashes": {
-    "pcb": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
-    "sch": "sexpr_no_uuid:c955ff691aa7e1528fed8d231e8d8554df1b3e586181fadc02d68d5f046a8704",
+    "pcb": "sexpr_no_uuid:5f64fd2d31eb40e1d0f36f7392d08e0062f564386a22c0e369a6bdc9cec943ae",
+    "sch": "sexpr_no_uuid:d26beb07ca54025a7f5030d9fc2be869cdb99d9646d4e98cd7021f8123ff4402",
     "pro": "json_canonical:717197910ee58e17b4ed20981b8c871fdfb558a9240454678b6c16c8e14394ad",
     "dru": "text_eol:94389822352076845504214314454e02fd53452845b448fd7c5db80e168d3dc6",
-    "netlist": "netlist_canonical:4c0b577b3438bca83044e6673e7342856f9be33d42349b37fd196b1e1a445de6",
-    "constraints": "json_canonical:03175cfccc4c23e48b062904c678d673a110cbe0ce7723b3c86647204f403852",
+    "netlist": "netlist_canonical:df789010cf686554b263320475b0514851777ea9004b7cab5f9736e8467a9b05",
+    "constraints": "json_canonical:54921b1622a2fa5a517ea2c78a11eb93cfd43200ee0963eb17b666c1f95a8040",
     "decoupling": "json_canonical:0768feecc0273397a722601b543aa284770fca455c08c6e38b20d1853774ad3a",
     "parts": null,
-    "parts_dir": "dir_text:4aca48a6d3484e5e3d814cdf0fd0f41f178cd375575f5eaacead1de0b639be85",
+    "parts_dir": "dir_text:b00f29c5254eb17fc7fce7848d26fcc12b6f4c4f8f971fd1782233d0a5026dda",
     "power_tree": "text_eol:0c7be379c315f2f954a1d8b75879316d1b12d7bca68425b7d562b0aebcf3b2a4",
     "waivers": null,
-    "bom": "text_eol:805934faedf5e0f53e387e6bc148ed42d50e80ed73c6e1324c91e170a9db459a",
-    "bom_full": "text_eol:133ac3799c600948d4553e04a5642d7a2d0228e3d3db42d07df69be1cb842a2c",
-    "cpl": "text_eol:4c097f3f68a678632ff48fc286ea9dc5da0cfe1da64f54887eae3dc6762a4782"
+    "bom": "text_eol:e3763cb4c6bb69ee446a726c80a3cbe4c73a958fec497b760d3c37841033e055",
+    "bom_full": "text_eol:e08bfde25612c618b25289a6e0df1ea6cfafee12c29f9d2fef26cbe0f44b4a0b",
+    "cpl": "text_eol:19ae8adf909b4d3cdeb732b50b652db56f93d970bc0b462a37114f0abf3b8fcf"
   },
   "record_result": {
     "ok": true,
     "recorded": true,
-    "workspace": ".",
+    "workspace": "PCB-0008-B_sbuck-5v3a",
     "gate": "verify",
     "status": "pass",
-    "attempts": 7,
+    "attempts": 15,
     "inputs": {
-      "pcb": "sexpr_no_uuid:3c2270c7bea489249c7219c0a8b6c9056ed2646f8ba46e44322baf070ec1056d",
-      "sch": "sexpr_no_uuid:c955ff691aa7e1528fed8d231e8d8554df1b3e586181fadc02d68d5f046a8704",
+      "pcb": "sexpr_no_uuid:5f64fd2d31eb40e1d0f36f7392d08e0062f564386a22c0e369a6bdc9cec943ae",
+      "sch": "sexpr_no_uuid:d26beb07ca54025a7f5030d9fc2be869cdb99d9646d4e98cd7021f8123ff4402",
       "pro": "json_canonical:717197910ee58e17b4ed20981b8c871fdfb558a9240454678b6c16c8e14394ad",
       "dru": "text_eol:94389822352076845504214314454e02fd53452845b448fd7c5db80e168d3dc6",
-      "netlist": "netlist_canonical:4c0b577b3438bca83044e6673e7342856f9be33d42349b37fd196b1e1a445de6",
-      "constraints": "json_canonical:03175cfccc4c23e48b062904c678d673a110cbe0ce7723b3c86647204f403852",
+      "netlist": "netlist_canonical:df789010cf686554b263320475b0514851777ea9004b7cab5f9736e8467a9b05",
+      "constraints": "json_canonical:54921b1622a2fa5a517ea2c78a11eb93cfd43200ee0963eb17b666c1f95a8040",
       "decoupling": "json_canonical:0768feecc0273397a722601b543aa284770fca455c08c6e38b20d1853774ad3a",
       "parts": null,
-      "parts_dir": "dir_text:4aca48a6d3484e5e3d814cdf0fd0f41f178cd375575f5eaacead1de0b639be85",
+      "parts_dir": "dir_text:b00f29c5254eb17fc7fce7848d26fcc12b6f4c4f8f971fd1782233d0a5026dda",
       "power_tree": "text_eol:0c7be379c315f2f954a1d8b75879316d1b12d7bca68425b7d562b0aebcf3b2a4",
       "waivers": null,
-      "bom": "text_eol:805934faedf5e0f53e387e6bc148ed42d50e80ed73c6e1324c91e170a9db459a",
-      "bom_full": "text_eol:133ac3799c600948d4553e04a5642d7a2d0228e3d3db42d07df69be1cb842a2c",
-      "cpl": "text_eol:4c097f3f68a678632ff48fc286ea9dc5da0cfe1da64f54887eae3dc6762a4782"
+      "bom": "text_eol:e3763cb4c6bb69ee446a726c80a3cbe4c73a958fec497b760d3c37841033e055",
+      "bom_full": "text_eol:e08bfde25612c618b25289a6e0df1ea6cfafee12c29f9d2fef26cbe0f44b4a0b",
+      "cpl": "text_eol:19ae8adf909b4d3cdeb732b50b652db56f93d970bc0b462a37114f0abf3b8fcf"
     }
   }
 }

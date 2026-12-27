@@ -13,7 +13,7 @@
 \hssection{\leftmark}
 \begin{document}
 \sloppy
-\hstitleblock{PCB-0008-B \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-12-27 06:50}%
+\hstitleblock{PCB-0008-B \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-12-27 17:31}%
 {sbuck-5v3a \textemdash{} Design Document}%
 {Phase P10; all 7 recorded gates pass.}
 \tableofcontents
@@ -31,7 +31,7 @@ workspace & \texttt{boards/PCB-0008-B\_sbuck-5v3a} \\
 phase & P10 \\
 gate status & all 7 recorded gates pass \\
 state created & 2026-08-08T22:12:30 \\
-state updated & 2026-12-27T06:40:09 \\
+state updated & 2026-12-27T17:30:56 \\
 design spend & not recorded \\
 \hline
 \end{longtable}
@@ -448,9 +448,9 @@ These are the CANONICAL names. \texttt{constraints.json} matches them literally.
 \textbar{} {*}{*}U1{*}{*} \textbar{} AP64350SP-13 class, SO-8-EP \textbar{} Single GND pin + exposed pad on the same net. No VCC pin \textbar{}\\
 \textbar{} {*}{*}C1{*}{*} \textbar{} 100 nF / 50 V X7R 0603 \textbar{} BST to SW. Required, not optional \textbar{}\\
 \textbar{} {*}{*}R4{*}{*} \textbar{} 200k 1\% 0603 \textbar{} RT -\textgreater{} 500 kHz (`RT{[}kOhm{]} = 100000/fsw{[}kHz{]}`) \textbar{}\\
-\textbar{} {*}{*}R5{*}{*} \textbar{} 36k 1\% 0603 \textbar{} Rcomp. Set again on 2026-12-27 (it was 75k): `kicad/gen/root.py` s2.8 \textbar{}\\
+\textbar{} {*}{*}R5{*}{*} \textbar{} 75k 1\% 0603 \textbar{} Rcomp. The sums are in `kicad/gen/root.py` s2.9 \textbar{}\\
 \textbar{} {*}{*}C2{*}{*} \textbar{} 2.2 nF X7R 0603 \textbar{} Ccomp. Set again on 2026-12-27 (it was 3.3 nF) \textbar{}\\
-\textbar{} {*}{*}C3{*}{*} \textbar{} 47 pF C0G 0603 \textbar{} Across R6, from +5V to `/FB`, where the datasheet's own circuit has its C4. Until 2026-12-27 it was 10 pF from COMP to GND \textbar{}\\
+\textbar{} {*}{*}C3{*}{*} \textbar{} 10 pF C0G 0603 \textbar{} Across R6, from +5V to `/FB`, where the datasheet's own circuit has its C4. Until 2026-12-27 it went from COMP to GND \textbar{}\\
 \textbar{} {*}{*}R2{*}{*} \textbar{} {*}{*}105k 1\% 0603{*}{*} \textbar{} +VIN -\textgreater{} EN. UVLO top \textbar{}\\
 \textbar{} {*}{*}R3{*}{*} \textbar{} {*}{*}24.0k 1\% 0603{*}{*} \textbar{} EN -\textgreater{} GND. UVLO bottom. Target VON 6.2 V / VOFF 5.3 V \textbar{}
 \end{quote}
@@ -459,7 +459,8 @@ These are the CANONICAL names. \texttt{constraints.json} matches them literally.
 \textbar{} Ref \textbar{} Part class \textbar{} Note \textbar{}\\
 \textbar{}---\textbar{}---\textbar{}---\textbar{}\\
 \textbar{} {*}{*}L1{*}{*} \textbar{} 6.8 uH molded alloy-composite, FAUL1050-6R8MT class \textbar{} 11.5 x 10 mm, 4.1 mm. {*}{*}\textgreater{}= 125 C rated, DCR \textless{}= 25 mOhm at 20 C{*}{*} \textbar{}\\
-\textbar{} {*}{*}C10-C14{*}{*} \textbar{} 5x 22 uF / 25 V X7R 1210, TCC1210X7R226K250MT class \textbar{} {*}{*}4x is the authorised floor, 3x is not{*}{*} (blocks.md B5) \textbar{}\\
+\textbar{} {*}{*}C10-C13{*}{*} \textbar{} 4x 22 uF / 25 V X7R 1210, TCC1210X7R226K250MT class \textbar{} {*}{*}3x is not authorised{*}{*} (blocks.md B5) \textbar{}\\
+\textbar{} {*}{*}C14{*}{*} \textbar{} 220 uF / 6.3 V 35 mOhm polymer, KEMET T520B227M006ATE035 \textbar{} Pin 1 is +, on +5V. Until 2026-12-27 it was the fifth 22 uF ceramic \textbar{}\\
 \textbar{} {*}{*}C15{*}{*} \textbar{} 4.7 uF / 16 V X7R 0805 \textbar{} output HF bypass at the terminal / test point \textbar{}\\
 \textbar{} {*}{*}R6{*}{*} \textbar{} \textasciitilde{}116k {*}{*}0.1\%{*}{*} 0603 \textbar{} FB top. 0.5\% is the absolute floor \textbar{}\\
 \textbar{} {*}{*}R7{*}{*} \textbar{} \textasciitilde{}22.1k {*}{*}0.1\%{*}{*} 0603 \textbar{} FB bottom. Ratio 6.249 -\textgreater{} 5.000 V from a 0.8 V ref \textbar{}
@@ -499,14 +500,14 @@ Parts to place by explicit \texttt{place\_edit} and \textbf{lock} before the ann
 ---
 
 \subsubsection*{5. P4 notes (schematic phase)}
-1. \textbf{Re-derive the compensation.} The vendor's Rcomp/Ccomp are quoted for 2x 22 uF; the bank is 5x 22 uF. Target fc 25-50 kHz, phase margin \textgreater{}= 45 deg, using the AP64350 datasheet's Eqs 12-20. Record the numbers on the schematic. If the loop cannot close there, drop to 4x 22 uF and record it. (2026-12-27: done again, and the bank stays at five. \texttt{kicad/gen/root.py} s2.8.) 2. \textbf{R6/R7 must be 0.1\% parts in the BOM}, not 1\% with a 0.1\% note. The reference tolerance alone spends 60\% of the +/-2\% window. 3. \textbf{UVLO is 6.2 V / 5.3 V, not the delegate's 6.5 / 6.0.} Use the AP64350 divider equations (they include the 4.114 uA and 5.5 uA internal pull-ups - a naive divider calculation is wrong) and verify against the P8 sim bench. 4. \textbf{No gate RC on Q1 and no gate capacitor.} The body diode already bypasses the channel during inrush. This is a decision, not an omission - do not let ERC or a reviewer add one. 5. \textbf{The snubber R9/C16 must exist in the netlist} as DNP so their pads, clearance and routing are accounted for at P6/P7. Populating later is then a BOM change, not a respin. 6. \textbf{Test pads are real nets.} TP7 is a second GND pad placed for a scope spring ground, \textasciitilde{}5 mm from TP3, not a duplicate of TP6. 7. \textbf{Silkscreen} (Q33): board name + rev A + date; "VIN 7-18V" and "VOUT 5V 3A" with polarity marks at both terminals - this is the \emph{only} mitigation for a swapped-connector event, which is not survivable by design; pin-1 marks on every polarised part; every test point labelled; no logo. 8. \textbf{J1 and J2 are DNP for assembly} and must appear as such in the BOM/CPL.
+1. \textbf{Re-derive the compensation.} The vendor's Rcomp/Ccomp are quoted for 2x 22 uF; the bank is 5x 22 uF. Target fc 25-50 kHz, phase margin \textgreater{}= 45 deg, using the AP64350 datasheet's Eqs 12-20. Record the numbers on the schematic. If the loop cannot close there, drop to 4x 22 uF and record it. (2026-12-27: done again, with four 22 uF and a 220 uF polymer. \texttt{kicad/gen/root.py} s2.9.) 2. \textbf{R6/R7 must be 0.1\% parts in the BOM}, not 1\% with a 0.1\% note. The reference tolerance alone spends 60\% of the +/-2\% window. 3. \textbf{UVLO is 6.2 V / 5.3 V, not the delegate's 6.5 / 6.0.} Use the AP64350 divider equations (they include the 4.114 uA and 5.5 uA internal pull-ups - a naive divider calculation is wrong) and verify against the P8 sim bench. 4. \textbf{No gate RC on Q1 and no gate capacitor.} The body diode already bypasses the channel during inrush. This is a decision, not an omission - do not let ERC or a reviewer add one. 5. \textbf{The snubber R9/C16 must exist in the netlist} as DNP so their pads, clearance and routing are accounted for at P6/P7. Populating later is then a BOM change, not a respin. 6. \textbf{Test pads are real nets.} TP7 is a second GND pad placed for a scope spring ground, \textasciitilde{}5 mm from TP3, not a duplicate of TP6. 7. \textbf{Silkscreen} (Q33): board name + rev A + date; "VIN 7-18V" and "VOUT 5V 3A" with polarity marks at both terminals - this is the \emph{only} mitigation for a swapped-connector event, which is not survivable by design; pin-1 marks on every polarised part; every test point labelled; no logo. 8. \textbf{J1 and J2 are DNP for assembly} and must appear as such in the BOM/CPL.
 
 Full architecture narrative (not inlined; see the artifact index): \texttt{architecture/blocks.md}, \texttt{architecture/decisions.md}, \texttt{architecture/power\_tree.md}, \texttt{architecture/stackup.md}.
 \section{Schematic}
-Gate \texttt{erc} (phase P4): \textbf{pass} after 5 attempt(s); last 2026-12-27T06:35:23, failing 0 of 0.
+Gate \texttt{erc} (phase P4): \textbf{pass} after 7 attempt(s); last 2026-12-27T17:18:42, failing 0 of 0.
 \subsection*{Review waivers}
 \subsection*{ERC / schematic-review waivers - sbuck-5v3a P4}
-\textgreater{} \textbf{2026-12-27:} R5, C2, C3, J1 and J2 have changed since this was written. W1, W2, W2a and W2b below are about 75k, 3.3nF and 10pF. With the parts on the board now the \textgreater{} simulated phase margin is 51 deg or more, and a chip with the datasheet's printed numbers still dips 323 mV against the \textgreater{} 200 mV allowed. Nobody has signed that off. \texttt{kicad/gen/root.py}, section 2.8.
+\textgreater{} \textbf{2026-12-27:} C2, C3, C14, J1 and J2 have changed since this was written. W1, W2, W2a and W2b below are about 3.3nF, 10pF from COMP to GND and five 22 uF. With the \textgreater{} parts on the board now the simulated phase margin is 48 deg or more, and the 5 V dips 174 mV at most at 12 V in, against \textgreater{} the 200 mV allowed. At 7 V in a chip with the datasheet's printed numbers can dip 430 mV. \texttt{kicad/gen/root.py}, section 2.9.
 
 ERC gate: \textbf{0 errors, 0 warnings} (kc.py erc, exit 0). Schematic review (fresh context): \textbf{0 errors, 7 warnings}. No netlist change was required by any finding. Full detail: \texttt{reports/review-schematic.md} + \texttt{.json}.
 
@@ -567,11 +568,11 @@ estimates. This is why COUT was closed over a band rather than a point.
 The full schematic PDF follows.
 \includepdf[pages=-]{reports/schematic.pdf}
 \section{Layout}
-Gate \texttt{place} (phase P6): \textbf{pass} after 4 attempt(s); last 2026-12-27T06:39:45, failing 0 of 0.
+Gate \texttt{place} (phase P6): \textbf{pass} after 6 attempt(s); last 2026-12-27T17:18:43, failing 0 of 0.
 
-Gate \texttt{drc\_routed} (phase P7): \textbf{pass} after 8 attempt(s); last 2026-12-27T06:39:48, failing 0 of 0.
+Gate \texttt{drc\_routed} (phase P7): \textbf{pass} after 10 attempt(s); last 2026-12-27T17:18:44, failing 0 of 0.
 
-Routing: ROUTED: drc\_routed passed on this version (2026-12-27T06:39:48); verify passed on this version (2026-12-27T06:39:54), but 13 check(s) could not judge everything: check\_backfeed (3), check\_body\_clash (32), check\_brief (49), check\_connector\_fit (2) and 9 more; 30 check(s) found nothing to judge.
+Routing: ROUTED: drc\_routed passed on this version (2026-12-27T17:18:44); verify passed on this version (2026-12-27T17:30:56), but 13 check(s) could not judge everything: check\_backfeed (3), check\_body\_clash (31), check\_brief (49), check\_connector\_fit (2) and 9 more; 28 check(s) found nothing to judge.
 \begin{center}
 \includegraphics[width=0.72\textwidth]{reports/renders/sbuck-5v3a_top.png}\\
 {\small\texttt{reports/renders/sbuck-5v3a\_top.png}}
@@ -585,7 +586,7 @@ Routing: ROUTED: drc\_routed passed on this version (2026-12-27T06:39:48); verif
 {\small\texttt{reports/renders/sbuck-5v3a\_iso.png}}
 \end{center}
 \section{Verification}
-Gate \texttt{verify} (phase P8): \textbf{pass} after 7 attempt(s); last 2026-12-27T06:39:54, failing 0 of 35.
+Gate \texttt{verify} (phase P8): \textbf{pass} after 15 attempt(s); last 2026-12-27T17:30:56, failing 0 of 35.
 \subsection*{Verification checks}
 {\small
 \begin{longtable}{llcp{6cm}}
@@ -657,20 +658,9 @@ Gate \texttt{verify} (phase P8): \textbf{pass} after 7 attempt(s); last 2026-12-
 \hline
 \end{longtable}
 }
-\subsection*{Accepted verify waivers}
-2 verify findings were accepted rather than fixed. The verify gate still reports each one as waived but does not fail on it (reports/verify-waivers.json).
-
-\begin{itemize}
-\item \textbf{check\_pdn} on net +5V. \par
-Reason: check\_pdn waiver - CORRECTED REASON after the P8 fresh-context review. My original reasoning (a 'category error' about IC pins) was wrong about the mechanism. check\_pdn never looks at the board at all: it filters decoupling.json associations by rail and errors when the list is empty. So the finding is a TRUE statement - no association names this rail, therefore no PDN check ever examined it. The waiver still stands, because the rail is genuinely covered elsewhere and nothing is hidden: the +5V bank physically exists (C10-C15, one 198.93 mm2 island, parity clean) and its adequacy is set by the LOAD STEP, verified analytically at P4 and disclosed at-limit in erc-waivers.md W2; GND integrity is enforced by check\_current pour-neck errors at the full 3.3 A budget, which found and fixed real defects this phase. Quantitative coverage for both comes from check\_irdrop on the real copper: +5V worst drop 8.96 mV, GND 1.1 mV. Waived HERE rather than via constraints pdn=false, because that flag would ALSO exclude both nets from check\_irdrop. This entry covers +5V. \par
-Accepted: orchestrator 2026-08-09 (delegate authority under the brief's DECISION POLICY)
-\item \textbf{check\_pdn} on net GND. \par
-Reason: check\_pdn waiver - CORRECTED REASON after the P8 fresh-context review. My original reasoning (a 'category error' about IC pins) was wrong about the mechanism. check\_pdn never looks at the board at all: it filters decoupling.json associations by rail and errors when the list is empty. So the finding is a TRUE statement - no association names this rail, therefore no PDN check ever examined it. The waiver still stands, because the rail is genuinely covered elsewhere and nothing is hidden: the +5V bank physically exists (C10-C15, one 198.93 mm2 island, parity clean) and its adequacy is set by the LOAD STEP, verified analytically at P4 and disclosed at-limit in erc-waivers.md W2; GND integrity is enforced by check\_current pour-neck errors at the full 3.3 A budget, which found and fixed real defects this phase. Quantitative coverage for both comes from check\_irdrop on the real copper: +5V worst drop 8.96 mV, GND 1.1 mV. Waived HERE rather than via constraints pdn=false, because that flag would ALSO exclude both nets from check\_irdrop. This entry covers GND. \par
-Accepted: orchestrator 2026-08-09 (delegate authority under the brief's DECISION POLICY)
-\end{itemize}
 \subsection*{Design review of record}
 \subsection*{P8 board review - sbuck-5v3a (fresh context, adversarial)}
-\textgreater{} \textbf{2026-12-27:} R5, C2, C3, J1 and J2 have changed since this was written, and the pictures in \texttt{renders/} were drawn again. What is no longer true below: \textgreater{} \textgreater{} - The review calls the wire side of J1 and J2 right. It was backwards. J1 is at 90 and J2 at 270 now, and pin 1 is GND \textgreater{}   on both. The + and - printed on the board didn't move. \textgreater{} - R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6, beside R6 now. The loop and load step numbers are about the old \textgreater{}   values. The new ones are in \texttt{kicad/gen/root.py}, section 2.8. \textgreater{} - The IR drop was measured again: \texttt{reports/p8\_irdrop.json}.
+\textgreater{} \textbf{2026-12-27:} C2, C3, C14, J1 and J2 have changed since this was written, and the pictures in \texttt{renders/} were drawn again. What is no longer true below: \textgreater{} \textgreater{} - The review calls the wire side of J1 and J2 right. It was backwards. J1 is at 90 and J2 at 270 now, and pin 1 is GND \textgreater{}   on both. The + and - printed on the board didn't move. \textgreater{} - C2 is 2.2nF, C3 is 10pF across R6, beside R6 now, and C14 is a 220 uF polymer on its own land. The loop and load \textgreater{}   step numbers are about the old parts. The new ones are in \texttt{kicad/gen/root.py}, section 2.9. \textgreater{} - The IR drop was measured again: \texttt{reports/p8\_irdrop.json}.
 
 Reviewer did not place, route or fix this board. Every geometric number below was re-measured from \texttt{kicad/sbuck-5v3a.kicad\_pcb} with pcbnew + shapely, not read from a prior phase's report. Renders regenerated at 2400 px: \texttt{reports/renders/sbuck-5v3a\_\{top,bottom,iso\}.png}.
 
@@ -914,7 +904,7 @@ thermal lever on this board and it lives outside the board.
 graded it as an error because \texttt{parts.json} says J1/J2 are hand-soldered on receipt.
 \end{itemize}
 \section{DFM and Fabrication}
-Gate \texttt{dfm} (phase P9): \textbf{pass} after 3 attempt(s); last 2026-12-27T06:40:09, failing 0 of 8.
+Gate \texttt{dfm} (phase P9): \textbf{pass} after 8 attempt(s); last 2026-12-27T17:25:16, failing 0 of 8.
 DFM findings by severity: info: 2, warning: 6.
 \subsection*{Fabrication outputs}
 Exported layers: F.Cu, In1.Cu, In2.Cu, B.Cu, F.Silkscreen, B.Silkscreen, F.Mask, B.Mask, F.Paste, B.Paste, Edge.Cuts.
@@ -928,10 +918,11 @@ Castellated edges: none (the board has no castellated pads).
 \endhead
 100nF 50V X7R & C1,C9 & C0603 & C14663 \\
 2.2nF 50V X7R & C2 & C0603 & C1604 \\
-47pF 50V C0G & C3 & C0603 & C1671 \\
+10pF 50V C0G & C3 & C0603 & C106245 \\
 100uF 35V 80mOhm & C4 & CAP-SMD\_BD6.3-L6.5-W6.5-LS7.2-FD & C2982822 \\
 4.7uF 50V X7R & C5,C6,C7,C8 & C1206 & C29823 \\
-22uF 25V X7R & C10,C11,C12,C13,C14 & C1210 & C49118556 \\
+22uF 25V X7R & C10,C11,C12,C13 & C1210 & C49118556 \\
+220uF 6.3V 35mOhm & C14 & CP\_3528-21\_T520B\_KemetLand & C212685 \\
 4.7uF 16V X7R & C15 & C0805 & C277499 \\
 GREEN & D1 & LED0805-R-RD & C2297 \\
 BZT52C15 15V & D2 & SOD-123\_L2.7-W1.6-LS3.7-RD & C173427 \\
@@ -942,7 +933,7 @@ AO4407A & Q1 & SOIC-8\_L4.9-W3.9-P1.27-LS6.0-BL & C16072 \\
 105k 1\% & R2 & R0603 & C16840 \\
 24.0k 1\% & R3 & R0603 & C23352 \\
 200k 1\% & R4 & R0603 & C25811 \\
-36k 1\% & R5 & R0603 & C23147 \\
+75k 1\% & R5 & R0603 & C23242 \\
 105k 0.1\% & R6 & R0603 & C491109 \\
 20.0k 0.1\% & R7 & R0603 & C723637 \\
 2.2k 1\% & R8 & R0603 & C4190 \\
@@ -950,7 +941,7 @@ AP64350SP-13 & U1 & SO-8\_L4.9-W3.9-P1.27-LS6.0-BL-EP & C2071691 \\
 \hline
 \end{longtable}
 }
-0 CPL rotation correction(s) applied; no missing LCSC numbers.
+1 CPL rotation correction(s) applied; no missing LCSC numbers.
 \emph{fab/order.json not available.}
 \section{Run Record (Appendix)}
 \subsection*{Phase digests}
@@ -1061,8 +1052,8 @@ AP64350SP-13 & U1 & SO-8\_L4.9-W3.9-P1.27-LS6.0-BL-EP & C2071691 \\
 \begin{quote}\small\ttfamily\raggedright
 \# P4 Schematic digest - sbuck-5v3a\\
 ~\\
-\textgreater{} {*}{*}2026-12-27:{*}{*} R5, C2 and C3 have changed since this was written. R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6.\\
-\textgreater{} The loop and load step numbers below belong to the old values. The new ones are in `kicad/gen/root.py`, section 2.8.\\
+\textgreater{} {*}{*}2026-12-27:{*}{*} C2, C3 and C14 have changed since this was written. C2 is 2.2nF, C3 is 10pF across R6, and C14 is a 220 uF polymer.\\
+\textgreater{} The loop and load step numbers below belong to the old parts. The new ones are in `kicad/gen/root.py`, section 2.9.\\
 ~\\
 - Gates: `erc` {*}{*}0 errors / 0 warnings{*}{*} (2 attempts, both pass; 2nd after the snubber\\
   rewire). `netlist\_audit` exit 0, 0 violations. 15 nets, 44 components, 86/86 pins\\
@@ -1432,6 +1423,27 @@ only if bring-up shows SW ringing).\\
 2026-12-27T06:39:48 & drc\_routed & pass & 0/0 \\
 2026-12-27T06:39:54 & verify & pass & 0/35 \\
 2026-12-27T06:40:09 & dfm & pass & 0/8 \\
+2026-12-27T17:10:22 & erc & pass & 0/0 \\
+2026-12-27T17:10:23 & sim\_due & pass & 0/0 \\
+2026-12-27T17:10:29 & sim & pass & 0/0 \\
+2026-12-27T17:10:30 & place & pass & 0/0 \\
+2026-12-27T17:10:32 & drc\_routed & pass & 0/0 \\
+2026-12-27T17:11:31 & verify & pass & 0/35 \\
+2026-12-27T17:12:05 & dfm & pass & 0/8 \\
+2026-12-27T17:12:30 & dfm & pass & 0/8 \\
+2026-12-27T17:12:34 & verify & pass & 0/35 \\
+2026-12-27T17:18:42 & erc & pass & 0/0 \\
+2026-12-27T17:18:43 & place & pass & 0/0 \\
+2026-12-27T17:18:44 & drc\_routed & pass & 0/0 \\
+2026-12-27T17:18:53 & dfm & pass & 0/8 \\
+2026-12-27T17:19:05 & verify & pass & 0/35 \\
+2026-12-27T17:19:16 & dfm & pass & 0/8 \\
+2026-12-27T17:19:21 & verify & pass & 0/35 \\
+2026-12-27T17:25:16 & dfm & pass & 0/8 \\
+2026-12-27T17:25:22 & verify & pass & 0/35 \\
+2026-12-27T17:26:38 & verify & pass & 0/35 \\
+2026-12-27T17:26:51 & verify & pass & 0/35 \\
+2026-12-27T17:30:56 & verify & pass & 0/35 \\
 \hline
 \end{longtable}
 }
@@ -1471,38 +1483,38 @@ only if bring-up shows SW ringing).\\
 \hshead{File} & \hshead{Size} & \hshead{Note} \\
 \hline
 \endhead
-\texttt{state.json} & 79,478 B &  \\
-\texttt{kicad/PCB-0008-B\_sbuck-5v3a.kicad\_pcb} & 409,616 B &  \\
-\texttt{kicad/PCB-0008-B\_sbuck-5v3a.kicad\_sch} & 133,260 B &  \\
-\texttt{fab/PCB-0008-B\_sbuck-5v3a\_gerbers.zip} & 80,926 B &  \\
-\texttt{fab/BOM.csv} & 817 B &  \\
-\texttt{fab/CPL.csv} & 1,002 B &  \\
+\texttt{state.json} & 107,872 B &  \\
+\texttt{kicad/PCB-0008-B\_sbuck-5v3a.kicad\_pcb} & 409,059 B &  \\
+\texttt{kicad/PCB-0008-B\_sbuck-5v3a.kicad\_sch} & 135,079 B &  \\
+\texttt{fab/PCB-0008-B\_sbuck-5v3a\_gerbers.zip} & 80,960 B &  \\
+\texttt{fab/BOM.csv} & 873 B &  \\
+\texttt{fab/CPL.csv} & 1,004 B &  \\
 \texttt{brief/brief.md} & 5,387 B &  \\
 \texttt{requirements.md} & 20,496 B &  \\
-\texttt{architecture/blocks.md} & 12,572 B &  \\
-\texttt{architecture/constraints.json} & 18,237 B &  \\
-\texttt{architecture/decisions.md} & 15,444 B &  \\
+\texttt{architecture/blocks.md} & 13,072 B &  \\
+\texttt{architecture/constraints.json} & 18,208 B &  \\
+\texttt{architecture/decisions.md} & 15,516 B &  \\
 \texttt{architecture/power\_tree.md} & 12,708 B &  \\
-\texttt{architecture/sheets.md} & 10,190 B &  \\
+\texttt{architecture/sheets.md} & 10,297 B &  \\
 \texttt{architecture/stackup.md} & 7,559 B &  \\
 \texttt{reports/board\_init.json} & 64,534 B &  \\
 \texttt{reports/board\_update\_dryrun\_D2check.json} & 327 B &  \\
-\texttt{reports/bom\_cpl.json} & 48,451 B &  \\
+\texttt{reports/bom\_cpl.json} & 50,186 B &  \\
 \texttt{reports/erc-p4.json} & 263 B &  \\
-\texttt{reports/erc-waivers.md} & 8,421 B &  \\
+\texttt{reports/erc-waivers.md} & 8,466 B &  \\
 \texttt{reports/fab\_export.json} & 3,091 B &  \\
 \texttt{reports/fix\_dispatch\_verify.json} & 874 B &  \\
 \texttt{reports/fp\_verify\_J1J2.json} & 727 B &  \\
 \texttt{reports/fp\_verify\_Q1\_jedec.json} & 1,406 B &  \\
 \texttt{reports/fp\_verify\_U1.json} & 3,241 B &  \\
 \texttt{reports/fp\_verify\_U1\_v2.json} & 3,253 B &  \\
-\texttt{reports/gate-dfm.json} & 11,252 B &  \\
-\texttt{reports/gate-drc\_routed.json} & 1,455 B &  \\
-\texttt{reports/gate-erc.json} & 1,211 B &  \\
-\texttt{reports/gate-place.json} & 2,352 B &  \\
-\texttt{reports/gate-sim.json} & 2,349 B &  \\
-\texttt{reports/gate-sim\_due.json} & 1,060 B &  \\
-\texttt{reports/gate-verify.json} & 81,106 B &  \\
+\texttt{reports/gate-dfm.json} & 11,319 B &  \\
+\texttt{reports/gate-drc\_routed.json} & 1,523 B &  \\
+\texttt{reports/gate-erc.json} & 1,278 B &  \\
+\texttt{reports/gate-place.json} & 2,419 B &  \\
+\texttt{reports/gate-sim.json} & 895 B &  \\
+\texttt{reports/gate-sim\_due.json} & 1,127 B &  \\
+\texttt{reports/gate-verify.json} & 80,440 B &  \\
 \texttt{reports/lib\_pin\_types.json} & 5,946 B &  \\
 \texttt{reports/lib\_pin\_types\_v2.json} & 628 B &  \\
 \texttt{reports/lib\_pull\_F1\_retry1.json} & 780 B &  \\
@@ -1574,16 +1586,16 @@ only if bring-up shows SW ringing).\\
 \texttt{reports/place\_seed.ops.json} & 2,022 B &  \\
 \texttt{reports/render\_final.json} & 761 B &  \\
 \texttt{reports/review-board.json} & 15,670 B &  \\
-\texttt{reports/review-board.md} & 26,005 B &  \\
+\texttt{reports/review-board.md} & 26,035 B &  \\
 \texttt{reports/review-schematic.json} & 5,178 B &  \\
-\texttt{reports/review-schematic.md} & 20,894 B &  \\
+\texttt{reports/review-schematic.md} & 20,908 B &  \\
 \texttt{reports/route\_probe.json} & 286 B &  \\
 \texttt{reports/rules\_gen.json} & 1,827 B &  \\
-\texttt{reports/sbuck-5v3a-schematic.pdf} & 166,626 B &  \\
-\texttt{reports/schematic.pdf} & 166,626 B &  \\
+\texttt{reports/sbuck-5v3a-schematic.pdf} & 167,215 B &  \\
+\texttt{reports/schematic.pdf} & 167,215 B &  \\
 \texttt{reports/silk\_place.json} & 5,650 B &  \\
-\texttt{reports/verify-waivers.json} & 3,194 B &  \\
-\texttt{reports/verify\_all.json} & 78,894 B &  \\
+\texttt{reports/verify-waivers.json} & 896 B &  \\
+\texttt{reports/verify\_all.json} & 78,826 B &  \\
 \hline
 \end{longtable}
 }

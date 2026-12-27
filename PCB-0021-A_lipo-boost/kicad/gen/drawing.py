@@ -21,9 +21,9 @@ def draw(p):
     s.wire(u["11"], u["11"].right(1), u["10"].right(1))
     s.power(s.wire(u["10"], out))
     s.put("C2", out, "down")
-    s.note("Charge current\n= 890 / R3 = 890 / 1000 = 0.89 A\n"
+    s.note("Charge current\n= 890 / R3 = 890 / 1800 = 0.49 A\n"
            "USB input limit\n= 1610 / R2 = 1610 / 1200 = 1.34 A\n"
-           "Longest charge: 10 x 48 s x R4 in k\n= 24480 s = 6.8 hours", "How the resistors were chosen", side="right")
+           "Longest charge: 10 x 48 s x R4 in k\n= 32640 s = 9.1 hours", "How the resistors were chosen", side="right")
     s.note("R1 stands in for a battery temperature\nsensor. This board has none.\n"
            "EN2 high and EN1 low let R2 set the\ninput limit. CE low keeps charging on.", "Fixed settings", side="right")
 
@@ -101,7 +101,7 @@ def draw(p):
              ("7", "GND", "Ground")], side="right")
 
     a = p.about("How it works")
-    a.flow([("USB in", "5 V"), ("Charger U1", "0.89 A to the cell"), ("Battery", "3.0 to 4.2 V"),
+    a.flow([("USB in", "5 V"), ("Charger U1", "0.49 A to the cell"), ("Battery", "3.0 to 4.2 V"),
             ("Boost U2", "5.0 V"), ("USB-A out", "up to 1 A")])
     a.note("+SYS is the shared supply: 4.4 V with USB plugged in, else the cell's voltage.\n"
            "With USB plugged in and the gadget at full load, the charger slows down so the USB limit holds.")

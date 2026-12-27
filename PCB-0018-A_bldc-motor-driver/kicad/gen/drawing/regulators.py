@@ -44,7 +44,7 @@ def draw(p):
              ("R201", "2500 x 4.99 V / 31.6k", "switches at about 395 kHz")])
     s.note("The chip switches by watching a small ripple at FB. The output is too smooth for that,\n"
            "so R206 and C210 make a copy of the coil's ripple and C211 passes it on.\n"
-           "FB gets 28 mV at 10 V in and 45 mV at 28 V in. It needs at least 20 mV.", "R206, C210, C211", side="right")
+           "FB gets 29 mV at 10 V in and 47 mV at 28 V in. It needs at least 20 mV.", "R206, C210, C211", side="right")
 
     s = p.section("boost", "2  12 V for the gates", "Steps 5 V up. The MOSFETs need this much on the gate to turn fully on.")
     u = s.ic("U202", (14, 8), left="VIN - EN", right="SW - - - FB", bottom="GND", w=8, pin="VIN")
@@ -59,11 +59,11 @@ def draw(p):
     sw = u["SW"].right(3)
     s.wire(u["SW"], sw, sw.to_y(top.y))
     s.wire(coil.end, sw.to_y(top.y))
-    d = s.ic("D201", sw.to_y(top.y).right(3), left="2", right="1", w=4, pin="2")
-    s.wire(sw.to_y(top.y), d["2"])
-    o = d["1"].right(3)
+    d = s.put("D201", sw.to_y(top.y).right(3), "right", kind="schottky", pin="2", anode="2")
+    s.wire(sw.to_y(top.y), d.start)
+    o = d.end.right(3)
     r = s.chain(o, ["R204", "R205"], gap=2)
-    s.wire(d["1"], o)
+    s.wire(d.end, o)
     m = r[0].end.down(1)
     s.label(m, "left")
     s.label(u["FB"])
@@ -73,7 +73,7 @@ def draw(p):
     c = s.put("C206", o.right(16), "down")
     s.wire(o.right(7), c.start)
     s.power(c.start)
-    s.note("1.233 V x (86.6k + 10k) / 10k = 11.9 V.\nC212 helps the chip answer quickly to a load step.\nD201 is a diode: current passes only from pin 2 to pin 1.")
+    s.note("1.233 V x (86.6k + 10k) / 10k = 11.9 V.\nC212 helps the chip answer quickly to a load step.")
 
     s = p.section("ldo", "3  3.3 V for the logic", "A linear regulator, so its output is quiet.")
     u = s.ic("U203", (0, 0), left="IN - EN", right="OUT - NC", bottom="GND", w=8)

@@ -23,9 +23,11 @@ def draw(p):
     s.note("At most 2.44 A flows in here, so a 5 A fuse\nstays whole. It blows if U1 fails as a short.", "F1", side="right")
 
     s = p.section("incaps", "2  Input capacitors", "U1 draws its current in pulses. These supply the pulses.")
-    c = s.bank((0, 0), ["C4", "C5", "C6", "C7", "C8", "C9"])
-    s.label(c[0].start, "left")
-    s.put("TP1", s.wire(c[5].start, c[5].start.right(6)), "up")
+    b = s.put("C4", (0, 0), "down", kind="cp")
+    c = s.bank(s.wire(b.start, b.start.right(10)), ["C5", "C6", "C7", "C8", "C9"])
+    s.wire(b.end, c[0].end)
+    s.label(b.start, "left")
+    s.put("TP1", s.wire(c[-1].start, c[-1].start.right(6)), "up")
     s.note("Worst case: half the load, 3 A / 2 = 1.5 A rms, at 10 V in.\n"
            "C4's 80 mOhm is there on purpose. It calms the ringing when a live supply is plugged in.")
 
@@ -50,8 +52,8 @@ def draw(p):
     s.note("100 000 / R4 in k = 100 000 / 200 = 500 kHz", "Switching speed", side="right")
     s.note("It turns on at 6.23 V and off at 5.33 V.\nOff: 1.09 + 1.1 x R2/R3 - 5.5 uA x R2\n"
            "= 1.09 + 4.81 - 0.58 = 5.33 V", "When it starts: R2 and R3", side="right")
-    s.note("R5 and C2 here and C3 in box 4 keep the 5 V\nsteady when the load changes. When it jumps from\n"
-           "0 to 3 A, the 5 V dips 0.14 to 0.32 V and is back\nwithin 2 % in 100 us. Worked out, not measured\non a board.", "Loop", side="right")
+    s.note("R5 and C2 here, C3 in box 4 and C14 in box 5 keep\nthe 5 V steady when the load changes. When it jumps\n"
+           "from 0 to 3 A at 12 V in, the 5 V dips 0.09 to 0.17 V\nand is back within 2 % in about 0.1 ms. Simulated,\nnot measured on a board.", "Loop", side="right")
     s.note("C1 lifts the supply of the upper switch\nin U1 above +VIN, so it can turn on fully.", "C1", side="right")
 
     s = p.section("filter", "5  Output filter", "The coil and capacitors turn the pulses on SW into a smooth 5 V.")
@@ -61,7 +63,9 @@ def draw(p):
     r = s.chain(n, ["R9", "C16"], gap=2, text="left")
     s.name(r[0].end.down(1.5))
     s.put("TP2", n.right(2), "up")
-    c = s.bank(s.wire(l.end, l.end.right(3)), ["C10", "C11", "C12", "C13", "C14", "C15"])
+    c = s.bank(s.wire(l.end, l.end.right(3)), ["C10", "C11", "C12", "C13", "C15"])
+    b = s.put("C14", s.wire(c[-1].start, c[-1].start.right(8)), "down", kind="cp")
+    s.wire(c[-1].end, b.end)
     s.power(c[0].start)
     s.text((9, 6), "R9 and C16 are not fitted. They are spare places\nto calm ringing on SW, if a test shows any.")
     vs = [7 + 0.5 * i for i in range(23)]
@@ -69,7 +73,8 @@ def draw(p):
     s.plot([(vs, pk, "")], x="Input, V", y="Peak, A", title="Peak current in L1 at 3 A out",
            points=[(18, 3 + 0.531, "3.53 A at 18 V")], size=(16, 6), side="right", ylim=(3.0, 3.8))
     s.note("Ripple = (Vin - 5) x 5 / (Vin x 6.8 uH x 500 kHz)\n= 0.86 A at 12 V, 1.06 A at 18 V\n"
-           "Ripple left on the 5 V: about 5 mV", side="right")
+           "Ripple left on the 5 V: about 5 mV\n\n"
+           "C14 holds the 5 V up when the load jumps.", side="right")
 
     s = p.section("feedback", "4  Sets 5.0 V", "U1 adjusts itself until FB is 0.8 V.")
     r = s.chain((0, 0), ["R6", "R7"], gap=2)
@@ -80,7 +85,7 @@ def draw(p):
     s.label(s.wire(m.right(8), m.right(12)), "right")
     s.put("TP4", s.wire(m, m.left(3)), "down", text="left")
     s.note("0.8 V x (1 + R6 / R7)\n= 0.8 x (1 + 105 / 20) = 5.00 V\nBoth are 0.1 % parts.\n\n"
-           "C3 passes quick dips in the 5 V\nto FB at nearly full size.", side="right")
+           "C3 lets FB see quick changes\nin the 5 V sooner.", side="right")
 
     s = p.section("output", "6  5 V out", "The light shows that the 5 V is there.")
     j = s.ic("J2", (12, 0), left="2 - 1", w=4)

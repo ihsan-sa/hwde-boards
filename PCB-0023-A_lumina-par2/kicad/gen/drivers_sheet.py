@@ -9,7 +9,8 @@ SOURCE for kicad/drivers.kicad_sch. Channel n = 1..4, k = n-1:
   D(18+n) ROFF1 diode (LEDn_A -> 56k -> COFF, blocks COFF discharge into a
   shunted output).
   R(110+20k)/R(111+20k)/C(104+10k): own IADJ divider 3.9k/1k + 100n
-  (350 mA option: top 3.9k -> 7.5k for strings < 3 V, 8.2k for >= 3 V).
+  (350 mA option: top 3.9k -> 6.2k for strings < 3 V, 7.5k for >= 3 V;
+  corrected 2026-12-27, see architecture/calcs.md).
   R(112+20k)/C(105+10k): 10R + 22n 100V snubber LEDn_A -> GND (review W5).
 Shared: J3. pwr_base=300. Hier in: PWM1..PWM4, EN_DRV.
 

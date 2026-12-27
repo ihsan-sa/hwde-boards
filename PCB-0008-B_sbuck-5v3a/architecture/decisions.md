@@ -173,8 +173,9 @@ the real bank with the datasheet's Eqs 12-20, targeting **fc 25-50 kHz with
 phase margin >= 45 deg**, and record the numbers. If the loop cannot be closed
 there, drop to 4x 22 uF and record that instead.
 
-**2026-12-27:** R5 is 36k, C2 is 2.2nF and C3 is 47pF across R6. The bank stays at
-five. The numbers are in `kicad/gen/root.py`, section 2.8.
+**2026-12-27: replaced.** The bank is four 22 uF ceramics, C10 to C13, and C14, a
+220 uF 6.3 V 35 mOhm polymer. R5 is 75k, C2 is 2.2nF and C3 is 10pF across R6. The
+numbers are in `kicad/gen/root.py`, section 2.9.
 
 ## D7. Stackup: **JLC04161H-1080B**, 4 layer, In1 and In2 both solid GND.
 

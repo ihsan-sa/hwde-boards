@@ -12,5 +12,5 @@ def draw(p):
     a = p.section("how", "How it works", "Power goes left to right.")
     a.flow([("USB-C", "5 V"), ("Regulator U1", "3.3 V"), ("STM32 U2", "reads the sensor"), ("Serial port J4", "readings out")])
     a.table([("3.3 V is used by", "At most"), ("STM32 U2", "2.5 mA"), ("Sensor U3 with its heater on", "75 mA"),
-             ("Both lights", "4 mA"), ("Boards plugged into J2", "100 mA")])
+             ("Both lights", "9 mA"), ("Boards plugged into J2", "100 mA")])
     p.rows(["pages"], ["how"])

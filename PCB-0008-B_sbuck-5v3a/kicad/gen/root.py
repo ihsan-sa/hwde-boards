@@ -3,8 +3,8 @@
 *** 2026-12-27: DON'T RUN THIS FILE.  The sheet is drawn by drawing.py now, and
 its nets come from the .kicad_sch itself.  This file has not been run since that
 change, and it would write the old drawing.  It is kept for the sums below.  The
-values and codes in it were edited by hand to match the board.  R5, C2 and C3
-changed on 2026-12-27: section 2.8 is the one that counts, and sections 2.3 to
+values and codes in it were edited by hand to match the board.  C14, C2 and C3
+changed on 2026-12-27: section 2.9 is the one that counts, and sections 2.3 to
 2.7 are the design it replaced. ***
 
 7-18 V -> 5.0 V / 3.0 A synchronous buck module.  Architecture decision D8
@@ -87,6 +87,9 @@ limit.  That is the failure P2 predicted (decisions.md D6) and it is why
 this block exists.
 
 --- 2.2 EFFECTIVE COUT (DC-bias derated, NOT nameplate) --------------
+(2026-12-27: C14 is a polymer now, so four of these are left.  Four are 60.0 to
+77.4 uF by the two estimates below.  Section 2.9 takes 20 % more off the low one
+for heat and age, and uses 50.2 to 77.4 uF.)
 C10-C14 = 5x TCC1210X7R226K250MT, 22 uF / 25 V X7R 1210, at 5 V bias =
 20% of rated.  Nameplate sum 110 uF.  Two independent derating estimates,
 and BOTH are conventional estimates, NOT vendor data:
@@ -264,6 +267,7 @@ is exactly why the DNP snubber and this network were kept as discrete parts.
   zero/pole at all - only this DC factor.
 
 --- 2.6 THE 4x22uF ESCAPE HATCH WAS **NOT** NEEDED ------------------
+(2026-12-27: section 2.9 puts a 220 uF polymer in C14's place.)
 The bank stays at 5x 22 uF (C10-C14).  For the record, the same network on
 a 4x bank still closes (COUT 60.0/68.2/77.4 uF -> fc 52.9/46.7/41.3 kHz,
 PM 60.2/63.9/67.2 deg), so the authorised reduction remains available to a
@@ -281,62 +285,85 @@ so the gap class cannot come back silently.
 Also re-sourced by P3 and adopted here (see section 5): the feedback divider
 R6/R7, 115k/22.1k -> 105k/20.0k.
 
---- 2.8 NEW VALUES, 2026-12-27: R5 36 k, C2 2.2 nF, C3 47 pF ACROSS R6 ---
-WHY.  The datasheet gives two different chips.  Its printed numbers are
-gm 0.15 mS (p.18) and a ramp of 1.87 V per cycle (Fig.3), and sections 2.3 to
-2.6 used the gm and left the ramp out.  Its load step pictures (Figs 16-18, and
-one in the evaluation board's guide) only fit a chip with gm 0.26-0.36 mS and a
-ramp of 0.25-0.31 V.  That is our fit, not the maker's number.  The same goes
-for its loop plot (Fig.29).
+--- 2.9 NEW VALUES, 2026-12-27: C14 220 uF POLYMER, C2 2.2 nF, C3 ACROSS R6 ---
+WHY.  The datasheet gives two different chips.  Its printed numbers are gm
+0.15 mS (p.18) and a ramp of 1.87 V per cycle (Fig.3), and sections 2.3 to 2.6
+used the gm and left the ramp out.  Its load step pictures (Figs 16-18, and one
+in the evaluation board's guide) only fit a chip with gm 0.31-0.36 mS and a ramp
+of 0.25-0.31 V.  Its loop plot (Fig.29) fits gm 0.26 mS and 0.28 V.  Those are
+our fits, not the maker's numbers.  The board has to work with all of them.
 
-With the old values (75 k, 3.3 nF, 10 pF from COMP to ground), at 62.7 uF:
+With the August values (75 k, 3.3 nF, 10 pF from COMP to ground, five 22 uF):
     a chip with the printed numbers      26 to 36 deg of phase margin
     a chip like the one in the pictures  15 to 19 deg
-The floor is 45.  The loop was thin.  It was not unstable.
+The floor is 45.  Section 2.8, earlier on 2026-12-27, had 36 k, 2.2 nF and 47 pF
+across R6.  Its loop was stable, but the printed chip dipped 323 mV.  With five
+22 uF no R5, C2 and C3 gives a stable loop and less than 200 mV on that chip, so
+the output needed a bigger capacitor.
 
-WHAT CHANGED.
-  R5   75 k   -> 36 k    C23147   less gain, so the fast chips cross lower
-  C2   3.3 nF -> 2.2 nF  C1604    zero at 1/(2*pi*36k*2.2n) = 2.0 kHz
-  C3   10 pF  -> 47 pF   C1671    now across R6 (+5V to /FB), where the
-       datasheet has its C4.  Zero at 1/(2*pi*105k*47p) = 32 kHz, pole at
-       1/(2*pi*(105k||20k)*47p) = 202 kHz
+WHAT CHANGED, against August.
+  C14  22 uF ceramic -> 220 uF 6.3 V 35 mOhm polymer, KEMET T520B227M006ATE035,
+       C212685, on its own land.  Pin 1 is +.  C10 to C13 stay 22 uF ceramics.
+  R5   75 k, the same    C23242
+  C2   3.3 nF -> 2.2 nF  C1604    zero at 1/(2*pi*75k*2.2n) = 965 Hz
+  C3   10 pF, the same part, C106245.  It went from COMP-to-GND to across R6
+       (+5V to /FB), where the datasheet has its C4.  Zero at
+       1/(2*pi*105k*10p) = 152 kHz, pole at 1/(2*pi*(105k||20k)*10p) = 947 kHz
 
-RESULTS (kicad/sims/u1_loop.cir and u1_step.cir, ngspice; the worst case has
-R5 1%, C2 10%, C3 5%, R6 and R7 0.1%, L1 20%, COMP pin 5 pF 40%):
+RESULTS (kicad/sims/u1_loop.cir and u1_step.cir, ngspice.  The worst case has R5
+1%, C2 10%, C3 5%, R6 and R7 0.1%, L1 20%, COMP pin 5 pF 40%, C10-C13 50.2 to
+77.4 uF, C14 141 to 370 uF and 8 to 70 mOhm):
 
-    phase margin           typical   worst    crossover, worst to worst
-    printed chip             63       56       12 to 22 kHz
-    chip in the pictures     62       51       34 to 167 kHz
-    gm three times printed   48       35       102 to 201 kHz
+    phase margin           as drawn  worst    crossover
+    printed chip             54       48       8 to 14 kHz
+    chip in the pictures     71       65       27 to 145 kHz
+    gm three times printed   60       51       95 to 181 kHz
 
-    0 to 3 A in 1.2 us, 12 V, 62.7 uF, 200 mV allowed
-                           dip      overshoot at 3 to 0 A
-    chip in the pictures   143-163 mV   137-154 mV
-    chip in the loop plot  194 mV       180 mV   (202 mV with every part at
-                                                  its worst value)
-    printed chip           323 mV       272 mV   outside the 200 mV
+    0 to 3 A in 1.2 us and back, 12 V in, 200 mV allowed
+                           dip, as drawn / worst   overshoot, as drawn / worst
+    chips in the pictures     87 / 95 mV              81 / 92 mV
+    chip in the loop plot     99 / 105 mV            102 / 108 mV
+    printed chip             157 / 174 mV            157 / 166 mV
 
-After 100 us the dip is back inside 2% on all of them.  With every part at its
-worst value the printed chip reads 4.885 V there, 15 mV short.  No R5, C2 and C3
-that keep the loop stable get a printed chip under 200 mV.
+After the dip the pictures' and the loop plot's chips are back inside 2% in 55 us
+at most.  The printed chip takes 99 us with the largest capacitors, and 115 us
+with every part at its worst value.  That is 15 us over the 100 us, and the
+output is at 4.89 V then, 10 mV short.
 
-After 3 A to 0 A the output takes 2 to 10 ms to come back inside 2%, not 100 us.
-U1 can't pull the output down, so only the LED's 1 mA does.  That is a sum
-(charge over current), no bench checks it, and no R5, C2 or C3 changes it.
+After 3 A to 0 A the pictures' and the loop plot's chips stay under 5.10 V.  The
+printed chip goes up to 5.148 V and takes up to 10 ms to come back under 5.10 V.
+U1 can't pull the output down, so only the LED's 1 mA does.  No R5, C2 or C3
+changes that, and no bench checks it.
 
-WHY 36 k.  33 k dips 209 mV on the loop plot's chip.  39 k leaves 56 deg where
-36 k leaves 62.
+OTHER INPUT VOLTAGES.  The 200 mV is asked at 12 V in (requirements-answers.md,
+Q3).  At 7 V in the pictures' and the loop plot's chips dip 143 mV at most, 158
+with every part at its worst value.  The printed chip dips 402 mV, or 430, and it
+dipped 805 with section 2.8's parts.  Its ramp runs for three quarters of the
+cycle there, so COMP has further to rise.  It is under 200 mV from 11 V up.  At
+18 V every chip is under 100 mV.
 
 fsw/10 (50 kHz) is not met on a chip like the pictures'.  It crosses at up to
-167 kHz, a third of fsw.  The bench has the sampling of the current loop in it
-(Ridley's He), and a cycle-by-cycle model of the same circuit agrees within 4
-deg on those chips and reads up to 7 deg less on the printed one.
+145 kHz, 29 % of fsw.  Its gain at fsw/2 is -8 to -19 dB, where the datasheet
+asks for -10 dB or less.  The printed chip has -37 dB or less.  The bench has the
+sampling of the current loop in it (Ridley's He), and a cycle-by-cycle model of
+the same circuit agrees within 4 deg on the pictures' chips and reads up to 7 deg
+less on the printed one.
 
-Section 2.4 turned the cap across R6 down because the gain at fsw/2 came out
-too high.  Now it is -29 dB or less on the printed chip and -6.5 to -15 dB on
-the pictures' chips, against the datasheet's -10 dB.  On those the phase runs
-out at 315 to 335 kHz, with the gain at -10 to -20 dB, but an averaged model
-says little above fsw/2.
+C14'S LIMITS.
+  Voltage  It is rated 6.3 V, and KEMET allows 90 % of that, 5.67 V, up to 105 C.
+           The output is 5.0 V, 5.148 V after a load drop, and U1 stops switching
+           at 5.5 V.
+  Ripple   0.17 A rms at a steady 3 A.  1.33 A is allowed up to 85 C and 0.475 A
+           at 105 C.  A load that jumps between 0 and 3 A without a pause, 20 000
+           times a second, puts 1.18 A in it, so the board has to stay under
+           85 C with such a load.
+  ESR      KEMET prints no lowest value.  8 mOhm is our guess.
+
+START-UP, with the largest capacitors and a chip at the low end of its current
+limit.  Into a resistor the output stays under 5.13 V.  Into a load that takes a
+constant 3 A from the start, U1 is at its limit for 453 of the 512 cycles it
+allows before it stops and tries again, and the output can go up to its 5.5 V
+cut-off.  With five 22 uF it never did.
 
 NOT KNOWN.  Nobody has measured this loop on a board.  Measure it with a
 network analyser before you rely on it.  R5, C2 and C3 are 0603 parts and can be
@@ -432,7 +459,7 @@ stack +/-2% of ratio error on top and miss the 4.90-5.10 V window at the
 corner.  This is the constraint SIM-1 exists to defend - do not let a later
 phase substitute 1% parts to save cents.
 
-Since 2026-12-27 R6 and R7 also set C3's zero and pole (section 2.8), because C3
+Since 2026-12-27 R6 and R7 also set C3's zero and pole (section 2.9), because C3
 sits across R6 again.  Changing them moves the loop as well as the 5 V.
 """
 from __future__ import annotations
@@ -467,7 +494,8 @@ S_CBULK = "aiee:KNM2100UF35V149EC0055"
 S_C47U = "aiee:1206B475K500NT"          # C5-C8, 4.7uF/50V 1206
 S_C100N = "aiee:CC0603KRX7R9BB104"      # C1, C9
 S_C33N = "aiee:CL10B332KB8NNNC"         # not used since 2026-12-27 (C2 was 3.3 nF)
-S_C22U = "aiee:TCC1210X7R226K250MT"     # C10-C14
+S_C22U = "aiee:TCC1210X7R226K250MT"     # C10-C13
+S_CPOL = "drawn:T520B227M006ATE035"     # C14, the 220uF polymer; pin 1 is +
 S_C47U8 = "aiee:CC0805KKX7R7BB475"      # C15
 S_R100K = "aiee:0603WAF1003T5E"
 S_R200K = "aiee:0603WAF2003T5E"
@@ -498,6 +526,7 @@ F_C0603 = "aiee:C0603"
 F_C0805 = "aiee:C0805"
 F_C1206 = "aiee:C1206"
 F_C1210 = "aiee:C1210"
+F_CPOL = "aiee:CP_3528-21_T520B_KemetLand"      # EDITS.md edit 8
 F_LED = "aiee:LED0805-R-RD"
 F_SOD123 = "aiee:SOD-123_L2.7-W1.6-LS3.7-RD"
 F_SOIC8 = "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL"
@@ -521,15 +550,15 @@ LCSC = {
     "C9": "C14663", "C1": "C14663", "U1": "C2071691", "R4": "C25811",
     "C2": "C1604", "R2": "C16840", "R3": "C23352", "L1": "C5298292",
     "C10": "C49118556", "C11": "C49118556", "C12": "C49118556",
-    "C13": "C49118556", "C14": "C49118556", "C15": "C277499",
+    "C13": "C49118556", "C14": "C212685", "C15": "C277499",
     "D1": "C2297", "R8": "C4190",
     # DNP snubber, upsized to 1206 at the P4 review (was C23345 / C1588,
     # both 0603 - the 0603 R9 would have burned if ever populated):
     "R9": "C17958",          # 22R 1% 1206 0.25W  (1206W4F220JT5E)
     "C16": "C107177",        # 470pF C0G/NP0 1206 (CC1206JKNPOCBN471)
-    # The loop, 2026-12-27 (s2.8):
-    "R5": "C23147",          # 36k 1% 0603   (was 75k C23242)
-    "C3": "C1671",           # 47pF 50V C0G  (was 10pF C106245)
+    # The loop, 2026-12-27 (s2.9).  C14 above is part of it:
+    "R5": "C23242",          # 75k 1% 0603
+    "C3": "C106245",         # 10pF 50V C0G, across R6
     # P3 re-source of the feedback divider for an exact 5.0000 V (s5):
     "R6": "C491109",         # 105k 0.1%     (was 115k C1509621)
     "R7": "C723637",         # 20.0k 0.1%    (was 22.1k C723484)
@@ -668,18 +697,17 @@ def build() -> schlib.Sheet:
     add(S_R200K, "R4", "200k 1%", (_col(1), Y_CONV), F_R0603,
         {"1": "RT", "2": "GND"},
         note="RT[kOhm]=100000/fsw[kHz] (Eq.7) -> 500 kHz")
-    # ---- The loop's three parts: see section 2.8 of this file ----
-    add(S_R, "R5", "36k 1%", (_col(2), Y_CONV), F_R0603,
+    # ---- The loop's parts, with C14: see section 2.9 of this file ----
+    add(S_R, "R5", "75k 1%", (_col(2), Y_CONV), F_R0603,
         {"1": "COMP", "2": "COMPZ"},
-        note="Rcomp. 33k dips too far in a load step, 39k leaves too little "
-             "phase margin. See gen/root.py s2.8")
+        note="Rcomp. See gen/root.py s2.9")
     add(S_C, "C2", "2.2nF 50V X7R", (_col(3), Y_CONV), F_C0603,
         {"1": "COMPZ", "2": "GND"},
-        note="Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
-    add(S_C, "C3", "47pF 50V C0G", (_col(4), Y_CONV), F_C0603,
+        note="Ccomp. With R5 it puts the zero at 1 kHz. See gen/root.py s2.9")
+    add(S_C, "C3", "10pF 50V C0G", (_col(4), Y_CONV), F_C0603,
         {"1": "+5V", "2": "FB"},
         note="Feedforward across R6, where the datasheet has its C4. Zero at "
-             "32 kHz. See gen/root.py s2.8")
+             "152 kHz. See gen/root.py s2.9")
     # ---- EN / UVLO: 6.23 V rising, 5.33 V falling.  See section 3. -------
     add(S_R105K, "R2", "105k 1%", (_col(5), Y_CONV), F_R0603,
         {"1": "+VIN", "2": "EN"},
@@ -717,12 +745,14 @@ def build() -> schlib.Sheet:
              "end of the 470pF-2.2nF range; sets R9 dissipation to 76mW@18V")
 
     # ============================================================ B5/B6/B7
-    # C10-C14: 5x 22uF/25V X7R 1210.  The LOAD STEP sizes this bank, not the
-    # ripple.  The 4x floor is authorised, 3x is not - and 5x is what the
-    # re-derived loop above is closed against.
-    for i, ref in enumerate(("C10", "C11", "C12", "C13", "C14")):
+    # C10-C13: 4x 22uF/25V X7R 1210, and C14, a 220uF polymer.  The LOAD STEP
+    # sizes this bank, not the ripple.  See section 2.9.
+    for i, ref in enumerate(("C10", "C11", "C12", "C13")):
         add(S_C22U, ref, "22uF 25V X7R", (_col(i), Y_OUT), F_C1210,
             {"1": "+5V", "2": "GND"})
+    add(S_CPOL, "C14", "220uF 6.3V 35mOhm", (_col(4), Y_OUT), F_CPOL,
+        {"1": "+5V", "2": "GND"},
+        note="Polymer tantalum. Pin 1 is +. See gen/root.py s2.9")
     add(S_C47U8, "C15", "4.7uF 16V X7R", (_col(5), Y_OUT), F_C0805,
         {"1": "+5V", "2": "GND"}, note="output HF bypass at the terminal")
     # FB divider, BOTH 0.1% (see section 5).  105k/20.0k is an EXACT 5.2500

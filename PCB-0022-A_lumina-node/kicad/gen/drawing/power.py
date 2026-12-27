@@ -6,13 +6,11 @@ def draw(p):
 
     s = p.section("in", "1  Input and fuse", "One supply for the lights and the electronics, 12 A at most.")
     j = s.ic("J1", (0, 0), right="1 - 2", w=6)
-    f = s.ic("F1", (19, 0), left="1 2", right="3 4", w=8)
+    f = s.put("F1", j["1"].right(14), "right", pin="1", kind="fuse")
     s.power(s.wire(j["1"], j["1"].right(3)))
-    s.wire(j["1"], f["1"])
-    for x, y, d in (("1", "2", -2), ("3", "4", 2)):
-        s.wire(f[y], f[y].right(d), f[y].right(d).to_y(f[x]))
-    m = f["3"].right(12)
-    d = s.put("D6", s.wire(f["3"], m), "down")
+    s.wire(j["1"], f.start)
+    m = f.end.right(8)
+    d = s.put("D6", s.wire(f.end, m), "down")
     s.power(m)
     s.note("Fit a 15 A ATO blade fuse rated for 58 V. The usual car\nfuse is only rated for 32 V. D6 takes spikes when the\nsupply is plugged in or pulled out. It blocks both ways, so\na supply wired backwards doesn't blow the fuse.")
 

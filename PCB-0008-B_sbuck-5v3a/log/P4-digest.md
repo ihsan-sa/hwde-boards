@@ -1,7 +1,7 @@
 # P4 Schematic digest - sbuck-5v3a
 
-> **2026-12-27:** R5, C2 and C3 have changed since this was written. R5 is 36k, C2 is 2.2nF, and C3 is 47pF across R6.
-> The loop and load step numbers below belong to the old values. The new ones are in `kicad/gen/root.py`, section 2.8.
+> **2026-12-27:** C2, C3 and C14 have changed since this was written. C2 is 2.2nF, C3 is 10pF across R6, and C14 is a 220 uF polymer.
+> The loop and load step numbers below belong to the old parts. The new ones are in `kicad/gen/root.py`, section 2.9.
 
 - Gates: `erc` **0 errors / 0 warnings** (2 attempts, both pass; 2nd after the snubber
   rewire). `netlist_audit` exit 0, 0 violations. 15 nets, 44 components, 86/86 pins

@@ -22,11 +22,11 @@ def draw(p):
            "R6 slowly drains static from the metal shell. C3 passes noise to ground.")
 
     s = p.section("bridge", "2  Polarity bridges", "The switch may send power on either pair group, either way round.")
-    for y, d in ((0, "D2"), (10, "D3")):
-        u = s.ic(d, (0, y), left="1 - - 2", right="3 - - 4", w=15)
-        s.power(s.wire(u["3"], u["3"].right(4)))
-        s.power(s.wire(u["4"], u["4"].right(4)), side="down")
-    s.note("D2 takes power from the data pairs, D3 from the\nspare pairs. The one with no power blocks.\nTogether they lose about 1.4 V.")
+    for y, d in ((0, "D2"), (14, "D3")):
+        u = s.bridge(d, (0, y), ac="1 2", dc="3 4")
+        s.power(s.wire(u["3"], u["3"].right(9)))
+        s.power(s.wire(u["4"], u["4"].right(9)), side="down")
+    s.note("D2 takes power from the data pairs, D3 from the\nspare pairs. The one with no power blocks.\nThe other loses about 1.4 V in two diodes.")
 
     s = p.section("clamp", "3  Spike clamp", "Sits before the PoE chip.")
     d = s.put("D1", (0, 0), "down", pin="2", kind="zener", anode="1")
@@ -68,5 +68,5 @@ def draw(p):
     s = p.section("bulk", "5  48 V store", "Feeds the 12 V buck and the 48 V switch.")
     c = s.bank((0, 0), ["C2", "C4", "C5", "C6"])
     s.power(c[0].start)
-    s.note("4 x 10 uF = 40 uF. At 140 mA it fills to 48 V in\n40 uF x 48 V / 140 mA = 14 ms.")
+    s.note("With C50, C51, C61 and C62 on the 12 V buck page the\nstore is 45 uF. At 140 mA it fills to 48 V in\n45 uF x 48 V / 140 mA = 15 ms.")
     p.rows(["jack", ("bridge", "clamp")], ["pd", "bulk"])

@@ -191,6 +191,8 @@ Waived below as entry 5.
 
 ## 2. The 31 residual ERRORS, as sidecar entries
 
+**Update 2026-12-27 (`adfbe`):** row 3 (`/tank/RFOUT`, L302's terminal land) matches no finding on today's board, so its entry was taken out of `verify-waivers.json`; git has the old text. The row stays below as the record of what the owner approved at H4. On row 8 the check now finds 601 mm2 of TANK_B copper and 5.40 W, not 1 mm2 and 2.06 W; the entry carries that correction and the owner has not approved it again.
+
 | # | `check` | `net` | `refs` | covers | `reason` |
 |---|---|---|---|---|---|
 | 1 | `check_creepage` | `/SW` | `["Q201","Q202"]` | **21** | Intra-EPC2019 die geometry, confirmed one by one: **all 21 fall inside the two EPC2019 land patterns** (Q201 x10, Q202 x11) and every spacing is the die's own solder-bar pitch - 0.350 mm (x15), 0.375 (x2), 0.389 (x2), 0.391 (x2). **None is board copper away from the die.** The land pattern is a 0.6 mm solder-bar row, so drain-to-source gaps are 0.350 mm by construction, against IPC-2221's 0.80 mm (A6/B4) and 0.40 mm (B4/B4) at /SW's 143 V peak. IPC-2221 creepage governs BOARD conductors, not the internal terminals of a manufacturer-qualified **200 V** part, and EPC rates the device at 200 V *with that pitch*. No alternative part exists - every eGaN FET in this class has comparable bar pitch. Same class, same evidence and the same verdict as the APPROVED `drc_routed` clearance waiver (48 findings, `route-notes.md` s13 entries 1-4). |

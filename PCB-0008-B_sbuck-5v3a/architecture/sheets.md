@@ -88,9 +88,9 @@ These are the CANONICAL names. `constraints.json` matches them literally.
 | **U1** | AP64350SP-13 class, SO-8-EP | Single GND pin + exposed pad on the same net. No VCC pin |
 | **C1** | 100 nF / 50 V X7R 0603 | BST to SW. Required, not optional |
 | **R4** | 200k 1% 0603 | RT -> 500 kHz (`RT[kOhm] = 100000/fsw[kHz]`) |
-| **R5** | 36k 1% 0603 | Rcomp. Set again on 2026-12-27 (it was 75k): `kicad/gen/root.py` s2.8 |
+| **R5** | 75k 1% 0603 | Rcomp. The sums are in `kicad/gen/root.py` s2.9 |
 | **C2** | 2.2 nF X7R 0603 | Ccomp. Set again on 2026-12-27 (it was 3.3 nF) |
-| **C3** | 47 pF C0G 0603 | Across R6, from +5V to `/FB`, where the datasheet's own circuit has its C4. Until 2026-12-27 it was 10 pF from COMP to GND |
+| **C3** | 10 pF C0G 0603 | Across R6, from +5V to `/FB`, where the datasheet's own circuit has its C4. Until 2026-12-27 it went from COMP to GND |
 | **R2** | **105k 1% 0603** | +VIN -> EN. UVLO top |
 | **R3** | **24.0k 1% 0603** | EN -> GND. UVLO bottom. Target VON 6.2 V / VOFF 5.3 V |
 
@@ -99,7 +99,8 @@ These are the CANONICAL names. `constraints.json` matches them literally.
 | Ref | Part class | Note |
 |---|---|---|
 | **L1** | 6.8 uH molded alloy-composite, FAUL1050-6R8MT class | 11.5 x 10 mm, 4.1 mm. **>= 125 C rated, DCR <= 25 mOhm at 20 C** |
-| **C10-C14** | 5x 22 uF / 25 V X7R 1210, TCC1210X7R226K250MT class | **4x is the authorised floor, 3x is not** (blocks.md B5) |
+| **C10-C13** | 4x 22 uF / 25 V X7R 1210, TCC1210X7R226K250MT class | **3x is not authorised** (blocks.md B5) |
+| **C14** | 220 uF / 6.3 V 35 mOhm polymer, KEMET T520B227M006ATE035 | Pin 1 is +, on +5V. Until 2026-12-27 it was the fifth 22 uF ceramic |
 | **C15** | 4.7 uF / 16 V X7R 0805 | output HF bypass at the terminal / test point |
 | **R6** | ~116k **0.1%** 0603 | FB top. 0.5% is the absolute floor |
 | **R7** | ~22.1k **0.1%** 0603 | FB bottom. Ratio 6.249 -> 5.000 V from a 0.8 V ref |
@@ -163,7 +164,7 @@ Parts to place by explicit `place_edit` and **lock** before the annealer runs:
    2x 22 uF; the bank is 5x 22 uF. Target fc 25-50 kHz, phase margin >= 45 deg,
    using the AP64350 datasheet's Eqs 12-20. Record the numbers on the schematic.
    If the loop cannot close there, drop to 4x 22 uF and record it.
-   (2026-12-27: done again, and the bank stays at five. `kicad/gen/root.py` s2.8.)
+   (2026-12-27: done again, with four 22 uF and a 220 uF polymer. `kicad/gen/root.py` s2.9.)
 2. **R6/R7 must be 0.1% parts in the BOM**, not 1% with a 0.1% note. The
    reference tolerance alone spends 60% of the +/-2% window.
 3. **UVLO is 6.2 V / 5.3 V, not the delegate's 6.5 / 6.0.** Use the AP64350

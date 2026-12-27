@@ -1477,14 +1477,8 @@
    "package": "0603",
    "basic": true,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF1001T5E_C21190.pdf",
-   "alternates": [
-    {
-     "mpn": "0603WAF9100T5E",
-     "lcsc": "C23264",
-     "note": "910R Extended, 0.98 A typ"
-    }
-   ],
-   "role": "RISET 1k: ~0.89 A typ charge (P3 decision, Basic)",
+   "alternates": [],
+   "role": "R5: 1 to 2 mA for the orange LED, D1",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "attributes": [
     {
@@ -1517,8 +1511,81 @@
     }
    ],
    "refs": [
-    "R3",
     "R5"
+   ]
+  },
+  {
+   "ref_prefix_hint": "R",
+   "block": "charger",
+   "mpn": "0603WAF1801T5E",
+   "lcsc": "C4177",
+   "value": "1.8k 0603 1%",
+   "package": "0603",
+   "basic": true,
+   "stock": 341905,
+   "price": 0.0017,
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010230_UNI-ROYAL-Uniroyal-Elec-0603WAF1801T5E_C4177.pdf",
+   "alternates": [],
+   "role": "R3, RISET: 0.49 A typ charge, 0.44 to 0.55 A. 1k (C21190, 0.89 A) until 2026-12-27, when U1 got too hot",
+   "price_breaks": [
+    {
+     "qty": 1,
+     "price": 0.0017
+    },
+    {
+     "qty": 1000,
+     "price": 0.0013
+    },
+    {
+     "qty": 5000,
+     "price": 0.001
+    },
+    {
+     "qty": 10000,
+     "price": 0.0009
+    },
+    {
+     "qty": 50000,
+     "price": 0.0008
+    },
+    {
+     "qty": 50200,
+     "price": 0.0008
+    }
+   ],
+   "brand": "UNI-ROYAL(Uniroyal Elec)",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "1.8k\u03a9"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55\u2103~+155\u2103"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "100mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "75V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "\u00b11%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "\u00b1100ppm/\u2103"
+    }
+   ],
+   "refs": [
+    "R3"
    ]
   },
   {
@@ -1575,24 +1642,24 @@
   {
    "ref_prefix_hint": "R",
    "block": "charger",
-   "mpn": "0603WAF5102T5E",
-   "lcsc": "C23196",
-   "value": "51k 0603 1%",
+   "mpn": "0603WAF6802T5E",
+   "lcsc": "C23231",
+   "value": "68k 0603 1%",
    "package": "0603",
    "basic": true,
-   "stock": 2944558,
-   "price": 0.0017,
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF5102T5E_C23196.pdf",
+   "stock": 572535,
+   "price": 0.0016,
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF6802T5E_C23231.pdf",
    "alternates": [],
-   "role": "RTMR: precharge 41 min, fast charge 6.8 h typ",
+   "role": "R4, RTMR: precharge 54 min, fast charge 9.1 h typ. 51k (C23196, 6.8 h) until 2026-12-27, when the charge current went down",
    "price_breaks": [
     {
      "qty": 1,
-     "price": 0.0017
+     "price": 0.0016
     },
     {
      "qty": 1000,
-     "price": 0.0013
+     "price": 0.0012
     },
     {
      "qty": 5000,
@@ -1604,18 +1671,18 @@
     },
     {
      "qty": 50000,
-     "price": 0.0008
+     "price": 0.0009
     },
     {
      "qty": 50200,
-     "price": 0.0008
+     "price": 0.0009
     }
    ],
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "attributes": [
     {
      "name": "Resistance",
-     "value": "51k\u03a9"
+     "value": "68k\u03a9"
     },
     {
      "name": "Operating Temperature",

@@ -18,10 +18,11 @@
 * Q1 is a 2N7002 with a 2.5 V threshold and 7 Ohm at 5 V, the worst its sheet allows.
 * +SYS is swept. On USB it is 4.3 to 4.5 V (p.12), from the cell alone 3.0 to 4.2 V.
 *
+* Until 2026-12-27 R3 was 1k (0.79 to 0.98 A) and R4 51k (5.0 h at the least). U1 got too hot.
 * Wrong values, tried: R3 = 590 charges at up to 1.67 A. R2 = 1k takes up to 1.74 A from USB.
 * With Q1's source on ground both LEDs' rules still hold on USB, but D2 lights on the cell alone.
 .options rshunt=1e12
-.param R1=10k R2=1.2k R3=1k R4=51k R5=1k R6=470 R8=100k
+.param R1=10k R2=1.2k R3=1.8k R4=68k R5=1k R6=470 R8=100k
 
 * --- charge current and input limit
 Vk3a i3_lo 0 DC {797/400}

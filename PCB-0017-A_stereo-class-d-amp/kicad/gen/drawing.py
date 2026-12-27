@@ -85,7 +85,7 @@ def draw(p):
     r = s.put("R3", u["MUTE"].left(6), "down", pin="1")
     s.wire(u["MUTE"], r.start)
     s.wire(u["PLIMIT"], u["PLIMIT"].left(1), u["GVDD"].left(1))
-    k = s.put("C5", u["GVDD"].left(5), "down")
+    k = s.put("C5", u["GVDD"].left(7), "down")
     s.wire(u["GVDD"], k.start)
     r = s.put("R1", u["GAIN/SLV"].left(6), "down", pin="1")
     s.wire(u["GAIN/SLV"], r.start)

@@ -3,7 +3,7 @@
  "board": "bldc-motor-driver",
  "workspace": "PCB-0018-A_bldc-motor-driver",
  "created": "2026-09-27T14:02:00",
- "updated": "2026-12-27T05:55:52",
+ "updated": "2026-12-27T17:27:49",
  "phase": "P9",
  "gates": {
   "erc": {
@@ -655,15 +655,15 @@
   "verify": {
    "phase": "P8",
    "status": "pass",
-   "attempts": 22,
+   "attempts": 23,
    "last": {
-    "ts": "2026-12-27T05:54:56",
+    "ts": "2026-12-27T17:27:49",
     "status": "pass",
     "failing_count": 0,
     "total": 551,
     "inputs": {
      "pcb": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
-     "sch": "sexpr_no_uuid:e3e7c26289f57d4c05bdaf1dc1ffe122a36d1f4630d5fbfc29e875c798d9fb2c",
+     "sch": "sexpr_no_uuid:6198b4e374f07fa45625477394050cf42c399105d1a0ccf986ad0f1b9e9ccb28",
      "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180",
      "dru": "text_eol:b6f932039d026c2b998eb120f116d6b5c04b26d144ab03d16aafebcaa5f06ab0",
      "netlist": "netlist_canonical:635401ddccec6f20565a1e40d9496049d2139efb368239b86005b7b0ec82b92c",
@@ -672,7 +672,7 @@
      "parts": null,
      "parts_dir": "dir_text:1ab38cb4d04800944d595da24a169aa3919cac6fa4f995f763537938b0ab8dbd",
      "power_tree": "text_eol:0ebbe76f15ec579ef9f8e07bf0e87d7b47a384ac5e5cd74fdb3f596e40ca3442",
-     "waivers": "json_canonical:53799719cb3a3c42edcc4c3c33602cb6beda14565944ddfd66da42af2c185b92",
+     "waivers": "json_canonical:5b098c447d39ea54a198e1f2b8bd4e7b54aff5a36d366e9df88d72ea05fc569e",
      "bom": "text_eol:9da8fee6c6f8fccad3aa1edae2993f9b659c1de38807c90ddeec6af1ebab05b8",
      "bom_full": "text_eol:f78cee6e832f284d078e36ee99dd33b7055ab5c3d3417bd8349590f3f53af2cc",
      "cpl": "text_eol:338bcb751442028b8a9006b653b59333179b89887d5c412e36adf8544e6e675c"
@@ -1463,6 +1463,72 @@
       "check_transformer",
       "check_usb_phy"
      ]
+    },
+    {
+     "ts": "2026-12-27T17:27:49",
+     "status": "pass",
+     "failing_count": 0,
+     "total": 551,
+     "inputs": {
+      "pcb": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
+      "sch": "sexpr_no_uuid:6198b4e374f07fa45625477394050cf42c399105d1a0ccf986ad0f1b9e9ccb28",
+      "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180",
+      "dru": "text_eol:b6f932039d026c2b998eb120f116d6b5c04b26d144ab03d16aafebcaa5f06ab0",
+      "netlist": "netlist_canonical:635401ddccec6f20565a1e40d9496049d2139efb368239b86005b7b0ec82b92c",
+      "constraints": "json_canonical:d35dc5072b89422a0be625e8b5c4850c11ae5008c05c99177f63628194804862",
+      "decoupling": "json_canonical:1025791e7cf9f350d415a1ef2fe3b5bc1f5f51f20b92054a7d9342affcbed3ae",
+      "parts": null,
+      "parts_dir": "dir_text:1ab38cb4d04800944d595da24a169aa3919cac6fa4f995f763537938b0ab8dbd",
+      "power_tree": "text_eol:0ebbe76f15ec579ef9f8e07bf0e87d7b47a384ac5e5cd74fdb3f596e40ca3442",
+      "waivers": "json_canonical:5b098c447d39ea54a198e1f2b8bd4e7b54aff5a36d366e9df88d72ea05fc569e",
+      "bom": "text_eol:9da8fee6c6f8fccad3aa1edae2993f9b659c1de38807c90ddeec6af1ebab05b8",
+      "bom_full": "text_eol:f78cee6e832f284d078e36ee99dd33b7055ab5c3d3417bd8349590f3f53af2cc",
+      "cpl": "text_eol:338bcb751442028b8a9006b653b59333179b89887d5c412e36adf8544e6e675c"
+     },
+     "waived_count": 103,
+     "waived_one_reader": 103,
+     "not_run": [],
+     "partly_judged": {
+      "check_backfeed": 20,
+      "check_body_clash": 163,
+      "check_brief": 12,
+      "check_connector_fit": 3,
+      "check_converter": 3,
+      "check_courtyard": 6,
+      "check_creepage": 6,
+      "check_diffpair": 3,
+      "check_fp_geometry": 1,
+      "check_fp_package": 1,
+      "check_power_path": 3,
+      "check_ratings": 13,
+      "check_thermal": 2,
+      "mlcc_dcbias": 2
+     },
+     "nothing_to_judge": [
+      "check_amp_input",
+      "check_antenna",
+      "check_body_clash",
+      "check_calcs",
+      "check_connector_fit",
+      "check_crystal",
+      "check_ddr_timing",
+      "check_fw",
+      "check_isolation",
+      "check_keepout",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_rail_budget",
+      "check_rf_match",
+      "check_si",
+      "check_straps",
+      "check_surge",
+      "check_transformer",
+      "check_usb_phy"
+     ]
     }
    ]
   },
@@ -1705,14 +1771,14 @@
   "sch": {
    "path": "kicad/PCB-0018-A_bldc-motor-driver.kicad_sch",
    "kind": "sch",
-   "sha256": "sexpr_no_uuid:e3e7c26289f57d4c05bdaf1dc1ffe122a36d1f4630d5fbfc29e875c798d9fb2c",
-   "hashed": "2026-12-27T05:55:52"
+   "sha256": "sexpr_no_uuid:6198b4e374f07fa45625477394050cf42c399105d1a0ccf986ad0f1b9e9ccb28",
+   "hashed": "2026-12-27T17:27:49"
   },
   "pro": {
    "path": "kicad/PCB-0018-A_bldc-motor-driver.kicad_pro",
    "kind": "pro",
    "sha256": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180",
-   "hashed": "2026-12-27T05:55:15"
+   "hashed": "2026-12-27T17:27:49"
   },
   "gerbers": {
    "path": "fab/PCB-0018-A_bldc-motor-driver_gerbers.zip",
@@ -1724,31 +1790,31 @@
    "path": "kicad/PCB-0018-A_bldc-motor-driver.kicad_pcb",
    "kind": "pcb",
    "sha256": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
-   "hashed": "2026-12-27T05:55:52"
+   "hashed": "2026-12-27T17:27:49"
   },
   "constraints": {
    "path": "kicad/constraints.json",
    "kind": "constraints",
    "sha256": "json_canonical:d35dc5072b89422a0be625e8b5c4850c11ae5008c05c99177f63628194804862",
-   "hashed": "2026-12-27T05:55:19"
+   "hashed": "2026-12-27T17:27:49"
   },
   "decoupling": {
    "path": "kicad/decoupling.json",
    "kind": "decoupling",
    "sha256": "json_canonical:1025791e7cf9f350d415a1ef2fe3b5bc1f5f51f20b92054a7d9342affcbed3ae",
-   "hashed": "2026-12-27T05:55:19"
+   "hashed": "2026-12-27T17:27:49"
   },
   "dru": {
    "path": "kicad/PCB-0018-A_bldc-motor-driver.kicad_dru",
    "kind": "dru",
    "sha256": "text_eol:b6f932039d026c2b998eb120f116d6b5c04b26d144ab03d16aafebcaa5f06ab0",
-   "hashed": "2026-12-27T05:55:15"
+   "hashed": "2026-12-27T17:27:49"
   },
   "waivers": {
    "path": "reports/verify-waivers.json",
    "kind": "waivers",
-   "sha256": "json_canonical:53799719cb3a3c42edcc4c3c33602cb6beda14565944ddfd66da42af2c185b92",
-   "hashed": "2026-12-27T05:54:56"
+   "sha256": "json_canonical:5b098c447d39ea54a198e1f2b8bd4e7b54aff5a36d366e9df88d72ea05fc569e",
+   "hashed": "2026-12-27T17:27:49"
   },
   "check_diffpair": {
    "path": "reports/check_diffpair.json",
@@ -1760,19 +1826,19 @@
    "path": "kicad/parts.json",
    "kind": "parts",
    "sha256": null,
-   "hashed": "2026-12-27T05:55:52"
+   "hashed": "2026-12-27T17:27:49"
   },
   "bom": {
    "path": "fab/BOM.csv",
    "kind": "bom",
    "sha256": "text_eol:9da8fee6c6f8fccad3aa1edae2993f9b659c1de38807c90ddeec6af1ebab05b8",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "cpl": {
    "path": "fab/CPL.csv",
    "kind": "cpl",
    "sha256": "text_eol:338bcb751442028b8a9006b653b59333179b89887d5c412e36adf8544e6e675c",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "place_waivers": {
    "path": "reports/place-waivers.json",
@@ -1784,25 +1850,25 @@
    "path": "kicad/PCB-0018-A_bldc-motor-driver.net",
    "kind": "netlist",
    "sha256": "netlist_canonical:635401ddccec6f20565a1e40d9496049d2139efb368239b86005b7b0ec82b92c",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "parts_dir": {
    "path": "parts",
    "kind": "parts_dir",
    "sha256": "dir_text:1ab38cb4d04800944d595da24a169aa3919cac6fa4f995f763537938b0ab8dbd",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "power_tree": {
    "path": "architecture/power_tree.md",
    "kind": "power_tree",
    "sha256": "text_eol:0ebbe76f15ec579ef9f8e07bf0e87d7b47a384ac5e5cd74fdb3f596e40ca3442",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "bom_full": {
    "path": "fab/BOM-full.csv",
    "kind": "bom_full",
    "sha256": "text_eol:f78cee6e832f284d078e36ee99dd33b7055ab5c3d3417bd8349590f3f53af2cc",
-   "hashed": "2026-12-27T05:54:56"
+   "hashed": "2026-12-27T17:27:49"
   },
   "dfm_waivers": {
    "path": "reports/dfm-waivers.json",
@@ -2919,6 +2985,14 @@
    "gate": "dfm",
    "status": "pass",
    "attempt": 14,
+   "failing_count": 0
+  },
+  {
+   "ts": "2026-12-27T17:27:49",
+   "event": "gate",
+   "gate": "verify",
+   "status": "pass",
+   "attempt": 23,
    "failing_count": 0
   }
  ]

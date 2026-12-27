@@ -23,9 +23,9 @@ flowchart LR
   CIN["B2 C5-C8 4x 4.7 uF 50 V X7R<br/>+ C9 100 nF at the VIN pin<br/>1.5 A rms"]
   UV["B4 R2 105k / R3 24.0k<br/>UVLO 6.2 V on / 5.3 V off"]
   U1["B3 U1 sync buck<br/>AP64350SP-13 class<br/>SO-8-EP, 500 kHz<br/>1.06 W worst"]
-  COMP["B3 R5 36k + C2 2.2nF on COMP<br/>C3 47pF across R6"]
+  COMP["B3 R5 75k + C2 2.2nF on COMP<br/>C3 10pF across R6"]
   L1["B5 L1 6.8 uH molded<br/>FAUL1050-6R8MT class<br/>18.5 mOhm, 0.45 W worst"]
-  COUT["B5 C10-C14 5x 22 uF 25 V X7R<br/>+ C15 4.7 uF"]
+  COUT["B5 C10-C13 4x 22 uF 25 V X7R<br/>+ C14 220 uF polymer, C15 4.7 uF"]
   FB["B6 R6/R7 0.1%<br/>ratio 6.249"]
   LED["B7 D1 green + R8 2.2k<br/>1 mA"]
   J2["B8 J2<br/>screw term 5.08 mm<br/>RIGHT short edge"]
@@ -129,11 +129,11 @@ load step in 100 us. Target: **fc 25-50 kHz (fsw/20 to fsw/10), phase margin
 >= 45 deg**. Authorised escape if the loop cannot be closed there: drop Cout to
 4x 22 uF (see B5). This is the riskiest remaining design item on the board.
 
-**2026-12-27, as built:** `R5` 36k, `C2` 2.2nF, `C3` 47pF across `R6`, and the bank
-stays at five. In the simulation the phase margin is 51 deg or more on both kinds of
-chip the datasheet describes. The crossover is 12 to 167 kHz, so it leaves the 25-50 kHz
-target at both ends. `kicad/gen/root.py` section 2.8 has the numbers. Nobody has measured
-the loop on a board yet.
+**2026-12-27, as built:** `R5` 75k, `C2` 2.2nF, `C3` 10pF across `R6`. The bank is four
+22 uF ceramics and `C14`, a 220 uF polymer (see B5). In the simulation the phase margin is
+48 deg or more on both kinds of chip the datasheet describes. The crossover is 8 to
+145 kHz, so it leaves the 25-50 kHz target at both ends. `kicad/gen/root.py` section 2.9
+has the numbers. Nobody has measured the loop on a board yet.
 
 ## 4. B4 - EN / UVLO divider
 
@@ -183,7 +183,11 @@ not the ripple**: 50 mV of ripple needs only 4.5 uF, while a 3 A step at the
 limit) if and only if the compensation cannot reach fc >= 25 kHz at 5x.
 3x is NOT authorised** - it fails the 7 V load step at 264 mV.
 
-2026-12-27: not used. The board has all five.
+**2026-12-27, as built:** four of the 22 uF parts are left, `C10` to `C13`. `C14` is a
+220 uF 6.3 V 35 mOhm polymer, KEMET T520B227M006ATE035. The sums above left out U1's ramp.
+With the ramp in, five 22 uF let a chip with the datasheet's printed numbers dip 323 mV at
+12 V in. The new bank keeps every chip at 174 mV or less there. At 7 V in the printed chip
+dips 402 mV, and 430 at worst. The 200 mV is asked at 12 V (Q3).
 
 ## 6. B6 - feedback
 
@@ -235,7 +239,8 @@ break, so qty-1 is the build price).
 | Line | Class | $ |
 |---|---|---|
 | U1 buck IC | AP64350SP-13 | 1.88 |
-| C10-C14 Cout | 5x 22 uF 25 V X7R 1210 | 1.09 |
+| C10-C13 Cout | 4x 22 uF 25 V X7R 1210 | 0.87 |
+| C14 Cout | T520B227M006ATE035, priced 2026-12-27 | 0.61 |
 | C5-C8 Cin ceramic | 4x 4.7 uF 50 V X7R 1206 | 1.08 |
 | L1 inductor | FAUL1050-6R8MT | 0.56 |
 | F1 fuse | 0685T5000-01 | 0.51 |
@@ -245,7 +250,7 @@ break, so qty-1 is the build price).
 | R1-R9 (2x 0.1%) | resistors | ~0.20 |
 | C1/C2/C3/C9/C15/C16 | small ceramics | ~0.10 |
 | D1 LED, D2 Zener, R9 DNP | | ~0.06 |
-| **BOM total** | | **~6.35 / board** |
+| **BOM total** | | **~6.74 / board** |
 
 Fab class: **4 layer, 1.6 mm, 1 oz outer / 0.5 oz inner, HASL, 50 x 40 mm,
 JLC standard/economic process** - no controlled impedance, no via-in-pad, no

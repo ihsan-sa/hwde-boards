@@ -18,7 +18,7 @@ flowchart LR
   U1 --> P3V3((+3V3))
   P3V3 --> MCU[U2 STM32G030 1.6 mA typ / 2.5 mA max]
   P3V3 --> SHT[U3 SHT40 0.5 mA meas / 75 mA heater pk]
-  P3V3 --> LEDS[D2 + D10 ~4 mA]
+  P3V3 --> LEDS[D2 + D10 ~4 mA typ / 9 mA max]
   P3V3 --> PU[R10 R11 2.2k pull-ups 0-3 mA]
   P3V3 --> QW[J2 Qwiic reserve 100 mA]
 ```
@@ -35,7 +35,7 @@ live here); `+3V3` = regulated rail (C3 22 uF tantalum + all consumers);
 | U2 STM32G030F6P6, HSI16 Range 1 | 1.6 mA | 2.5 mA |
 | U3 SHT40 (no heater) | ~0 (2.4 uA avg) | 0.5 mA |
 | U3 heater (<= 10 % duty, firmware-optional, BUDGETED) | 0 | 75 mA |
-| D2 + D10 LEDs at ~2 mA design point | 4 mA | 4 mA |
+| D2 + D10 LEDs at ~2 mA design point | 4 mA | 9 mA |
 | I2C pull-ups 2x 2.2k | ~0 | 3 mA |
 | Qwiic downstream reserve (owner decision) | 100 mA | 100 mA |
 | Sum | ~106 mA | 185 mA |

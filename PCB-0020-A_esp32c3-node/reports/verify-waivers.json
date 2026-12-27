@@ -20,8 +20,8 @@
       "check": "check_current",
       "kind": "pour_neckdown",
       "net": "GND",
-      "reason": "Both reports are separate GND pour islands on one layer that each hold a via to the opposite-layer GND plane; the return current flows through the plane via those vias. Checker treats the layer fill as one trunk and reports neck 0. 0.7 A is a conservative return-current model; real GND current here is well under 0.5 A.",
-      "approved": "delegate 2026-10-01, owner autonomy grant",
+      "reason": "Both reports are separate GND pour islands on one layer that each hold a via to the opposite-layer GND plane; the return current flows through the plane via those vias. Checker treats the layer fill as one trunk and reports neck 0. 0.7 A is a conservative return-current model; real GND current here is well under 0.5 A. CORRECTION adfbe 2026-12-27: check_current now finds a 0.21 mm F.Cu neck, and 0.00 mm on B.Cu, against 0.350 mm. check_irdrop on today's board: 0.7 A of return drops 3.7 mV and passes.",
+      "approved": "delegate 2026-10-01, owner autonomy grant; correction added adfbe 2026-12-27, not approved again",
       "owner-visible": true
     }
   ]

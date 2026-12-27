@@ -270,7 +270,7 @@
    "alternates": [
     {"mpn": "LMR33630ADDAR", "lcsc": "C841384", "note": "SAME PACKAGE CLASS ONLY (8-pin exposed-pad SO/HSOIC), NOT pin-compatible - pinout confirmed by datasheet comparison: AP64350 pin1=BST/pin4=RT-CLK/pin6=COMP/pin7=GND vs LMR33630 pin1=PGND/pin4=PG/pin6=VCC/pin7=BOOT. LMR33630 is also internally compensated (no COMP pin) vs AP64350's external Type-II network (R5/C2/C3) - a swap needs a new schematic, not a footprint drop-in. Rejected at P2 (decisions.md D1) on guaranteed-vs-typical Rds(on): its typical conduction loss is +260mW vs AP64350's guaranteed max, worth ~4.9C of Tj on a board that closes with ~7C of margin. Stock re-verified live: 5558, clears the 500pc floor."}
    ],
-   "role": "U1 buck IC. VERIFY-LATER ITEM CLOSED: theta_JC(bottom-equivalent, the SO-8EP's exposed-pad path) datasheet-confirmed at EXACTLY 5 C/W (Thermal Resistance table, p.4) - passes the <=5 C/W requirement but with ZERO margin, so this is a residual risk to flag forward, not a clean pass. AP64350 datasheet's own Typical Application Circuit (Fig.1, p.2) independently corroborates every P2-derived passive value used elsewhere in this file: RT=200k (R4), Rcomp=14k/Ccomp=3.3nF/Cff=47pF (R5/C2/C3), and R1=115k/R2=22.1k for a 5V output (see R6/R7 below) - strong evidence the substitutions below are sound, not just stock-driven guesses. (2026-12-27: R5 is 36k and C2 is 2.2nF now, and C3 is 47pF across R6, as in that figure.)"
+   "role": "U1 buck IC. VERIFY-LATER ITEM CLOSED: theta_JC(bottom-equivalent, the SO-8EP's exposed-pad path) datasheet-confirmed at EXACTLY 5 C/W (Thermal Resistance table, p.4) - passes the <=5 C/W requirement but with ZERO margin, so this is a residual risk to flag forward, not a clean pass. AP64350 datasheet's own Typical Application Circuit (Fig.1, p.2) independently corroborates every P2-derived passive value used elsewhere in this file: RT=200k (R4), Rcomp=14k/Ccomp=3.3nF/Cff=47pF (R5/C2/C3), and R1=115k/R2=22.1k for a 5V output (see R6/R7 below) - strong evidence the substitutions below are sound, not just stock-driven guesses. (2026-12-27: R5 is 75k, C2 is 2.2nF and C3 is 10pF across R6, where that figure has its 47pF: kicad/gen/root.py s2.9.)"
   },
   {
    "ref_prefix_hint": "R",
@@ -298,30 +298,30 @@
   {
    "ref_prefix_hint": "R",
    "block": "converter",
-   "mpn": "0603WAF3602T5E",
-   "lcsc": "C23147",
-   "value": "36k 1% (Rcomp, 2026-12-27)",
+   "mpn": "0603WAF7502T5E",
+   "lcsc": "C23242",
+   "value": "75k 1% (Rcomp)",
    "qty_per_board": 1,
    "package": "0603",
-   "basic": false,
-   "stock": 154494,
-   "price": 0.0017,
+   "basic": true,
+   "stock": 497922,
+   "price": 0.0015,
    "price_breaks": [
-    {"qty": 1, "price": 0.0017},
-    {"qty": 1000, "price": 0.0013},
-    {"qty": 5000, "price": 0.0011},
-    {"qty": 10000, "price": 0.001},
-    {"qty": 50000, "price": 0.0009},
-    {"qty": 50200, "price": 0.0009}
+    {"qty": 1, "price": 0.0015},
+    {"qty": 1000, "price": 0.0011},
+    {"qty": 5000, "price": 0.0009},
+    {"qty": 10000, "price": 0.0009},
+    {"qty": 50000, "price": 0.0007},
+    {"qty": 50200, "price": 0.0007}
    ],
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010116_UNI-ROYAL-Uniroyal-Elec-0603WAF3602T5E_C23147.pdf",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2206010100_UNI-ROYAL-Uniroyal-Elec-0603WAF7502T5E_C23242.pdf",
    "brand": "UNI-ROYAL(Uniroyal Elec)",
    "attributes": [
-    {"name": "Resistance", "value": "36kOhm"},
+    {"name": "Resistance", "value": "75kOhm"},
     {"name": "Tolerance", "value": "+/-1%"}
    ],
    "alternates": [],
-   "role": "R5, Rcomp. It was 75k (C23242) until 2026-12-27 and 14k before that. 33k dips too far in a load step and 39k leaves less phase margin: kicad/gen/root.py s2.8. Extended tier. Stock and price read from JLC on 2026-12-27."
+   "role": "R5, Rcomp. The sums are in kicad/gen/root.py s2.9. Basic tier. Stock and price read from JLC on 2026-12-27."
   },
   {
    "ref_prefix_hint": "C",
@@ -351,37 +351,37 @@
     {"name": "Tolerance", "value": "+/-10%"}
    ],
    "alternates": [],
-   "role": "C2, Ccomp. It was 3.3nF (C1613) until 2026-12-27. With R5 at 36k it puts the zero at 2.0 kHz: kicad/gen/root.py s2.8. Basic tier. Stock and price read from JLC on 2026-12-27."
+   "role": "C2, Ccomp. It was 3.3nF (C1613) until 2026-12-27. With R5 it puts the zero at 965 Hz: kicad/gen/root.py s2.9. Basic tier. Stock and price read from JLC on 2026-12-27."
   },
   {
    "ref_prefix_hint": "C",
    "block": "converter",
-   "mpn": "CL10C470JB8NNNC",
-   "lcsc": "C1671",
-   "value": "47pF/50V C0G/NP0 (feedforward across R6, 2026-12-27)",
+   "mpn": "CC0603JRNPO9BN100",
+   "lcsc": "C106245",
+   "value": "10pF/50V C0G/NP0 (feedforward across R6, 2026-12-27)",
    "qty_per_board": 1,
    "package": "0603",
-   "basic": true,
-   "stock": 495150,
-   "price": 0.0057,
+   "basic": false,
+   "stock": 1229031,
+   "price": 0.003,
    "price_breaks": [
-    {"qty": 1, "price": 0.0057},
-    {"qty": 1000, "price": 0.0046},
-    {"qty": 4000, "price": 0.0039},
-    {"qty": 8000, "price": 0.0035},
-    {"qty": 48000, "price": 0.0032},
-    {"qty": 100000, "price": 0.003}
+    {"qty": 1, "price": 0.003},
+    {"qty": 1000, "price": 0.0023},
+    {"qty": 4000, "price": 0.0019},
+    {"qty": 8000, "price": 0.0017},
+    {"qty": 48000, "price": 0.0015},
+    {"qty": 48200, "price": 0.0015}
    ],
-   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Samsung-Electro-Mechanics-CL10C470JB8NNNC_C1671.pdf",
-   "brand": "Samsung Electro-Mechanics",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603JRNPO9BN100_C106245.pdf",
+   "brand": "YAGEO",
    "attributes": [
-    {"name": "Capacitance", "value": "47pF"},
+    {"name": "Capacitance", "value": "10pF"},
     {"name": "Voltage Rating", "value": "50V"},
-    {"name": "Temperature Coefficient", "value": "C0G"},
+    {"name": "Temperature Coefficient", "value": "NP0 (=C0G)"},
     {"name": "Tolerance", "value": "+/-5%"}
    ],
    "alternates": [],
-   "role": "C3, across R6, from +5V to /FB, where the datasheet's own circuit has its C4. It was 10pF (C106245) from COMP to GND until 2026-12-27. Zero at 32 kHz, pole at 202 kHz: kicad/gen/root.py s2.8. C0G because the loop needs a value that doesn't move with voltage or heat. Basic tier. Stock and price read from JLC on 2026-12-27."
+   "role": "C3, across R6, from +5V to /FB, where the datasheet's own circuit has its C4. It went from COMP to GND until 2026-12-27. Zero at 152 kHz, pole at 947 kHz: kicad/gen/root.py s2.9. C0G because the loop needs a value that doesn't move with voltage or heat. Extended tier. Stock and price read from JLC on 2026-12-27."
   },
   {
    "ref_prefix_hint": "R",
@@ -472,7 +472,7 @@
    "mpn": "TCC1210X7R226K250MT",
    "lcsc": "C49118556",
    "value": "22uF/25V X7R",
-   "qty_per_board": 5,
+   "qty_per_board": 4,
    "package": "1210",
    "basic": false,
    "stock": 123041,
@@ -493,7 +493,40 @@
     {"name": "Temperature Coefficient", "value": "X7R"}
    ],
    "alternates": [],
-   "role": "C10-C14, output filter bank (x5), 110uF nameplate / ~97uF effective at 5V bias - sized to the 3A/7V worst-case load step, not the ripple spec (decisions.md D6). No PDF datasheet is published for this CCTC part at LCSC (empty on both the live search result and the P1/P2 research record) - full parametric attributes (22uF/25V/X7R) are confirmed via the LCSC catalog fields, which is the best available verification for this part. Not a nontrivial IC so this is noted rather than blocking, but flagged in OPEN."
+   "role": "C10-C13, the ceramic part of the output bank (x4), 88uF nameplate, 60.0 to 77.4uF at 5V bias and 50.2uF with heat and age as well. C14 was the fifth until 2026-12-27, and is the polymer in the next row now: kicad/gen/root.py s2.2 and s2.9. No PDF datasheet is published for this CCTC part at LCSC (empty on both the live search result and the P1/P2 research record) - full parametric attributes (22uF/25V/X7R) are confirmed via the LCSC catalog fields, which is the best available verification for this part. Not a nontrivial IC so this is noted rather than blocking, but flagged in OPEN."
+  },
+  {
+   "ref_prefix_hint": "C",
+   "block": "output",
+   "mpn": "T520B227M006ATE035",
+   "lcsc": "C212685",
+   "value": "220uF/6.3V 35mOhm polymer tantalum",
+   "qty_per_board": 1,
+   "package": "CASE-B-3528-21(mm)",
+   "basic": false,
+   "stock": 12248,
+   "price": 0.6127,
+   "price_breaks": [
+    {"qty": 1, "price": 0.6127},
+    {"qty": 10, "price": 0.5049},
+    {"qty": 30, "price": 0.451},
+    {"qty": 100, "price": 0.3971},
+    {"qty": 500, "price": 0.3644},
+    {"qty": 1000, "price": 0.3481}
+   ],
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1912111437_KEMET-T520B227M006ATE035_C212685.pdf",
+   "brand": "KEMET",
+   "attributes": [
+    {"name": "Capacitance", "value": "220uF"},
+    {"name": "Voltage Rating", "value": "6.3V (KEMET allows 5.67V up to 105C)"},
+    {"name": "Equivalent Series Resistance(ESR)", "value": "35mOhm max @100kHz"},
+    {"name": "Tolerance", "value": "+/-20%"},
+    {"name": "Operating Temperature", "value": "-55C~+125C"}
+   ],
+   "alternates": [
+    {"mpn": "6TPE220MAZB", "lcsc": "C79111", "note": "Panasonic POSCAP, 220uF 6.3V 35mOhm, the same 3.5 x 2.8 mm case. Rated to 105C, where the KEMET is rated to 125C. 53013 in stock on 2026-12-27. Compare its land with C14's before you swap it."}
+   ],
+   "role": "C14, the big output capacitor. It holds the 5V up when the load jumps, 174mV of dip at worst at 12V in, where five 22uF ceramics could not keep every chip under 200mV: kicad/gen/root.py s2.9. POLARITY: pin 1 is +, on +5V. Its land is KEMET's own (lib/EDITS.md edit 8). Extended tier. Stock and price read from JLC on 2026-12-27."
   },
   {
    "ref_prefix_hint": "C",

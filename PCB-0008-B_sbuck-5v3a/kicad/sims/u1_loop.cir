@@ -15,16 +15,25 @@
 *   S..  what its load step pictures show (Figs 16 to 18, and one in the evaluation board's guide):
 *        gm 0.26 to 0.36 mS, ramp 0.25 to 0.31 V. Our fit, not a number from the maker.
 *   X..  gm three times the printed number, for chips that vary
-* Output capacitors: C10 to C14 are 5 x 22 uF. At 5 V, hot and aged, 62.7 to 96.8 uF is left
-*   (FINAL-NUMBERS.md, gen/root.py s2.2). C15 (4.7 uF) is left out.
+* Output capacitors (co, cp and rp below):
+*   C10 to C13 are 4 x 22 uF. At 5 V, hot and aged, 50.2 to 77.4 uF is left (FINAL-NUMBERS.md,
+*   gen/root.py s2.2).
+*   C14 is a 220 uF polymer, KEMET T520B227M006ATE035 (datasheet T2076_T52X-530). It is +/-20 %
+*   new, 20 % lower at the end of its 2000 h life test and 35 % higher after its humidity test:
+*   141 to 356 uF. The runs go to 370. Its ESR is 35 mOhm at most when new, and twice that after
+*   the tests. KEMET prints no lowest ESR. 8 mOhm is our guess.
+*   C15 (4.7 uF) is left out.
+* Each chip below has the capacitors that are worst for it.
 *
-* Wrong values, tried: what this board had before (R5 = 75k, C2 = 3.3n and 10 pF from COMP to
-* ground, no C3 across R6) gives 26 to 36 degrees on the P chips and 15 to 19 on the S chips at
-* 62.7 uF.  R5 = 75k alone in this deck gives 12 on the S chips and 0 on the X chips.
-.param R5=36k C2=2.2n C3=47p R6=105k R7=20k L1=6.8u
+* What it gives: 54 degrees on the P chips, 71 on the S chips and 60 on the X chips. With every part
+* at its worst value 48, 65 and 51.
+* Wrong parts, tried: C3 = 47p, the value until today, gives 11 on the S chips and 0 on the X chips.
+* C2 = 220p gives 15 on the P chips, and C14 missing gives 34. R5 = 36k, the value until today,
+* passes here and fails in u1_step.cir.
+.param R5=75k C2=2.2n C3=10p R6=105k R7=20k L1=6.8u
 .param Ts=2u Ri=0.089 Vset=5
 
-.subckt LOOP ctl comp gm=0.15m se=1.87 co=75u vi=12 io=3
+.subckt LOOP ctl comp gm=0.15m se=1.87 co=50.2u cp=220u rp=35m vi=12 io=3
 .param fm={1/((vi-Vset)/L1*Ri*Ts+se)}
 * duty = fm * (COMP - Ri * He * coil current); He = 1 - s Ts/2 + (s Ts/pi)^2
 Bcx cx 0 V = v(ctl) - {Ri}*( i(Vil) - {Ts/2/L1}*v(a) + {Ts*Ts/9.8696044/L1*1e6}*i(Vd) )
@@ -39,6 +48,8 @@ Vd b 0 0
 Rload out 0 {Vset/io}
 Resr out y 0.5m
 Cout y 0 {co}
+Rpol out yp {rp}
+C14 yp 0 {cp}
 R6 out fb {R6}
 C3 out fb {C3}
 R7 fb 0 {R7}
@@ -50,17 +61,17 @@ C2 z 0 {C2}
 .ends
 
 Vin ctl 0 DC 0 AC 1
-Xp1 ctl p1 LOOP gm=0.15m se=1.87 co=62.7u vi=7  io=3
-Xp2 ctl p2 LOOP gm=0.15m se=1.87 co=96.8u vi=12 io=3
-Xp3 ctl p3 LOOP gm=0.15m se=1.87 co=62.7u vi=18 io=3
-Xs1 ctl s1 LOOP gm=0.36m se=0.25 co=62.7u vi=7  io=3
-Xs2 ctl s2 LOOP gm=0.36m se=0.25 co=62.7u vi=12 io=3
-Xs3 ctl s3 LOOP gm=0.36m se=0.25 co=62.7u vi=18 io=3
-Xs4 ctl s4 LOOP gm=0.26m se=0.28 co=96.8u vi=12 io=3
-Xs5 ctl s5 LOOP gm=0.36m se=0.31 co=62.7u vi=12 io=1
-Xx1 ctl x1 LOOP gm=0.45m se=0.25 co=62.7u vi=7  io=3
-Xx2 ctl x2 LOOP gm=0.45m se=0.25 co=62.7u vi=12 io=3
-Xx3 ctl x3 LOOP gm=0.45m se=0.25 co=62.7u vi=18 io=3
+Xp1 ctl p1 LOOP gm=0.15m se=1.87 co=50.2u cp=141u rp=8m  vi=7  io=3
+Xp2 ctl p2 LOOP gm=0.15m se=1.87 co=77.4u cp=370u rp=70m vi=12 io=3
+Xp3 ctl p3 LOOP gm=0.15m se=1.87 co=50.2u cp=141u rp=8m  vi=18 io=3
+Xs1 ctl s1 LOOP gm=0.36m se=0.25 co=50.2u cp=370u rp=70m vi=7  io=3
+Xs2 ctl s2 LOOP gm=0.36m se=0.25 co=50.2u cp=370u rp=70m vi=12 io=3
+Xs3 ctl s3 LOOP gm=0.36m se=0.25 co=50.2u cp=370u rp=70m vi=18 io=3
+Xs4 ctl s4 LOOP gm=0.26m se=0.28 co=50.2u cp=141u rp=8m  vi=12 io=3
+Xs5 ctl s5 LOOP gm=0.36m se=0.31 co=50.2u cp=370u rp=70m vi=12 io=1
+Xx1 ctl x1 LOOP gm=0.45m se=0.25 co=50.2u cp=370u rp=70m vi=7  io=3
+Xx2 ctl x2 LOOP gm=0.45m se=0.25 co=50.2u cp=370u rp=70m vi=12 io=3
+Xx3 ctl x3 LOOP gm=0.45m se=0.25 co=50.2u cp=370u rp=70m vi=18 io=3
 
 .ac dec 200 100 400k
 .meas ac fc_p1 WHEN vdb(p1)=0 FALL=LAST

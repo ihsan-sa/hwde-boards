@@ -2,8 +2,8 @@
 
 Synchronous buck: 7-18 V DC in (12 V nom) -> 5.0 V +/-2% at 3 A. 50 x 40 mm, 4 layer.
 
-**2026-12-27:** R5, C2, C3, J1 and J2 changed. Sections 1, 3 and 4 and the limits at the end were written again for
-that. The sums in section 2 are from August, and none of the five parts is in them.
+**2026-12-27:** C2, C3, C14, J1 and J2 changed. Sections 1, 3 and 4, the output ripple in section 2 and the limits at
+the end were written again for that. The other sums in section 2 are from August, and none of the five parts is in them.
 
 ---
 
@@ -13,7 +13,7 @@ that. The sums in section 2 are from August, and none of the five parts is in th
 |---|---|
 | `erc` | **PASS** - 0 errors, 0 warnings |
 | `sim_due` | **PASS** - 0 findings |
-| `sim` (`kicad/sims/`) | **PASS** - 0 failing, 2 warnings: limit 1 below |
+| `sim` (`kicad/sims/`) | **PASS** - 0 errors, 0 warnings. The load step runs at 12 V in; limit 1 below covers 7 V |
 | `place` | **PASS** - 0 violations |
 | `drc_routed` | **PASS** - 0 errors, 0 warnings, **0 unrouted** |
 | `verify` | **PASS** - 0 failing, 30 warnings, 5 notes |
@@ -52,15 +52,17 @@ point.** Shared across 4x 4.7 uF/50 V X7R 1206 (C29823) plus the 100 nF close-in
 
 ### Output ripple - dV = dI/(8 * fsw * Cout) + dI * ESR
 
+At 18 V in, where dI is 1.062 A. Cout is the four ceramics, C10 to C13:
+
 | Cout (effective) | capacitive | ESR (2 mOhm) | total pk-pk |
 |---|---|---|---|
-| 75.0 uF (low corner) | 3.54 mV | 2.12 mV | **5.66 mV** |
-| 85.2 uF (geo mean) | 3.12 mV | 2.12 mV | **5.24 mV** |
-| 96.8 uF (high corner) | 2.74 mV | 2.12 mV | **4.87 mV** |
+| 50.2 uF (low corner, hot and aged) | 5.29 mV | 2.12 mV | **7.41 mV** |
+| 62.3 uF (geo mean) | 4.26 mV | 2.12 mV | **6.39 mV** |
+| 77.4 uF (high corner) | 3.43 mV | 2.12 mV | **5.55 mV** |
 
-**~5 mV pk-pk against a 50 mV limit - about 10x margin.** Cout is quoted as a BAND, not
-a point, because no vendor DC-bias curve exists for any MLCC on this board (see
-"honest limits" below).
+**7.4 mV pk-pk at most against a 50 mV limit.** C14, the 220 uF polymer, isn't counted. It takes a
+share of the ripple current, so the real ripple is a little lower. Cout is quoted as a BAND, not a
+point, because no vendor DC-bias curve exists for any MLCC on this board (see "honest limits" below).
 
 ### Junction temperature at 50 C ambient, natural convection
 **Tj ~ 98.7 C, margin 6.3 C** against a 105 C design limit (125 C spec floor minus
@@ -81,26 +83,29 @@ two faces.** An enclosure that blocks one face invalidates this number.
 Efficiency at 12 V / 3 A: **90.1% modelled** (1.646 W loss of the 2.045 W allowed by
 the >88% floor).
 
-## 3. LCSC stock - all 24 distinct parts have a JLC part number
+## 3. LCSC stock - all 25 distinct parts have a JLC part number
 
 `bom_complete: true`, zero missing LCSC codes. Full table in `parts/parts.json` and
-`fab/BOM.csv`. These nine were read again on 2026-12-27:
+`fab/BOM.csv`. These ten were read again on 2026-12-27:
 
 | Ref | Part | LCSC | Tier | Stock |
 |---|---|---|---|---|
 | **L1** | **FAUL1050-6R8MT** | **C5298292** | Extended | **152** |
 | U1 | AP64350SP-13 | C2071691 | Extended | 5,840 |
-| Q1 | AO4407A | C16072 | Extended | 28,303 |
+| Q1 | AO4407A | C16072 | Extended | 28,230 |
 | F1 | 0685T5000-01 | C3163312 | Extended | 4,654 |
-| J1/J2 | DB128L-5.08-2P-GN-S | C395868 | Extended | 25,707 |
-| C10-C14 | TCC1210X7R226K250MT | C49118556 | Extended | 41,202 |
-| R5 | 0603WAF3602T5E | C23147 | Extended | 154,494 |
-| C2 | 0603B222K500NT | C1604 | Basic | 692,098 |
-| C3 | CL10C470JB8NNNC | C1671 | Basic | 495,150 |
+| J1/J2 | DB128L-5.08-2P-GN-S | C395868 | Extended | 25,695 |
+| C10-C13 | TCC1210X7R226K250MT | C49118556 | Extended | 41,179 |
+| C14 | T520B227M006ATE035 | C212685 | Extended | 12,248 |
+| R5 | 0603WAF7502T5E | C23242 | Basic | 497,922 |
+| C2 | 0603B222K500NT | C1604 | Basic | 691,913 |
+| C3 | CC0603JRNPO9BN100 | C106245 | Extended | 1,229,031 |
 
 **L1 is the thinnest line on the board, 152 pcs now and 763 in August, and it has no true second
 source** - no non-cjiang part meets 6.8 uH / <=25 mOhm-hot / stock together. Check it again before
 you order. U1 also has no pin-compatible alternate (AP64350 and LMR33630 differ on 4 of 8 pins).
+C14 has one: Panasonic's 6TPE220MAZB, C79111, 53,013 in stock. It is 220 uF, 6.3 V and 35 mOhm in the same case, and it
+is rated to 105 C, where the KEMET is rated to 125 C.
 
 ## 4. The four geometry numbers
 
@@ -135,14 +140,16 @@ finer, so read it as about 0.4 mOhm.
 
 ## Honest limits - what is NOT proven
 
-1. **The load step can go past 200 mV.** In the simulation, 0 to 3 A dips the output 143 to 163 mV on a chip
-   like the one in the datasheet's load step pictures. On a chip with the datasheet's printed numbers it dips
-   323 mV and overshoots 272 mV. No value of R5, C2 and C3 fixes that and keeps the loop stable. After 3 A to
-   0 A the output takes 2 to 10 ms to come back inside 2%. The sums are in `kicad/gen/root.py`, section 2.8.
-2. **Nobody has measured the loop on a board.** With 62.7 uF on the output the simulated phase margin is 51 deg
-   or more on both kinds of chip, with every part at its worst value. The values before 2026-12-27 left 15 to
-   36 deg. Measure it with a network analyser. R5, C2 and C3 are 0603 parts and can be changed with an iron.
-   **Bench item #1.**
+1. **The load step is under 200 mV at 12 V in, and it can go past that at 7 V in.** This is simulated. At 12 V
+   in, where the 200 mV is asked, 0 to 3 A dips the output 87 to 99 mV on the chips in the datasheet's pictures.
+   On a chip with the datasheet's printed numbers it dips 157 mV, and 174 mV with every part at its worst value.
+   At 7 V in the printed chip dips 402 mV, and 430 mV at worst. It is under 200 mV from 11 V up. The other chips
+   dip 158 mV at most at 7 V. The printed chip can also take 115 us to come back inside 2%, 15 us over the
+   100 us. After 3 A to 0 A it goes up to 5.148 V and takes up to 10 ms to come back. The sums are in
+   `kicad/gen/root.py`, section 2.9.
+2. **Nobody has measured the loop on a board.** The simulated phase margin is 48 deg or more on both kinds of
+   chip, with every part at its worst value. The August values left 15 to 36 deg. Measure it with a network
+   analyser. R5, C2 and C3 are 0603 parts and can be changed with an iron. **Bench item #1.**
 3. **No vendor DC-bias curve exists for ANY MLCC on this board.** Every effective-
    capacitance figure is a conventional-industry estimate. This is the dominant
    uncertainty and it propagates into every loop number above.
@@ -155,6 +162,9 @@ finer, so read it as about 0.4 mOhm.
    + and - and the TP1-TP7 names are right.
 7. **The front pours sit about 0.102 mm from other copper in many places, and JLC's floor is 0.1016 mm.** The smallest
    gap is 0.1019 mm, between +5V and GND beside C12. After any change to the pours, run `drc_routed` and `dfm` again.
-8. **The switching itself isn't simulated.** The loop and the load step are, in `kicad/sims/`, with a model we
-   fitted to the datasheet. We found no maker's model for U1.
-9. **JLCDFM and payment are human steps** - this package is order-READY, not ordered.
+8. **The model of U1 is ours.** `kicad/sims/` runs the loop and every switching cycle of the load step with a model
+   we fitted to the datasheet. We found no maker's model for U1. The ringing on /SW isn't in it.
+9. **C14 has limits the ceramics don't.** It has a + side. It is rated 6.3 V, and KEMET allows 5.67 V up to 105 C.
+   The output is 5.0 V, and U1 stops switching at 5.5 V. A load that jumps between 0 and 3 A 20,000 times a second
+   puts 1.18 A in it. KEMET allows 1.33 A up to 85 C and 0.475 A at 105 C, so keep the board under 85 C with such a load.
+10. **JLCDFM and payment are human steps** - this package is order-READY, not ordered.

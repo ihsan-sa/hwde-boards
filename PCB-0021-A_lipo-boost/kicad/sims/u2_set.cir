@@ -7,7 +7,9 @@
 * load (TPS61023 datasheet SLVSF14B p.5). The pin leaks up to 20 nA, taken here in the bad
 * direction each time. An ideal amplifier finds the output voltage, so no model of U2 is needed.
 * USB allows 4.75 to 5.25 V at the socket (USB 2.0 table 7-7). The copper from U2 to J4 takes
-* about 5 mV at 1 A and isn't in here.
+* 12 mV at 1 A and the ground under 1 mV (check_irdrop with U2 as the source and J4 as the
+* load). Neither is in here. With 1% resistors U2 gives 4.787 V at the lowest, so the socket
+* gets 4.774 V.
 *
 * Wrong values, tried: R10 = 180k goes down to 4.37 V. R11 = 24k goes up to 5.80 V. With 732k and
 * 100k, the values in U2's datasheet, it goes from 4.73 to 5.18 V.

@@ -1,8 +1,8 @@
 # ERC / schematic-review waivers - sbuck-5v3a P4
 
-> **2026-12-27:** R5, C2, C3, J1 and J2 have changed since this was written. W1, W2, W2a and W2b below are about 75k, 3.3nF and 10pF. With the parts on the board now the
-> simulated phase margin is 51 deg or more, and a chip with the datasheet's printed numbers still dips 323 mV against the
-> 200 mV allowed. Nobody has signed that off. `kicad/gen/root.py`, section 2.8.
+> **2026-12-27:** C2, C3, C14, J1 and J2 have changed since this was written. W1, W2, W2a and W2b below are about 3.3nF, 10pF from COMP to GND and five 22 uF. With the
+> parts on the board now the simulated phase margin is 48 deg or more, and the 5 V dips 174 mV at most at 12 V in, against
+> the 200 mV allowed. At 7 V in a chip with the datasheet's printed numbers can dip 430 mV. `kicad/gen/root.py`, section 2.9.
 
 ERC gate: **0 errors, 0 warnings** (kc.py erc, exit 0).
 Schematic review (fresh context): **0 errors, 7 warnings**. No netlist change was

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "PCB-0008-B_sbuck-5v3a/kicad/PCB-0008-B_sbuck-5v3a.kicad_sch")
-		(date "2026-12-27T04:42:22")
+		(date "2026-12-27T15:41:43")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -120,7 +120,7 @@
 				(field
 					(name "LCSC") "C1604")
 				(field
-					(name "Note") "Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
+					(name "Note") "Ccomp. With R5 it puts the zero at 1 kHz. See gen/root.py s2.9")
 				(field
 					(name "Footprint") "aiee:C0603")
 				(field
@@ -141,7 +141,7 @@
 			)
 			(property
 				(name "Note")
-				(value "Ccomp. With R5 it puts the zero at 2 kHz. See gen/root.py s2.8")
+				(value "Ccomp. With R5 it puts the zero at 1 kHz. See gen/root.py s2.9")
 			)
 			(property
 				(name "Sheetname")
@@ -172,13 +172,13 @@
 		)
 		(comp
 			(ref "C3")
-			(value "47pF 50V C0G")
+			(value "10pF 50V C0G")
 			(footprint "aiee:C0603")
 			(fields
 				(field
-					(name "LCSC") "C1671")
+					(name "LCSC") "C106245")
 				(field
-					(name "Note") "Feedforward across R6, where the datasheet has its C4. Zero at 32 kHz. See gen/root.py s2.8")
+					(name "Note") "Feedforward across R6, where the datasheet has its C4. Zero at 152 kHz. 47pF leaves the loop too little phase margin with C14. See gen/root.py s2.9")
 				(field
 					(name "Footprint") "aiee:C0603")
 				(field
@@ -195,11 +195,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1671")
+				(value "C106245")
 			)
 			(property
 				(name "Note")
-				(value "Feedforward across R6, where the datasheet has its C4. Zero at 32 kHz. See gen/root.py s2.8")
+				(value "Feedforward across R6, where the datasheet has its C4. Zero at 152 kHz. 47pF leaves the loop too little phase margin with C14. See gen/root.py s2.9")
 			)
 			(property
 				(name "Sheetname")
@@ -756,13 +756,15 @@
 		)
 		(comp
 			(ref "C14")
-			(value "22uF 25V X7R")
-			(footprint "aiee:C1210")
+			(value "220uF 6.3V 35mOhm")
+			(footprint "aiee:CP_3528-21_T520B_KemetLand")
 			(fields
 				(field
-					(name "LCSC") "C49118556")
+					(name "LCSC") "C212685")
 				(field
-					(name "Footprint") "aiee:C1210")
+					(name "Note") "Polymer tantalum. Pin 1 is +. See gen/root.py s2.9")
+				(field
+					(name "Footprint") "aiee:CP_3528-21_T520B_KemetLand")
 				(field
 					(name "Datasheet")
 				)
@@ -772,12 +774,16 @@
 			)
 			(libsource
 				(lib "drawn")
-				(part "TCC1210X7R226K250MT")
+				(part "T520B227M006ATE035")
 				(description "")
 			)
 			(property
 				(name "LCSC")
-				(value "C49118556")
+				(value "C212685")
+			)
+			(property
+				(name "Note")
+				(value "Polymer tantalum. Pin 1 is +. See gen/root.py s2.9")
 			)
 			(property
 				(name "Sheetname")
@@ -1754,13 +1760,13 @@
 		)
 		(comp
 			(ref "R5")
-			(value "36k 1%")
+			(value "75k 1%")
 			(footprint "aiee:R0603")
 			(fields
 				(field
-					(name "LCSC") "C23147")
+					(name "LCSC") "C23242")
 				(field
-					(name "Note") "Rcomp. 33k dips too far in a load step, 39k leaves too little phase margin. See gen/root.py s2.8")
+					(name "Note") "Rcomp. 36k dips too far in a load step. See gen/root.py s2.9")
 				(field
 					(name "Footprint") "aiee:R0603")
 				(field
@@ -1777,11 +1783,11 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C23147")
+				(value "C23242")
 			)
 			(property
 				(name "Note")
-				(value "Rcomp. 33k dips too far in a load step, 39k leaves too little phase margin. See gen/root.py s2.8")
+				(value "Rcomp. 36k dips too far in a load step. See gen/root.py s2.9")
 			)
 			(property
 				(name "Sheetname")
@@ -3220,6 +3226,37 @@
 				(pin
 					(num "2")
 					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
+			(part "T520B227M006ATE035")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "T520B227M006ATE035")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
 					(type "passive")
 				)
 			)
