@@ -1,120 +1,13 @@
 {
  "script": "check_current",
- "status": "violations",
+ "status": "pass",
  "board": "PCB-0021-A_lipo-boost.kicad_pcb",
  "counts": {
-  "total": 4,
-  "by_severity": {
-   "error": 4
-  },
-  "by_source": {
-   "check_current": 4
-  }
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
  },
- "violations": [
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    48.25,
-    54.8686
-   ],
-   "layer": "F.Cu",
-   "net": "+SYS",
-   "refs": [],
-   "msg": "+SYS pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "+SYS pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-     "pos": [
-      48.25,
-      54.8686
-     ]
-    }
-   ],
-   "kind": "pour_neckdown",
-   "neck_mm": 0.0,
-   "required_mm": 1.24,
-   "current_a": 2.2
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    48.25,
-    55.875
-   ],
-   "layer": null,
-   "net": "+SYS",
-   "refs": [],
-   "msg": "+SYS layer transition at (48.25, 55.88) has 2 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "+SYS layer transition at (48.25, 55.88) has 2 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-     "pos": [
-      48.25,
-      55.875
-     ]
-    }
-   ],
-   "kind": "insufficient_transition_vias",
-   "vias": 2,
-   "required": 5
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    63.4637,
-    51.2574
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [],
-   "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-     "pos": [
-      63.4637,
-      51.2574
-     ]
-    }
-   ],
-   "kind": "pour_neckdown",
-   "neck_mm": 0.0,
-   "required_mm": 1.24,
-   "current_a": 2.2
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    41.25,
-    51.22
-   ],
-   "layer": null,
-   "net": "GND",
-   "refs": [],
-   "msg": "GND layer transition at (41.25, 51.22) has 4 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "GND layer transition at (41.25, 51.22) has 4 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-     "pos": [
-      41.25,
-      51.22
-     ]
-    }
-   ],
-   "kind": "insufficient_transition_vias",
-   "vias": 4,
-   "required": 5
-  }
- ],
+ "violations": [],
  "checked": [
   {
    "net": "VBUS",
@@ -125,9 +18,11 @@
     "B.Cu": 0.8
    },
    "min_track_mm_by_layer": {
-    "F.Cu": 0.8
+    "F.Cu": 0.9
    },
-   "via_clusters": 2
+   "via_clusters": 2,
+   "stitch_vias": 3,
+   "stitch_bundles": 1
   },
   {
    "net": "+SYS",
@@ -138,9 +33,47 @@
     "B.Cu": 1.24
    },
    "min_track_mm_by_layer": {
-    "F.Cu": 1.24
+    "F.Cu": 1.4
    },
-   "via_clusters": 1
+   "via_clusters": 1,
+   "stitch_vias": 2,
+   "stitch_bundles": 2,
+   "leaf_branches": [
+    {
+     "kind": "pour_neckdown",
+     "layer": "B.Cu",
+     "pos": [
+      48.0,
+      56.75
+     ],
+     "current_a": 0.0231,
+     "loads": [
+      "R6"
+     ]
+    },
+    {
+     "kind": "insufficient_transition_vias",
+     "pos": [
+      48.0,
+      56.75
+     ],
+     "current_a": 0.0231,
+     "loads": [
+      "R6"
+     ]
+    },
+    {
+     "kind": "insufficient_transition_vias",
+     "pos": [
+      48.25,
+      54.9
+     ],
+     "current_a": 0.0231,
+     "loads": [
+      "R6"
+     ]
+    }
+   ]
   },
   {
    "net": "VBAT",
@@ -151,7 +84,7 @@
     "B.Cu": 1.1
    },
    "min_track_mm_by_layer": {
-    "F.Cu": 1.1
+    "F.Cu": 1.15
    },
    "via_clusters": 0
   },
@@ -188,13 +121,16 @@
     "B.Cu": 1.24
    },
    "min_track_mm_by_layer": {},
-   "via_clusters": 3
+   "via_clusters": 7,
+   "stitch_vias": 21,
+   "stitch_bundles": 2
   }
  ],
  "stackup_assumed": false,
  "report_schema": 1,
  "checker_version": 1,
- "generated_at": "2026-10-01T13:31:33+00:00",
+ "generated_at": "2026-12-27T16:04:06+00:00",
  "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
- "input_digest": "sexpr_no_uuid:16fc68bbdea3bbefc7725dc4f92cfdd66ffe4cf46e38d1cf6a5ed945812e7f5f"
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
 }

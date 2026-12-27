@@ -43,8 +43,13 @@ def draw(p):
         s.power(c.start)
         n = s.wire(c.end, c.end.down(2))
         s.put(b, n, "down")
+        if a == "R70":
+            n = s.wire(n, n.right(10))
+            h = s.put("R74", n, "down", pin="1")
+            s.label(s.wire(h.end, h.end.down(1), h.end.down(1).right(1)), "right")
         s.label(s.wire(n, n.right(2)), "right")
-    s.note("HOT_REF: 4.94 V x 1k / 16k = 0.31 V\nOPEN_REF: 4.94 V x 56k / 103k = 2.68 V")
+    s.note("HOT_REF: 4.94 V x 1k / 16k = 0.31 V\nOPEN_REF: 4.94 V x 56k / 103k = 2.68 V while the drivers run.\n"
+           "R74 takes it down to 2.56 V once EN_DRV is low, so a sensor\nnear the limit can't switch the light on and off.")
 
     s = p.section("cmp", "5  Comparators", "An output lets go, or pulls EN_DRV low.")
     y = 0
@@ -90,6 +95,6 @@ def draw(p):
            x="temperature, C", y="voltage, V", size=(60, 24),
            points=[(-10, volts(-10, 22e3, 3950), "-10 C: reads as unplugged"), (86, volts(86, 22e3, 3950), "86 C: stops")])
     s.table([("Sensor", "Stops at", "Runs again at", "Reads as unplugged"),
-             ("LED sensor", "86 C", "73 C", "below -10 C"), ("RT1", "86 C", "71 C", "below -32 C")])
+             ("LED sensor", "86 C", "73 C", "below -10 C, until -7 C"), ("RT1", "86 C", "71 C", "below -32 C, until -27 C")])
     s.note("R63 and R67 move the trip point once EN_DRV is low, so it must cool down before it restarts.\nSensor curves: B = 3950 for the LED sensor (assumed), 3380 for RT1.")
     p.rows(["led", "brd"], [("ref", "en"), "cmp", "graph"])

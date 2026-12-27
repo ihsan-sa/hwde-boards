@@ -1,0 +1,36 @@
+* u2_set: the 5 V that R10 and R11 set on U2 (TPS61023)
+* covers: U2 R10 R11 J4
+* source netlist: kicad/PCB-0021-A_lipo-boost.net
+* rename map: v_lo, v_typ, v_hi, v_pfm = +5V, fb_.. = /FB, 0 = GND
+*
+* U2 holds its FB pin at the reference: 580 to 610 mV, 595 typical, and 601 mV typical at light
+* load (TPS61023 datasheet SLVSF14B p.5). The pin leaks up to 20 nA, taken here in the bad
+* direction each time. An ideal amplifier finds the output voltage, so no model of U2 is needed.
+* USB allows 4.75 to 5.25 V at the socket (USB 2.0 table 7-7). The copper from U2 to J4 takes
+* about 5 mV at 1 A and isn't in here.
+*
+* Wrong values, tried: R10 = 180k goes down to 4.37 V. R11 = 24k goes up to 5.80 V. With 732k and
+* 100k, the values in U2's datasheet, it goes from 4.73 to 5.18 V.
+.options rshunt=1e13
+.param R10=200k R11=27k
+
+.subckt SET out fb vref=0.595 leak=0
+Vr nref 0 DC {vref}
+E1 out 0 nref fb 1e7
+R10 out fb {R10}
+R11 fb 0 {R11}
+Ileak fb 0 DC {leak}
+.ends
+Vx x 0 DC 0
+Rx x 0 1k
+X1 v_lo fb_lo SET vref=0.580 leak=-20n
+X2 v_typ fb_typ SET vref=0.595
+X3 v_hi fb_hi SET vref=0.610 leak=20n
+X4 v_pfm fb_pfm SET vref=0.601
+
+.dc Vx 0 2 1
+.meas dc v5_lo FIND v(v_lo) AT=1
+.meas dc v5_typ FIND v(v_typ) AT=1
+.meas dc v5_hi FIND v(v_hi) AT=1
+.meas dc v5_light FIND v(v_pfm) AT=1
+.end

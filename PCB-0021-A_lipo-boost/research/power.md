@@ -46,6 +46,7 @@ bq24074 does it in silicon: the load (+SYS) is fed from USB first; the charge cu
 - Boost: (1-0.91)*5.0 W = ~0.45 W total in IC + inductor; IC share ~0.25 W; RthJB 31 C/W (TI) -> <10 C rise. OK on 2 layers with ground pour.
 - Charger, worst case plugged in, full load, charging: LDO-like IN->OUT drop (5.0-4.4)*1.5 A = 0.9 W plus charge FET (4.4-3.6)*0.25 A = 0.2 W -> ~1.1 W in a 3x3 QFN. Above the ~0.5 W flag. Needs thermal-pad vias and copper pour; the part thermal-regulates at 125 C (reduces charge current) so it self-protects but throttles. Add to thermal constraints list.
 - Alone charging at 1 A with 3.6 V cell: (4.4-3.6)*1 A = 0.8 W also hot; consider ISET 0.7-0.8 A as a default (OPEN 1).
+- Corrected 2026-12-27: both charger figures above are too low. The first has only 0.25 A going into the cell, the second leaves out the drop from IN to OUT. TI's equation 11 and its 3.4 V cell (SLUS810N p.42), with R2 = 1.2k and R3 = 1k as built: charging alone (5.0-4.4)*0.89 + (4.4-3.4)*0.89 = 1.42 W; with a small load on the output (5.0-4.4)*1.34 + (4.4-3.4)*0.89 = 1.69 W. At 5.25 V in the second is 2.03 W.
 
 ## OPEN (blocking, safety)
 1. Charging a LiPo: cell capacity is unknown. 1 A is 1C only for a 1000 mAh cell; a smaller cell needs ISET lowered. Owner to confirm the minimum cell size or a jumper/resistor option.

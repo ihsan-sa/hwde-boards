@@ -1,0 +1,204 @@
+{
+ "script": "check_dru_probe",
+ "status": "violations",
+ "board": "PCB-0021-A_lipo-boost.kicad_pcb",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "warning": 2
+  },
+  "by_source": {
+   "check_dru_probe": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "check_dru_probe",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_SW\" gave no DRC hit with track_width min 11.4569 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+   "source": "check_dru_probe",
+   "items": [
+    {
+     "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_SW\" gave no DRC hit with track_width min 11.4569 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+     "pos": null
+    }
+   ],
+   "kind": "rule_cannot_fire",
+   "rule": "aiee_pwr_width_SW"
+  },
+  {
+   "check": "check_dru_probe",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 11.24 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+   "source": "check_dru_probe",
+   "items": [
+    {
+     "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 11.24 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+     "pos": null
+    }
+   ],
+   "kind": "rule_cannot_fire",
+   "rule": "aiee_pwr_width_GND"
+  }
+ ],
+ "rules": [
+  {
+   "rule": "aiee_track_width_floor",
+   "hits": 67,
+   "kinds": {
+    "Track": 67
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_clearance_floor",
+   "hits": 499,
+   "kinds": {
+    "Pad+Track": 39,
+    "Track+Zone": 127,
+    "Track": 22,
+    "Pad+Via": 15,
+    "Via+Zone": 57,
+    "Track+Via": 17,
+    "PTH+Track": 8,
+    "Pad": 87,
+    "Pad+Zone": 89,
+    "PTH+Pad": 4,
+    "PTH": 20,
+    "PTH+Zone": 14
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_via_drill_floor",
+   "hits": 35,
+   "kinds": {
+    "Via": 35
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_via_diameter_floor",
+   "hits": 35,
+   "kinds": {
+    "Via": 35
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_annular_floor",
+   "hits": 35,
+   "kinds": {
+    "Via": 35
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_edge_clearance_floor",
+   "hits": 11,
+   "kinds": {
+    "Segment+Track": 5,
+    "Arc+Zone": 2,
+    "PTH+Segment": 2,
+    "Pad+Segment": 2
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_hole_to_hole_floor",
+   "hits": 38,
+   "kinds": {
+    "Via": 29,
+    "PTH": 9
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_silk_width_floor",
+   "hits": 51,
+   "kinds": {
+    "PCB": 18,
+    "Reference": 33
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_pwr_width_VBUS",
+   "hits": 1,
+   "kinds": {
+    "Track": 1
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_pwr_width_SYS",
+   "hits": 4,
+   "kinds": {
+    "Track": 4
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_pwr_width_VBAT",
+   "hits": 7,
+   "kinds": {
+    "Track": 7
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_pwr_width_SW",
+   "hits": 0,
+   "kinds": {},
+   "run": null
+  },
+  {
+   "rule": "aiee_pwr_width_5V",
+   "hits": 6,
+   "kinds": {
+    "Track": 6
+   },
+   "run": 1
+  },
+  {
+   "rule": "aiee_pwr_width_GND",
+   "hits": 0,
+   "kinds": {},
+   "run": null
+  }
+ ],
+ "runs": [
+  {
+   "raised": 14,
+   "fired": 12,
+   "gap_mm": 1.0,
+   "checks_at_cap": [
+    "clearance"
+   ]
+  },
+  {
+   "raised": 2,
+   "fired": 0,
+   "gap_mm": 1.0,
+   "checks_at_cap": []
+  }
+ ],
+ "fired": 12,
+ "skipped": [],
+ "kicad_version": "10.0.6",
+ "gap_mm": 1.0,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:09+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
+}

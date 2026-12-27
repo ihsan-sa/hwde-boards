@@ -13,9 +13,9 @@
 \hssection{\leftmark}
 \begin{document}
 \sloppy
-\hstitleblock{PCB-0021-A \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-10-01 10:06}%
+\hstitleblock{PCB-0021-A \textperiodcentered\ hwde v1 pipeline \textperiodcentered\ generated 2026-12-27 11:27}%
 {lipo-boost \textemdash{} Highlights}%
-{Phase P9; all 5 recorded gates pass.}
+{Phase P9; all 8 recorded gates pass (findings waived: verify 1).}
 
 
 \section{At a Glance}
@@ -38,8 +38,9 @@ part number & PCB-0021-A \\
 board & lipo-boost \\
 phase & P9 (DFM) \\
 size & 53.9 x 38.8 mm \\
-parts & 33 placed parts, 24 BOM lines \\
-gates & 5 of 5 recorded gates pass \\
+parts & 33 placed parts, 25 BOM lines \\
+gates & 8 of 8 recorded gates pass; findings waived: verify 1 \\
+design spend & not recorded \\
 \hline
 \end{longtable}
 }
@@ -76,14 +77,14 @@ The outer copper layers as KiCad shows them, with every pad, track and zone labe
 \hline
 \endhead
 C1 & 4.7uF 25V X5R & C0805 & C1779 \\
-C2,C3,C10 & 10uF 25V X5R & C0805 & C15850 \\
+C2,C10 & 10uF 25V X5R & C0805 & C15850 \\
+C3,C11,C12 & 22uF 25V X5R & C0805 & C45783 \\
 C4,C13,C14 & 100nF 50V X7R & C0603 & C14663 \\
-C11,C12 & 22uF 25V X5R & C0805 & C45783 \\
 D1 & ORH-R36A orange & LED0603-RD & C205445 \\
 D2 & KT-0603G green & LED0603-RD & C12624 \\
 D3 & KT-0603R red & LED-SMD\_L1.6-W0.8-R-RD & C2286 \\
 J1 & MicroXNJ & MICRO-USB-SMD\_MICROXNJ\_1 & C404969 \\
-J2 & S2B-PH-SM4-TB(LF)(SN) & CONN-SMD\_P2.00\_S2B-PH-SM4-TB-LF-SN & C295747 \\
+J2 & WAFER-PH2.0-2PWB & CONN-SMD\_P2.00\_S2B-PH-SM4-TB-LF-SN & C3029440 \\
 J3 & HX PZ2.54-1x7P & HDR-TH\_7P-P2.54-V-M & C32713273 \\
 J4 & Type-A-AF90 & USB-A-TH\_U-A-24DD-Y-13 & C53207796 \\
 L1 & 1uH & IND-SMD\_L4.0-W4.0 & C602028 \\
@@ -93,8 +94,9 @@ R2 & 1.2k & R0603 & C22765 \\
 R3,R5,R7 & 1k & R0603 & C21190 \\
 R4 & 51k & R0603 & C23196 \\
 R6 & 470R & R0603 & C23179 \\
-R8,R9,R11 & 100k & R0603 & C25803 \\
-R10 & 732k & R0603 & C23239 \\
+R8,R9 & 100k & R0603 & C25803 \\
+R10 & 200k & R0603 & C25811 \\
+R11 & 27k & R0603 & C22967 \\
 R12 & 0R & R0603 & C21189 \\
 U1 & BQ24074RGTR & QFN-16\_L3.0-W3.0-P0.50-TL-EP1.7 & C54313 \\
 U2 & TPS61023DRLR & SOT-563\_L1.6-W1.2-P0.50-LS1.6-BR & C919459 \\
@@ -104,6 +106,7 @@ U3 & MSXC61CN3302MR & SOT-23-3\_L2.9-W1.6-P1.90-LS2.8-BR & C45367187 \\
 }
 \includepdf[pages=1]{reports/schematic.pdf}
 \section{Key Decisions}
+The ten that changed the board most, of 11; the full design doc has every one.
 {\small
 \begin{longtable}{lp{1.6cm}p{6.2cm}p{6.2cm}}
 \hstoprule
@@ -117,35 +120,14 @@ P3 & 10-01 06:00 & PROVISIONAL: RILIM 1.2k Basic (1.25-1.43 A) and RISET 1k Basi
 P3 & 10-01 06:00 & bq24074 pins: no SYSOFF/TD; ITERM open (10 \%); EN2-\textgreater{}SYS, EN1 and CE-\textgreater{}GND (never float); TS 10k to GND; RTMR 51k (6.8 h) & part-sourcer read SLUS810N pin table; corrects architect's from-memory notes \\
 P3 & 10-01 06:00 & U1 BQ24074RGTR stock thin (417), same-die alternates RGTT C2861252 / RGTRG4 & recheck before any order \\
 P3 & 10-01 06:15 & J4 swapped C18077685 -\textgreater{} C53207796 Type-A-AF90 (JXTCONN USB-A THT right angle, stock 180) & C18077685 not in EasyEDA API: no pullable symbol/footprint \\
+P9 & 10-02 01:45 & J4 rotated 270-\textgreater{}90 (constraints placement.edges rot updated); mouth 0.25 mm inside the right edge, not overhanging & owner (JLC 3D preview): plug could not enter, mouth faced L1. Flush-but-inboard keeps J4 mouth-end silk off Edge.Cuts; plug enters above the board so 0.25 mm inset does not obstruct it \\
+P9 & 12-27 10:54 & C3 on VBAT goes from 10 uF to 22 uF (C45783, the same part as C11 and C12) & plugging in a charged cell rings VBAT over the 5 V that U1 BAT takes: 5.44 V with 10 uF, 4.86 V with 22 uF in kicad/sims/u1\_plug.cir. With C3 20 \% low a strong cell still reaches 5.10 V \\
+P9 & 12-27 10:54 & R10 and R11 go from 732k and 100k to 200k and 27k (C25811, C22967) & +5V sat at 4.95 V typical and could fall to 4.73 V, under the 4.75 V USB allows. Now 5.00 V typical, 4.79 to 5.22 V (kicad/sims/u2\_set.cir) \\
 \hline
 \end{longtable}
 }
 \section{How the Run Went}
-22 recorded decisions from P2 to P7, 2026-10-01T05:43 to 2026-10-01T08:01. The run went back to an earlier phase 0 times.
-\section{Versus Adafruit's PowerBoost 1000C}
-This board is a from-scratch recreation of Adafruit's \textbf{PowerBoost 1000C} (designed by Limor Fried / Ladyada for Adafruit Industries; github.com/adafruit/Adafruit-PowerBoost-1000C), published under \textbf{CC BY-SA 3.0}. It was designed from the brief and datasheets, with no Adafruit file copied, so it is not a derivative; the original is credited as the reference.
-
-\textbf{Same:} a load-sharing charger (about 1 A into a 1S LiPo, output stays up on USB), a 5 V / 1 A synchronous boost, an EN pin, low-battery, charge and done LEDs, a USB-A output and a JST-PH battery connector, on two copper layers.
-
-\textbf{Different, and why:}
-\begin{itemize}
-\item Charger BQ24074 (QFN-16, about 1,066 in stock, \$1.23) rather than MCP73871 (QFN-20, about 112 in stock, \$2.79). Its fixed 4.4 V system rail keeps the boost boosting, never passing USB through to the output.
-\item Boost TPS61023 (SOT-563, \$0.27) rather than TPS61090 (QFN-16, \$2.85). It has no low-battery comparator, so a separate 3.2 V detector (U3) drives the LBO output.
-\item Output about 4.95 V, inside the USB-A limit; the original is about 5.2 V by design. Inductor 1 uH, not 6.8 uH.
-\item Size 53.9 x 38.8 mm against about 36 x 23 mm for the original (its size is from the product page, not verified). Above the roughly 40 x 30 mm soft target in the requirements.
-\item All 33 parts are JLCPCB-assembled; every IC is a JLC Extended part. A fixed 10 k resistor stands in for the cell thermistor.
-\end{itemize}
-
-\textbf{Open items for the owner} (provisional waivers, agent-proposed 2026-10-01; verify passes only with them):
-\begin{itemize}
-\item U1 thermal: 1.1 W worst case models about 81 C rise against 40 C declared. The BQ24074 folds charge current back at 125 C, so the cost is slower charging when hot.
-\item U1 ground vias: 4 fit under the pad, the check wants 5.
-\item +SYS pour neck and 2-via transition near R6: the DONE-LED branch, a few mA.
-\item GND F.Cu neck beside USB-A J4: the return runs through its pads into the B.Cu plane; add stitching vias if F.Cu continuity is wanted.
-\item Earlier provisional P2 choices: no input fuse or TVS, no reverse-battery FET, no 5 V limiter, 1 A default charge current.
-\end{itemize}
-Route style: 108 segments, 0 arcs, 0 off-angle, two small-jog warnings (a 0.6 mm sidestep on +5V and twelve sidesteps of 0.05 to 0.11 mm on LBO). The full design doc has the detail.
-
+32 recorded decisions from P2 to P9, 2026-10-01T05:43 to 2026-12-27T10:54. The run went back to an earlier phase 0 times.
 \section{Checks and Cost}
 {\small
 \begin{longtable}{llrr}
@@ -153,14 +135,24 @@ Route style: 108 segments, 0 arcs, 0 off-angle, two small-jog warnings (a 0.6 mm
 \hshead{Gate} & \hshead{Status} & \hshead{Attempts} & \hshead{Failing} \\
 \hline
 \endhead
-erc & pass & 3 & 0 \\
-place & pass & 25 & 0 \\
-drc\_routed & pass & 5 & 0 \\
-verify & pass & 4 & 0 \\
-dfm & pass & 3 & 0 \\
+erc & pass & 6 & 0 \\
+place & pass & 28 & 0 \\
+drc\_routed & pass & 10 & 0 \\
+verify & pass & 6 & 0 \\
+dfm & pass & 7 & 0 \\
 \hline
 \end{longtable}
 }
+\subsection*{Accepted verify waivers}
+1 verify finding was accepted rather than fixed. The verify gate still reports each one as waived but does not fail on it (reports/verify-waivers.json).
+
+\begin{itemize}
+\item \textbf{check\_thermal / thermal\_area} on net GND, refs U1. \par
+Reason: U1 turns up to 1.7 W into heat at 5.0 V in (TI's equation 11, SLUS810N p.42: 3.4 V cell, 0.89 A charge, 1.34 A from USB). The check gives about 109 C over the room, 40 C is declared, and the best 2-layer board would give about 65 C, so more copper cannot re... \par
+Accepted: PROVISIONAL (agent-proposed 2026-10-01, pending owner approval)
+\end{itemize}
+The design doc gives each reason in full.
+
 The full design doc (lipo-boost-design-full) has every decision, the renders and the run's history.
 
 \end{document}

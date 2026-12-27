@@ -1,0 +1,17 @@
+{
+ "bounds": [
+  {"measure": "v5_lo", "min": 4.75, "severity": "error",
+   "msg": "+5V at its lowest. USB asks for at least 4.75 V at the socket (USB 2.0 table 7-7)"},
+  {"measure": "v5_typ", "min": 4.9, "max": 5.1, "severity": "error",
+   "msg": "+5V with a typical U2. 5 V is what the board is for (requirements.md, 3)"},
+  {"measure": "v5_hi", "max": 5.25, "severity": "error",
+   "msg": "+5V at its highest. USB allows 5.25 V at the socket (USB 2.0 table 7-7)"},
+  {"measure": "v5_light", "max": 5.25, "severity": "error",
+   "msg": "+5V at light load, typical. USB allows 5.25 V at the socket (USB 2.0 table 7-7)"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": ["R10", "R11"],
+  "tolerances": {"R10": "1%", "R11": "1%"}
+ }
+}

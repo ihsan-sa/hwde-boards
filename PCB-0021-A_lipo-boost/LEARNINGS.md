@@ -43,3 +43,11 @@ Draft coverage checklist(s) for the owner to approve:
 Sources (quarantined, sha-pinned in the task ledger):
 - research/sources/bq24074.pdf tier vendor-layout sha256 4fe4e4f98555 <https://www.ti.com/lit/ds/symlink/bq24074.pdf>
 Task file: PCB-0021-A_lipo-boost/research/tasks/block-linear-charger-power-path-1.json
+
+## 2026-12-27 [P3][P9][parts][footprint] J2 is XUNPU's C3029440 on JST's footprint, and its two tab pads carry swapped numbers on purpose
+JLC ran out of JST's own S2B-PH-SM4-TB, so J2 is XUNPU's copy of it, C3029440. Pads 1 and 2 are the same on both. The two mounting tabs are not: XUNPU's part has tabs 3 and 4 the other way round. Nothing connects to them, so the board works either way, but a check that compares the footprint with LCSC's own model reads it as a part turned round. The numbers 3 and 4 were swapped in lib/aiee.pretty/CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN.kicad_mod for that reason. If J2 goes back to JST's part, swap them back.
+Its angle in CPL.csv is 0. That comes from the model LCSC has for C3029440, not from JST's: the two can differ.
+
+## 2026-12-27 [P3][P9][thermal][power] a charger with a power path is hottest at a small load, and check_thermal only knows the power_w it is given
+U1's power_w was 1.1 W. That sum had the 5 V output at full load, so only 0.25 A was left for the cell. At a smaller load the cell takes its full 0.89 A, and U1 gets hotter. TI's equation 11 (SLUS810N p.42), with a 3.4 V cell and the input at its limit, gives 1.7 W at 5.0 V in and 2.0 W at 5.25 V.
+check_thermal takes the power_w in constraints.json as it stands: about 71 C over the room at 1.1 W, about 109 C at 1.7 W. So put the vendor's own worst case there, and the exception's reason has to carry the same figure. More copper on two layers gets U1 to about 65 C at best. A lower charge current (a higher R3) is what helps.

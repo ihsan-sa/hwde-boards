@@ -53,12 +53,12 @@ def draw(p):
     c = s.bank(vo.right(9), ["C11", "C12", "C13"])
     s.wire(vo, c[0].start)
     s.power(c[2].start)
-    s.note("0.595 V x (1 + R10 / R11)\n= 0.595 x (1 + 732k / 100k) = 4.95 V\n\n"
+    s.note("0.595 V x (1 + R10 / R11)\n= 0.595 x (1 + 200k / 27k) = 5.0 V\n\n"
            "R9 holds EN high, so the 5 V is on\nunless something pulls EN to ground.",
            "Output voltage", side="right")
     vs = [3.0 + 0.1 * i for i in range(13)]
-    s.plot([(vs, [4.95 / (0.9 * v) for v in vs], "")], x="Cell voltage, V", y="Cell current, A",
-           title="What 1 A at 5 V takes from the cell", points=[(3.2, 4.95 / (0.9 * 3.2), "1.7 A when nearly empty")],
+    s.plot([(vs, [5.0 / (0.9 * v) for v in vs], "")], x="Cell voltage, V", y="Cell current, A",
+           title="What 1 A at 5 V takes from the cell", points=[(3.2, 5.0 / (0.9 * 3.2), "1.7 A when nearly empty")],
            size=(16, 6), side="right", ylim=(1.0, 2.0))
     s.note("Worked out for 90 % efficiency (assumed).", side="right")
 
@@ -102,7 +102,7 @@ def draw(p):
 
     a = p.about("How it works")
     a.flow([("USB in", "5 V"), ("Charger U1", "0.89 A to the cell"), ("Battery", "3.0 to 4.2 V"),
-            ("Boost U2", "4.95 V"), ("USB-A out", "up to 1 A")])
+            ("Boost U2", "5.0 V"), ("USB-A out", "up to 1 A")])
     a.note("+SYS is the shared supply: 4.4 V with USB plugged in, else the cell's voltage.\n"
            "With USB plugged in and the gadget at full load, the charger slows down so the USB limit holds.")
 

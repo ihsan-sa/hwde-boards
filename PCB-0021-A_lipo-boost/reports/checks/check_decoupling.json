@@ -3,12 +3,12 @@
  "status": "violations",
  "board": "PCB-0021-A_lipo-boost.kicad_pcb",
  "counts": {
-  "total": 4,
+  "total": 1,
   "by_severity": {
-   "warning": 4
+   "warning": 1
   },
   "by_source": {
-   "check_decoupling": 4
+   "check_decoupling": 1
   }
  },
  "violations": [
@@ -16,127 +16,30 @@
    "check": "check_decoupling",
    "severity": "warning",
    "pos": [
-    52.7,
-    40.7
+    49.25,
+    44.5
    ],
    "layer": "F.Cu",
-   "net": "GND",
+   "net": "+SYS",
    "refs": [
-    "C11"
-   ],
-   "msg": "C11 ground pad is 6.6 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C11 ground pad is 6.6 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      52.7,
-      40.7
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "bulk",
-   "manhattan_mm": 2.75,
-   "euclid_mm": 2.1077,
-   "loop_nh": 7.5453,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    54.8,
-    40.7
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [
-    "C12"
-   ],
-   "msg": "C12 ground pad is 7.6 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C12 ground pad is 7.6 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      54.8,
-      40.7
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "bulk",
-   "manhattan_mm": 4.85,
-   "euclid_mm": 4.1283,
-   "loop_nh": 9.686,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    56.7,
-    42.7
-   ],
-   "layer": "F.Cu",
-   "net": "+5V",
-   "refs": [
-    "C13",
+    "C14",
     "U2"
    ],
-   "msg": "C13 decoupling loop ~11.4 nH for U2 pin 6 (mid class limit 10.0 nH: 6.8 mm rail + 8.2 mm gnd + 1 via)",
+   "msg": "U2 pin 3 (+SYS) input hot loop ~4.8 nH (limit 3 nH): 3.4 mm from C14 to the pin + 3.4 mm from C14 back to U2's GND pad + 0 via",
    "source": "check_decoupling",
    "items": [
     {
-     "msg": "C13 decoupling loop ~11.4 nH for U2 pin 6 (mid class limit 10.0 nH: 6.8 mm rail + 8.2 mm gnd + 1 via)",
+     "msg": "U2 pin 3 (+SYS) input hot loop ~4.8 nH (limit 3 nH): 3.4 mm from C14 to the pin + 3.4 mm from C14 back to U2's GND pad + 0 via",
      "pos": [
-      56.7,
-      42.7
+      49.25,
+      44.5
      ]
     }
    ],
-   "kind": "decoupler_loop",
-   "cap_class": "mid",
-   "manhattan_mm": 6.75,
-   "euclid_mm": 6.0035,
-   "loop_nh": 11.4387,
-   "vias_in_loop": 1,
-   "pin": "U2.6",
-   "limit_nh": 10.0
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    56.7,
-    41.3
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [
-    "C13"
-   ],
-   "msg": "C13 ground pad is 8.2 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C13 ground pad is 8.2 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      56.7,
-      41.3
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "mid",
-   "manhattan_mm": 6.75,
-   "euclid_mm": 6.0035,
-   "loop_nh": 11.4387,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
+   "kind": "reg_input_hot_loop",
+   "pin": "U2.3",
+   "loop_nh": 4.76,
+   "limit_nh": 3.0
   }
  ],
  "checked": [
@@ -147,9 +50,12 @@
    "class": "bulk",
    "manhattan_mm": 2.624,
    "euclid_mm": 2.0054,
+   "copper_mm": null,
+   "gnd_copper_mm": 9.475,
    "gnd_leg_mm": 3.0647,
    "vias_in_loop": 1,
-   "loop_nh": 4.9821
+   "loop_nh": 4.9821,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged"
   },
   {
    "cap": "C4",
@@ -158,9 +64,12 @@
    "class": "mid",
    "manhattan_mm": 4.424,
    "euclid_mm": 3.7312,
+   "copper_mm": null,
+   "gnd_copper_mm": 11.119,
    "gnd_leg_mm": 4.7088,
    "vias_in_loop": 1,
-   "loop_nh": 7.3929
+   "loop_nh": 7.3929,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged"
   },
   {
    "cap": "C2",
@@ -169,6 +78,8 @@
    "class": "bulk",
    "manhattan_mm": 6.724,
    "euclid_mm": 4.7821,
+   "copper_mm": 5.6106,
+   "gnd_copper_mm": 9.4323,
    "gnd_leg_mm": 2.5,
    "vias_in_loop": 1,
    "loop_nh": 7.4568
@@ -180,9 +91,11 @@
    "class": "bulk",
    "manhattan_mm": 2.476,
    "euclid_mm": 1.9696,
-   "gnd_leg_mm": 3.5613,
+   "copper_mm": 1.9696,
+   "gnd_copper_mm": 2.4656,
+   "gnd_leg_mm": 1.6194,
    "vias_in_loop": 1,
-   "loop_nh": 5.2261
+   "loop_nh": 3.8668
   },
   {
    "cap": "C10",
@@ -191,9 +104,11 @@
    "class": "bulk",
    "manhattan_mm": 1.85,
    "euclid_mm": 1.6194,
-   "gnd_leg_mm": 0.9588,
+   "copper_mm": 1.6194,
+   "gnd_copper_mm": 1.6194,
+   "gnd_leg_mm": 1.0891,
    "vias_in_loop": 1,
-   "loop_nh": 2.9662,
+   "loop_nh": 3.0574,
    "role": "reg_input"
   },
   {
@@ -203,9 +118,12 @@
    "class": "mid",
    "manhattan_mm": 3.4,
    "euclid_mm": 3.3504,
-   "gnd_leg_mm": 0.197,
+   "copper_mm": null,
+   "gnd_copper_mm": 3.3504,
+   "gnd_leg_mm": 0.781,
    "vias_in_loop": 1,
-   "loop_nh": 3.5179,
+   "loop_nh": 3.9267,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged",
    "role": "reg_input"
   },
   {
@@ -215,9 +133,12 @@
    "class": "bulk",
    "manhattan_mm": 2.75,
    "euclid_mm": 2.1077,
-   "gnd_leg_mm": 6.6004,
+   "copper_mm": null,
+   "gnd_copper_mm": 4.2711,
+   "gnd_leg_mm": 1.1068,
    "vias_in_loop": 1,
-   "loop_nh": 7.5453
+   "loop_nh": 3.6998,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged"
   },
   {
    "cap": "C12",
@@ -226,9 +147,12 @@
    "class": "bulk",
    "manhattan_mm": 4.85,
    "euclid_mm": 4.1283,
-   "gnd_leg_mm": 7.5585,
+   "copper_mm": null,
+   "gnd_copper_mm": 5.5536,
+   "gnd_leg_mm": 1.1068,
    "vias_in_loop": 1,
-   "loop_nh": 9.686
+   "loop_nh": 5.1698,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged"
   },
   {
    "cap": "C13",
@@ -237,14 +161,18 @@
    "class": "mid",
    "manhattan_mm": 6.75,
    "euclid_mm": 6.0035,
-   "gnd_leg_mm": 8.1624,
+   "copper_mm": null,
+   "gnd_copper_mm": 6.7559,
+   "gnd_leg_mm": 0.8764,
    "vias_in_loop": 1,
-   "loop_nh": 11.4387
+   "loop_nh": 6.3385,
+   "copper_unwalked": "the pads share copper but the copper walk can't join them (a track probably ends on another track's body: a T-junction with no vertex at the tee), so the rail copper is not judged; split the track at the tee to have it judged"
   }
  ],
  "report_schema": 1,
  "checker_version": 1,
- "generated_at": "2026-10-01T13:31:30+00:00",
+ "generated_at": "2026-12-27T16:04:06+00:00",
  "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
- "input_digest": "sexpr_no_uuid:16fc68bbdea3bbefc7725dc4f92cfdd66ffe4cf46e38d1cf6a5ed945812e7f5f"
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
 }

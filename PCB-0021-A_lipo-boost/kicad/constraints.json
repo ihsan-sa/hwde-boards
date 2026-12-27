@@ -10,20 +10,27 @@
   ],
   "diff_pairs": [],
   "voltages": [
-    {"net": "VBUS", "voltage": 5.5},
+    {"net": "VBUS", "voltage": 5.5, "min": 4.5},
     {"net": "+5V", "voltage": 5.25},
-    {"net": "VBAT", "voltage": 4.2},
+    {"net": "VBAT", "voltage": 4.2, "min": 3.0},
     {"net": "+SYS", "voltage": 4.4, "min": 3.0}
   ],
   "voltage_pairs": [],
+  "pinouts": [
+    {"ref": "J2", "rated_a": 2, "source": "XUNPU WAFER-PH2.0-NPWB drawing, specification 3: 2 A. JST rates the PH plug at 2 A with AWG #24 wire"}
+  ],
+  "esd": {
+    "exempt_nets": ["/USB_DM", "/USB_DP"],
+    "_notes": "J4's data pins go to R12 (0 Ohm) and to nothing else. No chip is on these two nets, so there is nothing for a clamp to protect."
+  },
   "coating": "soldermask",
   "thermal": [
-    {"ref": "U1", "power_w": 1.1, "net": "GND", "dt_c": 40, "min_vias": 5},
+    {"ref": "U1", "power_w": 1.7, "net": "GND", "dt_c": 40, "min_vias": 5},
     {"ref": "U2", "power_w": 0.25, "net": "GND", "dt_c": 25, "min_vias": 2}
   ],
   "placement": {
     "edges": [
-      {"ref": "J1", "edge": "left", "pos": 0.5, "rot": 90},
+      {"ref": "J1", "edge": "left", "pos": 0.5, "rot": 180},
       {"ref": "J4", "edge": "right", "pos": 0.5, "rot": 90},
       {"ref": "J2", "edge": "bottom", "pos": 0.3},
       {"ref": "J3", "edge": "top", "pos": 0.5}

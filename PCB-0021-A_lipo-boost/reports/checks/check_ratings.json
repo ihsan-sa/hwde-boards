@@ -63,19 +63,21 @@
    "layer": null,
    "net": null,
    "refs": [
-    "Q1"
+    "D1",
+    "D2"
    ],
-   "msg": "Q1 (C8545): no datasheet extraction",
+   "msg": "2 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2",
    "source": "check_ratings",
    "items": [
     {
-     "msg": "Q1 (C8545): no datasheet extraction",
+     "msg": "2 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2",
      "pos": null
     }
    ],
    "kind": "rating_unrated",
    "pins": [
-    "no datasheet extraction"
+    "D1",
+    "D2"
    ]
   },
   {
@@ -85,44 +87,26 @@
    "layer": null,
    "net": null,
    "refs": [
-    "D1",
-    "D2",
-    "D3",
-    "L1",
-    "R1",
-    "R10",
-    "R11",
-    "R12",
-    "R2",
-    "R3",
-    "R4",
+    "J1",
+    "J2",
     "R5",
     "R6",
     "R7",
     "R8",
     "R9"
    ],
-   "msg": "16 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2, D3, L1, R1, R10, R11, R12, R2, R3, R4, R5, R6, R7, R8, R9",
+   "msg": "7 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, J2, R5, R6, R7, R8, R9). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
    "source": "check_ratings",
    "items": [
     {
-     "msg": "16 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2, D3, L1, R1, R10, R11, R12, R2, R3, R4, R5, R6, R7, R8, R9",
+     "msg": "7 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, J2, R5, R6, R7, R8, R9). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
      "pos": null
     }
    ],
-   "kind": "rating_unrated",
+   "kind": "rating_no_datasheet_read",
    "pins": [
-    "D1",
-    "D2",
-    "D3",
-    "L1",
-    "R1",
-    "R10",
-    "R11",
-    "R12",
-    "R2",
-    "R3",
-    "R4",
+    "J1",
+    "J2",
     "R5",
     "R6",
     "R7",
@@ -133,14 +117,45 @@
  ],
  "parts_on_board": 33,
  "extractions": [
+  "C14663",
+  "C15850",
+  "C1779",
+  "C2286",
   "C45367187",
+  "C45783",
   "C54313",
+  "C8545",
   "C919459"
  ],
+ "keyed_by_mpn": {},
  "net_volts": {
   "+5V": {
    "v": 5.25,
    "src": "constraints"
+  },
+  "+SYS": {
+   "v": 4.4,
+   "src": "constraints"
+  },
+  "/CHG": {
+   "v": 4.4,
+   "src": "pull-up"
+  },
+  "/CHG_A": {
+   "v": 4.4,
+   "src": "pull-up"
+  },
+  "/DONE_A": {
+   "v": 4.4,
+   "src": "pull-up"
+  },
+  "/EN": {
+   "v": 4.4,
+   "src": "pull-up"
+  },
+  "/LB_A": {
+   "v": 4.4,
+   "src": "pull-up"
   },
   "GND": {
    "v": 0.0,
@@ -155,11 +170,285 @@
    "src": "constraints"
   }
  },
- "pins_checked": 7,
- "pins_on_unknown_nets": 14,
+ "pins_checked": 23,
+ "parts_rated_unextracted": [
+  "J1",
+  "J2",
+  "R5",
+  "R6",
+  "R7",
+  "R8",
+  "R9"
+ ],
+ "pins_covered_by_rule": [
+  "U1.7 ~{PGOOD}: makes the bound on /PGOOD (driven by U1 from its rail) itself"
+ ],
+ "pins_by_position": {},
+ "pins_by_number_why": {},
+ "reversed_inputs": [
+  {
+   "connector": "J1",
+   "rail": "VBUS",
+   "rail_v": -5.5,
+   "harmed": [],
+   "not_judged": [
+    "U1: no absolute minimum read for its pin on VBUS"
+   ]
+  },
+  {
+   "connector": "J2",
+   "rail": "VBAT",
+   "rail_v": -4.2,
+   "harmed": [],
+   "not_judged": [
+    "U1: no absolute minimum read for its pin on VBAT",
+    "U3: no absolute minimum read for its pin on VBAT"
+   ]
+  }
+ ],
+ "regulator_windows": [
+  {
+   "ref": "U2",
+   "net": "+5V",
+   "rail": "+5V",
+   "nom": 5.002407407407406,
+   "min": 4.790779173267327,
+   "max": 5.220259523194911,
+   "trimmed": false,
+   "vref_verified": true,
+   "judged": []
+  }
+ ],
+ "supply_minimums": [
+  {
+   "ref": "U1",
+   "pin": "13",
+   "net": "VBUS",
+   "supply_v": 4.5,
+   "supply_from": "constraints voltages min",
+   "need_v": 4.35,
+   "ok": true
+  },
+  {
+   "ref": "U2",
+   "pin": "3",
+   "net": "+SYS",
+   "supply_v": 3.0,
+   "supply_from": "constraints voltages min",
+   "need_v": 0.5,
+   "ok": true
+  },
+  {
+   "ref": "U3",
+   "pin": "3",
+   "net": "VBAT",
+   "supply_v": 3.0,
+   "supply_from": "constraints voltages min",
+   "need_v": 0.7,
+   "ok": true
+  }
+ ],
+ "supply_minimums_skipped": [],
+ "clamped_rails": {},
+ "pins_on_unknown_nets": 9,
+ "not_judged": [
+  "1 other line(s) with no known voltage kept 1 rated part(s) from being compared: /LBO (D3 5 V)",
+  "D1 (C205445): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+  "D2 (C12624): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+  "J3 (C32713273): no ratings row - no datasheet extraction, so it was not judged",
+  "J4 (C53207796): no ratings row - no datasheet extraction, so it was not judged"
+ ],
+ "lines_needing_volts": [
+  {
+   "net": "/LBO",
+   "supply": false,
+   "refs": [
+    "D3"
+   ],
+   "lowest_rated_v": 5.0,
+   "caps_to_ground": 0
+  }
+ ],
+ "parts_not_compared": null,
+ "ambient": {
+  "c": 25.0,
+  "min_c": null,
+  "src": "default 25 C: constraints carry no ambient_c"
+ },
+ "fuses": [],
+ "operating_range": {
+  "parts_checked": 21,
+  "ranges": {
+   "-20..70": 1,
+   "-25..80": 1,
+   "-25..85": 1,
+   "-30..80": 1,
+   "-40..105": 1,
+   "-40..125": 2,
+   "-40..85": 2,
+   "-55..155": 12
+  }
+ },
+ "driver_uvlo": [],
+ "gate_resistance": [],
+ "off_timers": [],
+ "value_minimums": [],
+ "connector_lanes": [],
+ "harness_shorts": [
+  {
+   "ref": "U1",
+   "pin": "U1.2",
+   "name": "BAT",
+   "net": "VBAT",
+   "connector_pin": "J3.2",
+   "short_to": "J3.4",
+   "short_net": "+5V",
+   "short_v": 5.25,
+   "short_from": "constraints",
+   "limit_v": 5.0,
+   "rating": "BAT = 5 V",
+   "clamp": [],
+   "rail": true,
+   "ok": null
+  },
+  {
+   "ref": "U1",
+   "pin": "U1.3",
+   "name": "BAT",
+   "net": "VBAT",
+   "connector_pin": "J3.2",
+   "short_to": "J3.4",
+   "short_net": "+5V",
+   "short_v": 5.25,
+   "short_from": "constraints",
+   "limit_v": 5.0,
+   "rating": "BAT = 5 V",
+   "clamp": [],
+   "rail": true,
+   "ok": null
+  },
+  {
+   "ref": "U1",
+   "pin": "U1.5",
+   "name": "EN2",
+   "net": "+SYS",
+   "connector_pin": "J3.3",
+   "short_to": "J3.4",
+   "short_net": "+5V",
+   "short_v": 5.25,
+   "short_from": "constraints",
+   "limit_v": 7.0,
+   "rating": "EN1, EN2, CE, TS, ISET, PGOOD, CHG, ILIM, TMR, ITERM = 7 V",
+   "clamp": [],
+   "rail": true,
+   "ok": true
+  },
+  {
+   "ref": "U2",
+   "pin": "U2.2",
+   "name": "EN",
+   "net": "/EN",
+   "connector_pin": "J3.6",
+   "short_to": "J3.4",
+   "short_net": "+5V",
+   "short_v": 5.25,
+   "short_from": "constraints",
+   "limit_v": 7.0,
+   "rating": "VIN, EN, FB, SW, VOUT = 7 V",
+   "clamp": [],
+   "rail": false,
+   "ok": true
+  }
+ ],
+ "suspect_datasheets": {},
+ "unassessed_datasheets": [],
+ "listing_comparison": [
+  {
+   "lcsc": "C14663",
+   "rating": "rated",
+   "listing_v": 50.0,
+   "datasheet_v": 50.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C15850",
+   "rating": "rated",
+   "listing_v": 25.0,
+   "datasheet_v": 25.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C1779",
+   "rating": "rated",
+   "listing_v": 25.0,
+   "datasheet_v": 25.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C45367187",
+   "rating": "supply",
+   "listing_v": 7.0,
+   "datasheet_v": 10.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C45783",
+   "rating": "rated",
+   "listing_v": 25.0,
+   "datasheet_v": 25.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C54313",
+   "rating": "supply",
+   "listing_v": 10.2,
+   "datasheet_v": 28.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C8545",
+   "rating": "drain_source",
+   "listing_v": 60.0,
+   "datasheet_v": 60.0,
+   "agree": true,
+   "side": null
+  },
+  {
+   "lcsc": "C919459",
+   "rating": "supply",
+   "listing_v": 5.5,
+   "datasheet_v": 7.0,
+   "agree": true,
+   "side": null
+  }
+ ],
+ "listing_not_compared": {},
+ "held_verified": [],
+ "ledger": "PCB-0021-A_lipo-boost/ledger.json",
+ "ledger_counts": {
+  "rating": {
+   "verified": 13,
+   "listed": 7,
+   "failed": 0,
+   "unknown": 13
+  },
+  "pinout": {
+   "verified": 14,
+   "listed": 0,
+   "failed": 0,
+   "unknown": 19
+  }
+ },
  "report_schema": 1,
  "checker_version": 1,
- "generated_at": "2026-10-01T13:31:32+00:00",
+ "generated_at": "2026-12-27T16:04:06+00:00",
  "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
- "input_digest": "sexpr_no_uuid:16fc68bbdea3bbefc7725dc4f92cfdd66ffe4cf46e38d1cf6a5ed945812e7f5f"
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
 }

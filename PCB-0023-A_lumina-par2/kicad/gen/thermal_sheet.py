@@ -2,18 +2,20 @@
 Two NTC channels: the emitter NTC on J4 (B3950 10k assumed) and on-board
 RT1 NCP18XH103 (B3380). Each: 22k from +5V over (NTC || 47k) -> node,
 39k + 1M hysteresis from node to EN_DRV into the hot comparator IN+, ref
-1/16 x +5V (15k/1k) on IN-; open comparator: node vs 56/103 x +5V. LM2903
+1/16 x +5V (15k/1k) on IN-; open comparator: node vs 56/103 x +5V, with R74
+470k from EN_DRV to that reference so it gives way when EN_DRV drops. LM2903
 open-collector outputs wire-AND onto EN_DRV (10k/10k pull-up/down = 2.47 V,
 C64 1 uF: holds EN low ~6 ms after +5V so the LM3409s skip the
 3.0-3.7 V power-up window), which enables all four LM3409s.
 
-SOURCE for kicad/thermal.kicad_sch. Refdes U7, U8, J4, RT1, R60-R73,
+SOURCE for kicad/thermal.kicad_sch. Refdes U7, U8, J4, RT1, R60-R74,
 C60-C64; pwr_base=400. Hier: EN_DRV.
 
 Pin ground truth (schlib --pins): LM2903 1 OUTA, 2 INA-, 3 INA+, 4 GND,
 5 INB+, 6 INB-, 7 OUTB, 8 VCC. J4 B2B-XH-A 1 NTC, 2 GND.
 Values: architecture/calcs.md (emitter trip 85.8 C / release 73.2 C; board
-trip 98.6 C / release 82.9 C; open below -10 C).
+trip 86.2 C / release 71 C; LED sensor reads open below -10 C, clears above
+-7 C).
 """
 from __future__ import annotations
 
@@ -49,6 +51,10 @@ def build() -> schlib.Sheet:
          {"1": "+5V", "2": "OPEN_REF"})
     part(sh, g, "0603WAF5602T5E", "R71", "56k 1% (open ref bot)",
          {"1": "OPEN_REF", "2": "GND"})
+    # R62/R63 and R66/R67 pull the sensor nodes down when EN_DRV drops, so the
+    # shared open reference has to drop further or the open cut-off chatters.
+    part(sh, g, "0603WAF4703T5E", "R74", "470k 1% (open ref hyst)",
+         {"1": "OPEN_REF", "2": "EN_DRV"})
     part(sh, g, "0603WAF1002T5E", "R72", "10k (EN pull-up)",
          {"1": "+5V", "2": "EN_DRV"})
     part(sh, g, "0603WAF1002T5E", "R73", "10k (EN pull-down)",

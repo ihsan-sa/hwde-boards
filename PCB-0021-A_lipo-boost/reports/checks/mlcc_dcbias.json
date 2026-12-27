@@ -1,0 +1,315 @@
+{
+ "script": "mlcc_dcbias",
+ "status": "pass",
+ "board": "PCB-0021-A_lipo-boost.net",
+ "counts": {
+  "total": 0,
+  "by_severity": {},
+  "by_source": {}
+ },
+ "violations": [],
+ "temp_c": 25.0,
+ "rails": {
+  "+5V": {
+   "volts": 5.25,
+   "source": "constraints"
+  },
+  "+SYS": {
+   "volts": 4.4,
+   "source": "constraints"
+  },
+  "GND": {
+   "volts": 0.0,
+   "source": "net name"
+  },
+  "VBAT": {
+   "volts": 4.2,
+   "source": "constraints"
+  },
+  "VBUS": {
+   "volts": 5.5,
+   "source": "constraints"
+  }
+ },
+ "rail_totals": {
+  "+5V": {
+   "c_nom": 4.41e-05,
+   "c_eff": 2.5589e-05,
+   "c_eff_low": 1.9854e-05,
+   "refs": [
+    "C11",
+    "C12",
+    "C13"
+   ]
+  },
+  "+SYS": {
+   "c_nom": 2.01e-05,
+   "c_eff": 1.6335e-05,
+   "c_eff_low": 1.4469e-05,
+   "refs": [
+    "C2",
+    "C10",
+    "C14"
+   ]
+  },
+  "VBAT": {
+   "c_nom": 2.2e-05,
+   "c_eff": 1.502e-05,
+   "c_eff_low": 1.2322e-05,
+   "refs": [
+    "C3"
+   ]
+  },
+  "VBUS": {
+   "c_nom": 4.8e-06,
+   "c_eff": 4.115e-06,
+   "c_eff_low": 3.748e-06,
+   "refs": [
+    "C1",
+    "C4"
+   ]
+  }
+ },
+ "floors": {
+  "+5V": {
+   "min_c": 4e-06,
+   "source": "U2 TPS61023 COUT: SLVSF14B 6.3 Recommended Operating Conditions and 8.2.2.3: COUT 4 uF to 1000 uF effective"
+  },
+  "+SYS": {
+   "min_c": 1e-06,
+   "source": "U2 TPS61023 CIN: SLVSF14B 6.3 Recommended Operating Conditions: CIN effective input capacitance 1.0 uF min, 4.7 uF nominal (no max)"
+  }
+ },
+ "ceilings": {
+  "+5V": {
+   "max_c": 0.001,
+   "source": "U2 TPS61023 COUT: SLVSF14B 6.3 Recommended Operating Conditions and 8.2.2.3: COUT 4 uF to 1000 uF effective",
+   "c_nom": 4.41e-05,
+   "c_eff": 2.5589e-05,
+   "c_eff_low": 1.9854e-05,
+   "refs": [
+    "C11",
+    "C12",
+    "C13"
+   ],
+   "via": {},
+   "dc_unknown": []
+  }
+ },
+ "capacitors": [
+  {
+   "ref": "C1",
+   "nets": [
+    "GND",
+    "VBUS"
+   ],
+   "value": "4.7uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 4.7e-06,
+   "vdc": 5.5,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 4.016196311292517e-06,
+   "c_eff_low": 3.649799504618554e-06,
+   "fraction": 0.854509853466493,
+   "curve": "generic",
+   "rail": "VBUS"
+  },
+  {
+   "ref": "C2",
+   "nets": [
+    "+SYS",
+    "GND"
+   ],
+   "value": "10uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 4.4,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.117901319902952e-06,
+   "c_eff_low": 7.184843050041068e-06,
+   "fraction": 0.8117901319902951,
+   "curve": "generic",
+   "rail": "+SYS"
+  },
+  {
+   "ref": "C3",
+   "nets": [
+    "GND",
+    "VBAT"
+   ],
+   "value": "22uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 4.2,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.5019681333997006e-05,
+   "c_eff_low": 1.2322039661976562e-05,
+   "fraction": 0.6827127879089548,
+   "curve": "generic",
+   "rail": "VBAT"
+  },
+  {
+   "ref": "C4",
+   "nets": [
+    "GND",
+    "VBUS"
+   ],
+   "value": "100nF 50V X7R",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.5,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.922433904566844e-08,
+   "c_eff_low": 9.869611147754776e-08,
+   "fraction": 0.9922433904566843,
+   "curve": "generic",
+   "rail": "VBUS"
+  },
+  {
+   "ref": "C10",
+   "nets": [
+    "+SYS",
+    "GND"
+   ],
+   "value": "10uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 9.999999999999999e-06,
+   "vdc": 4.4,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 8.117901319902952e-06,
+   "c_eff_low": 7.184843050041068e-06,
+   "fraction": 0.8117901319902951,
+   "curve": "generic",
+   "rail": "+SYS"
+  },
+  {
+   "ref": "C11",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "22uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.2745025015455689e-05,
+   "c_eff_low": 9.877799433783486e-06,
+   "fraction": 0.5793193188843495,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C12",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "22uF 25V X5R",
+   "footprint": "aiee:C0805",
+   "rated_v": 25.0,
+   "c_nom": 2.2e-05,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X5R",
+   "package": "0805",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 1.2745025015455689e-05,
+   "c_eff_low": 9.877799433783486e-06,
+   "fraction": 0.5793193188843495,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C13",
+   "nets": [
+    "+5V",
+    "GND"
+   ],
+   "value": "100nF 50V X7R",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 5.25,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.92927637017345e-08,
+   "c_eff_low": 9.881057496737555e-08,
+   "fraction": 0.992927637017345,
+   "curve": "generic",
+   "rail": "+5V"
+  },
+  {
+   "ref": "C14",
+   "nets": [
+    "+SYS",
+    "GND"
+   ],
+   "value": "100nF 50V X7R",
+   "footprint": "aiee:C0603",
+   "rated_v": 50.0,
+   "c_nom": 1.0000000000000001e-07,
+   "vdc": 4.4,
+   "temp_c": 25.0,
+   "kind": "class2",
+   "dielectric": "X7R",
+   "package": "0603",
+   "dielectric_assumed": false,
+   "notes": [],
+   "c_eff": 9.950218690618187e-08,
+   "c_eff_low": 9.916157578346419e-08,
+   "fraction": 0.9950218690618186,
+   "curve": "generic",
+   "rail": "+SYS"
+  }
+ ],
+ "dc_unknown": [],
+ "known_unknowns": [],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:08+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.net",
+ "input_digest": "netlist_canonical:8744d29c12275cbf36a621a74f2b32120174aae43ec41e453e03f2518cf1538c"
+}

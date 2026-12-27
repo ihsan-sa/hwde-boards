@@ -1,0 +1,67 @@
+{
+  "script": "gate",
+  "gate": "sim",
+  "phase": "P8",
+  "tool": "sim",
+  "input": "kicad/sims",
+  "input_digest": "dir_text:0bfb9fcc3ce3ec82b0bd4e7b8712f92bb04c83c6e3b3949b8bebdf854adea9be",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 1,
+    "by_severity": {
+      "warning": 1
+    },
+    "by_source": {
+      "sim.ngspice": 1
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 1,
+  "warnings": [
+    {
+      "check": "sim",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "u1_plug.cir: pk1_low = 5.0955 outside <= 5 - the same with C3 20 % low. A strong cell on short leads can go a little over U1's 5 V: look at VBAT with a scope when the first cell is plugged in",
+      "source": "sim.ngspice",
+      "items": [
+        {
+          "msg": "u1_plug.cir: pk1_low = 5.0955 outside <= 5 - the same with C3 20 % low. A strong cell on short leads can go a little over U1's 5 V: look at VBAT with a scope when the first cell is plugged in",
+          "pos": null
+        }
+      ],
+      "kind": "sim_bound_fail",
+      "measure": "pk1_low",
+      "testbench": "u1_plug.cir",
+      "bound": {
+        "min": null,
+        "max": 5.0
+      },
+      "value": 5.095502
+    }
+  ],
+  "input_hashes": {
+    "sims": "dir_text:0bfb9fcc3ce3ec82b0bd4e7b8712f92bb04c83c6e3b3949b8bebdf854adea9be"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": ".",
+    "gate": "sim",
+    "status": "pass",
+    "attempts": 1,
+    "inputs": {
+      "sims": "dir_text:0bfb9fcc3ce3ec82b0bd4e7b8712f92bb04c83c6e3b3949b8bebdf854adea9be"
+    }
+  }
+}

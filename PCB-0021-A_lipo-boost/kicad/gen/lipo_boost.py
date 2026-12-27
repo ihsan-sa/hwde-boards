@@ -27,7 +27,8 @@ R = {  # value -> (lib symbol, lcsc)
     "10k": ("0603WAF1002T5E", "C25804"), "1k": ("0603WAF1001T5E", "C21190"),
     "1.2k": ("0603WAF1201T5E", "C22765"), "51k": ("0603WAF5102T5E", "C23196"),
     "470R": ("0603WAF4700T5E", "C23179"), "100k": ("0603WAF1003T5E", "C25803"),
-    "732k": ("0603WAF7323T5E", "C23239"), "0R": ("0603WAF0000T5E", "C21189"),
+    "200k": ("0603WAF2003T5E", "C25811"), "27k": ("0603WAF2702T5E", "C22967"),
+    "0R": ("0603WAF0000T5E", "C21189"),
 }
 C = {
     "4.7uF 25V X5R": ("CL21A475KAQNNNE", "C1779", "aiee:C0805"),
@@ -73,7 +74,7 @@ s.place_ic_with_decoupling(
     decoupling=[cap("C1", "4.7uF 25V X5R", "VBUS", "13"),
                 cap("C4", "100nF 50V X7R", "VBUS", "13"),
                 cap("C2", "10uF 25V X5R", "+SYS", "10"),
-                cap("C3", "10uF 25V X5R", "VBAT", "2")],
+                cap("C3", "22uF 25V X5R", "VBAT", "2")],
     caps_at=(76.2, 127.0), caps_dx=25.4,
     expect={"1": "TS", "4": "CE", "5": "EN2", "6": "EN1", "7": "PGOOD",
             "9": "CHG", "12": "ILIM", "13": "IN", "14": "TMR", "15": "ITERM",
@@ -101,8 +102,8 @@ s.place_ic_with_decoupling(
 part("L1", "FHD4020S-1R0MT", "1uH", "C602028", (215.9, 203.2),
      {"1": "+SYS", "2": "SW"}, fp="aiee:IND-SMD_L4.0-W4.0")
 res("R9", "100k", 241.3, 203.2, "+SYS", "EN")    # EN pull-up
-res("R10", "732k", 266.7, 203.2, "+5V", "FB")    # FB top
-res("R11", "100k", 292.1, 203.2, "FB", "GND")    # FB bottom
+res("R10", "200k", 266.7, 203.2, "+5V", "FB")    # FB top: 0.595 V x (1 + 200/27) = 5.00 V
+res("R11", "27k", 292.1, 203.2, "FB", "GND")     # FB bottom
 
 # ---- U3 low-battery detector + LEDs + Q1 ----
 part("U3", "MSXC61CN3302MR", "MSXC61CN3302MR", "C45367187", (76.2, 203.2),
@@ -127,7 +128,7 @@ part("J1", "MICROXNJ", "MicroXNJ", "C404969", (38.1, 50.8),
      {"1": "VBUS", "2": "NC", "3": "NC", "4": "NC", "5": "GND", "6": "GND",
       "7": "GND", "8": "GND", "9": "GND"},
      fp="aiee:MICRO-USB-SMD_MICROXNJ_1")
-part("J2", "S2B-PH-SM4-TB", "S2B-PH-SM4-TB(LF)(SN)", "C295747",
+part("J2", "WAFER-PH2.0-2PWB", "WAFER-PH2.0-2PWB", "C3029440",   # fits JST's S2B-PH-SM4-TB pads
      (38.1, 101.6), {"1": "VBAT", "2": "GND", "3": "NC", "4": "NC"},
      fp="aiee:CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN")
 part("J3", "HXPZ2.54-1X7PZZ", "HX PZ2.54-1x7P", "C32713273", (381.0, 76.2),

@@ -1,0 +1,23 @@
+{
+ "bounds": [
+  {"measure": "i_peak", "max": 8.7, "severity": "error",
+   "msg": "highest current in L1, in A. Over 8.7 A its inductance starts to fall away (FHD4020S-1R0MT datasheet)"},
+  {"measure": "i_valley", "max": 2.7, "severity": "error",
+   "msg": "lowest current in L1 within a cycle, in A. From 2.7 A on, U2 can start to limit and +5V drops (SLVSF14B p.5)"},
+  {"measure": "i_ripple", "min": 0.44, "max": 3.4, "severity": "error",
+   "msg": "how far the current in L1 swings, in A. Under 0.44 or over 3.4, L1 is outside the 0.37 to 2.9 uH U2 works with (SLVSF14B p.4)"},
+  {"measure": "v5_ripple", "max": 100, "severity": "error",
+   "msg": "ripple on +5V in mV, peak to peak. U2's datasheet designs for +-50 mV (SLVSF14B p.12)"},
+  {"measure": "vin_ripple", "max": 50, "severity": "error",
+   "msg": "ripple on +SYS in mV, peak to peak. 50 mV is this board's own limit"},
+  {"measure": "v5_avg", "min": 4.9, "max": 5.1, "severity": "error",
+   "msg": "+5V in this bench, in volts. Off 5 V the currents above would be wrong too"},
+  {"measure": "vin_avg", "min": 2.75, "max": 2.85, "severity": "error",
+   "msg": "+SYS in this bench, in volts, with a 3.0 V cell. Off 2.8 V the currents above would be wrong too"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": ["L1", "C11", "C12", "C2", "C10"],
+  "tolerances": {"L1": "30%", "C11": "20%", "C12": "20%", "C2": "20%", "C10": "20%"}
+ }
+}

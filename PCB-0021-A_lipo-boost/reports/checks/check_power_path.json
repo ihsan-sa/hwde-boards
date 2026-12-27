@@ -1,0 +1,215 @@
+{
+ "script": "check_power_path",
+ "status": "violations",
+ "board": "PCB-0021-A_lipo-boost.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_power_path": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_power_path",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "VBAT",
+   "refs": [
+    "J2",
+    "U3"
+   ],
+   "msg": "J2 (power input, VBAT) reaches U3 (and 1 more) with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J2, or waive it with the limit the source has",
+   "source": "check_power_path",
+   "items": [
+    {
+     "msg": "J2 (power input, VBAT) reaches U3 (and 1 more) with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J2, or waive it with the limit the source has",
+     "pos": null
+    }
+   ],
+   "kind": "input_unfused",
+   "why": "supply net",
+   "unprotected": [
+    "J3",
+    "U3"
+   ],
+   "protectors": [
+    "U1"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "net": "+SYS",
+   "from": "L1",
+   "to": "J3",
+   "current_a": 2.2,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "unbounded": true,
+   "amps": 2.429,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 1.4,
+     "at": [
+      44.8,
+      42.24
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "+SYS",
+   "from": "L1",
+   "to": "U1",
+   "current_a": 2.2,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "unbounded": true,
+   "amps": null,
+   "pour_only": true,
+   "neck_tracks": [],
+   "neck_vias": [],
+   "why": "pour and pads all the way: no track or via limits it (pour necks are check_current's)"
+  },
+  {
+   "net": "VBAT",
+   "from": "J2",
+   "to": "J3",
+   "current_a": 2.0,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "unbounded": true,
+   "amps": 2.071,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 1.15,
+     "at": [
+      30.7,
+      60.0
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "VBAT",
+   "from": "J2",
+   "to": "U1",
+   "current_a": 2.0,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "unbounded": true,
+   "amps": 2.071,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 1.15,
+     "at": [
+      30.7,
+      60.0
+     ]
+    }
+   ],
+   "neck_vias": []
+  },
+  {
+   "net": "+5V",
+   "from": "J3",
+   "to": "J4",
+   "current_a": 1.3,
+   "dt_c": 10.0,
+   "origin": "constraints power budget",
+   "derived": false,
+   "amps": 1.5,
+   "neck_tracks": [
+    {
+     "layer": "F.Cu",
+     "width_mm": 0.8,
+     "at": [
+      57.5,
+      35.3
+     ]
+    }
+   ],
+   "neck_vias": []
+  }
+ ],
+ "shared": [
+  {
+   "net": "VBUS",
+   "sources": [
+    "J1"
+   ],
+   "loads": {},
+   "rest": [
+    "U1"
+   ],
+   "rail_a": 1.5,
+   "dt_c": 10.0
+  },
+  {
+   "net": "/SW",
+   "sources": [
+    "L1"
+   ],
+   "loads": {},
+   "rest": [
+    "U2"
+   ],
+   "rail_a": 3.0,
+   "dt_c": 15.0
+  }
+ ],
+ "inputs": {
+  "netlist": "PCB-0021-A_lipo-boost.net",
+  "inputs": [
+   {
+    "net": "VBAT",
+    "ref": "J2",
+    "why": "supply net",
+    "protectors": [
+     "U1"
+    ],
+    "unprotected": [
+     "J3",
+     "U3"
+    ]
+   },
+   {
+    "net": "VBUS",
+    "ref": "J1",
+    "why": "VBUS",
+    "protectors": [
+     "U1"
+    ],
+    "unprotected": []
+   }
+  ]
+ },
+ "not_judged": [
+  {
+   "net": "GND",
+   "why": "ground: check_current judges it"
+  }
+ ],
+ "unlisted_nets": [],
+ "via_amps": "barrel, 0.02 mm plating",
+ "stackup_assumed": false,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:08+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
+}

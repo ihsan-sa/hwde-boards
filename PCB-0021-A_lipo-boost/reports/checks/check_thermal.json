@@ -25,11 +25,11 @@
    "refs": [
     "U1"
    ],
-   "msg": "U1 dissipates 1.10 W into 645 mm2 of GND copper: ~81 C rise (theta_JA ~74 C/W) > 40 C allowed; add thermal vias to an inner/back plane",
+   "msg": "U1 dissipates 1.70 W through 147 mm2 top + 581 mm2 back GND copper and 5 thermal via(s): ~109 C rise (theta_JA ~64 C/W) > 40 C allowed; even the best 2-layer case (36 vias into full pours, ~38 C/W) gives ~65 C: cut the dissipation, add a heatsink, or move to 4 layers",
    "source": "check_thermal",
    "items": [
     {
-     "msg": "U1 dissipates 1.10 W into 645 mm2 of GND copper: ~81 C rise (theta_JA ~74 C/W) > 40 C allowed; add thermal vias to an inner/back plane",
+     "msg": "U1 dissipates 1.70 W through 147 mm2 top + 581 mm2 back GND copper and 5 thermal via(s): ~109 C rise (theta_JA ~64 C/W) > 40 C allowed; even the best 2-layer case (36 vias into full pours, ~38 C/W) gives ~65 C: cut the dissipation, add a heatsink, or move to 4 layers",
      "pos": [
       41.25,
       51.224
@@ -37,68 +37,103 @@
     }
    ],
    "kind": "thermal_area",
-   "power_w": 1.1,
+   "power_w": 1.7,
    "area_mm2": 645.0,
-   "theta_ja": 73.8454,
-   "rise_c": 81.2299,
+   "theta_ja": 64.3323,
+   "rise_c": 109.3648,
    "dt_allowed_c": 40.0
   },
   {
    "check": "check_thermal",
    "severity": "warning",
    "pos": [
-    41.25,
-    51.224
+    50.0,
+    44.0
    ],
    "layer": "F.Cu",
    "net": "GND",
    "refs": [
-    "U1"
+    "U1",
+    "U2"
    ],
-   "msg": "U1 (1.10 W) needs a thermal-via array to GND (copper alone tops out ~74 C/W); found 4 via(s), want >= 5",
+   "msg": "U2 passes alone (~18 C rise), but U1 heat the same GND copper within 14 mm: 1.95 W together gives ~144 C, over the 25 C allowed (its 912 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
    "source": "check_thermal",
    "items": [
     {
-     "msg": "U1 (1.10 W) needs a thermal-via array to GND (copper alone tops out ~74 C/W); found 4 via(s), want >= 5",
+     "msg": "U2 passes alone (~18 C rise), but U1 heat the same GND copper within 14 mm: 1.95 W together gives ~144 C, over the 25 C allowed (its 912 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
      "pos": [
-      41.25,
-      51.224
+      50.0,
+      44.0
      ]
     }
    ],
-   "kind": "thermal_vias",
-   "vias": 4,
-   "required": 5,
-   "power_w": 1.1
+   "kind": "thermal_shared_copper",
+   "power_sum_w": 1.95,
+   "rise_shared_c": 144.0461,
+   "dt_allowed_c": 25.0
   }
  ],
  "checked": [
   {
    "ref": "U1",
    "net": "GND",
-   "power_w": 1.1,
+   "power_w": 1.7,
+   "power_limit_w": 0.6218,
    "area_mm2": 645.0,
-   "theta_ja": 73.8454,
-   "rise_c": 81.2299,
+   "area_raw_mm2": 1005.3617,
+   "copper_clamped": true,
+   "theta_ja": 64.3323,
+   "rise_c": 109.3648,
    "dt_allowed_c": 40.0,
-   "vias_near_part": 4,
-   "multilayer": false
+   "vias_near_part": 5,
+   "multilayer": false,
+   "area_top_mm2": 147.0761,
+   "area_bottom_mm2": 581.0498,
+   "via_array_r_cw": 46.8292,
+   "back_pour_reached": true,
+   "theta_area_cw": 73.8711,
+   "theta_network_cw": 64.3323,
+   "theta_best_2l_cw": 38.4801,
+   "theta_best_2l_spread_cw": 28.8662,
+   "copper_sat_mm2": 2138.4574,
+   "area_far_mm2": 1720.0347,
+   "theta_spread_cw": 56.496,
+   "theta_sheet_cw": 49.695,
+   "min_vias": 5
   },
   {
    "ref": "U2",
    "net": "GND",
    "power_w": 0.25,
+   "power_limit_w": 0.3384,
    "area_mm2": 645.0,
-   "theta_ja": 73.8454,
-   "rise_c": 18.4613,
+   "area_raw_mm2": 911.9722,
+   "copper_clamped": true,
+   "theta_ja": 73.8698,
+   "rise_c": 18.4674,
    "dt_allowed_c": 25.0,
-   "vias_near_part": 0,
-   "multilayer": false
+   "vias_near_part": 2,
+   "multilayer": false,
+   "area_top_mm2": 52.3055,
+   "area_bottom_mm2": 556.1588,
+   "via_array_r_cw": 117.073,
+   "back_pour_reached": true,
+   "theta_area_cw": 73.8698,
+   "theta_network_cw": 87.3931,
+   "theta_best_2l_cw": 38.4801,
+   "theta_best_2l_spread_cw": 28.8664,
+   "copper_sat_mm2": 2138.4574,
+   "area_far_mm2": 1418.2433,
+   "theta_spread_cw": 58.5729,
+   "theta_sheet_cw": 49.6955,
+   "min_vias": 2,
+   "rise_shared_c": 144.0461
   }
  ],
  "report_schema": 1,
  "checker_version": 1,
- "generated_at": "2026-10-01T13:31:31+00:00",
+ "generated_at": "2026-12-27T16:04:07+00:00",
  "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
- "input_digest": "sexpr_no_uuid:16fc68bbdea3bbefc7725dc4f92cfdd66ffe4cf46e38d1cf6a5ed945812e7f5f"
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
 }

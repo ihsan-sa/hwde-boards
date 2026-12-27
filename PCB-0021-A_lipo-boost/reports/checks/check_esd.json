@@ -1,0 +1,118 @@
+{
+ "script": "check_esd",
+ "status": "violations",
+ "board": "PCB-0021-A_lipo-boost.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_esd": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    59.74,
+    34.1
+   ],
+   "layer": null,
+   "net": "/LBO",
+   "refs": [
+    "J3",
+    "U2",
+    "U3"
+   ],
+   "msg": "J3: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: LBO (pin 5, U3), EN (pin 6, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J3: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: LBO (pin 5, U3), EN (pin 6, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+     "pos": [
+      59.74,
+      34.1
+     ]
+    }
+   ],
+   "kind": "esd_header_unclamped",
+   "nets": [
+    "/LBO",
+    "/EN"
+   ]
+  }
+ ],
+ "checked": [
+  {
+   "level_kv": 8.0,
+   "di_dt_a_per_s": 37500000000.0,
+   "connectors": [
+    "J1",
+    "J4"
+   ],
+   "internal_by_value": [],
+   "internal_by_footprint": [
+    "J2",
+    "J3"
+   ],
+   "headers": {
+    "J3": {
+     "unclamped": [
+      "/LBO",
+      "/EN"
+     ],
+     "clamped": []
+    }
+   },
+   "headers_not_judged": {},
+   "internal_board_to_board": [],
+   "flat_flex_by_listing": {},
+   "internal_module": [],
+   "old_header_names": [],
+   "crystals": [],
+   "barriers": [],
+   "tag_connect": [],
+   "not_judged": [],
+   "clamps": [],
+   "two_way_tvs": [],
+   "lines": [
+    {
+     "connector": "J1",
+     "pin": "1",
+     "net": "VBUS",
+     "power": true,
+     "clamp": null,
+     "shunt_c": {
+      "ref": "C1",
+      "uf": 4.7,
+      "mm": 18.15,
+      "routed": false,
+      "est_v": 0.255
+     }
+    },
+    {
+     "connector": "J4",
+     "pin": "1",
+     "net": "+5V",
+     "power": true,
+     "clamp": null,
+     "shunt_c": {
+      "ref": "C12",
+      "uf": 22.0,
+      "mm": 12.93,
+      "routed": false,
+      "est_v": 0.055
+     }
+    }
+   ]
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:07+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
+}

@@ -2,14 +2,14 @@
 	(version "E")
 	(design
 		(source "PCB-0023-A_lumina-par2/kicad/PCB-0023-A_lumina-par2.kicad_sch")
-		(date "2026-12-10T17:07:34")
+		(date "2026-12-27T11:41:34")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "PCB-0023-A lumina-par2: 4-ch LM3409 CC driver, WS2814C data, NTC cut-off")
+				(title "LUMINA par light driver")
 				(company "ai-ee")
 				(rev "1")
 				(date "2026-12-10")
@@ -57,7 +57,7 @@
 			(name "/power/")
 			(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
 			(title_block
-				(title "lumina-par2: input, reverse/TVS protection, 5 V buck")
+				(title "Supplies")
 				(company "ai-ee")
 				(rev "1")
 				(date "2026-12-10")
@@ -105,7 +105,7 @@
 			(name "/data/")
 			(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
 			(title_block
-				(title "lumina-par2: data buffer, WS2814C decoder, PWM gates")
+				(title "Data")
 				(company "ai-ee")
 				(rev "1")
 				(date "2026-12-10")
@@ -150,14 +150,14 @@
 		)
 		(sheet
 			(number "4")
-			(name "/thermal/")
-			(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			(name "/drivers/")
+			(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
 			(title_block
-				(title "lumina-par2: NTC over-temperature / open-sensor cut-off")
+				(title "LED drivers")
 				(company "ai-ee")
 				(rev "1")
 				(date "2026-12-10")
-				(source "thermal.kicad_sch")
+				(source "drivers.kicad_sch")
 				(comment
 					(number "1")
 					(value "")
@@ -198,14 +198,14 @@
 		)
 		(sheet
 			(number "5")
-			(name "/drivers/")
-			(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
+			(name "/thermal/")
+			(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
 			(title_block
-				(title "lumina-par2: 4x LM3409HV CC buck, shunt PWM dimming")
+				(title "Temperature")
 				(company "ai-ee")
 				(rev "1")
 				(date "2026-12-10")
-				(source "drivers.kicad_sch")
+				(source "thermal.kicad_sch")
 				(comment
 					(number "1")
 					(value "")
@@ -265,7 +265,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "RVT63V47M6X8")
 				(description "")
 			)
@@ -323,7 +323,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FS32X225K101EGG")
 				(description "")
 			)
@@ -343,10 +343,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -357,10 +353,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -385,9 +381,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -404,10 +400,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -447,9 +439,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL31B105KCHNNNE")
-				(description "1uF (105) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -466,10 +458,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -509,9 +497,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -528,10 +516,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -571,9 +555,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -590,10 +574,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -633,9 +613,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL31A226KAHNNNE")
-				(description "22uF (226) ±10% 25V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -652,10 +632,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -695,9 +671,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL31A226KAHNNNE")
-				(description "22uF (226) ±10% 25V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -714,10 +690,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/power/")
@@ -757,9 +729,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS56_C14651")
-				(description "ss56")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -777,10 +749,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -791,10 +759,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -819,7 +787,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SMBJ30A_C113998")
 				(description "")
 			)
@@ -839,10 +807,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "TVS")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -853,10 +817,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -881,9 +845,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS210")
-				(description "SS210")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -901,10 +865,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -915,10 +875,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -943,9 +903,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "KT-0603R")
-				(description "0603")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -963,10 +923,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Light Emitting Diodes (LED)")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -977,10 +933,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -1005,9 +961,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0451004.MRL")
-				(description "4A 125V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1024,10 +980,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Fuses")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1067,7 +1019,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "KF128-5.08-3P")
 				(description "")
 			)
@@ -1086,10 +1038,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Screw terminal")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1132,7 +1080,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "KF128-5.08-3P")
 				(description "")
 			)
@@ -1151,10 +1099,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Screw terminal")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1197,9 +1141,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SWPA6045S470MT")
-				(description "47uH ±20%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1216,10 +1160,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1259,9 +1199,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1203T5E")
-				(description "120KΩ (1203) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1278,10 +1218,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1321,9 +1257,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF2202T5E")
-				(description "22KΩ (2202) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1340,10 +1276,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1383,9 +1315,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1402,10 +1334,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1445,9 +1373,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF9101T5E")
-				(description "9.1KΩ (9101) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1464,10 +1392,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1507,9 +1431,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1526,10 +1450,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1565,9 +1485,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -1576,14 +1496,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1616,9 +1528,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -1627,14 +1539,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1667,9 +1571,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -1678,14 +1582,6 @@
 			(property
 				(name "Sheetfile")
 				(value "power.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/power/")
@@ -1722,7 +1618,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "LMR16006XDDCR")
 				(description "")
 			)
@@ -1742,10 +1638,6 @@
 				(name "Sheetfile")
 				(value "power.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "DC-DC Converters")
-			)
 			(sheetpath
 				(names "/power/")
 				(tstamps "/36132881-0d01-5708-8f5e-15c0e12d01ee/")
@@ -1756,22 +1648,22 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "5")
+						)
+						(pin
+							(num "4")
 						)
 						(pin
 							(num "2")
 						)
 						(pin
-							(num "3")
+							(num "1")
 						)
 						(pin
 							(num "6")
 						)
 						(pin
-							(num "5")
-						)
-						(pin
-							(num "4")
+							(num "3")
 						)
 					)
 				)
@@ -1796,9 +1688,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1815,10 +1707,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/data/")
@@ -1858,9 +1746,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1877,10 +1765,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/data/")
@@ -1920,9 +1804,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -1939,10 +1823,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/data/")
@@ -1982,9 +1862,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2001,10 +1881,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2044,9 +1920,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2066,10 +1942,6 @@
 			)
 			(property
 				(name "dnp")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2109,9 +1981,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2129,10 +2001,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -2143,10 +2011,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -2171,9 +2039,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2191,10 +2059,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -2205,10 +2069,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -2233,7 +2097,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SMF5.0A_C193402")
 				(description "")
 			)
@@ -2253,10 +2117,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "TVS")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -2267,10 +2127,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -2295,7 +2155,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "JK-NSMD005_60V")
 				(description "")
 			)
@@ -2314,10 +2174,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resettable Fuses")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2357,7 +2213,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "MTP125-1102S1")
 				(description "")
 			)
@@ -2379,10 +2235,6 @@
 			)
 			(property
 				(name "dnp")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Pin Headers")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2418,9 +2270,9 @@
 				)
 			)
 			(libsource
-				(lib "Jumper")
+				(lib "drawn")
 				(part "SolderJumper_3_Bridged12")
-				(description "3-pole Solder Jumper, pins 1+2 closed/bridged")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -2432,14 +2284,6 @@
 			)
 			(property
 				(name "exclude_from_bom")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Solder Jumper SPDT")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "SolderJumper*Bridged12*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2454,10 +2298,10 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 					)
 				)
@@ -2482,9 +2326,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF5601T5E")
-				(description "5.6KΩ (5601) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2501,10 +2345,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2544,9 +2384,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF3300T5E")
-				(description "330Ω (3300) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2563,10 +2403,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2606,9 +2442,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2625,10 +2461,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2668,9 +2500,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1200T5E")
-				(description "120Ω (1200) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2690,10 +2522,6 @@
 			)
 			(property
 				(name "dnp")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2733,9 +2561,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2752,10 +2580,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2795,9 +2619,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2814,10 +2638,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2857,9 +2677,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2876,10 +2696,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2919,9 +2735,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -2938,10 +2754,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -2981,9 +2793,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "25121WF330JT4E")
-				(description "33Ω (33R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -3000,10 +2812,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3039,9 +2847,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3050,14 +2858,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3090,9 +2890,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3101,14 +2901,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3141,9 +2933,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3152,14 +2944,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3192,9 +2976,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3203,14 +2987,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3243,9 +3019,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3254,14 +3030,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3294,9 +3062,9 @@
 				)
 			)
 			(libsource
-				(lib "Connector")
+				(lib "drawn")
 				(part "TestPoint")
-				(description "test point")
+				(description "")
 			)
 			(property
 				(name "Sheetname")
@@ -3305,14 +3073,6 @@
 			(property
 				(name "Sheetfile")
 				(value "data.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "test point tp")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Pin* Test*")
 			)
 			(sheetpath
 				(names "/data/")
@@ -3349,7 +3109,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SN74LVC2G17DBVR")
 				(description "")
 			)
@@ -3369,10 +3129,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Buffers / Drivers")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -3386,16 +3142,16 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "5")
 						)
 						(pin
-							(num "5")
+							(num "2")
+						)
+						(pin
+							(num "6")
 						)
 						(pin
 							(num "4")
@@ -3423,7 +3179,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "WS2814C")
 				(description "")
 			)
@@ -3453,6 +3209,18 @@
 					(name "A")
 					(pins
 						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
@@ -3462,19 +3230,7 @@
 							(num "3")
 						)
 						(pin
-							(num "4")
-						)
-						(pin
 							(num "8")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
 						)
 					)
 				)
@@ -3499,8 +3255,8 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
-				(part "SN74LVC2G17DBVR")
+				(lib "drawn")
+				(part "SN74LVC2G17DBVR_2")
 				(description "")
 			)
 			(property
@@ -3519,10 +3275,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Buffers / Drivers")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -3536,16 +3288,16 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "5")
 						)
 						(pin
-							(num "5")
+							(num "2")
+						)
+						(pin
+							(num "6")
 						)
 						(pin
 							(num "4")
@@ -3573,8 +3325,8 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
-				(part "SN74LVC2G17DBVR")
+				(lib "drawn")
+				(part "SN74LVC2G17DBVR_2")
 				(description "")
 			)
 			(property
@@ -3593,10 +3345,6 @@
 				(name "Sheetfile")
 				(value "data.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Buffers / Drivers")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -3610,16 +3358,16 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
 						)
 						(pin
-							(num "6")
+							(num "5")
 						)
 						(pin
-							(num "5")
+							(num "2")
+						)
+						(pin
+							(num "6")
 						)
 						(pin
 							(num "4")
@@ -3647,7 +3395,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SN65HVD3082EDR")
 				(description "")
 			)
@@ -3670,10 +3418,6 @@
 			(property
 				(name "dnp")
 			)
-			(property
-				(name "ki_keywords")
-				(value "RS-485/RS-422 ICs")
-			)
 			(sheetpath
 				(names "/data/")
 				(tstamps "/87c57aa1-87c4-5e74-9ac8-302978cfb337/")
@@ -3684,6 +3428,18 @@
 					(name "A")
 					(pins
 						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
@@ -3694,1490 +3450,6 @@
 						)
 						(pin
 							(num "4")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C60")
-			(value "100nF")
-			(footprint "aiee:C0603")
-			(fields
-				(field
-					(name "LCSC Part") "C14663")
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C14663")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "2b1b9ffd-eb2c-5582-bf95-0ce190e13f78")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C61")
-			(value "100nF")
-			(footprint "aiee:C0603")
-			(fields
-				(field
-					(name "LCSC Part") "C14663")
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C14663")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "edde3b2c-829e-51f2-a4a9-867d69c8aabb")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C62")
-			(value "100nF (NTC filter)")
-			(footprint "aiee:C0603")
-			(fields
-				(field
-					(name "LCSC Part") "C14663")
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C14663")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "f5ca0695-dab1-5677-b87c-b49c2e32b73e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C63")
-			(value "100nF (NTC filter)")
-			(footprint "aiee:C0603")
-			(fields
-				(field
-					(name "LCSC Part") "C14663")
-				(field
-					(name "LCSC") "C14663")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C14663")
-			)
-			(property
-				(name "LCSC")
-				(value "C14663")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "6b2c5506-cc7a-572d-8e5b-7fc76187e231")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C64")
-			(value "1uF (EN_DRV hold ~6 ms, review I4)")
-			(footprint "aiee:C0603")
-			(fields
-				(field
-					(name "LCSC Part") "C15849")
-				(field
-					(name "LCSC") "C15849")
-				(field
-					(name "Footprint") "aiee:C0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "CL10A105KB8NNNC")
-				(description "1uF (105) ±10% 50V")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C15849")
-			)
-			(property
-				(name "LCSC")
-				(value "C15849")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "ddbbc793-1496-5008-8c87-1b8176d35ca1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J4")
-			(value "Emitter NTC (1 NTC, 2 GND)")
-			(footprint "aiee:CONN-TH_B2B-XH-A-LF-SN")
-			(fields
-				(field
-					(name "LCSC Part") "C158012")
-				(field
-					(name "LCSC") "C158012")
-				(field
-					(name "Footprint") "aiee:CONN-TH_B2B-XH-A-LF-SN")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "B2B-XH-A")
-				(description "")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C158012")
-			)
-			(property
-				(name "LCSC")
-				(value "C158012")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Wire To Board / Wire To Wire Connector")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "9c4cf175-91b0-5d61-bb67-19c5de33f68b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R60")
-			(value "22k 1% (NTC top)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C31850")
-				(field
-					(name "LCSC") "C31850")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF2202T5E")
-				(description "22KΩ (2202) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C31850")
-			)
-			(property
-				(name "LCSC")
-				(value "C31850")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "1597ac1a-b5da-51eb-bfd3-df1b92cdc9ae")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R61")
-			(value "47k 1% (NTC shunt)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C25819")
-				(field
-					(name "LCSC") "C25819")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF4702T5E")
-				(description "47KΩ (4702) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C25819")
-			)
-			(property
-				(name "LCSC")
-				(value "C25819")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "1b3cd357-6885-5def-a8d8-38edb4fa8e30")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R62")
-			(value "39k 1% (hyst series)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C23153")
-				(field
-					(name "LCSC") "C23153")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF3902T5E")
-				(description "39KΩ (3902) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C23153")
-			)
-			(property
-				(name "LCSC")
-				(value "C23153")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "5e474494-56e3-5df2-9f30-28a92bf1e457")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R63")
-			(value "1M 1% (hyst)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C22935")
-				(field
-					(name "LCSC") "C22935")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1004T5E")
-				(description "1MΩ (1004) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C22935")
-			)
-			(property
-				(name "LCSC")
-				(value "C22935")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "40b2cd61-2f8a-5188-b050-2eb5a5667095")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R64")
-			(value "30k 1% (NTC top, P8 THERMAL-3: trip 85 C)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C22984")
-				(field
-					(name "LCSC") "C22984")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF3002T5E")
-				(description "30KΩ (3002) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C22984")
-			)
-			(property
-				(name "LCSC")
-				(value "C22984")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "39edea3c-7a41-59e1-abd1-2fe6abfa83c5")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R65")
-			(value "47k 1% (NTC shunt)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C25819")
-				(field
-					(name "LCSC") "C25819")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF4702T5E")
-				(description "47KΩ (4702) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C25819")
-			)
-			(property
-				(name "LCSC")
-				(value "C25819")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "06907634-b677-56ef-84bf-78506460943b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R66")
-			(value "39k 1% (hyst series)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C23153")
-				(field
-					(name "LCSC") "C23153")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF3902T5E")
-				(description "39KΩ (3902) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C23153")
-			)
-			(property
-				(name "LCSC")
-				(value "C23153")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "0923c411-6120-5d2b-b434-1618e486d98f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R67")
-			(value "1M 1% (hyst)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C22935")
-				(field
-					(name "LCSC") "C22935")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1004T5E")
-				(description "1MΩ (1004) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C22935")
-			)
-			(property
-				(name "LCSC")
-				(value "C22935")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "f24dfbc6-8dec-5dcd-be99-657a14e2f0bd")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R68")
-			(value "15k 1% (hot ref top)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C22809")
-				(field
-					(name "LCSC") "C22809")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1502T5E")
-				(description "15KΩ (1502) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C22809")
-			)
-			(property
-				(name "LCSC")
-				(value "C22809")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "0e672b24-69f3-5ec4-aa14-1d2e37a7f953")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R69")
-			(value "1k 1% (hot ref bot)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C21190")
-				(field
-					(name "LCSC") "C21190")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C21190")
-			)
-			(property
-				(name "LCSC")
-				(value "C21190")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "e9461fd6-c263-5d4d-8614-60d420ee7d13")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R70")
-			(value "47k 1% (open ref top)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C25819")
-				(field
-					(name "LCSC") "C25819")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF4702T5E")
-				(description "47KΩ (4702) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C25819")
-			)
-			(property
-				(name "LCSC")
-				(value "C25819")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "423ed60f-8618-57a4-b1b8-ec725a202751")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R71")
-			(value "56k 1% (open ref bot)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C23206")
-				(field
-					(name "LCSC") "C23206")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF5602T5E")
-				(description "56KΩ (5602) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C23206")
-			)
-			(property
-				(name "LCSC")
-				(value "C23206")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "f6515a5c-4d48-5d30-b1c9-22d4a1f61187")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R72")
-			(value "10k (EN pull-up)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C25804")
-				(field
-					(name "LCSC") "C25804")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C25804")
-			)
-			(property
-				(name "LCSC")
-				(value "C25804")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "12ef2f92-2a4f-54aa-b852-8a1db83a37f9")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R73")
-			(value "10k (EN pull-down)")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C25804")
-				(field
-					(name "LCSC") "C25804")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C25804")
-			)
-			(property
-				(name "LCSC")
-				(value "C25804")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "d0328336-37de-5205-8b04-4f855f731fa3")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "RT1")
-			(value "NCP18XH103 10k B3380")
-			(footprint "aiee:R0603")
-			(fields
-				(field
-					(name "LCSC Part") "C13564")
-				(field
-					(name "LCSC") "C13564")
-				(field
-					(name "Footprint") "aiee:R0603")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "NCP18XH103F03RB")
-				(description "")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C13564")
-			)
-			(property
-				(name "LCSC")
-				(value "C13564")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "NTC Thermistors")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "9101ffe9-54e0-51f2-a570-75ef6d0b8798")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U7")
-			(value "LM2903DR2G")
-			(footprint "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
-			(fields
-				(field
-					(name "LCSC Part") "C57474")
-				(field
-					(name "LCSC") "C57474")
-				(field
-					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "LM2903DR2G")
-				(description "")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C57474")
-			)
-			(property
-				(name "LCSC")
-				(value "C57474")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Comparators")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "bcb73538-5462-5cff-b4a1-eba5ef237add" "0f320053-5c39-5fa1-b236-59f326c4e4b2")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "1")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U8")
-			(value "LM2903DR2G")
-			(footprint "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
-			(fields
-				(field
-					(name "LCSC Part") "C57474")
-				(field
-					(name "LCSC") "C57474")
-				(field
-					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "aiee")
-				(part "LM2903DR2G")
-				(description "")
-			)
-			(property
-				(name "LCSC Part")
-				(value "C57474")
-			)
-			(property
-				(name "LCSC")
-				(value "C57474")
-			)
-			(property
-				(name "Sheetname")
-				(value "thermal")
-			)
-			(property
-				(name "Sheetfile")
-				(value "thermal.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Comparators")
-			)
-			(sheetpath
-				(names "/thermal/")
-				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
-			)
-			(tstamps "fd6cdded-8769-510b-a3d3-c20fca4bd85b" "cd5d47fd-2883-5522-9eab-3e62e8448519")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "1")
-						)
-					)
-				)
-				(unit
-					(name "B")
-					(pins
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "7")
 						)
 					)
 				)
@@ -5202,7 +3474,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FS32X225K101EGG")
 				(description "")
 			)
@@ -5222,10 +3494,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -5236,10 +3504,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -5264,9 +3532,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5283,10 +3551,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5326,9 +3590,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL10A105KB8NNNC")
-				(description "1uF (105) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5345,10 +3609,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5388,9 +3648,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603CG101J500NT")
-				(description "100pF (101) ±5% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5407,10 +3667,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5450,9 +3706,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5469,10 +3725,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5512,7 +3764,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R0BB223")
 				(description "")
 			)
@@ -5532,10 +3784,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -5546,10 +3794,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -5574,7 +3822,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FS32X225K101EGG")
 				(description "")
 			)
@@ -5594,10 +3842,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -5608,10 +3852,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -5636,9 +3880,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5655,10 +3899,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5698,9 +3938,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL10A105KB8NNNC")
-				(description "1uF (105) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5717,10 +3957,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5760,9 +3996,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603CG101J500NT")
-				(description "100pF (101) ±5% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5779,10 +4015,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5822,9 +4054,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -5841,10 +4073,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -5884,7 +4112,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R0BB223")
 				(description "")
 			)
@@ -5904,10 +4132,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -5918,10 +4142,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -5946,7 +4170,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FS32X225K101EGG")
 				(description "")
 			)
@@ -5966,10 +4190,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -5980,10 +4200,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -6008,9 +4228,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6027,10 +4247,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6070,9 +4286,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL10A105KB8NNNC")
-				(description "1uF (105) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6089,10 +4305,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6132,9 +4344,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603CG101J500NT")
-				(description "100pF (101) ±5% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6151,10 +4363,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6194,9 +4402,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6213,10 +4421,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6256,7 +4460,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R0BB223")
 				(description "")
 			)
@@ -6276,10 +4480,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6290,10 +4490,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -6318,7 +4518,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FS32X225K101EGG")
 				(description "")
 			)
@@ -6338,10 +4538,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6352,10 +4548,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -6380,9 +4576,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL21B104KCFNNNE")
-				(description "100nF (104) ±10% 100V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6399,10 +4595,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6442,9 +4634,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CL10A105KB8NNNC")
-				(description "1uF (105) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6461,10 +4653,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6504,9 +4692,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603CG101J500NT")
-				(description "100pF (101) ±5% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6523,10 +4711,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6566,9 +4750,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R9BB104")
-				(description "100nF (104) ±10% 50V")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6585,10 +4769,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -6628,7 +4808,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "CC0603KRX7R0BB223")
 				(description "")
 			)
@@ -6648,10 +4828,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Multilayer Ceramic Capacitors MLCC - SMD/SMT")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6662,10 +4838,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "2")
+							(num "1")
 						)
 						(pin
-							(num "1")
+							(num "2")
 						)
 					)
 				)
@@ -6690,9 +4866,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS210")
-				(description "SS210")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6710,10 +4886,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6724,10 +4896,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -6752,9 +4924,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS210")
-				(description "SS210")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6772,10 +4944,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6786,10 +4954,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -6814,9 +4982,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS210")
-				(description "SS210")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6834,10 +5002,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6848,10 +5012,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -6876,9 +5040,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SS210")
-				(description "SS210")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6896,10 +5060,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Schottky Barrier Diodes (SBD)")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6910,10 +5070,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -6938,9 +5098,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -6958,10 +5118,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -6972,10 +5128,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7000,9 +5156,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7020,10 +5176,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7034,10 +5186,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7062,9 +5214,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7082,10 +5234,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7096,10 +5244,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7124,9 +5272,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7144,10 +5292,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7158,10 +5302,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7186,9 +5330,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7206,10 +5350,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7220,10 +5360,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7248,9 +5388,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7268,10 +5408,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7282,10 +5418,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7310,9 +5446,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7330,10 +5466,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7344,10 +5476,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7372,9 +5504,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1N4148WST4")
-				(description "1N4148WS T4")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7392,10 +5524,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Switching Diode")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7406,10 +5534,10 @@
 					(name "A")
 					(pins
 						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
-							(num "2")
+							(num "1")
 						)
 					)
 				)
@@ -7434,7 +5562,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "B8B-XH-A")
 				(description "")
 			)
@@ -7454,10 +5582,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "Wire To Board / Wire To Wire Connector")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -7471,22 +5595,22 @@
 							(num "1")
 						)
 						(pin
-							(num "2")
-						)
-						(pin
 							(num "3")
-						)
-						(pin
-							(num "4")
 						)
 						(pin
 							(num "5")
 						)
 						(pin
-							(num "6")
+							(num "7")
 						)
 						(pin
-							(num "7")
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
 						)
 						(pin
 							(num "8")
@@ -7514,9 +5638,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SWPA6045S470MT")
-				(description "47uH ±20%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7533,10 +5657,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7576,9 +5696,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SWPA6045S470MT")
-				(description "47uH ±20%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7595,10 +5715,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7638,9 +5754,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SWPA6045S470MT")
-				(description "47uH ±20%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7657,10 +5773,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7700,9 +5812,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "SWPA6045S470MT")
-				(description "47uH ±20%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -7719,10 +5831,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Power Inductors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7762,7 +5870,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FDN5618P")
 				(description "")
 			)
@@ -7781,10 +5889,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7827,7 +5931,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FDN5618P")
 				(description "")
 			)
@@ -7846,10 +5950,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7892,7 +5992,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FDN5618P")
 				(description "")
 			)
@@ -7911,10 +6011,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -7957,7 +6053,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "FDN5618P")
 				(description "")
 			)
@@ -7976,10 +6072,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8022,7 +6114,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "DMN6075S-7")
 				(description "")
 			)
@@ -8041,10 +6133,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8087,7 +6175,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "DMN6075S-7")
 				(description "")
 			)
@@ -8106,10 +6194,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8152,7 +6236,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "DMN6075S-7")
 				(description "")
 			)
@@ -8171,10 +6255,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8217,7 +6297,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "DMN6075S-7")
 				(description "")
 			)
@@ -8236,10 +6316,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "MOSFETs")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8282,9 +6358,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8301,10 +6377,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8344,9 +6416,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8363,10 +6435,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8406,9 +6474,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8425,10 +6493,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8468,9 +6532,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8487,10 +6551,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8530,9 +6590,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1203T5E")
-				(description "120KΩ (1203) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8549,10 +6609,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8592,9 +6648,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8611,10 +6667,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8654,9 +6706,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF220JT5E")
-				(description "22Ω (22R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8673,10 +6725,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8716,9 +6764,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8735,10 +6783,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8778,9 +6822,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF5602T5E")
-				(description "56KΩ (5602) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8797,10 +6841,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8840,9 +6880,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF7503T5E")
-				(description "750KΩ (7503) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8859,10 +6899,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8902,9 +6938,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF3901T5E")
-				(description "3.9KΩ (3901) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8921,10 +6957,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -8964,9 +6996,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -8983,10 +7015,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9026,9 +7054,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF100JT5E")
-				(description "10Ω (10R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9045,10 +7073,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9088,9 +7112,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9107,10 +7131,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9150,9 +7170,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9169,10 +7189,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9212,9 +7228,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9231,10 +7247,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9274,9 +7286,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9293,10 +7305,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9336,9 +7344,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1203T5E")
-				(description "120KΩ (1203) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9355,10 +7363,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9398,9 +7402,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9417,10 +7421,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9460,9 +7460,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF220JT5E")
-				(description "22Ω (22R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9479,10 +7479,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9522,9 +7518,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9541,10 +7537,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9584,9 +7576,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF5602T5E")
-				(description "56KΩ (5602) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9603,10 +7595,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9646,9 +7634,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF7503T5E")
-				(description "750KΩ (7503) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9665,10 +7653,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9708,9 +7692,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF3901T5E")
-				(description "3.9KΩ (3901) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9727,10 +7711,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9770,9 +7750,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9789,10 +7769,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9832,9 +7808,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF100JT5E")
-				(description "10Ω (10R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9851,10 +7827,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9894,9 +7866,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9913,10 +7885,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -9956,9 +7924,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -9975,10 +7943,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10018,9 +7982,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10037,10 +8001,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10080,9 +8040,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10099,10 +8059,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10142,9 +8098,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1203T5E")
-				(description "120KΩ (1203) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10161,10 +8117,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10204,9 +8156,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10223,10 +8175,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10266,9 +8214,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF220JT5E")
-				(description "22Ω (22R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10285,10 +8233,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10328,9 +8272,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10347,10 +8291,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10390,9 +8330,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF5602T5E")
-				(description "56KΩ (5602) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10409,10 +8349,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10452,9 +8388,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF7503T5E")
-				(description "750KΩ (7503) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10471,10 +8407,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10514,9 +8446,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF3901T5E")
-				(description "3.9KΩ (3901) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10533,10 +8465,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10576,9 +8504,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10595,10 +8523,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10638,9 +8562,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF100JT5E")
-				(description "10Ω (10R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10657,10 +8581,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10700,9 +8620,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10719,10 +8639,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10762,9 +8678,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10781,10 +8697,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10824,9 +8736,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10843,10 +8755,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10886,9 +8794,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "1206W4F100KT5E")
-				(description "1Ω (1R00) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10905,10 +8813,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -10948,9 +8852,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1203T5E")
-				(description "120KΩ (1203) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -10967,10 +8871,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11010,9 +8910,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1002T5E")
-				(description "10KΩ (1002) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11029,10 +8929,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11072,9 +8968,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF220JT5E")
-				(description "22Ω (22R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11091,10 +8987,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11134,9 +9026,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1003T5E")
-				(description "100KΩ (1003) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11153,10 +9045,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11196,9 +9084,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF5602T5E")
-				(description "56KΩ (5602) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11215,10 +9103,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11258,9 +9142,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF7503T5E")
-				(description "750KΩ (7503) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11277,10 +9161,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11320,9 +9200,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF3901T5E")
-				(description "3.9KΩ (3901) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11339,10 +9219,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11382,9 +9258,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF1001T5E")
-				(description "1KΩ (1001) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11401,10 +9277,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11444,9 +9316,9 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "0603WAF100JT5E")
-				(description "10Ω (10R0) ±1%")
+				(description "")
 			)
 			(property
 				(name "LCSC Part")
@@ -11463,10 +9335,6 @@
 			(property
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "Resistors")
 			)
 			(sheetpath
 				(names "/drivers/")
@@ -11506,7 +9374,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "LM3409HVMYX_NOPB")
 				(description "")
 			)
@@ -11526,10 +9394,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "LED Drivers")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -11540,13 +9404,19 @@
 					(name "A")
 					(pins
 						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
 							(num "4")
@@ -11556,12 +9426,6 @@
 						)
 						(pin
 							(num "11")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "9")
 						)
 						(pin
 							(num "8")
@@ -11595,7 +9459,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "LM3409HVMYX_NOPB")
 				(description "")
 			)
@@ -11615,10 +9479,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "LED Drivers")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -11629,13 +9489,19 @@
 					(name "A")
 					(pins
 						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
 							(num "4")
@@ -11645,12 +9511,6 @@
 						)
 						(pin
 							(num "11")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "9")
 						)
 						(pin
 							(num "8")
@@ -11684,7 +9544,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "LM3409HVMYX_NOPB")
 				(description "")
 			)
@@ -11704,10 +9564,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "LED Drivers")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -11718,13 +9574,19 @@
 					(name "A")
 					(pins
 						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
 							(num "4")
@@ -11734,12 +9596,6 @@
 						)
 						(pin
 							(num "11")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "9")
 						)
 						(pin
 							(num "8")
@@ -11773,7 +9629,7 @@
 				)
 			)
 			(libsource
-				(lib "aiee")
+				(lib "drawn")
 				(part "LM3409HVMYX_NOPB")
 				(description "")
 			)
@@ -11793,10 +9649,6 @@
 				(name "Sheetfile")
 				(value "drivers.kicad_sch")
 			)
-			(property
-				(name "ki_keywords")
-				(value "LED Drivers")
-			)
 			(sheetpath
 				(names "/drivers/")
 				(tstamps "/4b867929-1810-5ba1-84eb-2eebe90f7c49/")
@@ -11807,13 +9659,19 @@
 					(name "A")
 					(pins
 						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
 							(num "1")
 						)
 						(pin
-							(num "2")
+							(num "3")
 						)
 						(pin
-							(num "3")
+							(num "2")
 						)
 						(pin
 							(num "4")
@@ -11823,12 +9681,6 @@
 						)
 						(pin
 							(num "11")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "9")
 						)
 						(pin
 							(num "8")
@@ -11843,101 +9695,1465 @@
 				)
 			)
 		)
+		(comp
+			(ref "C60")
+			(value "100nF")
+			(footprint "aiee:C0603")
+			(fields
+				(field
+					(name "LCSC Part") "C14663")
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "aiee:C0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "CC0603KRX7R9BB104")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C14663")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "2b1b9ffd-eb2c-5582-bf95-0ce190e13f78")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C61")
+			(value "100nF")
+			(footprint "aiee:C0603")
+			(fields
+				(field
+					(name "LCSC Part") "C14663")
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "aiee:C0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "CC0603KRX7R9BB104")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C14663")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "edde3b2c-829e-51f2-a4a9-867d69c8aabb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C62")
+			(value "100nF (NTC filter)")
+			(footprint "aiee:C0603")
+			(fields
+				(field
+					(name "LCSC Part") "C14663")
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "aiee:C0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "CC0603KRX7R9BB104")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C14663")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "f5ca0695-dab1-5677-b87c-b49c2e32b73e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C63")
+			(value "100nF (NTC filter)")
+			(footprint "aiee:C0603")
+			(fields
+				(field
+					(name "LCSC Part") "C14663")
+				(field
+					(name "LCSC") "C14663")
+				(field
+					(name "Footprint") "aiee:C0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "CC0603KRX7R9BB104")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C14663")
+			)
+			(property
+				(name "LCSC")
+				(value "C14663")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "6b2c5506-cc7a-572d-8e5b-7fc76187e231")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C64")
+			(value "1uF (EN_DRV hold ~6 ms, review I4)")
+			(footprint "aiee:C0603")
+			(fields
+				(field
+					(name "LCSC Part") "C15849")
+				(field
+					(name "LCSC") "C15849")
+				(field
+					(name "Footprint") "aiee:C0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "CL10A105KB8NNNC")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C15849")
+			)
+			(property
+				(name "LCSC")
+				(value "C15849")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "ddbbc793-1496-5008-8c87-1b8176d35ca1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "Emitter NTC (1 NTC, 2 GND)")
+			(footprint "aiee:CONN-TH_B2B-XH-A-LF-SN")
+			(fields
+				(field
+					(name "LCSC Part") "C158012")
+				(field
+					(name "LCSC") "C158012")
+				(field
+					(name "Footprint") "aiee:CONN-TH_B2B-XH-A-LF-SN")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "B2B-XH-A")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C158012")
+			)
+			(property
+				(name "LCSC")
+				(value "C158012")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "9c4cf175-91b0-5d61-bb67-19c5de33f68b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R60")
+			(value "22k 1% (NTC top)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C31850")
+				(field
+					(name "LCSC") "C31850")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF2202T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C31850")
+			)
+			(property
+				(name "LCSC")
+				(value "C31850")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "1597ac1a-b5da-51eb-bfd3-df1b92cdc9ae")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R61")
+			(value "47k 1% (NTC shunt)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C25819")
+				(field
+					(name "LCSC") "C25819")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF4702T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C25819")
+			)
+			(property
+				(name "LCSC")
+				(value "C25819")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "1b3cd357-6885-5def-a8d8-38edb4fa8e30")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R62")
+			(value "39k 1% (hyst series)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C23153")
+				(field
+					(name "LCSC") "C23153")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF3902T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C23153")
+			)
+			(property
+				(name "LCSC")
+				(value "C23153")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "5e474494-56e3-5df2-9f30-28a92bf1e457")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R63")
+			(value "1M 1% (hyst)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C22935")
+				(field
+					(name "LCSC") "C22935")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1004T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C22935")
+			)
+			(property
+				(name "LCSC")
+				(value "C22935")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "40b2cd61-2f8a-5188-b050-2eb5a5667095")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R64")
+			(value "30k 1% (NTC top, P8 THERMAL-3: trip 85 C)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C22984")
+				(field
+					(name "LCSC") "C22984")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF3002T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C22984")
+			)
+			(property
+				(name "LCSC")
+				(value "C22984")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "39edea3c-7a41-59e1-abd1-2fe6abfa83c5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R65")
+			(value "47k 1% (NTC shunt)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C25819")
+				(field
+					(name "LCSC") "C25819")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF4702T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C25819")
+			)
+			(property
+				(name "LCSC")
+				(value "C25819")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "06907634-b677-56ef-84bf-78506460943b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R66")
+			(value "39k 1% (hyst series)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C23153")
+				(field
+					(name "LCSC") "C23153")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF3902T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C23153")
+			)
+			(property
+				(name "LCSC")
+				(value "C23153")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "0923c411-6120-5d2b-b434-1618e486d98f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R67")
+			(value "1M 1% (hyst)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C22935")
+				(field
+					(name "LCSC") "C22935")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1004T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C22935")
+			)
+			(property
+				(name "LCSC")
+				(value "C22935")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "f24dfbc6-8dec-5dcd-be99-657a14e2f0bd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R68")
+			(value "15k 1% (hot ref top)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C22809")
+				(field
+					(name "LCSC") "C22809")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1502T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C22809")
+			)
+			(property
+				(name "LCSC")
+				(value "C22809")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "0e672b24-69f3-5ec4-aa14-1d2e37a7f953")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R69")
+			(value "1k 1% (hot ref bot)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C21190")
+				(field
+					(name "LCSC") "C21190")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1001T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C21190")
+			)
+			(property
+				(name "LCSC")
+				(value "C21190")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "e9461fd6-c263-5d4d-8614-60d420ee7d13")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R70")
+			(value "47k 1% (open ref top)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C25819")
+				(field
+					(name "LCSC") "C25819")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF4702T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C25819")
+			)
+			(property
+				(name "LCSC")
+				(value "C25819")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "423ed60f-8618-57a4-b1b8-ec725a202751")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R71")
+			(value "56k 1% (open ref bot)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C23206")
+				(field
+					(name "LCSC") "C23206")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF5602T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C23206")
+			)
+			(property
+				(name "LCSC")
+				(value "C23206")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "f6515a5c-4d48-5d30-b1c9-22d4a1f61187")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R72")
+			(value "10k (EN pull-up)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C25804")
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1002T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C25804")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "12ef2f92-2a4f-54aa-b852-8a1db83a37f9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R73")
+			(value "10k (EN pull-down)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C25804")
+				(field
+					(name "LCSC") "C25804")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF1002T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C25804")
+			)
+			(property
+				(name "LCSC")
+				(value "C25804")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "d0328336-37de-5205-8b04-4f855f731fa3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R74")
+			(value "470k 1% (open ref hyst)")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C23178")
+				(field
+					(name "LCSC") "C23178")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "0603WAF4703T5E")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C23178")
+			)
+			(property
+				(name "LCSC")
+				(value "C23178")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "101b5658-2eb7-5a41-a17f-7c2ede4d6862")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RT1")
+			(value "NCP18XH103 10k B3380")
+			(footprint "aiee:R0603")
+			(fields
+				(field
+					(name "LCSC Part") "C13564")
+				(field
+					(name "LCSC") "C13564")
+				(field
+					(name "Footprint") "aiee:R0603")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "NCP18XH103F03RB")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C13564")
+			)
+			(property
+				(name "LCSC")
+				(value "C13564")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "9101ffe9-54e0-51f2-a570-75ef6d0b8798")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "LM2903DR2G")
+			(footprint "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+			(fields
+				(field
+					(name "LCSC Part") "C57474")
+				(field
+					(name "LCSC") "C57474")
+				(field
+					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "LM2903DR2G")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C57474")
+			)
+			(property
+				(name "LCSC")
+				(value "C57474")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "bcb73538-5462-5cff-b4a1-eba5ef237add" "0f320053-5c39-5fa1-b236-59f326c4e4b2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "LM2903DR2G")
+			(footprint "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+			(fields
+				(field
+					(name "LCSC Part") "C57474")
+				(field
+					(name "LCSC") "C57474")
+				(field
+					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "drawn")
+				(part "LM2903DR2G")
+				(description "")
+			)
+			(property
+				(name "LCSC Part")
+				(value "C57474")
+			)
+			(property
+				(name "LCSC")
+				(value "C57474")
+			)
+			(property
+				(name "Sheetname")
+				(value "thermal")
+			)
+			(property
+				(name "Sheetfile")
+				(value "thermal.kicad_sch")
+			)
+			(sheetpath
+				(names "/thermal/")
+				(tstamps "/82b1930d-a992-52ca-8580-6fcc26aa6c04/")
+			)
+			(tstamps "fd6cdded-8769-510b-a3d3-c20fca4bd85b" "cd5d47fd-2883-5522-9eab-3e62e8448519")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
 	)
 	(groups)
 	(variants)
 	(libparts
 		(libpart
-			(lib "Connector")
-			(part "TestPoint")
-			(description "test point")
-			(footprints
-				(fp "Pin*")
-				(fp "Test*")
-			)
-			(fields
-				(field
-					(name "Reference") "TP")
-				(field
-					(name "Value") "TestPoint")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "test point")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "1")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "Jumper")
-			(part "SolderJumper_3_Bridged12")
-			(description "3-pole Solder Jumper, pins 1+2 closed/bridged")
-			(footprints
-				(fp "SolderJumper*Bridged12*")
-			)
-			(fields
-				(field
-					(name "Reference") "JP")
-				(field
-					(name "Value") "SolderJumper_3_Bridged12")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "3-pole Solder Jumper, pins 1+2 closed/bridged")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "C")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "B")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0451004.MRL")
-			(description "4A 125V")
-			(docs "https://lcsc.com/product-detail/Surface-Mount-Fuses_Littelfuse_0451004-MRL_4A-125V_C27515.html")
 			(fields
 				(field
 					(name "Reference") "F")
 				(field
 					(name "Value") "0451004.MRL")
 				(field
-					(name "Footprint") "aiee:FUSE-SMD_L6.1-W2.7")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Surface-Mount-Fuses_Littelfuse_0451004-MRL_4A-125V_C27515.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "4A 125V")
-				(field
-					(name "Manufacturer") "Littelfuse(美国力特)")
-				(field
-					(name "MPN") "0451004.MRL")
-				(field
-					(name "LCSC Part") "C27515")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -11953,27 +11169,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603CG101J500NT")
-			(description "100pF (101) ±5% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100pF-101-5-50V_C1635.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "0603CG101J500NT")
 				(field
-					(name "Footprint") "aiee:C0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100pF-101-5-50V_C1635.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100pF (101) ±5% 50V")
-				(field
-					(name "Manufacturer") "FH(风华)")
-				(field
-					(name "MPN") "0603CG101J500NT")
-				(field
-					(name "LCSC Part") "C1635")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -11989,27 +11200,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1001T5E")
-			(description "1KΩ (1001) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-1001-1_C21190.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1001T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1KR-1001-1_C21190.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1KΩ (1001) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1001T5E")
-				(field
-					(name "LCSC Part") "C21190")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12025,27 +11231,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1002T5E")
-			(description "10KΩ (1002) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10KR-1002-1_C25804.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1002T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10KR-1002-1_C25804.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "10KΩ (1002) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1002T5E")
-				(field
-					(name "LCSC Part") "C25804")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12061,27 +11262,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1003T5E")
-			(description "100KΩ (1003) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100KR-1003-1_C25803.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1003T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_100KR-1003-1_C25803.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100KΩ (1003) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1003T5E")
-				(field
-					(name "LCSC Part") "C25803")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12097,27 +11293,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1004T5E")
-			(description "1MΩ (1004) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1MR-1004-1_C22935.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1004T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1MR-1004-1_C22935.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1MΩ (1004) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1004T5E")
-				(field
-					(name "LCSC Part") "C22935")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12133,27 +11324,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF100JT5E")
-			(description "10Ω (10R0) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10R-10R0-1_C22859.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF100JT5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_10R-10R0-1_C22859.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "10Ω (10R0) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF100JT5E")
-				(field
-					(name "LCSC Part") "C22859")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12169,27 +11355,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1200T5E")
-			(description "120Ω (1200) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_120R-1200-1_C22787.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1200T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_120R-1200-1_C22787.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "120Ω (1200) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1200T5E")
-				(field
-					(name "LCSC Part") "C22787")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12205,27 +11386,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1203T5E")
-			(description "120KΩ (1203) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_120KR-1203-1_C25808.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1203T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_120KR-1203-1_C25808.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "120KΩ (1203) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1203T5E")
-				(field
-					(name "LCSC Part") "C25808")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12241,27 +11417,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF1502T5E")
-			(description "15KΩ (1502) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_15KR-1502-1_C22809.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF1502T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_15KR-1502-1_C22809.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "15KΩ (1502) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF1502T5E")
-				(field
-					(name "LCSC Part") "C22809")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12277,27 +11448,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF2202T5E")
-			(description "22KΩ (2202) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22KR-2202-1_C31850.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF2202T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22KR-2202-1_C31850.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "22KΩ (2202) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF2202T5E")
-				(field
-					(name "LCSC Part") "C31850")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12313,27 +11479,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF220JT5E")
-			(description "22Ω (22R0) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22R-22R0-1_C23345.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF220JT5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_22R-22R0-1_C23345.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "22Ω (22R0) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF220JT5E")
-				(field
-					(name "LCSC Part") "C23345")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12349,27 +11510,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF3002T5E")
-			(description "30KΩ (3002) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_30KR-3002-1_C22984.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF3002T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_30KR-3002-1_C22984.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "30KΩ (3002) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF3002T5E")
-				(field
-					(name "LCSC Part") "C22984")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12385,27 +11541,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF3300T5E")
-			(description "330Ω (3300) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_330R-3300-1_C23138.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF3300T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_330R-3300-1_C23138.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "330Ω (3300) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF3300T5E")
-				(field
-					(name "LCSC Part") "C23138")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12421,27 +11572,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF3901T5E")
-			(description "3.9KΩ (3901) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_3-9KR-3901-1_C23018.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF3901T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_3-9KR-3901-1_C23018.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "3.9KΩ (3901) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF3901T5E")
-				(field
-					(name "LCSC Part") "C23018")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12457,27 +11603,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF3902T5E")
-			(description "39KΩ (3902) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_39KR-3902-1_C23153.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF3902T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_39KR-3902-1_C23153.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "39KΩ (3902) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF3902T5E")
-				(field
-					(name "LCSC Part") "C23153")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12493,27 +11634,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF4702T5E")
-			(description "47KΩ (4702) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_47KR-4702-1_C25819.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF4702T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_47KR-4702-1_C25819.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "47KΩ (4702) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF4702T5E")
-				(field
-					(name "LCSC Part") "C25819")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12529,27 +11665,53 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "0603WAF4703T5E")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "0603WAF4703T5E")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "0603WAF5601T5E")
-			(description "5.6KΩ (5601) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_5-6KR-5601-1_C23189.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF5601T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_5-6KR-5601-1_C23189.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "5.6KΩ (5601) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF5601T5E")
-				(field
-					(name "LCSC Part") "C23189")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12565,27 +11727,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF5602T5E")
-			(description "56KΩ (5602) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_56KR-5602-1_C23206.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF5602T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_56KR-5602-1_C23206.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "56KΩ (5602) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF5602T5E")
-				(field
-					(name "LCSC Part") "C23206")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12601,27 +11758,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF7503T5E")
-			(description "750KΩ (7503) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_750KR-7503-1_C23240.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF7503T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_750KR-7503-1_C23240.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "750KΩ (7503) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF7503T5E")
-				(field
-					(name "LCSC Part") "C23240")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12637,27 +11789,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "0603WAF9101T5E")
-			(description "9.1KΩ (9101) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_9-1KR-9101-1_C23260.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "0603WAF9101T5E")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_9-1KR-9101-1_C23260.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "9.1KΩ (9101) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "0603WAF9101T5E")
-				(field
-					(name "LCSC Part") "C23260")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12673,27 +11820,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "1206W4F100KT5E")
-			(description "1Ω (1R00) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1R-1R00-1_C17928.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "1206W4F100KT5E")
 				(field
-					(name "Footprint") "aiee:R1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_1R-1R00-1_C17928.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1Ω (1R00) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "1206W4F100KT5E")
-				(field
-					(name "LCSC Part") "C17928")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12709,27 +11851,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "1N4148WST4")
-			(description "1N4148WS T4")
-			(docs "https://lcsc.com/product-detail/Switching-Diode_1N4148WS-T4_C2128.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
-					(name "Value") "1N4148WS T4")
+					(name "Value") "1N4148WST4")
 				(field
-					(name "Footprint") "aiee:SOD-323_L1.8-W1.3-LS2.5-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Switching-Diode_1N4148WS-T4_C2128.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1N4148WS T4")
-				(field
-					(name "Manufacturer") "CJ(江苏长电/长晶)")
-				(field
-					(name "MPN") "1N4148WS")
-				(field
-					(name "LCSC Part") "C2128")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12745,27 +11882,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "25121WF330JT4E")
-			(description "33Ω (33R0) ±1%")
-			(docs "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_33R-33R0-1_C53728.html")
 			(fields
 				(field
 					(name "Reference") "R")
 				(field
 					(name "Value") "25121WF330JT4E")
 				(field
-					(name "Footprint") "aiee:R2512")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Chip-Resistor-Surface-Mount-UniOhm_33R-33R0-1_C53728.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "33Ω (33R0) ±1%")
-				(field
-					(name "Manufacturer") "UNI-ROYAL(厚声)")
-				(field
-					(name "MPN") "25121WF330JT4E")
-				(field
-					(name "LCSC Part") "C53728")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12781,27 +11913,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "B2B-XH-A")
-			(docs "https://lcsc.com/product-detail/XH-Connectors_JST_B2B-XH-A-LF-SN_XHsocket-1-2P-pitch2-5mm_C158012.html")
 			(fields
 				(field
-					(name "Reference") "CN")
+					(name "Reference") "J")
 				(field
 					(name "Value") "B2B-XH-A")
 				(field
-					(name "Footprint") "aiee:CONN-TH_B2B-XH-A-LF-SN")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/XH-Connectors_JST_B2B-XH-A-LF-SN_XHsocket-1-2P-pitch2-5mm_C158012.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "JST")
-				(field
-					(name "MPN") "B2B-XH-A(LF)(SN)")
-				(field
-					(name "LCSC Part") "C158012")
 			)
 			(pins
 				(pin
@@ -12817,27 +11944,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "B8B-XH-A")
-			(docs "https://lcsc.com/product-detail/XH-Connectors_JST_B8B-XH-A-LF-SN_XHsocket-1-8P-pitch2-5mm_C157972.html")
 			(fields
 				(field
-					(name "Reference") "CN")
+					(name "Reference") "J")
 				(field
 					(name "Value") "B8B-XH-A")
 				(field
-					(name "Footprint") "aiee:CONN-TH_B8B-XH-A-LF-SN")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/XH-Connectors_JST_B8B-XH-A-LF-SN_XHsocket-1-8P-pitch2-5mm_C157972.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "JST")
-				(field
-					(name "MPN") "B8B-XH-A(LF)(SN)")
-				(field
-					(name "LCSC Part") "C157972")
 			)
 			(pins
 				(pin
@@ -12883,27 +12005,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CC0603KRX7R0BB223")
-			(docs "https://lcsc.com/product-detail/Others_YAGEO-CC0603KRX7R0BB223_C313105.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CC0603KRX7R0BB223")
 				(field
-					(name "Footprint") "aiee:C0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Others_YAGEO-CC0603KRX7R0BB223_C313105.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "YAGEO(国巨)")
-				(field
-					(name "MPN") "CC0603KRX7R0BB223")
-				(field
-					(name "LCSC Part") "C313105")
 			)
 			(pins
 				(pin
@@ -12919,27 +12036,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CC0603KRX7R9BB104")
-			(description "100nF (104) ±10% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CC0603KRX7R9BB104")
 				(field
-					(name "Footprint") "aiee:C0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_100nF-104-10-50V_C14663.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100nF (104) ±10% 50V")
-				(field
-					(name "Manufacturer") "YAGEO(国巨)")
-				(field
-					(name "MPN") "CC0603KRX7R9BB104")
-				(field
-					(name "LCSC Part") "C14663")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12955,27 +12067,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CL10A105KB8NNNC")
-			(description "1uF (105) ±10% 50V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10A105KB8NNNC_1uF-105-10-50V_C15849.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CL10A105KB8NNNC")
 				(field
-					(name "Footprint") "aiee:C0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL10A105KB8NNNC_1uF-105-10-50V_C15849.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1uF (105) ±10% 50V")
-				(field
-					(name "Manufacturer") "SAMSUNG(三星)")
-				(field
-					(name "MPN") "CL10A105KB8NNNC")
-				(field
-					(name "LCSC Part") "C15849")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -12991,27 +12098,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CL21B104KCFNNNE")
-			(description "100nF (104) ±10% 100V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21B104KCFNNNE_100nF-104-10-100V_C28233.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CL21B104KCFNNNE")
 				(field
-					(name "Footprint") "aiee:C0805")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL21B104KCFNNNE_100nF-104-10-100V_C28233.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "100nF (104) ±10% 100V")
-				(field
-					(name "Manufacturer") "SAMSUNG(三星)")
-				(field
-					(name "MPN") "CL21B104KCFNNNE")
-				(field
-					(name "LCSC Part") "C28233")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13027,27 +12129,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CL31A226KAHNNNE")
-			(description "22uF (226) ±10% 25V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL31A226KAHNNNE_22uF-226-10-25V_C12891.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CL31A226KAHNNNE")
 				(field
-					(name "Footprint") "aiee:C1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL31A226KAHNNNE_22uF-226-10-25V_C12891.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "22uF (226) ±10% 25V")
-				(field
-					(name "Manufacturer") "SAMSUNG(三星)")
-				(field
-					(name "MPN") "CL31A226KAHNNNE")
-				(field
-					(name "LCSC Part") "C12891")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13063,27 +12160,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "CL31B105KCHNNNE")
-			(description "1uF (105) ±10% 100V")
-			(docs "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL31B105KCHNNNE_1uF-105-10-100V_C13832.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "CL31B105KCHNNNE")
 				(field
-					(name "Footprint") "aiee:C1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Multilayer-Ceramic-Capacitors-MLCC-SMD-SMT_SAMSUNG_CL31B105KCHNNNE_1uF-105-10-100V_C13832.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "1uF (105) ±10% 100V")
-				(field
-					(name "Manufacturer") "SAMSUNG(三星)")
-				(field
-					(name "MPN") "CL31B105KCHNNNE")
-				(field
-					(name "LCSC Part") "C13832")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13099,27 +12191,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "DMN6075S-7")
-			(docs "https://lcsc.com/product-detail/MOSFET_DIODES_DMN6075S-7_DMN6075S-7_C155242.html")
 			(fields
 				(field
 					(name "Reference") "Q")
 				(field
 					(name "Value") "DMN6075S-7")
 				(field
-					(name "Footprint") "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/MOSFET_DIODES_DMN6075S-7_DMN6075S-7_C155242.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "DIODES(美台)")
-				(field
-					(name "MPN") "DMN6075S-7")
-				(field
-					(name "LCSC Part") "C155242")
 			)
 			(pins
 				(pin
@@ -13140,27 +12227,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "FDN5618P")
-			(docs "https://lcsc.com/product-detail/MOSFET_ON-Semicon-ON-FDN5618P_C400792.html")
 			(fields
 				(field
 					(name "Reference") "Q")
 				(field
 					(name "Value") "FDN5618P")
 				(field
-					(name "Footprint") "aiee:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/MOSFET_ON-Semicon-ON-FDN5618P_C400792.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "onsemi(安森美)")
-				(field
-					(name "MPN") "FDN5618P")
-				(field
-					(name "LCSC Part") "C400792")
 			)
 			(pins
 				(pin
@@ -13181,27 +12263,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "FS32X225K101EGG")
-			(docs "https://lcsc.com/product-detail/High-Voltage-Capacitors_2-2uF-225-10-100V_C153036.html")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "FS32X225K101EGG")
 				(field
-					(name "Footprint") "aiee:C1210")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/High-Voltage-Capacitors_2-2uF-225-10-100V_C153036.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "PSA(信昌电陶)")
-				(field
-					(name "MPN") "FS32X225K101EGG")
-				(field
-					(name "LCSC Part") "C153036")
 			)
 			(pins
 				(pin
@@ -13217,27 +12294,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "JK-NSMD005_60V")
-			(docs "https://www.lcsc.com/datasheet/C2830235.pdf")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "F")
 				(field
-					(name "Value") "JK-NSMD005/60V")
+					(name "Value") "JK-NSMD005_60V")
 				(field
-					(name "Footprint") "aiee:F1206")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C2830235.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "JK(金科)")
-				(field
-					(name "MPN") "JK-nSMD005-60")
-				(field
-					(name "LCSC Part") "C2830235")
 			)
 			(pins
 				(pin
@@ -13253,27 +12325,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "KF128-5.08-3P")
-			(docs "https://lcsc.com/product-detail/New-Quadratic-Unclassified-Data_Cixi-Kefa-Elec-KF128-5-08-3P_C474953.html")
 			(fields
 				(field
 					(name "Reference") "J")
 				(field
 					(name "Value") "KF128-5.08-3P")
 				(field
-					(name "Footprint") "aiee:CONN-TH_3P-P5.08_KF128-5.08-3P")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/New-Quadratic-Unclassified-Data_Cixi-Kefa-Elec-KF128-5-08-3P_C474953.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "KEFA(科发)")
-				(field
-					(name "MPN") "KF128-5.08-3P-AA")
-				(field
-					(name "LCSC Part") "C474953")
 			)
 			(pins
 				(pin
@@ -13294,27 +12361,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "KT-0603R")
-			(description "0603")
-			(docs "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html")
 			(fields
 				(field
-					(name "Reference") "LED")
+					(name "Reference") "D")
 				(field
 					(name "Value") "KT-0603R")
 				(field
-					(name "Footprint") "aiee:LED-SMD_L1.6-W0.8-R-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Light-Emitting-Diodes-LED_Red-LED-0603_C2286.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "0603")
-				(field
-					(name "Manufacturer") "KENTO")
-				(field
-					(name "MPN") "KT-0603R")
-				(field
-					(name "LCSC Part") "C2286")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13330,27 +12392,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "LM2903DR2G")
-			(docs "https://lcsc.com/product-detail/Analog-Comparators_ON_LM2903DR2G_LM2903DR2G_C57474.html")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "LM2903DR2G")
 				(field
-					(name "Footprint") "aiee:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Analog-Comparators_ON_LM2903DR2G_LM2903DR2G_C57474.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "onsemi(安森美)")
-				(field
-					(name "MPN") "LM2903DR2G")
-				(field
-					(name "LCSC Part") "C57474")
 			)
 			(pins
 				(pin
@@ -13396,27 +12453,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "LM3409HVMYX_NOPB")
-			(docs "https://www.lcsc.com/datasheet/C529298.pdf")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "LM3409HVMYX/NOPB")
+					(name "Value") "LM3409HVMYX_NOPB")
 				(field
-					(name "Footprint") "aiee:HVSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL-EP")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C529298.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "TI(德州仪器)")
-				(field
-					(name "MPN") "LM3409HVMYX/NOPB")
-				(field
-					(name "LCSC Part") "C529298")
 			)
 			(pins
 				(pin
@@ -13477,27 +12529,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "LMR16006XDDCR")
-			(docs "https://lcsc.com/product-detail/Switching-Controllers_TI_LMR16006XDDCR_LMR16006XDDCR_C87080.html")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "LMR16006XDDCR")
 				(field
-					(name "Footprint") "aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Switching-Controllers_TI_LMR16006XDDCR_LMR16006XDDCR_C87080.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "TI(德州仪器)")
-				(field
-					(name "MPN") "LMR16006XDDCR")
-				(field
-					(name "LCSC Part") "C87080")
 			)
 			(pins
 				(pin
@@ -13533,27 +12580,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "MTP125-1102S1")
-			(docs "https://lcsc.com/product-detail/Others_MINTRON-MTP125-1102S1_C358684.html")
 			(fields
 				(field
-					(name "Reference") "U")
+					(name "Reference") "J")
 				(field
 					(name "Value") "MTP125-1102S1")
 				(field
-					(name "Footprint") "aiee:HDR-TH_2P-P2.54-V-M-1")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Others_MINTRON-MTP125-1102S1_C358684.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "MINTRON(明硕)")
-				(field
-					(name "MPN") "MTP125-1102S1")
-				(field
-					(name "LCSC Part") "C358684")
 			)
 			(pins
 				(pin
@@ -13569,27 +12611,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "NCP18XH103F03RB")
-			(docs "https://lcsc.com/product-detail/NTC-Thermistors_muRata_NCP18XH103F03RB_10KR-1002-1_C13564.html")
 			(fields
 				(field
-					(name "Reference") "R")
+					(name "Reference") "RT")
 				(field
 					(name "Value") "NCP18XH103F03RB")
 				(field
-					(name "Footprint") "aiee:R0603")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/NTC-Thermistors_muRata_NCP18XH103F03RB_10KR-1002-1_C13564.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "muRata(村田)")
-				(field
-					(name "MPN") "NCP18XH103F03RB")
-				(field
-					(name "LCSC Part") "C13564")
 			)
 			(pins
 				(pin
@@ -13605,27 +12642,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "RVT63V47M6X8")
-			(docs "https://www.lcsc.com/datasheet/C47023121.pdf")
 			(fields
 				(field
 					(name "Reference") "C")
 				(field
 					(name "Value") "RVT63V47M6X8")
 				(field
-					(name "Footprint") "aiee:CAP-SMD_BD6.3-L6.6-W6.6-LS7.3-FD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C47023121.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "JIERR(捷而瑞)")
-				(field
-					(name "MPN") "RVT63V47M6X8")
-				(field
-					(name "LCSC Part") "C47023121")
 			)
 			(pins
 				(pin
@@ -13641,27 +12673,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SMBJ30A_C113998")
-			(docs "https://lcsc.com/product-detail/TVS_Jiangsu-Yutai-Elec-SMBJ30A_C113998.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
 					(name "Value") "SMBJ30A_C113998")
 				(field
-					(name "Footprint") "aiee:SMB_L4.6-W3.6-LS5.3-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/TVS_Jiangsu-Yutai-Elec-SMBJ30A_C113998.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "MDD(辰达半导体)")
-				(field
-					(name "MPN") "SMBJ30A")
-				(field
-					(name "LCSC Part") "C113998")
 			)
 			(pins
 				(pin
@@ -13677,27 +12704,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SMF5.0A_C193402")
-			(docs "https://lcsc.com/product-detail/Others_MDD-Jiangsu-Yutai-Elec-SMF5-0A_C193402.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
 					(name "Value") "SMF5.0A_C193402")
 				(field
-					(name "Footprint") "aiee:SOD-123FL_L2.7-W1.8-LS3.8-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Others_MDD-Jiangsu-Yutai-Elec-SMF5-0A_C193402.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "MDD(辰达半导体)")
-				(field
-					(name "MPN") "SMF5.0A")
-				(field
-					(name "LCSC Part") "C193402")
 			)
 			(pins
 				(pin
@@ -13713,27 +12735,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SN65HVD3082EDR")
-			(docs "https://lcsc.com/product-detail/RS-485-RS-422_TI_SN65HVD3082EDR_SN65HVD3082EDR_C6912.html")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "SN65HVD3082EDR")
 				(field
-					(name "Footprint") "aiee:SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/RS-485-RS-422_TI_SN65HVD3082EDR_SN65HVD3082EDR_C6912.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "TI(德州仪器)")
-				(field
-					(name "MPN") "SN65HVD3082EDR")
-				(field
-					(name "LCSC Part") "C6912")
 			)
 			(pins
 				(pin
@@ -13779,27 +12796,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SN74LVC2G17DBVR")
-			(docs "https://lcsc.com/product-detail/74-Series_TI_SN74LVC2G17DBVR_SN74LVC2G17DBVR_C10429.html")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "SN74LVC2G17DBVR")
 				(field
-					(name "Footprint") "aiee:SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/74-Series_TI_SN74LVC2G17DBVR_SN74LVC2G17DBVR_C10429.html")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "TI(德州仪器)")
-				(field
-					(name "MPN") "SN74LVC2G17DBVR")
-				(field
-					(name "LCSC Part") "C10429")
 			)
 			(pins
 				(pin
@@ -13835,27 +12847,73 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "SN74LVC2G17DBVR_2")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN74LVC2G17DBVR_2")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "2A")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "2Y")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "1Y")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "SS210")
-			(description "SS210")
-			(docs "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_SS210_C14996.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
 					(name "Value") "SS210")
 				(field
-					(name "Footprint") "aiee:SMA_L4.3-W2.6-LS5.2-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_SS210_C14996.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "SS210")
-				(field
-					(name "Manufacturer") "MDD(辰达半导体)")
-				(field
-					(name "MPN") "SS210")
-				(field
-					(name "LCSC Part") "C14996")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13871,27 +12929,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SS56_C14651")
-			(description "ss56")
-			(docs "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_SS56_C14651.html")
 			(fields
 				(field
 					(name "Reference") "D")
 				(field
 					(name "Value") "SS56_C14651")
 				(field
-					(name "Footprint") "aiee:SMB_L4.6-W3.6-LS5.3-RD")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Schottky-Barrier-Diodes-SBD_SS56_C14651.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "ss56")
-				(field
-					(name "Manufacturer") "MDD(辰达半导体)")
-				(field
-					(name "MPN") "SS56B")
-				(field
-					(name "LCSC Part") "C14651")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13907,27 +12960,22 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
 			(part "SWPA6045S470MT")
-			(description "47uH ±20%")
-			(docs "https://lcsc.com/product-detail/Power-Inductors_47uH-20_C36414.html")
 			(fields
 				(field
 					(name "Reference") "L")
 				(field
 					(name "Value") "SWPA6045S470MT")
 				(field
-					(name "Footprint") "aiee:IND-SMD_L6.0-W6.0_SWPA6045S")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://lcsc.com/product-detail/Power-Inductors_47uH-20_C36414.html")
+					(name "Datasheet")
+				)
 				(field
-					(name "Description") "47uH ±20%")
-				(field
-					(name "Manufacturer") "Sunlord(顺络)")
-				(field
-					(name "MPN") "SWPA6045S470MT")
-				(field
-					(name "LCSC Part") "C36414")
+					(name "Description")
+				)
 			)
 			(pins
 				(pin
@@ -13943,27 +12991,84 @@
 			)
 		)
 		(libpart
-			(lib "aiee")
+			(lib "drawn")
+			(part "SolderJumper_3_Bridged12")
+			(fields
+				(field
+					(name "Reference") "JP")
+				(field
+					(name "Value") "SolderJumper_3_Bridged12")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "B")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
+			(part "TestPoint")
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "drawn")
 			(part "WS2814C")
-			(docs "https://www.lcsc.com/datasheet/C22371810.pdf")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
 					(name "Value") "WS2814C")
 				(field
-					(name "Footprint") "aiee:SOP-8_L4.9-W3.9-P1.27-LS6.0-BL")
+					(name "Footprint")
+				)
 				(field
-					(name "Datasheet") "https://www.lcsc.com/datasheet/C22371810.pdf")
+					(name "Datasheet")
+				)
 				(field
 					(name "Description")
 				)
-				(field
-					(name "Manufacturer") "worldsemi")
-				(field
-					(name "MPN") "WS2814C")
-				(field
-					(name "LCSC Part") "C22371810")
 			)
 			(pins
 				(pin
@@ -14011,8 +13116,8 @@
 	)
 	(libraries
 		(library
-			(logical "aiee")
-			(uri "${KIPRJMOD}/../lib/aiee.kicad_sym")
+			(logical "drawn")
+			(uri "${KIPRJMOD}/drawn.kicad_sym")
 		)
 	)
 	(nets
@@ -14327,6 +13432,12 @@
 				(ref "R73")
 				(pin "1")
 				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R74")
+				(pin "2")
+				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
@@ -16215,6 +15326,12 @@
 			)
 			(node
 				(ref "R71")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R74")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")

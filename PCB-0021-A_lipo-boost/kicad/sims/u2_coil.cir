@@ -1,0 +1,50 @@
+* u2_coil: the current in L1 and the ripple on +5V, with 1 A out and a nearly empty cell
+* covers: U2 L1 C2 C10 C11 C12
+* source netlist: kicad/PCB-0021-A_lipo-boost.net
+* rename map: bat = VBAT, sys = +SYS, sw = /SW, v5 = +5V, 0 = GND
+*
+* The cell gives 3.0 V at J2 and J4 takes 1 A. L1 and U2 never carry more than this.
+* U1's switch between the cell and +SYS is 0.1 Ohm at most (100 mV at 1 A, SLUS810N p.12).
+* U2 switches at 1 MHz with 47 mOhm down and 68 mOhm up (TPS61023 datasheet SLVSF14B p.5).
+*   Its on-time is set here from its datasheet: 1 - 0.9 x VIN / 5 (p.9, 90 % efficiency). Rloss
+*   takes the rest of that lost 10 %, so +5V comes out at 5 V.
+*   U2's control loop isn't in here, so this says nothing about how +5V moves when the load changes.
+* L1 stays within +-30 % (20 % when made, the rest from its current, as SLVSF14B p.13 asks).
+* C11 and C12 keep 60 % of their 22 uF at 5 V, C2 and C10 85 % of their 10 uF at 2.8 V. These
+*   shares come from a general curve for 25 V X5R in 0805.
+*
+* Wrong values, tried: 4.7 uH at L1 swings by only 0.27 A, 0.22 uH by 5.6 A. 2.2 uF at C11 and C12
+* leaves 188 mV of ripple on +5V.
+.options rshunt=1e9 method=gear
+.param L1=1u C2=10u C10=10u C11=22u C12=22u
+.param vsys=2.8017 duty={1-0.9*vsys/5} iavg={5/(0.9*vsys)}
+
+Vbat bat 0 DC 3.0
+Ru1 bat sys 0.1
+Cc2 sys 0 {C2*0.85} IC={vsys}
+Cc10 sys 0 {C10*0.85} IC={vsys}
+Rloss sys x {0.1*vsys/iavg-duty*0.047-(1-duty)*0.068}
+L1 x sw {L1} IC={iavg}
+Slow sw 0 g 0 SWL
+Shigh sw v5 0 gn SWH
+.model SWL SW(VT=0.5 VH=0.1 RON=0.047 ROFF=1e6)
+.model SWH SW(VT=-0.5 VH=0.1 RON=0.068 ROFF=1e6)
+Vg g 0 PULSE(0 1 0 2n 2n {duty*1u-2n} 1u)
+Egn gn 0 g 0 1
+Cc11 v5 0 {C11*0.6} IC=5
+Cc12 v5 0 {C12*0.6} IC=5
+Iload v5 0 DC 1
+
+.tran 2n 400u 380u 2n uic
+.meas tran i_peak MAX i(L1) FROM=390u TO=399u
+.meas tran i_valley MIN i(L1) FROM=390u TO=399u
+.meas tran i_ripple param='i_peak-i_valley'
+.meas tran v5_max MAX v(v5) FROM=390u TO=399u
+.meas tran v5_min MIN v(v5) FROM=390u TO=399u
+.meas tran v5_ripple param='1000*(v5_max-v5_min)'
+.meas tran v5_avg AVG v(v5) FROM=390u TO=399u
+.meas tran vin_max MAX v(sys) FROM=390u TO=399u
+.meas tran vin_min MIN v(sys) FROM=390u TO=399u
+.meas tran vin_ripple param='1000*(vin_max-vin_min)'
+.meas tran vin_avg AVG v(sys) FROM=390u TO=399u
+.end

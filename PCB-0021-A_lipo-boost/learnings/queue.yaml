@@ -1,7 +1,7 @@
 version: 1
 board: PCB-0021-A_lipo-boost
 source: LEARNINGS.md
-compiled: '2026-10-01'
+compiled: '2026-12-27'
 entries:
 - entry: 2026-10-01-research-task-block-boost-1-5-verified
   line: 8
@@ -15,7 +15,13 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
-  status: pending
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
 - entry: 2026-10-01-research-task-block-linear-charger-power-path
   line: 29
   date: '2026-10-01'
@@ -28,4 +34,68 @@ entries:
   stage: P2
   proposed_level: null
   targets: []
+  status: declined
+  resolution:
+    kind: not_actionable
+    artifacts: []
+    reason: Count line for a research task; the verified records themselves are in the knowledge store
+      and the task result is in the board workspace.
+    date: '2026-11-13'
+- entry: 2026-12-27-j2-is-xunpu-s-c3029440-on-jst
+  line: 47
+  date: '2026-12-27'
+  title: J2 is XUNPU's C3029440 on JST's footprint, and its two tab pads carry swapped numbers on purpose
+  tags:
+  - P3
+  - P9
+  - parts
+  - footprint
+  stage: P3
+  proposed_level: null
+  targets: []
   status: pending
+- entry: 2026-12-27-a-charger-with-a-power-path-is
+  line: 51
+  date: '2026-12-27'
+  title: a charger with a power path is hottest at a small load, and check_thermal only knows the power_w
+    it is given
+  tags:
+  - P3
+  - P9
+  - thermal
+  - power
+  stage: P3
+  proposed_level: null
+  targets: []
+  status: pending
+research_drafts:
+  drafts: 6
+  stalled: 6
+  unruled: 0
+  refuted: 6
+  orphaned: 0
+research_draft_records:
+- id: boost-fb-divider-and-feedforward
+  task: block-boost-1
+  state: refuted
+  stalled: true
+- id: boost-thermal-copper-and-vias
+  task: block-boost-1
+  state: refuted
+  stalled: true
+- id: linear-charger-ilim-iset-programming
+  task: block-linear-charger-power-path-1
+  state: refuted
+  stalled: true
+- id: linear-charger-pin-caps-ts-and-leds
+  task: block-linear-charger-power-path-1
+  state: refuted
+  stalled: true
+- id: linear-charger-single-point-ground-and-current-paths
+  task: block-linear-charger-power-path-1
+  state: refuted
+  stalled: true
+- id: linear-charger-thermal-dissipation-and-pad
+  task: block-linear-charger-power-path-1
+  state: refuted
+  stalled: true

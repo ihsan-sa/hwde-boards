@@ -1,0 +1,78 @@
+{
+ "script": "check_mate_pins",
+ "status": "violations",
+ "board": "PCB-0021-A_lipo-boost.kicad_pcb",
+ "counts": {
+  "total": 1,
+  "by_severity": {
+   "warning": 1
+  },
+  "by_source": {
+   "check_mate_pins": 1
+  }
+ },
+ "violations": [
+  {
+   "check": "mate_pins",
+   "severity": "warning",
+   "pos": [
+    49.58,
+    34.1
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [
+    "J3"
+   ],
+   "msg": "J3 (HDR-TH_7P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (VBAT): a rail shorted to ground; pin 2 (VBAT) on pin 3 (+SYS): two rails tied together; pin 3 (+SYS) on pin 4 (+5V): two rails tied together. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+   "source": "check_mate_pins",
+   "items": [
+    {
+     "msg": "J3 (HDR-TH_7P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (VBAT): a rail shorted to ground; pin 2 (VBAT) on pin 3 (+SYS): two rails tied together; pin 3 (+SYS) on pin 4 (+5V): two rails tied together. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+     "pos": [
+      49.58,
+      34.1
+     ]
+    }
+   ],
+   "kind": "mate_shift_hazard",
+   "connector": "J3",
+   "pairs": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "pairs": [],
+ "stated_mates": [],
+ "standard_headers": [],
+ "unkeyed_groups": [],
+ "plug_hazards": [
+  {
+   "ref": "J3",
+   "pins": 7,
+   "shift": [
+    "1-2",
+    "2-3",
+    "3-4"
+   ],
+   "reverse": []
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:07+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
+}

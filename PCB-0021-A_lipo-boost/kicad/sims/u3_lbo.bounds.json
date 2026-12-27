@@ -1,0 +1,23 @@
+{
+ "bounds": [
+  {"measure": "on_lo", "min": 3.1, "severity": "error",
+   "msg": "cell voltage at which the red LED turns on, in volts, at its lowest. About 3.2 V asked (requirements.md, 3)"},
+  {"measure": "on_hi", "max": 3.4, "severity": "error",
+   "msg": "cell voltage at which the red LED turns on, in volts, at its highest. About 3.2 V asked (requirements.md, 3)"},
+  {"measure": "off_hi", "max": 3.6, "severity": "error",
+   "msg": "cell voltage at which the red LED is off again, in volts, at its highest. 3.6 V is this board's own limit"},
+  {"measure": "dim", "min": 0.5, "severity": "error",
+   "msg": "current of the red LED in mA with a 3.0 V cell and the 5 V output loaded, at its lowest. 0.5 mA is this board's own limit"},
+  {"measure": "bright", "max": 8, "severity": "error",
+   "msg": "current of the red LED in mA at its highest. U3 sinks 8 mA with a 2 V cell (MSXC61C datasheet p.6)"},
+  {"measure": "lbo_low", "max": 0.4, "severity": "error",
+   "msg": "volts on /LBO (J3 pin 5) while the LED is on. Over 0.4 V a logic input may not read it as low"},
+  {"measure": "dark", "max": 0.01, "severity": "error",
+   "msg": "current in mA of the red LED while the cell is over 3.6 V. It should be dark"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": ["R7"],
+  "tolerances": {"R7": "1%"}
+ }
+}

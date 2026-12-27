@@ -1,0 +1,112 @@
+{
+ "script": "check_backfeed",
+ "status": "violations",
+ "board": "PCB-0021-A_lipo-boost.kicad_pcb",
+ "counts": {
+  "total": 2,
+  "by_severity": {
+   "warning": 2
+  },
+  "by_source": {
+   "check_backfeed": 2
+  }
+ },
+ "violations": [
+  {
+   "check": "check_backfeed",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+SYS",
+   "refs": [
+    "J3",
+    "U1"
+   ],
+   "msg": "J3 pin 3 (+SYS) is the bare output of U1 (BQ24074RGTR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+   "source": "check_backfeed",
+   "items": [
+    {
+     "msg": "J3 pin 3 (+SYS) is the bare output of U1 (BQ24074RGTR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+     "pos": null
+    }
+   ],
+   "kind": "regulator_output_on_connector",
+   "pin": "3",
+   "signals": [
+    "/EN",
+    "/LBO"
+   ]
+  },
+  {
+   "check": "check_backfeed",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+5V",
+   "refs": [
+    "J3",
+    "U2"
+   ],
+   "msg": "J3 pin 4 (+5V) is the bare output of U2 (TPS61023DRLR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+   "source": "check_backfeed",
+   "items": [
+    {
+     "msg": "J3 pin 4 (+5V) is the bare output of U2 (TPS61023DRLR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+     "pos": null
+    }
+   ],
+   "kind": "regulator_output_on_connector",
+   "pin": "4",
+   "signals": [
+    "/EN",
+    "/LBO"
+   ]
+  }
+ ],
+ "checked": [
+  {
+   "domains": {
+    "+5V": {
+     "nets": [
+      "+5V"
+     ],
+     "volts": 5.25
+    },
+    "+SYS": {
+     "nets": [
+      "+SYS"
+     ],
+     "volts": 4.4
+    },
+    "VBAT": {
+     "nets": [
+      "VBAT"
+     ],
+     "volts": 4.2
+    },
+    "VBUS": {
+     "nets": [
+      "VBUS"
+     ],
+     "volts": 5.5
+    }
+   },
+   "small_backfeed": [],
+   "checked": 0,
+   "not_judged": [],
+   "output_pins": {
+    "J4": {
+     "+5V": "a USB or RJ45 jack"
+    }
+   },
+   "switched_connectors": [],
+   "netlist": "PCB-0021-A_lipo-boost.net"
+  }
+ ],
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-27T16:04:06+00:00",
+ "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64"
+}

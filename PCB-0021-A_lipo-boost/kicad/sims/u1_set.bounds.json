@@ -1,0 +1,35 @@
+{
+ "bounds": [
+  {"measure": "ichg_lo", "min": 0.75, "severity": "error",
+   "msg": "charge current in A at its lowest. 0.75 A is this board's own limit"},
+  {"measure": "ichg_hi", "max": 1.0, "severity": "error",
+   "msg": "charge current in A at its highest. 1 A is what the board is for (requirements.md, 3)"},
+  {"measure": "iin_lo", "min": 1.0, "severity": "error",
+   "msg": "current U1 may take from USB in A, at its lowest. Under 1 A the charge current could not be reached"},
+  {"measure": "iin_hi", "max": 1.5, "severity": "error",
+   "msg": "current U1 may take from USB in A, at its highest. 1.5 A is the most its IN pin takes (SLUS810N p.10)"},
+  {"measure": "sc_v", "min": 0.52, "severity": "error",
+   "msg": "volts on ISET and ILIM in U1's power-up check. Under 0.52 V it reads a short and stops (SLUS810N p.12)"},
+  {"measure": "ts_min", "min": 0.36, "severity": "error",
+   "msg": "volts on TS at their lowest. Under 0.36 V U1 reads a hot cell and stops charging (SLUS810N p.13)"},
+  {"measure": "ts_max", "max": 1.7, "severity": "error",
+   "msg": "volts on TS at their highest. Over 1.7 V U1 reads a cold cell and stops charging (SLUS810N p.13)"},
+  {"measure": "r4_k", "min": 18, "max": 72, "severity": "error",
+   "msg": "timer resistor in kOhm. U1 takes 18 to 72 (SLUS810N p.10)"},
+  {"measure": "d1_dim", "min": 1.0, "severity": "error",
+   "msg": "current of the orange LED while it charges, in mA, at its lowest. 1 to 2 mA asked (requirements.md, 3)"},
+  {"measure": "d1_bright", "max": 5.0, "severity": "error",
+   "msg": "current of the orange LED at its highest, in mA. U1's pin is specified at 5 mA (SLUS810N p.14)"},
+  {"measure": "d2_dim", "min": 1.0, "severity": "error",
+   "msg": "current of the green LED once charged, in mA, at its lowest. 1 to 2 mA asked (requirements.md, 3)"},
+  {"measure": "d2_bright", "max": 5.0, "severity": "error",
+   "msg": "current of the green LED at its highest, in mA. U1's pin is specified at 5 mA (SLUS810N p.14)"},
+  {"measure": "dark", "max": 0.01, "severity": "error",
+   "msg": "highest current in an LED that should be dark, in mA: green while charging, orange once charged, both without USB"}
+ ],
+ "tolerance": {
+  "analysis": "wca",
+  "vary": ["R1", "R2", "R3", "R4", "R5", "R6", "R8"],
+  "tolerances": {"R1": "1%", "R2": "1%", "R3": "1%", "R4": "1%", "R5": "1%", "R6": "1%", "R8": "1%"}
+ }
+}

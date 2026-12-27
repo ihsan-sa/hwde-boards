@@ -3,30 +3,85 @@
  "board": "PCB-0021-A_lipo-boost.kicad_pcb",
  "status": "violations",
  "counts": {
-  "total": 18,
+  "total": 16,
   "by_severity": {
-   "error": 5,
-   "warning": 13
+   "warning": 15,
+   "error": 1
   },
   "by_source": {
-   "check_current": 4,
-   "check_decoupling": 4,
+   "check_decoupling": 1,
    "check_thermal": 2,
-   "check_silk": 2,
-   "check_route_style": 2,
-   "check_ratings": 4
+   "check_route_style": 1,
+   "check_ratings": 4,
+   "check_backfeed": 2,
+   "check_body_clash": 1,
+   "check_dru_probe": 2,
+   "check_esd": 1,
+   "check_mate_pins": 1,
+   "check_power_path": 1
   },
   "by_check": {
    "check_return_path": 0,
-   "check_current": 4,
-   "check_decoupling": 4,
+   "check_current": 0,
+   "check_decoupling": 1,
    "check_diffpair": 0,
    "check_creepage": 0,
    "check_thermal": 2,
-   "check_silk": 2,
-   "check_route_style": 2,
+   "check_silk": 0,
+   "check_route_style": 1,
+   "check_mating": 0,
    "check_pdn": 0,
-   "check_ratings": 4
+   "check_ratings": 4,
+   "check_amp_input": 0,
+   "check_antenna": 0,
+   "check_backfeed": 2,
+   "check_body_clash": 1,
+   "check_bom_sync": 0,
+   "check_brief": 0,
+   "check_calcs": 0,
+   "check_cap_load": 0,
+   "check_connector_fit": 0,
+   "check_converter": 0,
+   "check_courtyard": 0,
+   "check_crystal": 0,
+   "check_ddr_timing": 0,
+   "check_detours": 0,
+   "check_dru_probe": 2,
+   "check_ep_paste": 0,
+   "check_esd": 1,
+   "check_fp_attr": 0,
+   "check_fp_geometry": 0,
+   "check_fp_package": 0,
+   "check_fw": 0,
+   "check_isolation": 0,
+   "check_keepout": 0,
+   "check_kelvin": 0,
+   "check_ldo_esr": 0,
+   "check_length_groups": 0,
+   "check_mate_pins": 1,
+   "check_model_fit": 0,
+   "check_model_paths": 0,
+   "check_mounting": 0,
+   "check_net_tie": 0,
+   "check_pin_caps": 0,
+   "check_pinouts": 0,
+   "check_power_path": 1,
+   "check_rail_budget": 0,
+   "check_reset_drive": 0,
+   "check_rf_match": 0,
+   "check_si": 0,
+   "check_stackup": 0,
+   "check_straps": 0,
+   "check_surge": 0,
+   "check_testpoints": 0,
+   "check_transformer": 0,
+   "check_usb_phy": 0,
+   "check_via_stubs": 0,
+   "check_vias": 0,
+   "check_wicking": 0,
+   "fp_verify": 0,
+   "mlcc_dcbias": 0,
+   "netlist_audit": 0
   }
  },
  "checks": {
@@ -40,48 +95,46 @@
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_return_path.json"
   },
   "check_current": {
-   "status": "violations",
+   "status": "pass",
    "counts": {
-    "total": 4,
-    "by_severity": {
-     "error": 4
-    },
-    "by_source": {
-     "check_current": 4
-    }
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
    },
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_current.json"
   },
   "check_decoupling": {
    "status": "violations",
    "counts": {
-    "total": 4,
+    "total": 1,
     "by_severity": {
-     "warning": 4
+     "warning": 1
     },
     "by_source": {
-     "check_decoupling": 4
+     "check_decoupling": 1
     }
    },
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_decoupling.json"
   },
   "check_diffpair": {
-   "status": "pass",
+   "status": "nothing_to_judge",
    "counts": {
     "total": 0,
     "by_severity": {},
     "by_source": {}
    },
-   "report": "PCB-0021-A_lipo-boost/reports/checks/check_diffpair.json"
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_diffpair.json",
+   "reason": "no routed differential pair"
   },
   "check_creepage": {
-   "status": "pass",
+   "status": "nothing_to_judge",
    "counts": {
     "total": 0,
     "by_severity": {},
     "by_source": {}
    },
-   "report": "PCB-0021-A_lipo-boost/reports/checks/check_creepage.json"
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_creepage.json",
+   "reason": "no two nets with copper on one layer are declared more than 30 V apart"
   },
   "check_thermal": {
    "status": "violations",
@@ -98,30 +151,35 @@
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_thermal.json"
   },
   "check_silk": {
-   "status": "violations",
+   "status": "pass",
    "counts": {
-    "total": 2,
-    "by_severity": {
-     "warning": 2
-    },
-    "by_source": {
-     "check_silk": 2
-    }
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
    },
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_silk.json"
   },
   "check_route_style": {
    "status": "violations",
    "counts": {
-    "total": 2,
+    "total": 1,
     "by_severity": {
-     "warning": 2
+     "warning": 1
     },
     "by_source": {
-     "check_route_style": 2
+     "check_route_style": 1
     }
    },
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_route_style.json"
+  },
+  "check_mating": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_mating.json"
   },
   "check_pdn": {
    "status": "pass",
@@ -144,6 +202,505 @@
     }
    },
    "report": "PCB-0021-A_lipo-boost/reports/checks/check_ratings.json"
+  },
+  "check_amp_input": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_amp_input.json",
+   "reason": "no amplifier with a reference/amp_inputs.yaml row"
+  },
+  "check_antenna": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_antenna.json",
+   "reason": "no module reference/rf_modules.yaml knows, and no pcb_antennas row"
+  },
+  "check_backfeed": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "check_backfeed": 2
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_backfeed.json"
+  },
+  "check_body_clash": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_body_clash": 1
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_body_clash.json",
+   "reason": "no 3D model could be read"
+  },
+  "check_bom_sync": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_bom_sync.json"
+  },
+  "check_brief": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_brief.json"
+  },
+  "check_calcs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_calcs.json",
+   "reason": "no design ledger at PCB-0021-A_lipo-boost/kicad/design, and 18 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets"
+  },
+  "check_cap_load": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_cap_load.json",
+   "reason": "no op-amp found"
+  },
+  "check_connector_fit": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_connector_fit.json"
+  },
+  "check_converter": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_converter.json"
+  },
+  "check_courtyard": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_courtyard.json"
+  },
+  "check_crystal": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_crystal.json",
+   "reason": "no crystal with both lines on one chip"
+  },
+  "check_ddr_timing": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_ddr_timing.json",
+   "reason": "no ddr block in constraints"
+  },
+  "check_detours": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_detours.json"
+  },
+  "check_dru_probe": {
+   "status": "violations",
+   "counts": {
+    "total": 2,
+    "by_severity": {
+     "warning": 2
+    },
+    "by_source": {
+     "check_dru_probe": 2
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_dru_probe.json"
+  },
+  "check_ep_paste": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_ep_paste.json"
+  },
+  "check_esd": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_esd": 1
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_esd.json"
+  },
+  "check_fp_attr": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_fp_attr.json"
+  },
+  "check_fp_geometry": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_fp_geometry.json"
+  },
+  "check_fp_package": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_fp_package.json"
+  },
+  "check_fw": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_fw.json",
+   "reason": "no ESP32 on the board (no part's value, footprint or symbol names one)"
+  },
+  "check_isolation": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_isolation.json",
+   "reason": "no isolation block in constraints"
+  },
+  "check_keepout": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_keepout.json",
+   "reason": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's"
+  },
+  "check_kelvin": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_kelvin.json",
+   "reason": "no shunt read by an amplifier and no sense_pads declared on this board"
+  },
+  "check_ldo_esr": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_ldo_esr.json",
+   "reason": "no ESR-compensated regulator from reference/ldo_output_cap.yaml"
+  },
+  "check_length_groups": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_length_groups.json",
+   "reason": "no length_groups in constraints"
+  },
+  "check_mate_pins": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_mate_pins": 1
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_mate_pins.json"
+  },
+  "check_model_fit": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_model_fit.json",
+   "reason": "no 3D model could be read"
+  },
+  "check_model_paths": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_model_paths.json",
+   "reason": "no 3D model on the board"
+  },
+  "check_mounting": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_mounting.json"
+  },
+  "check_net_tie": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_net_tie.json",
+   "reason": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads"
+  },
+  "check_pin_caps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_pin_caps.json",
+   "reason": "no pin named as a chip's own supply, timing or analog input with a capacitor on it"
+  },
+  "check_pinouts": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_pinouts.json",
+   "reason": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)"
+  },
+  "check_power_path": {
+   "status": "violations",
+   "counts": {
+    "total": 1,
+    "by_severity": {
+     "warning": 1
+    },
+    "by_source": {
+     "check_power_path": 1
+    }
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_power_path.json"
+  },
+  "check_rail_budget": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_rail_budget.json",
+   "reason": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record"
+  },
+  "check_reset_drive": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_reset_drive.json",
+   "reason": "no MCU on the board"
+  },
+  "check_rf_match": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_rf_match.json",
+   "reason": "no rf_match in constraints"
+  },
+  "check_si": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_si.json"
+  },
+  "check_stackup": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_stackup.json"
+  },
+  "check_straps": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_straps.json",
+   "reason": "no MCU on the board"
+  },
+  "check_surge": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_surge.json",
+   "reason": "no surge.ports or surge.regen in constraints"
+  },
+  "check_testpoints": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_testpoints.json"
+  },
+  "check_transformer": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_transformer.json",
+   "reason": "no transformer with a row in reference/transformers.yaml"
+  },
+  "check_usb_phy": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_usb_phy.json"
+  },
+  "check_via_stubs": {
+   "status": "nothing_to_judge",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_via_stubs.json",
+   "reason": "no high_speed, diff_pairs, rf or backdrill nets in constraints"
+  },
+  "check_vias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_vias.json"
+  },
+  "check_wicking": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/check_wicking.json"
+  },
+  "fp_verify": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/fp_verify.json"
+  },
+  "mlcc_dcbias": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/mlcc_dcbias.json"
+  },
+  "netlist_audit": {
+   "status": "pass",
+   "counts": {
+    "total": 0,
+    "by_severity": {},
+    "by_source": {}
+   },
+   "report": "PCB-0021-A_lipo-boost/reports/checks/netlist_audit.json"
   }
  },
  "coverage": {
@@ -157,8 +714,59 @@
    "check_thermal",
    "check_silk",
    "check_route_style",
+   "check_mating",
    "check_pdn",
-   "check_ratings"
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
   ],
   "ran": [
    "check_return_path",
@@ -169,255 +777,247 @@
    "check_thermal",
    "check_silk",
    "check_route_style",
+   "check_mating",
    "check_pdn",
-   "check_ratings"
+   "check_ratings",
+   "check_amp_input",
+   "check_antenna",
+   "check_backfeed",
+   "check_body_clash",
+   "check_bom_sync",
+   "check_brief",
+   "check_calcs",
+   "check_cap_load",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_crystal",
+   "check_ddr_timing",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_fw",
+   "check_isolation",
+   "check_keepout",
+   "check_kelvin",
+   "check_ldo_esr",
+   "check_length_groups",
+   "check_mate_pins",
+   "check_model_fit",
+   "check_model_paths",
+   "check_mounting",
+   "check_net_tie",
+   "check_pin_caps",
+   "check_pinouts",
+   "check_power_path",
+   "check_rail_budget",
+   "check_reset_drive",
+   "check_rf_match",
+   "check_si",
+   "check_stackup",
+   "check_straps",
+   "check_surge",
+   "check_testpoints",
+   "check_transformer",
+   "check_usb_phy",
+   "check_via_stubs",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
   ],
   "passed": [
    "check_return_path",
+   "check_current",
    "check_decoupling",
-   "check_diffpair",
-   "check_creepage",
    "check_silk",
    "check_route_style",
+   "check_mating",
    "check_pdn",
-   "check_ratings"
+   "check_ratings",
+   "check_backfeed",
+   "check_bom_sync",
+   "check_brief",
+   "check_connector_fit",
+   "check_converter",
+   "check_courtyard",
+   "check_detours",
+   "check_dru_probe",
+   "check_ep_paste",
+   "check_esd",
+   "check_fp_attr",
+   "check_fp_geometry",
+   "check_fp_package",
+   "check_mate_pins",
+   "check_mounting",
+   "check_power_path",
+   "check_si",
+   "check_stackup",
+   "check_testpoints",
+   "check_usb_phy",
+   "check_vias",
+   "check_wicking",
+   "fp_verify",
+   "mlcc_dcbias",
+   "netlist_audit"
   ],
   "failed": [
-   "check_current",
    "check_thermal"
   ],
   "waived": [],
   "not_applicable": {},
-  "skipped_error": {}
+  "skipped_error": {},
+  "nothing_to_judge": {
+   "check_diffpair": "no routed differential pair",
+   "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+   "check_amp_input": "no amplifier with a reference/amp_inputs.yaml row",
+   "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+   "check_body_clash": "no 3D model could be read",
+   "check_calcs": "no design ledger at PCB-0021-A_lipo-boost/kicad/design, and 18 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+   "check_cap_load": "no op-amp found",
+   "check_crystal": "no crystal with both lines on one chip",
+   "check_ddr_timing": "no ddr block in constraints",
+   "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+   "check_isolation": "no isolation block in constraints",
+   "check_keepout": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's",
+   "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+   "check_ldo_esr": "no ESR-compensated regulator from reference/ldo_output_cap.yaml",
+   "check_length_groups": "no length_groups in constraints",
+   "check_model_fit": "no 3D model could be read",
+   "check_model_paths": "no 3D model on the board",
+   "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
+   "check_pin_caps": "no pin named as a chip's own supply, timing or analog input with a capacitor on it",
+   "check_pinouts": "no connector the pinout table knows (JTAG or SWD header, Tag-Connect, Pmod, Qwiic, Arduino or Raspberry Pi header, 3.5 mm jack, XT30, barrel jack of stated polarity, or one named in constraints.json pinouts)",
+   "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
+   "check_reset_drive": "no MCU on the board",
+   "check_rf_match": "no rf_match in constraints",
+   "check_straps": "no MCU on the board",
+   "check_surge": "no surge.ports or surge.regen in constraints",
+   "check_transformer": "no transformer with a row in reference/transformers.yaml",
+   "check_via_stubs": "no high_speed, diff_pairs, rf or backdrill nets in constraints"
+  },
+  "not_judged": {
+   "check_creepage": [
+    "/SW: a supply with no stated voltage, read as 0 V"
+   ],
+   "check_ratings": [
+    "1 other line(s) with no known voltage kept 1 rated part(s) from being compared: /LBO (D3 5 V)",
+    "D1 (C205445): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+    "D2 (C12624): no ratings row - a two-terminal part with no extraction and no voltage field on its parts row, so it was not judged",
+    "J3 (C32713273): no ratings row - no datasheet extraction, so it was not judged",
+    "J4 (C53207796): no ratings row - no datasheet extraction, so it was not judged"
+   ],
+   "check_body_clash": [
+    "C1",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C2",
+    "C3",
+    "C4",
+    "D1",
+    "D2",
+    "D3",
+    "J1",
+    "J2",
+    "J3",
+    "J4",
+    "L1",
+    "Q1",
+    "R1",
+    "R10",
+    "R11",
+    "R12",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "U1",
+    "U2",
+    "U3"
+   ],
+   "check_brief": [
+    "requirements.md:24: section 5 mentions 40 x 30 mm and the board is 53.9 x 38.76 mm",
+    "requirements.md:4: names layers in words this check can't read: \"A small 2-layer board that runs a 5 V / 1 A USB gadget from a single-cell LiPo and charges that cell from USB.\"",
+    "requirements.md:26: 2 mounting holes is no plain demand, and the board has 0: \"2 bare M2.5 holes optional (ASSUMED none, Answers Q10).\"",
+    "requirements.md:25: - Outline: RELAXABLE (no HARD cap);",
+    "requirements.md:26: - Mounting: none required;",
+    "requirements.md:37: layout must use wide power traces."
+   ],
+   "check_connector_fit": [
+    "J1: no extraction",
+    "J2: no extraction",
+    "J3: no extraction",
+    "J4: no extraction"
+   ],
+   "check_converter": [
+    "L1 on /SW: U2's switching frequency isn't known: no row in reference/converter_fsw.yaml, no buck block with fsw_khz for 4.4 V"
+   ],
+   "check_fp_geometry": {
+    "a connector: LCSC's models number connectors by their own convention": [
+     "J3",
+     "J4",
+     "J1",
+     "J2"
+    ]
+   },
+   "check_fp_package": {
+    "the package names give only a mount": 5
+   },
+   "check_power_path": [
+    {
+     "net": "GND",
+     "why": "ground: check_current judges it"
+    }
+   ],
+   "check_reset_drive": [
+    "U2 EN (TPS61023DRLR) on /EN: J3 on /EN is a driver this check doesn't read"
+   ],
+   "check_usb_phy": [
+    "J4 D+ (/USB_DM) reaches no IC"
+   ]
+  }
  },
  "violations": [
   {
-   "check": "check_current",
-   "severity": "error",
+   "check": "check_decoupling",
+   "severity": "warning",
    "pos": [
-    48.25,
-    54.8686
+    49.25,
+    44.5
    ],
    "layer": "F.Cu",
    "net": "+SYS",
-   "refs": [],
-   "msg": "+SYS pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "+SYS pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-     "pos": [
-      48.25,
-      54.8686
-     ]
-    }
-   ],
-   "kind": "pour_neckdown",
-   "neck_mm": 0.0,
-   "required_mm": 1.24,
-   "current_a": 2.2
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    48.25,
-    55.875
-   ],
-   "layer": null,
-   "net": "+SYS",
-   "refs": [],
-   "msg": "+SYS layer transition at (48.25, 55.88) has 2 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "+SYS layer transition at (48.25, 55.88) has 2 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-     "pos": [
-      48.25,
-      55.875
-     ]
-    }
-   ],
-   "kind": "insufficient_transition_vias",
-   "vias": 2,
-   "required": 5
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    63.4637,
-    51.2574
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [],
-   "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "GND pour on F.Cu necks to ~0.00 mm between via attachments; IPC-2152 needs 1.240 mm for 2.20 A at dT=10C",
-     "pos": [
-      63.4637,
-      51.2574
-     ]
-    }
-   ],
-   "kind": "pour_neckdown",
-   "neck_mm": 0.0,
-   "required_mm": 1.24,
-   "current_a": 2.2
-  },
-  {
-   "check": "check_current",
-   "severity": "error",
-   "pos": [
-    41.25,
-    51.22
-   ],
-   "layer": null,
-   "net": "GND",
-   "refs": [],
-   "msg": "GND layer transition at (41.25, 51.22) has 4 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-   "source": "check_current",
-   "items": [
-    {
-     "msg": "GND layer transition at (41.25, 51.22) has 4 via(s); 2.20 A needs 5 (>= 1 via per 0.5 A)",
-     "pos": [
-      41.25,
-      51.22
-     ]
-    }
-   ],
-   "kind": "insufficient_transition_vias",
-   "vias": 4,
-   "required": 5
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    52.7,
-    40.7
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
    "refs": [
-    "C11"
-   ],
-   "msg": "C11 ground pad is 6.6 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C11 ground pad is 6.6 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      52.7,
-      40.7
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "bulk",
-   "manhattan_mm": 2.75,
-   "euclid_mm": 2.1077,
-   "loop_nh": 7.5453,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    54.8,
-    40.7
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [
-    "C12"
-   ],
-   "msg": "C12 ground pad is 7.6 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C12 ground pad is 7.6 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      54.8,
-      40.7
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "bulk",
-   "manhattan_mm": 4.85,
-   "euclid_mm": 4.1283,
-   "loop_nh": 9.686,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    56.7,
-    42.7
-   ],
-   "layer": "F.Cu",
-   "net": "+5V",
-   "refs": [
-    "C13",
+    "C14",
     "U2"
    ],
-   "msg": "C13 decoupling loop ~11.4 nH for U2 pin 6 (mid class limit 10.0 nH: 6.8 mm rail + 8.2 mm gnd + 1 via)",
+   "msg": "U2 pin 3 (+SYS) input hot loop ~4.8 nH (limit 3 nH): 3.4 mm from C14 to the pin + 3.4 mm from C14 back to U2's GND pad + 0 via",
    "source": "check_decoupling",
    "items": [
     {
-     "msg": "C13 decoupling loop ~11.4 nH for U2 pin 6 (mid class limit 10.0 nH: 6.8 mm rail + 8.2 mm gnd + 1 via)",
+     "msg": "U2 pin 3 (+SYS) input hot loop ~4.8 nH (limit 3 nH): 3.4 mm from C14 to the pin + 3.4 mm from C14 back to U2's GND pad + 0 via",
      "pos": [
-      56.7,
-      42.7
+      49.25,
+      44.5
      ]
     }
    ],
-   "kind": "decoupler_loop",
-   "cap_class": "mid",
-   "manhattan_mm": 6.75,
-   "euclid_mm": 6.0035,
-   "loop_nh": 11.4387,
-   "vias_in_loop": 1,
-   "pin": "U2.6",
-   "limit_nh": 10.0
-  },
-  {
-   "check": "check_decoupling",
-   "severity": "warning",
-   "pos": [
-    56.7,
-    41.3
-   ],
-   "layer": "F.Cu",
-   "net": "GND",
-   "refs": [
-    "C13"
-   ],
-   "msg": "C13 ground pad is 8.2 mm from the nearest GND via (> 5.0 mm return stub)",
-   "source": "check_decoupling",
-   "items": [
-    {
-     "msg": "C13 ground pad is 8.2 mm from the nearest GND via (> 5.0 mm return stub)",
-     "pos": [
-      56.7,
-      41.3
-     ]
-    }
-   ],
-   "kind": "gnd_stub_long",
-   "cap_class": "mid",
-   "manhattan_mm": 6.75,
-   "euclid_mm": 6.0035,
-   "loop_nh": 11.4387,
-   "vias_in_loop": 1,
-   "pin": "U2.6"
+   "kind": "reg_input_hot_loop",
+   "pin": "U2.3",
+   "loop_nh": 4.76,
+   "limit_nh": 3.0
   },
   {
    "check": "check_thermal",
@@ -431,11 +1031,11 @@
    "refs": [
     "U1"
    ],
-   "msg": "U1 dissipates 1.10 W into 645 mm2 of GND copper: ~81 C rise (theta_JA ~74 C/W) > 40 C allowed; add thermal vias to an inner/back plane",
+   "msg": "U1 dissipates 1.70 W through 147 mm2 top + 581 mm2 back GND copper and 5 thermal via(s): ~109 C rise (theta_JA ~64 C/W) > 40 C allowed; even the best 2-layer case (36 vias into full pours, ~38 C/W) gives ~65 C: cut the dissipation, add a heatsink, or move to 4 layers",
    "source": "check_thermal",
    "items": [
     {
-     "msg": "U1 dissipates 1.10 W into 645 mm2 of GND copper: ~81 C rise (theta_JA ~74 C/W) > 40 C allowed; add thermal vias to an inner/back plane",
+     "msg": "U1 dissipates 1.70 W through 147 mm2 top + 581 mm2 back GND copper and 5 thermal via(s): ~109 C rise (theta_JA ~64 C/W) > 40 C allowed; even the best 2-layer case (36 vias into full pours, ~38 C/W) gives ~65 C: cut the dissipation, add a heatsink, or move to 4 layers",
      "pos": [
       41.25,
       51.224
@@ -443,97 +1043,40 @@
     }
    ],
    "kind": "thermal_area",
-   "power_w": 1.1,
+   "power_w": 1.7,
    "area_mm2": 645.0,
-   "theta_ja": 73.8454,
-   "rise_c": 81.2299,
+   "theta_ja": 64.3323,
+   "rise_c": 109.3648,
    "dt_allowed_c": 40.0
   },
   {
    "check": "check_thermal",
    "severity": "warning",
    "pos": [
-    41.25,
-    51.224
+    50.0,
+    44.0
    ],
    "layer": "F.Cu",
    "net": "GND",
    "refs": [
-    "U1"
+    "U1",
+    "U2"
    ],
-   "msg": "U1 (1.10 W) needs a thermal-via array to GND (copper alone tops out ~74 C/W); found 4 via(s), want >= 5",
+   "msg": "U2 passes alone (~18 C rise), but U1 heat the same GND copper within 14 mm: 1.95 W together gives ~144 C, over the 25 C allowed (its 912 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
    "source": "check_thermal",
    "items": [
     {
-     "msg": "U1 (1.10 W) needs a thermal-via array to GND (copper alone tops out ~74 C/W); found 4 via(s), want >= 5",
-     "pos": [
-      41.25,
-      51.224
-     ]
-    }
-   ],
-   "kind": "thermal_vias",
-   "vias": 4,
-   "required": 5,
-   "power_w": 1.1
-  },
-  {
-   "check": "check_silk",
-   "severity": "warning",
-   "pos": [
-    50.0,
-    40.175
-   ],
-   "layer": "F.SilkS",
-   "net": null,
-   "refs": [
-    "U2"
-   ],
-   "msg": "refdes \"U2\" sits 2.30 mm beyond its own pads and 0.52 mm from R10 - reads as R10's label; scripted fix: place_edit.py move_text",
-   "source": "check_silk",
-   "items": [
-    {
-     "msg": "refdes \"U2\" sits 2.30 mm beyond its own pads and 0.52 mm from R10 - reads as R10's label; scripted fix: place_edit.py move_text",
+     "msg": "U2 passes alone (~18 C rise), but U1 heat the same GND copper within 14 mm: 1.95 W together gives ~144 C, over the 25 C allowed (its 912 mm2 is past the 645 mm2 the screen credits, so moving copper around won't change this). Spread the parts apart, give each its own copper, or cut the loss",
      "pos": [
       50.0,
-      40.175
+      44.0
      ]
     }
    ],
-   "kind": "silk_misattributed",
-   "ref": "U2",
-   "offset_mm": 2.3,
-   "nearest_ref": "R10",
-   "nearest_mm": 0.518
-  },
-  {
-   "check": "check_silk",
-   "severity": "warning",
-   "pos": [
-    45.922,
-    40.0
-   ],
-   "layer": "F.SilkS",
-   "net": null,
-   "refs": [
-    "R10"
-   ],
-   "msg": "refdes \"R10\" sits 2.05 mm beyond its own pads and 0.47 mm from R11 - reads as R11's label; scripted fix: place_edit.py move_text",
-   "source": "check_silk",
-   "items": [
-    {
-     "msg": "refdes \"R10\" sits 2.05 mm beyond its own pads and 0.47 mm from R11 - reads as R11's label; scripted fix: place_edit.py move_text",
-     "pos": [
-      45.922,
-      40.0
-     ]
-    }
-   ],
-   "kind": "silk_misattributed",
-   "ref": "R10",
-   "offset_mm": 2.05,
-   "nearest_ref": "R11",
-   "nearest_mm": 0.471
+   "kind": "thermal_shared_copper",
+   "power_sum_w": 1.95,
+   "rise_shared_c": 144.0461,
+   "dt_allowed_c": 25.0
   },
   {
    "check": "check_route_style",
@@ -555,119 +1098,6 @@
       35.3
      ],
      "uuid": "3847725b-fabb-483c-a5cf-79ed4afbd221"
-    }
-   ],
-   "kind": "route_style",
-   "style": "jog"
-  },
-  {
-   "check": "check_route_style",
-   "severity": "warning",
-   "pos": [
-    36.9,
-    42.0
-   ],
-   "layer": "F.Cu",
-   "net": "/LBO",
-   "refs": [],
-   "msg": "12 needless jog(s): a sidestep smaller than the track clears nothing on /LBO F.Cu",
-   "source": "check_route_style",
-   "items": [
-    {
-     "msg": "sidestep 0.071 mm",
-     "pos": [
-      36.9,
-      42.0
-     ],
-     "uuid": "f83fde52-6746-43f5-9da5-49cfae585492"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      36.925,
-      42.075
-     ],
-     "uuid": "a5ad8ef7-5d4f-4c61-943e-0e5c11a82d47"
-    },
-    {
-     "msg": "sidestep 0.071 mm",
-     "pos": [
-      52.95,
-      37.25
-     ],
-     "uuid": "bc399645-7e99-4354-9dbc-9eb1dd212824"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      52.975,
-      37.175
-     ],
-     "uuid": "6b24610f-83d2-4094-b12d-65b3f98e8078"
-    },
-    {
-     "msg": "sidestep 0.071 mm",
-     "pos": [
-      53.25,
-      34.5
-     ],
-     "uuid": "c95bbade-2bc8-49db-9b02-a12ca915d8d9"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      53.275,
-      34.425
-     ],
-     "uuid": "32cfd1c3-2860-4990-8f45-9d0f7a6d4d94"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      61.125,
-      32.475
-     ],
-     "uuid": "ad348f86-ea2d-4ed1-bb23-ef381b8cbb97"
-    },
-    {
-     "msg": "sidestep 0.106 mm",
-     "pos": [
-      61.225,
-      32.5
-     ],
-     "uuid": "d2dbff27-0268-430b-8f6c-8bc3fe6c0d00"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      62.525,
-      32.925
-     ],
-     "uuid": "b3dd3b3a-c872-4302-ba2f-8b2a4af8ea06"
-    },
-    {
-     "msg": "sidestep 0.071 mm",
-     "pos": [
-      62.6,
-      32.95
-     ],
-     "uuid": "7871057a-921e-4126-a5ea-bc6a3ba89d70"
-    },
-    {
-     "msg": "sidestep 0.050 mm",
-     "pos": [
-      62.675,
-      32.975
-     ],
-     "uuid": "56a79736-7b22-496c-989c-6c563f489e83"
-    },
-    {
-     "msg": "sidestep 0.106 mm",
-     "pos": [
-      62.775,
-      33.0
-     ],
-     "uuid": "d36b643c-f425-467e-9838-5b3ef86ca4ab"
     }
    ],
    "kind": "route_style",
@@ -724,19 +1154,21 @@
    "layer": null,
    "net": null,
    "refs": [
-    "Q1"
+    "D1",
+    "D2"
    ],
-   "msg": "Q1 (C8545): no datasheet extraction",
+   "msg": "2 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2",
    "source": "check_ratings",
    "items": [
     {
-     "msg": "Q1 (C8545): no datasheet extraction",
+     "msg": "2 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2",
      "pos": null
     }
    ],
    "kind": "rating_unrated",
    "pins": [
-    "no datasheet extraction"
+    "D1",
+    "D2"
    ]
   },
   {
@@ -746,55 +1178,249 @@
    "layer": null,
    "net": null,
    "refs": [
-    "D1",
-    "D2",
-    "D3",
-    "L1",
-    "R1",
-    "R10",
-    "R11",
-    "R12",
-    "R2",
-    "R3",
-    "R4",
+    "J1",
+    "J2",
     "R5",
     "R6",
     "R7",
     "R8",
     "R9"
    ],
-   "msg": "16 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2, D3, L1, R1, R10, R11, R12, R2, R3, R4, R5, R6, R7, R8, R9",
+   "msg": "7 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, J2, R5, R6, R7, R8, R9). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
    "source": "check_ratings",
    "items": [
     {
-     "msg": "16 two-terminal part(s) have no extraction and no voltage-rated attribute in parts.json: D1, D2, D3, L1, R1, R10, R11, R12, R2, R3, R4, R5, R6, R7, R8, R9",
+     "msg": "7 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (J1, J2, R5, R6, R7, R8, R9). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
      "pos": null
     }
    ],
-   "kind": "rating_unrated",
+   "kind": "rating_no_datasheet_read",
    "pins": [
-    "D1",
-    "D2",
-    "D3",
-    "L1",
-    "R1",
-    "R10",
-    "R11",
-    "R12",
-    "R2",
-    "R3",
-    "R4",
+    "J1",
+    "J2",
     "R5",
     "R6",
     "R7",
     "R8",
     "R9"
    ]
+  },
+  {
+   "check": "check_backfeed",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+SYS",
+   "refs": [
+    "J3",
+    "U1"
+   ],
+   "msg": "J3 pin 3 (+SYS) is the bare output of U1 (BQ24074RGTR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+   "source": "check_backfeed",
+   "items": [
+    {
+     "msg": "J3 pin 3 (+SYS) is the bare output of U1 (BQ24074RGTR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+     "pos": null
+    }
+   ],
+   "kind": "regulator_output_on_connector",
+   "pin": "3",
+   "signals": [
+    "/EN",
+    "/LBO"
+   ]
+  },
+  {
+   "check": "check_backfeed",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "+5V",
+   "refs": [
+    "J3",
+    "U2"
+   ],
+   "msg": "J3 pin 4 (+5V) is the bare output of U2 (TPS61023DRLR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+   "source": "check_backfeed",
+   "items": [
+    {
+     "msg": "J3 pin 4 (+5V) is the bare output of U2 (TPS61023DRLR), on a connector that also carries EN, LBO. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+     "pos": null
+    }
+   ],
+   "kind": "regulator_output_on_connector",
+   "pin": "4",
+   "signals": [
+    "/EN",
+    "/LBO"
+   ]
+  },
+  {
+   "check": "check_body_clash",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [
+    "J1",
+    "J2",
+    "J3",
+    "J4"
+   ],
+   "msg": "No readable 3D model. J1 J2 J3 J4: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+   "source": "check_body_clash",
+   "items": [
+    {
+     "msg": "No readable 3D model. J1 J2 J3 J4: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+     "pos": null
+    }
+   ],
+   "kind": "body_unjudged"
+  },
+  {
+   "check": "check_dru_probe",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_SW\" gave no DRC hit with track_width min 11.4569 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+   "source": "check_dru_probe",
+   "items": [
+    {
+     "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_SW\" gave no DRC hit with track_width min 11.4569 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+     "pos": null
+    }
+   ],
+   "kind": "rule_cannot_fire",
+   "rule": "aiee_pwr_width_SW"
+  },
+  {
+   "check": "check_dru_probe",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 11.24 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+   "source": "check_dru_probe",
+   "items": [
+    {
+     "msg": "PCB-0021-A_lipo-boost.kicad_dru: rule \"aiee_pwr_width_GND\" gave no DRC hit with track_width min 11.24 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
+     "pos": null
+    }
+   ],
+   "kind": "rule_cannot_fire",
+   "rule": "aiee_pwr_width_GND"
+  },
+  {
+   "check": "check_esd",
+   "severity": "warning",
+   "pos": [
+    59.74,
+    34.1
+   ],
+   "layer": null,
+   "net": "/LBO",
+   "refs": [
+    "J3",
+    "U2",
+    "U3"
+   ],
+   "msg": "J3: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: LBO (pin 5, U3), EN (pin 6, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+   "source": "check_esd",
+   "items": [
+    {
+     "msg": "J3: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: LBO (pin 5, U3), EN (pin 6, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+     "pos": [
+      59.74,
+      34.1
+     ]
+    }
+   ],
+   "kind": "esd_header_unclamped",
+   "nets": [
+    "/LBO",
+    "/EN"
+   ]
+  },
+  {
+   "check": "mate_pins",
+   "severity": "warning",
+   "pos": [
+    49.58,
+    34.1
+   ],
+   "layer": null,
+   "net": "GND",
+   "refs": [
+    "J3"
+   ],
+   "msg": "J3 (HDR-TH_7P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (VBAT): a rail shorted to ground; pin 2 (VBAT) on pin 3 (+SYS): two rails tied together; pin 3 (+SYS) on pin 4 (+5V): two rails tied together. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+   "source": "check_mate_pins",
+   "items": [
+    {
+     "msg": "J3 (HDR-TH_7P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (VBAT): a rail shorted to ground; pin 2 (VBAT) on pin 3 (+SYS): two rails tied together; pin 3 (+SYS) on pin 4 (+5V): two rails tied together. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+     "pos": [
+      49.58,
+      34.1
+     ]
+    }
+   ],
+   "kind": "mate_shift_hazard",
+   "connector": "J3",
+   "pairs": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  },
+  {
+   "check": "check_power_path",
+   "severity": "warning",
+   "pos": null,
+   "layer": null,
+   "net": "VBAT",
+   "refs": [
+    "J2",
+    "U3"
+   ],
+   "msg": "J2 (power input, VBAT) reaches U3 (and 1 more) with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J2, or waive it with the limit the source has",
+   "source": "check_power_path",
+   "items": [
+    {
+     "msg": "J2 (power input, VBAT) reaches U3 (and 1 more) with no fuse, PTC, eFuse or current-limited switch in series: a short is fed with all the source can give. Put one next to J2, or waive it with the limit the source has",
+     "pos": null
+    }
+   ],
+   "kind": "input_unfused",
+   "why": "supply net",
+   "unprotected": [
+    "J3",
+    "U3"
+   ],
+   "protectors": [
+    "U1"
+   ]
   }
  ],
  "report_schema": 1,
  "checker_version": 1,
- "generated_at": "2026-10-01T13:31:33+00:00",
+ "generated_at": "2026-12-27T16:04:29+00:00",
  "input": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.kicad_pcb",
- "input_digest": "sexpr_no_uuid:16fc68bbdea3bbefc7725dc4f92cfdd66ffe4cf46e38d1cf6a5ed945812e7f5f"
+ "input_digest": "sexpr_no_uuid:9bfa1bdac8940d42fe516890fd8f5c2f9667955e3c52e277a71aa3cb0479a00f",
+ "constraints_digest": "json_canonical:d0fb3140b29f42e7d3070f5d3452c55b54cdd45f95f7e5e5d13f67f5e54d0d64",
+ "netlist": {
+  "source": "given",
+  "path": "PCB-0021-A_lipo-boost/kicad/PCB-0021-A_lipo-boost.net"
+ }
 }

@@ -6,7 +6,7 @@ A small 2-layer board that runs a 5 V / 1 A USB gadget from a single-cell LiPo a
 ## 2. Interfaces
 - USB input: USB micro-B receptacle (see Answers Q1), 5 V charge input only, no data.
 - Battery: JST-PH 2-pin, 1S LiPo, polarity per Adafruit/JST-PH convention (see Answers Q3).
-- Output: USB-A receptacle, 5 V / 1 A, power only (D+/D- left unconnected or shorted per Answers Q9).
+- Output: USB-A receptacle, 5 V / 1 A, power only (D+/D- joined, Answers Q8).
 - EN input: 2-pin header or pad; pulling low turns the 5 V output off.
 - LEDs: charge (CHG), done (DONE), low-battery (LBO).
 
@@ -52,6 +52,6 @@ All PROVISIONAL (delegate answers, owner not asked).
 5. Low-battery LED lights at about 3.2 V cell. PROVISIONAL.
 6. NTC: optional and absent (charger temperature pin tied to a fixed resistor/divider as in the reference). PROVISIONAL.
 7. EN: active-high, pulled up on board so output is on by default; pull to GND turns it off. PROVISIONAL.
-8. USB-A D+/D-: left floating, power only. PROVISIONAL.
+8. USB-A D+/D-: joined by R12 (0 Ohm), so a phone sees a charger and takes more than 0.5 A. No data. PROVISIONAL.
 9. Output current: 1 A rated; boost limit about 2 A; no extra eFuse. PROVISIONAL.
 10. Mounting holes: none. PROVISIONAL.

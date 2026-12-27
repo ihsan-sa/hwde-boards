@@ -1,0 +1,52 @@
+* u1_plug: how high VBAT jumps when a charged cell is plugged into J2
+* covers: U1 C3 J2
+* source netlist: kicad/PCB-0021-A_lipo-boost.net
+* rename map: vb1 to vb3 = VBAT with C3 as printed, vl1 to vl3 = VBAT with C3 20 % low, 0 = GND
+*
+* The cell's leads and C3 ring when the plug makes contact. U1's BAT pin takes 5 V at most
+* (SLUS810N p.10).
+* Cell: 4.2 V behind the resistance of cell, protection board, leads and plug together, and the
+*   leads' inductance (about 1 uH per metre of lead pair). Three of them:
+*   1  0.08 Ohm, 0.1 uH   a strong cell on 10 cm of lead
+*   2  0.10 Ohm, 0.1 uH   a usual 1 to 2 Ah cell on 10 cm
+*   3  0.15 Ohm, 0.3 uH   a small cell on 30 cm
+*   These are our estimates. No cell was measured.
+* C3 loses capacitance as it charges: C = C3 / (1 + (V/6.161)^2), so 15 uF is left at 4.2 V. The
+*   curve is a general one for a 22 uF 25 V X5R in 0805. Samsung's own curve wasn't available.
+*   4 mOhm in series.
+* C2 and C10 behind U1 take a part of the surge in a real board. They are left out, so this
+*   reads high.
+* A plain Runge-Kutta calculation of the same circuit gives 4.86, 4.49 and 4.75 V, and with C3
+* 20 % low 5.10, 4.67 and 4.97 V.
+*
+* Wrong values, tried: 10 uF at C3 (aC3 = 9.139 V) gives 5.44, 5.01 and 5.32 V, and 5.67, 5.23 and
+* 5.55 V when it is 20 % low.
+* With ngspice's usual options the run stops at 37 us ("timestep too small"). The .options line
+* below is what gets it through.
+.options rshunt=1e9 method=gear reltol=1e-4 abstol=1e-9 chgtol=1e-12
+.param C3=22u aC3=6.161
+
+.subckt PLUG cell vbat r=0.1 l=0.1u k=1
+Rw cell x {r}
+Lw x vbat {l}
+Resr vbat y 4m
+Cc3 y 0 Q='k*C3*aC3*atan(v(y)/aC3)'
+.ends
+Vcell cell 0 PWL(0 0 1u 0 1.001u 4.2)
+X1 cell vb1 PLUG r=0.08 l=0.1u
+X2 cell vb2 PLUG r=0.10 l=0.1u
+X3 cell vb3 PLUG r=0.15 l=0.3u
+X4 cell vl1 PLUG r=0.08 l=0.1u k=0.8
+X5 cell vl2 PLUG r=0.10 l=0.1u k=0.8
+X6 cell vl3 PLUG r=0.15 l=0.3u k=0.8
+
+.tran 2n 60u 0 2n
+.meas tran pk1 MAX v(vb1)
+.meas tran pk2 MAX v(vb2)
+.meas tran pk3 MAX v(vb3)
+.meas tran pk1_low MAX v(vl1)
+.meas tran pk2_low MAX v(vl2)
+.meas tran pk3_low MAX v(vl3)
+.meas tran pk param='max(pk2_low,pk3_low)'
+.meas tran v_end FIND v(vb3) AT=59u
+.end

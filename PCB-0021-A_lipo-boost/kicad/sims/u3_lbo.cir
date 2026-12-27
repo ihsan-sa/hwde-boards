@@ -1,0 +1,52 @@
+* u3_lbo: at which cell voltage the red low-battery LED turns on and off, and how much it gets
+* covers: U3 D3 R7
+* source netlist: kicad/PCB-0021-A_lipo-boost.net
+* rename map: vbat = VBAT, s1 to s3 = +SYS, o1 to o3 = /LBO, a1 to a3 = /LB_A, 0 = GND
+*
+* U3 pulls /LBO down below 3.3 V +-2 % and lets go 5 % higher (MSXC61C datasheet p.6).
+*   It sinks 13 mA typical at 0.5 V with 3 V on its input (same page), so 38 Ohm. The sheet gives
+*   no minimum: 77 Ohm, half that current, is used here.
+* D3 is 1.8 to 2.4 V at 20 mA (KT-0603R datasheet p.3).
+* The cell goes from 4.2 V down to 2.9 V and back up, slowly. Three boards:
+*   1  U3 trips low,  D3 at 2.4 V, 5 V output fully loaded: +SYS is 0.2 V under the cell
+*   2  U3 trips high, D3 at 1.8 V, no load: +SYS is the cell's voltage
+*   3  as 2, but on USB: +SYS is 4.5 V (SLUS810N p.12)
+* The LED counts as lit from 0.2 mA.
+*
+* Wrong values, tried: U3 in its 3.0 V version turns the LED on at 2.94 V, in its 3.6 V version at up
+* to 3.67 V. 10k at R7 leaves the LED 0.08 mA.
+.options rshunt=1e12 method=gear
+.param R7=1k
+
+.subckt LOWBAT vbat sys o a vdf=3.3 vf=2.0 ron=38
+R7 sys a {R7}
+D3 a o DR
+S1 o 0 0 vbat SU
+.model SU SW(VT={-1.025*vdf} VH={0.025*vdf} RON={ron} ROFF=1e9)
+.model DR D(IS={20m*exp(-(vf-0.1)/0.05173)} N=2 RS=5)
+.ends
+Vbat vbat 0 PWL(0 4.2 1 2.9 2 4.2 2.1 4.2)
+Es1 s1 0 vbat 0 1
+Vdrop s1 s1x 0.2
+Es2 s2 0 vbat 0 1
+Vs3 s3 0 DC 4.5
+X1 vbat s1x o1 a1 LOWBAT vdf={3.3*0.98} vf=2.4 ron=77
+X2 vbat s2 o2 a2 LOWBAT vdf={3.3*1.02} vf=1.8
+X3 vbat s3 o3 a3 LOWBAT vdf={3.3*1.02} vf=1.8
+* the LEDs' currents in mA
+B1 i1 0 V=(v(s1x)-v(a1))/{R7}*1000
+B2 i2 0 V=(v(s2)-v(a2))/{R7}*1000
+B3 i3 0 V=(v(s3)-v(a3))/{R7}*1000
+
+.tran 0.2m 2.1 0 0.2m
+.meas tran on_lo FIND v(vbat) WHEN v(i1)=0.2 RISE=1
+.meas tran on_hi FIND v(vbat) WHEN v(i2)=0.2 RISE=1
+.meas tran off_lo FIND v(vbat) WHEN v(i1)=0.2 FALL=1
+.meas tran off_hi FIND v(vbat) WHEN v(i2)=0.2 FALL=1
+.meas tran dim FIND v(i1) WHEN v(vbat)=3.0 FALL=1
+.meas tran bright MAX v(i3)
+.meas tran lbo_low MAX v(o3) FROM=0.95 TO=1.05
+.meas tran dark1 MAX v(i1) FROM=0 TO=0.4
+.meas tran dark3 MAX v(i3) FROM=0 TO=0.4
+.meas tran dark param='max(dark1,dark3)'
+.end
