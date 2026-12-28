@@ -1,12 +1,1555 @@
 {
  "script": "bom_cpl",
- "status": "pass",
- "board": "g0-sense.kicad_pcb",
+ "status": "violations",
+ "board": "PCB-0015-A_g0-sense.kicad_pcb",
  "n_parts": 26,
  "n_placed": 24,
- "bom": "boards/g0-sense/fab/BOM.csv",
- "bom_full": "boards/g0-sense/fab/BOM-full.csv",
- "cpl": "boards/g0-sense/fab/CPL.csv",
+ "bom": "fab/BOM.csv",
+ "bom_full": "fab/BOM-full.csv",
+ "cpl": "fab/CPL.csv",
+ "prebuy": "fab/prebuy.csv",
+ "build_qty": 5,
+ "distributor_boms": {
+  "digikey": "fab/PCB-0015-A_g0-sense_BOM_digikey.csv",
+  "mouser": "fab/PCB-0015-A_g0-sense_BOM_mouser.csv",
+  "cost": "fab/PCB-0015-A_g0-sense_BOM_cost.json",
+  "boards": 1,
+  "lines": 20,
+  "priced": {
+   "digikey": true,
+   "mouser": false
+  },
+  "missing_mpn": [],
+  "no_stock": [
+   {
+    "mpn": "CL10A475KO8NNNC",
+    "refs": [
+     "C11"
+    ],
+    "value": "4.7uF 16V X5R",
+    "qty": 1,
+    "stock": {
+     "digikey": 0
+    }
+   },
+   {
+    "mpn": "KT-0603R",
+    "refs": [
+     "D2"
+    ],
+    "value": "Red LED",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "KT-0805G",
+    "refs": [
+     "D10"
+    ],
+    "value": "Green 0805",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "BSMD0805-075-16V",
+    "refs": [
+     "F1"
+    ],
+    "value": "PTC 750mA 16V",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "TYPE-C-31-M-12",
+    "refs": [
+     "J1"
+    ],
+    "value": "TYPE-C-31-M-12",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "0603WAF5101T5E",
+    "refs": [
+     "R1",
+     "R2"
+    ],
+    "value": "5.1k 1%",
+    "qty": 2,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "0603WAF6800T5E",
+    "refs": [
+     "R3"
+    ],
+    "value": "680R 1%",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "0603WAF1501T5E",
+    "refs": [
+     "R10",
+     "R11"
+    ],
+    "value": "1.5k",
+    "qty": 2,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "0603WAF1000T5E",
+    "refs": [
+     "R12"
+    ],
+    "value": "100R",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "0603WAF1002T5E",
+    "refs": [
+     "R13"
+    ],
+    "value": "10k",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "TS-1187A-B-A-B",
+    "refs": [
+     "SW1"
+    ],
+    "value": "Tactile button",
+    "qty": 1,
+    "stock": {
+     "digikey": null
+    }
+   },
+   {
+    "mpn": "HX PZ2.54-1x4P ZZ",
+    "refs": [
+     "J3",
+     "J4"
+    ],
+    "value": "1x4 2.54mm THT (DNP)",
+    "qty": 2,
+    "stock": {
+     "digikey": null
+    }
+   }
+  ],
+  "warnings": [
+   "digikey: KT-0603R (D2) not priced: no match",
+   "digikey: KT-0805G (D10) not priced: no match",
+   "digikey: BSMD0805-075-16V (F1) not priced: no match",
+   "digikey: TYPE-C-31-M-12 (J1) not priced: no match",
+   "digikey: 0603WAF5101T5E (R1,R2) not priced: no match",
+   "digikey: 0603WAF6800T5E (R3) not priced: no match",
+   "digikey: 0603WAF1501T5E (R10,R11) not priced: no match",
+   "digikey: 0603WAF1000T5E (R12) not priced: no match",
+   "digikey: 0603WAF1002T5E (R13) not priced: no match",
+   "digikey: TS-1187A-B-A-B (SW1) not priced: no match",
+   "digikey: HX PZ2.54-1x4P ZZ (J3,J4) not priced: no match",
+   "mouser: prices not looked up (no HWDE_MOUSER_API_KEY)",
+   "no in-stock Digi-Key offer at the build quantity, so a substitute may be forced; review it before release: CL10A475KO8NNNC (C11, 4.7uF 16V X5R, 1 needed); KT-0603R (D2, Red LED, 1 needed); KT-0805G (D10, Green 0805, 1 needed); BSMD0805-075-16V (F1, PTC 750mA 16V, 1 needed); TYPE-C-31-M-12 (J1, TYPE-C-31-M-12, 1 needed); 0603WAF5101T5E (R1,R2, 5.1k 1%, 2 needed); 0603WAF6800T5E (R3, 680R 1%, 1 needed); 0603WAF1501T5E (R10,R11, 1.5k, 2 needed); 0603WAF1000T5E (R12, 100R, 1 needed); 0603WAF1002T5E (R13, 10k, 1 needed); TS-1187A-B-A-B (SW1, Tactile button, 1 needed); HX PZ2.54-1x4P ZZ (J3,J4, 1x4 2.54mm THT (DNP), 2 needed)"
+  ]
+ },
+ "assembly_drawing": {
+  "status": "pass",
+  "path": "fab/PCB-0015-A_g0-sense_assembly.pdf",
+  "pages": 2,
+  "sides": [
+   "F"
+  ],
+  "counts": {
+   "smt_placed": 24,
+   "hand_install": 2
+  },
+  "by_hand": [
+   "J3",
+   "J4"
+  ],
+  "dnp": [],
+  "polarity_unknown": [
+   "D1"
+  ]
+ },
+ "stock": {
+  "status": "global_sourcing",
+  "boards": 5,
+  "checked_at": "2026-12-28T02:59:31+00:00",
+  "counts": {
+   "ok": 18,
+   "global_sourcing": 1
+  },
+  "rows": [
+   {
+    "lcsc": "C14663",
+    "need": 20,
+    "mpn": "CC0603KRX7R9BB104",
+    "value": "100nF 50V X7R",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C14663",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "YAGEO",
+     "library": "basic",
+     "stock": 34714217,
+     "can_sell": 16551969,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0042
+      },
+      {
+       "qty": 1000,
+       "price": 0.0033
+      },
+      {
+       "qty": 4000,
+       "price": 0.0027
+      },
+      {
+       "qty": 8000,
+       "price": 0.0024
+      },
+      {
+       "qty": 48000,
+       "price": 0.0021
+      },
+      {
+       "qty": 100000,
+       "price": 0.002
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C14663",
+     "attrition": 15,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C14663",
+     "model": "CC0603KRX7R9BB104",
+     "brand": "YAGEO",
+     "stock": 4990500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CC0603KRX7R9BB104 vs JLC model CC0603KRX7R9BB104"
+    },
+    "available": 16551969,
+    "status": "ok",
+    "why": "16551969 available at JLC, need 20; BOM MPN CC0603KRX7R9BB104 vs JLC model CC0603KRX7R9BB104",
+    "refs": [
+     "C1",
+     "C10",
+     "C12",
+     "C13"
+    ],
+    "comment": "100nF 50V X7R"
+   },
+   {
+    "lcsc": "C15850",
+    "need": 5,
+    "mpn": "CL21A106KAYNNNE",
+    "value": "10uF 25V X5R",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C15850",
+     "model": "CL21A106KAYNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "basic",
+     "stock": 9552076,
+     "can_sell": 7584585,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0805",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0221
+      },
+      {
+       "qty": 200,
+       "price": 0.0167
+      },
+      {
+       "qty": 600,
+       "price": 0.0142
+      },
+      {
+       "qty": 2000,
+       "price": 0.0124
+      },
+      {
+       "qty": 10000,
+       "price": 0.0117
+      },
+      {
+       "qty": 20000,
+       "price": 0.0112
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C15850",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C15850",
+     "model": "CL21A106KAYNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 1906100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL21A106KAYNNNE vs JLC model CL21A106KAYNNNE"
+    },
+    "available": 7584585,
+    "status": "ok",
+    "why": "7584585 available at JLC, need 5; BOM MPN CL21A106KAYNNNE vs JLC model CL21A106KAYNNNE",
+    "refs": [
+     "C2"
+    ],
+    "comment": "10uF 25V X5R"
+   },
+   {
+    "lcsc": "C122643",
+    "need": 5,
+    "mpn": "CA45-A010K226T",
+    "value": "22uF 10V tantalum",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C122643",
+     "model": "CA45-A010K226T",
+     "brand": "Hunan Xiangyee in S&T",
+     "library": "extended",
+     "stock": 113382,
+     "can_sell": 113078,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+125\u2103 10V 22uF 3\u03a9@100kHz \u00b110% CASE-A-3216-16(mm) Tantalum Capacitors ROHS",
+     "package": "CASE-A-3216-16(mm)",
+     "type": "Tantalum Capacitors",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.1166
+      },
+      {
+       "qty": 50,
+       "price": 0.0938
+      },
+      {
+       "qty": 150,
+       "price": 0.0821
+      },
+      {
+       "qty": 500,
+       "price": 0.0724
+      },
+      {
+       "qty": 2000,
+       "price": 0.0633
+      },
+      {
+       "qty": 4000,
+       "price": 0.061
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C122643",
+     "attrition": 4,
+     "least_placed": 5
+    },
+    "lcsc_record": {
+     "code": "C122643",
+     "model": "CA45-A010K226T",
+     "brand": "Xiangyee",
+     "stock": 113380
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CA45-A010K226T vs JLC model CA45-A010K226T"
+    },
+    "available": 113078,
+    "status": "ok",
+    "why": "113078 available at JLC, need 5; BOM MPN CA45-A010K226T vs JLC model CA45-A010K226T",
+    "refs": [
+     "C3"
+    ],
+    "comment": "22uF 10V tantalum"
+   },
+   {
+    "lcsc": "C19666",
+    "need": 5,
+    "mpn": "CL10A475KO8NNNC",
+    "value": "4.7uF 16V X5R",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C19666",
+     "model": "CL10A475KO8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "library": "basic",
+     "stock": 3548933,
+     "can_sell": 2740747,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "16V 4.7uF X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS",
+     "package": "0603",
+     "type": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0114
+      },
+      {
+       "qty": 100,
+       "price": 0.0085
+      },
+      {
+       "qty": 300,
+       "price": 0.0073
+      },
+      {
+       "qty": 1000,
+       "price": 0.0064
+      },
+      {
+       "qty": 4000,
+       "price": 0.006
+      },
+      {
+       "qty": 8000,
+       "price": 0.0057
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C19666",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C19666",
+     "model": "CL10A475KO8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "stock": 364790
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN CL10A475KO8NNNC vs JLC model CL10A475KO8NNNC"
+    },
+    "available": 2740747,
+    "status": "ok",
+    "why": "2740747 available at JLC, need 5; BOM MPN CL10A475KO8NNNC vs JLC model CL10A475KO8NNNC",
+    "refs": [
+     "C11"
+    ],
+    "comment": "4.7uF 16V X5R"
+   },
+   {
+    "lcsc": "C284108",
+    "need": 5,
+    "mpn": "SMF5.0A",
+    "value": "SMF5.0A TVS 5V",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [
+     "JLC also lists C1509112, C151296, C169426, C193402, C2683631, C2688145, C2758488, C2759874, C2761010, C2836403, C2857263, C2905637, C2980403, C2985630, C320547, C399280, C541699, C707993, C726891, C908213, C920173 as SMF5.0A: its BOM review may match by MPN, so check it shows C284108"
+    ],
+    "jlc": {
+     "code": "C284108",
+     "model": "SMF5.0A",
+     "brand": "DOWO",
+     "library": "extended",
+     "stock": 183510,
+     "can_sell": 182540,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+150\u2103 1kW@8/20us 21.74A 400uA 5V 6.4V 9.2V TVS Unidirectional SOD-123 ESD and Surge Protection (TVS/ESD) ROHS",
+     "package": "SOD-123",
+     "type": "ESD and Surge Protection (TVS/ESD)",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0193
+      },
+      {
+       "qty": 200,
+       "price": 0.0167
+      },
+      {
+       "qty": 600,
+       "price": 0.0153
+      },
+      {
+       "qty": 3000,
+       "price": 0.0146
+      },
+      {
+       "qty": 9000,
+       "price": 0.0138
+      },
+      {
+       "qty": 21000,
+       "price": 0.0134
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C284108",
+     "attrition": 8,
+     "least_placed": 15
+    },
+    "lcsc_record": {
+     "code": "C284108",
+     "model": "SMF5.0A",
+     "brand": "DOWO",
+     "stock": 183500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN SMF5.0A vs JLC model SMF5.0A"
+    },
+    "available": 182540,
+    "status": "ok",
+    "why": "182540 available at JLC, need 5; BOM MPN SMF5.0A vs JLC model SMF5.0A",
+    "refs": [
+     "D1"
+    ],
+    "comment": "SMF5.0A TVS 5V"
+   },
+   {
+    "lcsc": "C2286",
+    "need": 5,
+    "mpn": "KT-0603R",
+    "value": "Red LED",
+    "checked_at": "2026-12-28T02:59:27+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2286",
+     "model": "KT-0603R",
+     "brand": "Hubei KENTO Elec",
+     "library": "basic",
+     "stock": 8806697,
+     "can_sell": 8137357,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS",
+     "package": "0603",
+     "type": "LED Indication - Discrete",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0077
+      },
+      {
+       "qty": 1000,
+       "price": 0.0059
+      },
+      {
+       "qty": 4000,
+       "price": 0.0046
+      },
+      {
+       "qty": 8000,
+       "price": 0.004
+      },
+      {
+       "qty": 48000,
+       "price": 0.0037
+      },
+      {
+       "qty": 100000,
+       "price": 0.0036
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C2286",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C2286",
+     "model": "KT-0603R",
+     "brand": "Hubei KENTO Elec",
+     "stock": 6189700
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN KT-0603R vs JLC model KT-0603R"
+    },
+    "available": 8137357,
+    "status": "ok",
+    "why": "8137357 available at JLC, need 5; BOM MPN KT-0603R vs JLC model KT-0603R",
+    "refs": [
+     "D2"
+    ],
+    "comment": "Red LED"
+   },
+   {
+    "lcsc": "C2297",
+    "need": 5,
+    "mpn": "KT-0805G",
+    "value": "Green 0805",
+    "checked_at": "2026-12-28T02:59:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C2297",
+     "model": "KT-0805G",
+     "brand": "Hubei KENTO Elec",
+     "library": "basic",
+     "stock": 3063749,
+     "can_sell": 2836233,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 100mW 120\u00b0 2.6V~3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0805 LED Indication - Discrete ROHS",
+     "package": "0805",
+     "type": "LED Indication - Discrete",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0164
+      },
+      {
+       "qty": 500,
+       "price": 0.0127
+      },
+      {
+       "qty": 3000,
+       "price": 0.0101
+      },
+      {
+       "qty": 6000,
+       "price": 0.0089
+      },
+      {
+       "qty": 24000,
+       "price": 0.0084
+      },
+      {
+       "qty": 51000,
+       "price": 0.0081
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C2297",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C2297",
+     "model": "KT-0805G",
+     "brand": "Hubei KENTO Elec",
+     "stock": 2192500
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN KT-0805G vs JLC model KT-0805G"
+    },
+    "available": 2836233,
+    "status": "ok",
+    "why": "2836233 available at JLC, need 5; BOM MPN KT-0805G vs JLC model KT-0805G",
+    "refs": [
+     "D10"
+    ],
+    "comment": "Green 0805"
+   },
+   {
+    "lcsc": "C976303",
+    "need": 5,
+    "mpn": "BSMD0805-075-16V",
+    "value": "PTC 750mA 16V",
+    "checked_at": "2026-12-28T02:59:28+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C976303",
+     "model": "BSMD0805-075-16V",
+     "brand": "BHFUSE",
+     "library": "extended",
+     "stock": 40924,
+     "can_sell": 40852,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 1.1mm 1.5A 1.5mm 16V 2.2mm 385m\u03a9 40A 600mW 70m\u03a9 750mA 8s 0805 Resettable Fuses ROHS",
+     "package": "0805",
+     "type": "Resettable Fuses",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0594
+      },
+      {
+       "qty": 100,
+       "price": 0.046
+      },
+      {
+       "qty": 300,
+       "price": 0.0391
+      },
+      {
+       "qty": 1000,
+       "price": 0.0342
+      },
+      {
+       "qty": 4000,
+       "price": 0.0301
+      },
+      {
+       "qty": 8000,
+       "price": 0.028
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C976303",
+     "attrition": 4,
+     "least_placed": 5
+    },
+    "lcsc_record": {
+     "code": "C976303",
+     "model": "BSMD0805-075-16V",
+     "brand": "BHFUSE",
+     "stock": 40920
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN BSMD0805-075-16V vs JLC model BSMD0805-075-16V"
+    },
+    "available": 40852,
+    "status": "ok",
+    "why": "40852 available at JLC, need 5; BOM MPN BSMD0805-075-16V vs JLC model BSMD0805-075-16V",
+    "refs": [
+     "F1"
+    ],
+    "comment": "PTC 750mA 16V"
+   },
+   {
+    "lcsc": "C165948",
+    "need": 5,
+    "mpn": "TYPE-C-31-M-12",
+    "value": "TYPE-C-31-M-12",
+    "checked_at": "2026-12-28T02:59:28+00:00",
+    "notes": [
+     "JLC also lists C9900091786 as TYPE-C-31-M-12: its BOM review may match by MPN, so check it shows C165948"
+    ],
+    "jlc": {
+     "code": "C165948",
+     "model": "TYPE-C-31-M-12",
+     "brand": "Korean Hroparts Elec",
+     "library": "extended",
+     "stock": 174946,
+     "can_sell": 156559,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-30\u2103~+80\u2103 1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors ROHS",
+     "package": "SMD",
+     "type": "USB Connectors",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.1867
+      },
+      {
+       "qty": 50,
+       "price": 0.1474
+      },
+      {
+       "qty": 150,
+       "price": 0.1282
+      },
+      {
+       "qty": 1000,
+       "price": 0.104
+      },
+      {
+       "qty": 2000,
+       "price": 0.0992
+      },
+      {
+       "qty": 5000,
+       "price": 0.0965
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C165948",
+     "attrition": 0,
+     "least_placed": 2
+    },
+    "lcsc_record": {
+     "code": "C165948",
+     "model": "TYPE-C-31-M-12",
+     "brand": "Korean Hroparts Elec",
+     "stock": 150875
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value TYPE-C-31-M-12 is JLC model TYPE-C-31-M-12"
+    },
+    "available": 156559,
+    "status": "ok",
+    "why": "156559 available at JLC, need 5; BOM value TYPE-C-31-M-12 is JLC model TYPE-C-31-M-12",
+    "refs": [
+     "J1"
+    ],
+    "comment": "TYPE-C-31-M-12"
+   },
+   {
+    "lcsc": "C160404",
+    "need": 5,
+    "mpn": "SM04B-SRSS-TB(LF)(SN)",
+    "value": "Qwiic JST SH 4P",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C160404",
+     "model": "SM04B-SRSS-TB(LF)(SN)",
+     "brand": "JST",
+     "library": "extended",
+     "stock": 69055,
+     "can_sell": 63002,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-25\u2103~+85\u2103 1 1A 1mm 1x4P 2.9mm 4 4.32mm 4P 50V 6mm Auxiliary Solder Pin Copper alloy PA SH Surface Mount, Right Angle Tin UL94V-0 White SMD,P=1mm,\u5367\u8d34 Wire To Board Connector ROHS",
+     "package": "SMD,P=1mm,Surface Mount\uff0cRight Angle",
+     "type": "Wire To Board Connector",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.2272
+      },
+      {
+       "qty": 50,
+       "price": 0.1837
+      },
+      {
+       "qty": 150,
+       "price": 0.1626
+      },
+      {
+       "qty": 500,
+       "price": 0.1437
+      },
+      {
+       "qty": 3000,
+       "price": 0.1347
+      },
+      {
+       "qty": 6000,
+       "price": 0.1316
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C160404",
+     "attrition": 0,
+     "least_placed": 5
+    },
+    "lcsc_record": {
+     "code": "C160404",
+     "model": "SM04B-SRSS-TB(LF)(SN)",
+     "brand": "JST",
+     "stock": 59865
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN SM04B-SRSS-TB(LF)(SN) vs JLC model SM04B-SRSS-TB(LF)(SN)"
+    },
+    "available": 63002,
+    "status": "ok",
+    "why": "63002 available at JLC, need 5; BOM MPN SM04B-SRSS-TB(LF)(SN) vs JLC model SM04B-SRSS-TB(LF)(SN)",
+    "refs": [
+     "J2"
+    ],
+    "comment": "Qwiic JST SH 4P"
+   },
+   {
+    "lcsc": "C23186",
+    "need": 10,
+    "mpn": "0603WAF5101T5E",
+    "value": "5.1k 1%",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23186",
+     "model": "0603WAF5101T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 11612376,
+     "can_sell": 10254278,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 5.1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603",
+     "type": "Chip Resistor - Surface Mount",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0015
+      },
+      {
+       "qty": 1000,
+       "price": 0.0011
+      },
+      {
+       "qty": 5000,
+       "price": 0.0009
+      },
+      {
+       "qty": 10000,
+       "price": 0.0008
+      },
+      {
+       "qty": 50000,
+       "price": 0.0007
+      },
+      {
+       "qty": 50200,
+       "price": 0.0007
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C23186",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C23186",
+     "model": "0603WAF5101T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 6261600
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF5101T5E vs JLC model 0603WAF5101T5E"
+    },
+    "available": 10254278,
+    "status": "ok",
+    "why": "10254278 available at JLC, need 10; BOM MPN 0603WAF5101T5E vs JLC model 0603WAF5101T5E",
+    "refs": [
+     "R1",
+     "R2"
+    ],
+    "comment": "5.1k 1%"
+   },
+   {
+    "lcsc": "C23228",
+    "need": 5,
+    "mpn": "0603WAF6800T5E",
+    "value": "680R 1%",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C23228",
+     "model": "0603WAF6800T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 944730,
+     "can_sell": 730514,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 680\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603",
+     "type": "Chip Resistor - Surface Mount",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0018
+      },
+      {
+       "qty": 1000,
+       "price": 0.0014
+      },
+      {
+       "qty": 5000,
+       "price": 0.0012
+      },
+      {
+       "qty": 10000,
+       "price": 0.001
+      },
+      {
+       "qty": 50000,
+       "price": 0.0009
+      },
+      {
+       "qty": 50200,
+       "price": 0.0009
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C23228",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C23228",
+     "model": "0603WAF6800T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 146100
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF6800T5E vs JLC model 0603WAF6800T5E"
+    },
+    "available": 730514,
+    "status": "ok",
+    "why": "730514 available at JLC, need 5; BOM MPN 0603WAF6800T5E vs JLC model 0603WAF6800T5E",
+    "refs": [
+     "R3"
+    ],
+    "comment": "680R 1%"
+   },
+   {
+    "lcsc": "C22843",
+    "need": 10,
+    "mpn": "0603WAF1501T5E",
+    "value": "1.5k",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C22843",
+     "model": "0603WAF1501T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 1754767,
+     "can_sell": 1393404,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 1.5k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603",
+     "type": "Chip Resistor - Surface Mount",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0015
+      },
+      {
+       "qty": 1000,
+       "price": 0.0012
+      },
+      {
+       "qty": 5000,
+       "price": 0.001
+      },
+      {
+       "qty": 10000,
+       "price": 0.0009
+      },
+      {
+       "qty": 50000,
+       "price": 0.0008
+      },
+      {
+       "qty": 50200,
+       "price": 0.0008
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C22843",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C22843",
+     "model": "0603WAF1501T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 345900
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF1501T5E vs JLC model 0603WAF1501T5E"
+    },
+    "available": 1393404,
+    "status": "ok",
+    "why": "1393404 available at JLC, need 10; BOM MPN 0603WAF1501T5E vs JLC model 0603WAF1501T5E",
+    "refs": [
+     "R10",
+     "R11"
+    ],
+    "comment": "1.5k"
+   },
+   {
+    "lcsc": "C22775",
+    "need": 5,
+    "mpn": "0603WAF1000T5E",
+    "value": "100R",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C22775",
+     "model": "0603WAF1000T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 11229604,
+     "can_sell": 8975552,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 100\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603",
+     "type": "Chip Resistor - Surface Mount",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0014
+      },
+      {
+       "qty": 1000,
+       "price": 0.0011
+      },
+      {
+       "qty": 5000,
+       "price": 0.0009
+      },
+      {
+       "qty": 10000,
+       "price": 0.0007
+      },
+      {
+       "qty": 50000,
+       "price": 0.0006
+      },
+      {
+       "qty": 50200,
+       "price": 0.0006
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C22775",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C22775",
+     "model": "0603WAF1000T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 2386700
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF1000T5E vs JLC model 0603WAF1000T5E"
+    },
+    "available": 8975552,
+    "status": "ok",
+    "why": "8975552 available at JLC, need 5; BOM MPN 0603WAF1000T5E vs JLC model 0603WAF1000T5E",
+    "refs": [
+     "R12"
+    ],
+    "comment": "100R"
+   },
+   {
+    "lcsc": "C25804",
+    "need": 5,
+    "mpn": "0603WAF1002T5E",
+    "value": "10k",
+    "checked_at": "2026-12-28T02:59:29+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C25804",
+     "model": "0603WAF1002T5E",
+     "brand": "UNI-ROYAL(Uniroyal Elec)",
+     "library": "basic",
+     "stock": 53292599,
+     "can_sell": 42707538,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS",
+     "package": "0603",
+     "type": "Chip Resistor - Surface Mount",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0014
+      },
+      {
+       "qty": 1000,
+       "price": 0.0011
+      },
+      {
+       "qty": 5000,
+       "price": 0.0009
+      },
+      {
+       "qty": 10000,
+       "price": 0.0008
+      },
+      {
+       "qty": 50000,
+       "price": 0.0008
+      },
+      {
+       "qty": 50200,
+       "price": 0.0008
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C25804",
+     "attrition": 10,
+     "least_placed": 20
+    },
+    "lcsc_record": {
+     "code": "C25804",
+     "model": "0603WAF1002T5E",
+     "brand": "UNI-ROYAL",
+     "stock": 12108600
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN 0603WAF1002T5E vs JLC model 0603WAF1002T5E"
+    },
+    "available": 42707538,
+    "status": "ok",
+    "why": "42707538 available at JLC, need 5; BOM MPN 0603WAF1002T5E vs JLC model 0603WAF1002T5E",
+    "refs": [
+     "R13"
+    ],
+    "comment": "10k"
+   },
+   {
+    "lcsc": "C318884",
+    "need": 5,
+    "mpn": "TS-1187A-B-A-B",
+    "value": "Tactile button",
+    "checked_at": "2026-12-28T02:59:30+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C318884",
+     "model": "TS-1187A-B-A-B",
+     "brand": "XKB Connection",
+     "library": "basic",
+     "stock": 1105413,
+     "can_sell": 1018524,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-30\u2103~+85\u2103 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS",
+     "package": "SMD-4P,5.1x5.1mm",
+     "type": "Tactile Switches",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.0197
+      },
+      {
+       "qty": 200,
+       "price": 0.0149
+      },
+      {
+       "qty": 600,
+       "price": 0.0129
+      },
+      {
+       "qty": 4000,
+       "price": 0.0111
+      },
+      {
+       "qty": 8000,
+       "price": 0.0105
+      },
+      {
+       "qty": 20000,
+       "price": 0.0101
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C318884",
+     "attrition": 8,
+     "least_placed": 5
+    },
+    "lcsc_record": {
+     "code": "C318884",
+     "model": "TS-1187A-B-A-B",
+     "brand": "XKB Connection",
+     "stock": 776740
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM MPN TS-1187A-B-A-B vs JLC model TS-1187A-B-A-B"
+    },
+    "available": 1018524,
+    "status": "ok",
+    "why": "1018524 available at JLC, need 5; BOM MPN TS-1187A-B-A-B vs JLC model TS-1187A-B-A-B",
+    "refs": [
+     "SW1"
+    ],
+    "comment": "Tactile button"
+   },
+   {
+    "lcsc": "C6186",
+    "need": 5,
+    "mpn": "AMS1117-3.3",
+    "value": "AMS1117-3.3",
+    "checked_at": "2026-12-28T02:59:30+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C6186",
+     "model": "AMS1117-3.3",
+     "brand": "Advanced Monolithic Systems",
+     "library": "basic",
+     "stock": 806110,
+     "can_sell": 678235,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+125\u2103 0.003%Vout 1 1.1V@(800mA) 15V 1A 3.3V 5mA 72dB@(120Hz) Fixed Over Current Protection\u3001Short Circuit Protection\u3001Thermal shutdown Positive SOT-223 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
+     "package": "SOT-223",
+     "type": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 0.201
+      },
+      {
+       "qty": 50,
+       "price": 0.1556
+      },
+      {
+       "qty": 150,
+       "price": 0.1336
+      },
+      {
+       "qty": 500,
+       "price": 0.1138
+      },
+      {
+       "qty": 2500,
+       "price": 0.1082
+      },
+      {
+       "qty": 5000,
+       "price": 0.105
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C6186",
+     "attrition": 0,
+     "least_placed": 2
+    },
+    "lcsc_record": {
+     "code": "C6186",
+     "model": "AMS1117-3.3",
+     "brand": "Advanced Monolithic Systems",
+     "stock": 321095
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value AMS1117-3.3 is JLC model AMS1117-3.3"
+    },
+    "available": 678235,
+    "status": "ok",
+    "why": "678235 available at JLC, need 5; BOM value AMS1117-3.3 is JLC model AMS1117-3.3",
+    "refs": [
+     "U1"
+    ],
+    "comment": "AMS1117-3.3"
+   },
+   {
+    "lcsc": "C724040",
+    "need": 5,
+    "mpn": "STM32G030F6P6",
+    "value": "STM32G030F6P6",
+    "checked_at": "2026-12-28T02:59:30+00:00",
+    "notes": [],
+    "jlc": {
+     "code": "C724040",
+     "model": "STM32G030F6P6",
+     "brand": "STMicroelectronics",
+     "library": "extended",
+     "stock": 605,
+     "can_sell": 24,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 1,
+     "description": "-40\u2103~+85\u2103 12bit 17 2V~3.6V 32 Bit 32KB 64MHz 8KB ARM Cortex-M0+ Built-in+External FLASH TSSOP-20 Microcontrollers (MCU/MPU/SOC) ROHS",
+     "package": "TSSOP-20",
+     "type": "Microcontrollers (MCU/MPU/SOC)",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 1.492
+      },
+      {
+       "qty": 10,
+       "price": 1.3073
+      },
+      {
+       "qty": 30,
+       "price": 1.1341
+      },
+      {
+       "qty": 100,
+       "price": 1.005
+      },
+      {
+       "qty": 500,
+       "price": 0.9511
+      },
+      {
+       "qty": 1000,
+       "price": 0.925
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C724040",
+     "attrition": 0,
+     "least_placed": 0
+    },
+    "lcsc_record": {
+     "code": "C724040",
+     "model": "STM32G030F6P6",
+     "brand": "ST",
+     "stock": 605
+    },
+    "match": {
+     "ok": true,
+     "why": "BOM value STM32G030F6P6 is JLC model STM32G030F6P6"
+    },
+    "available": 24,
+    "status": "ok",
+    "why": "24 available at JLC, need 5; BOM value STM32G030F6P6 is JLC model STM32G030F6P6",
+    "refs": [
+     "U2"
+    ],
+    "comment": "STM32G030F6P6"
+   },
+   {
+    "lcsc": "C2909890",
+    "need": 5,
+    "mpn": "SHT40-AD1B-R2",
+    "value": "SHT40-AD1B-R2",
+    "checked_at": "2026-12-28T02:59:30+00:00",
+    "notes": [
+     "JLC lists 5784 in stock but can sell -2099 (the rest is already promised)",
+     "JLC's minimum purchase is 6 (the build needs 5)",
+     "JLC also lists C9900238977 as SHT40-AD1B-R2: its BOM review may match by MPN, so check it shows C2909890"
+    ],
+    "jlc": {
+     "code": "C2909890",
+     "model": "SHT40-AD1B-R2",
+     "brand": "Sensirion",
+     "library": "extended",
+     "stock": 5784,
+     "can_sell": -2099,
+     "for_sale": true,
+     "no_buy_reason": null,
+     "alternative": null,
+     "min_purchase": 6,
+     "description": "-40\u2103~+125\u2103 0%RH~100%RH 1.08V~3.6V 16bit 400nA Factory calibration\u3001Built-in heater I2C \u00b10.2\u2103 \u00b11.8%RH DFN-4-EP(1.5x1.5) Temperature and Humidity Sensor ROHS",
+     "package": "DFN-4-EP(1.5x1.5)",
+     "type": "Temperature and Humidity Sensor",
+     "price_breaks": [
+      {
+       "qty": 1,
+       "price": 1.6521
+      },
+      {
+       "qty": 10,
+       "price": 1.4479
+      },
+      {
+       "qty": 30,
+       "price": 1.3024
+      },
+      {
+       "qty": 100,
+       "price": 1.1717
+      },
+      {
+       "qty": 500,
+       "price": 1.0639
+      },
+      {
+       "qty": 1000,
+       "price": 1.0393
+      }
+     ],
+     "url": "https://jlcpcb.com/partdetail/C2909890",
+     "attrition": 0,
+     "least_placed": 0
+    },
+    "lcsc_record": null,
+    "match": {
+     "ok": true,
+     "why": "BOM value SHT40-AD1B-R2 is JLC model SHT40-AD1B-R2"
+    },
+    "available": -2099,
+    "status": "global_sourcing",
+    "why": "JLC: JLC can sell -2099 of C2909890 (SHT40-AD1B-R2); the build needs 5; Mouser Electronics holds 63038 (need 5, findchips). JLC Global Sourcing can buy it in for the assembly order (or consign it): 1-3 business days of review, about 9-20 of purchasing, payment within one hour of the quote, and nothing paid can be cancelled or returned",
+    "refs": [
+     "U3"
+    ],
+    "comment": "SHT40-AD1B-R2",
+    "jlc_status": "short",
+    "sourcing": {
+     "best": {
+      "distributor": "Mouser Electronics",
+      "stock": 63038,
+      "authorized": true
+     },
+     "price": [
+      "USD",
+      1.73
+     ],
+     "source": "findchips",
+     "url": "https://www.findchips.com/search/SHT40-AD1B-R2"
+    }
+   }
+  ],
+  "blocking": [],
+  "global_sourcing": [
+   {
+    "lcsc": "C2909890",
+    "mpn": "SHT40-AD1B-R2",
+    "refs": [
+     "U3"
+    ],
+    "status": "global_sourcing",
+    "why": "JLC: JLC can sell -2099 of C2909890 (SHT40-AD1B-R2); the build needs 5; Mouser Electronics holds 63038 (need 5, findchips). JLC Global Sourcing can buy it in for the assembly order (or consign it): 1-3 business days of review, about 9-20 of purchasing, payment within one hour of the quote, and nothing paid can be cancelled or returned"
+   }
+  ],
+  "ledger": null
+ },
  "bom_rows": [
   {
    "Comment": "100nF 50V X7R",
@@ -123,13 +1666,85 @@
    "LCSC": "C2909890"
   }
  ],
+ "prebuy_rows": [
+  {
+   "LCSC": "C122643",
+   "MPN": "CA45-A010K226T",
+   "Comment": "22uF 10V tantalum",
+   "Designator": "C3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C284108",
+   "MPN": "SMF5.0A",
+   "Comment": "SMF5.0A TVS 5V",
+   "Designator": "D1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C976303",
+   "MPN": "BSMD0805-075-16V",
+   "Comment": "PTC 750mA 16V",
+   "Designator": "F1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C165948",
+   "MPN": "TYPE-C-31-M-12",
+   "Comment": "TYPE-C-31-M-12",
+   "Designator": "J1",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C160404",
+   "MPN": "SM04B-SRSS-TB(LF)(SN)",
+   "Comment": "Qwiic JST SH 4P",
+   "Designator": "J2",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C724040",
+   "MPN": "STM32G030F6P6",
+   "Comment": "STM32G030F6P6",
+   "Designator": "U2",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  },
+  {
+   "LCSC": "C2909890",
+   "MPN": "SHT40-AD1B-R2",
+   "Comment": "SHT40-AD1B-R2",
+   "Designator": "U3",
+   "Qty Per Board": "1",
+   "Boards": "5",
+   "Qty To Buy": "5",
+   "Note": "Extended part: JLC's BOM review may show it as idle stock (unselected, qty 0) that has to be bought into your parts inventory before assembly."
+  }
+ ],
  "bom_full_rows": [
   {
    "Comment": "100nF 50V X7R",
    "Designator": "C1,C10,C12,C13",
    "Qty Per Board": "4",
    "Footprint": "C0603",
-   "MPN": "",
+   "MPN": "CC0603KRX7R9BB104",
    "LCSC": "C14663",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -139,7 +1754,7 @@
    "Designator": "C2",
    "Qty Per Board": "1",
    "Footprint": "C0805",
-   "MPN": "",
+   "MPN": "CL21A106KAYNNNE",
    "LCSC": "C15850",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -149,7 +1764,7 @@
    "Designator": "C3",
    "Qty Per Board": "1",
    "Footprint": "CASE-A_3216",
-   "MPN": "",
+   "MPN": "CA45-A010K226T",
    "LCSC": "C122643",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -159,7 +1774,7 @@
    "Designator": "C11",
    "Qty Per Board": "1",
    "Footprint": "C0603",
-   "MPN": "",
+   "MPN": "CL10A475KO8NNNC",
    "LCSC": "C19666",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -169,7 +1784,7 @@
    "Designator": "D1",
    "Qty Per Board": "1",
    "Footprint": "SOD-123_L2.8-W1.8-LS3.7-RD",
-   "MPN": "",
+   "MPN": "SMF5.0A",
    "LCSC": "C284108",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -179,7 +1794,7 @@
    "Designator": "D2",
    "Qty Per Board": "1",
    "Footprint": "LED-SMD_L1.6-W0.8-R-RD",
-   "MPN": "",
+   "MPN": "KT-0603R",
    "LCSC": "C2286",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -189,7 +1804,7 @@
    "Designator": "D10",
    "Qty Per Board": "1",
    "Footprint": "LED0805-R-RD",
-   "MPN": "",
+   "MPN": "KT-0805G",
    "LCSC": "C2297",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -199,7 +1814,7 @@
    "Designator": "F1",
    "Qty Per Board": "1",
    "Footprint": "F0805",
-   "MPN": "",
+   "MPN": "BSMD0805-075-16V",
    "LCSC": "C976303",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -209,7 +1824,7 @@
    "Designator": "J1",
    "Qty Per Board": "1",
    "Footprint": "USB-C_SMD-TYPE-C-31-M-12_1",
-   "MPN": "",
+   "MPN": "TYPE-C-31-M-12",
    "LCSC": "C165948",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -219,7 +1834,7 @@
    "Designator": "J2",
    "Qty Per Board": "1",
    "Footprint": "CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN",
-   "MPN": "",
+   "MPN": "SM04B-SRSS-TB(LF)(SN)",
    "LCSC": "C160404",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -229,7 +1844,7 @@
    "Designator": "R1,R2",
    "Qty Per Board": "2",
    "Footprint": "R0603",
-   "MPN": "",
+   "MPN": "0603WAF5101T5E",
    "LCSC": "C23186",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -239,7 +1854,7 @@
    "Designator": "R3",
    "Qty Per Board": "1",
    "Footprint": "R0603",
-   "MPN": "",
+   "MPN": "0603WAF6800T5E",
    "LCSC": "C23228",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -249,7 +1864,7 @@
    "Designator": "R10,R11",
    "Qty Per Board": "2",
    "Footprint": "R0603",
-   "MPN": "",
+   "MPN": "0603WAF1501T5E",
    "LCSC": "C22843",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -259,7 +1874,7 @@
    "Designator": "R12",
    "Qty Per Board": "1",
    "Footprint": "R0603",
-   "MPN": "",
+   "MPN": "0603WAF1000T5E",
    "LCSC": "C22775",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -269,7 +1884,7 @@
    "Designator": "R13",
    "Qty Per Board": "1",
    "Footprint": "R0603",
-   "MPN": "",
+   "MPN": "0603WAF1002T5E",
    "LCSC": "C25804",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -279,7 +1894,7 @@
    "Designator": "SW1",
    "Qty Per Board": "1",
    "Footprint": "SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5",
-   "MPN": "",
+   "MPN": "TS-1187A-B-A-B",
    "LCSC": "C318884",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -289,7 +1904,7 @@
    "Designator": "U1",
    "Qty Per Board": "1",
    "Footprint": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
-   "MPN": "",
+   "MPN": "AMS1117-3.3",
    "LCSC": "C6186",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -299,7 +1914,7 @@
    "Designator": "U2",
    "Qty Per Board": "1",
    "Footprint": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
-   "MPN": "",
+   "MPN": "STM32G030F6P6",
    "LCSC": "C724040",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -309,7 +1924,7 @@
    "Designator": "U3",
    "Qty Per Board": "1",
    "Footprint": "DFN-4_L1.5-W1.5-P0.8-TL-EP",
-   "MPN": "",
+   "MPN": "SHT40-AD1B-R2",
    "LCSC": "C2909890",
    "Assembly Class": "smt_placed",
    "Instructions": ""
@@ -319,16 +1934,16 @@
    "Designator": "J3,J4",
    "Qty Per Board": "2",
    "Footprint": "HDR-TH_4P-P2.54-V-M",
-   "MPN": "",
+   "MPN": "HX PZ2.54-1x4P ZZ",
    "LCSC": "C32713270",
    "Assembly Class": "hand_install",
    "Instructions": "THT header, not machine-placeable by JLC economy PCBA (SMT-only) - hand-solder after reflow."
   },
   {
-   "Comment": "",
+   "Comment": "MountingHole_2.2mm_M2",
    "Designator": "H1,H2,H3,H4",
    "Qty Per Board": "4",
-   "Footprint": "",
+   "Footprint": "MountingHole_2.2mm_M2",
    "MPN": "",
    "LCSC": "",
    "Assembly Class": "board_feature",
@@ -488,21 +2103,21 @@
    "Mid X": "35.9000",
    "Mid Y": "-44.6000",
    "Layer": "Top",
-   "Rotation": "0.0000"
+   "Rotation": "180.0000"
   },
   {
    "Designator": "U2",
    "Mid X": "37.3500",
    "Mid Y": "-36.5000",
    "Layer": "Top",
-   "Rotation": "180.0000"
+   "Rotation": "270.0000"
   },
   {
    "Designator": "U3",
    "Mid X": "52.6000",
    "Mid Y": "-41.5000",
    "Layer": "Top",
-   "Rotation": "0.0000"
+   "Rotation": "90.0000"
   }
  ],
  "assembly_classes": {
@@ -562,6 +2177,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -571,6 +2187,7 @@
    "correction": 0.0,
    "final_rot": 180.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -580,6 +2197,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -589,6 +2207,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -598,6 +2217,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -607,6 +2227,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -616,6 +2237,7 @@
    "correction": 0.0,
    "final_rot": 180.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -625,6 +2247,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -634,6 +2257,7 @@
    "correction": 0.0,
    "final_rot": 180.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -643,6 +2267,7 @@
    "correction": 0.0,
    "final_rot": 180.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -652,6 +2277,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -661,6 +2287,7 @@
    "correction": 0.0,
    "final_rot": 270.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -670,6 +2297,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -679,6 +2307,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -688,6 +2317,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -697,6 +2327,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -706,6 +2337,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -715,6 +2347,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -724,6 +2357,7 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -733,6 +2367,7 @@
    "correction": 0.0,
    "final_rot": 90.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
@@ -742,37 +2377,46 @@
    "correction": 0.0,
    "final_rot": 0.0,
    "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "U1",
    "package": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
    "base_rot": 180.0,
-   "correction": 180.0,
-   "final_rot": 0.0,
-   "matched": "^SOT-223",
+   "correction": 0.0,
+   "final_rot": 180.0,
+   "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "U2",
    "package": "TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
    "base_rot": -90.0,
-   "correction": 270.0,
-   "final_rot": 180.0,
-   "matched": "^TSSOP-",
+   "correction": 0.0,
+   "final_rot": 270.0,
+   "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   },
   {
    "ref": "U3",
    "package": "DFN-4_L1.5-W1.5-P0.8-TL-EP",
    "base_rot": 90.0,
-   "correction": 270.0,
-   "final_rot": 0.0,
-   "matched": "^DFN-",
+   "correction": 0.0,
+   "final_rot": 90.0,
+   "matched": null,
+   "source": "lcsc_model",
    "layer": "Top"
   }
  ],
- "n_rotation_corrections": 3,
+ "bottom_preview": null,
+ "n_rotation_corrections": 0,
+ "rotation_from_table": [],
+ "easyeda_cache": "parts/easyeda",
+ "model_fetch_failed": [],
+ "easyeda_rate_limited": null,
  "missing_lcsc": [],
  "missing_lcsc_unplaced": [
   "H1",
@@ -784,6 +2428,30 @@
  "off_lcsc": [],
  "unplaced_smt": [],
  "qty_mismatch": [],
- "violations": [],
- "bom_complete": true
+ "attr_mismatch": [],
+ "violations": [
+  {
+   "kind": "bom_stock_global_sourcing",
+   "refs": [
+    "U3"
+   ],
+   "lcsc": "C2909890",
+   "message": "C2909890: JLC: JLC can sell -2099 of C2909890 (SHT40-AD1B-R2); the build needs 5; Mouser Electronics holds 63038 (need 5, findchips). JLC Global Sourcing can buy it in for the assembly order (or consign it): 1-3 business days of review, about 9-20 of purchasing, payment within one hour of the quote, and nothing paid can be cancelled or returned"
+  }
+ ],
+ "warnings": [
+  {
+   "kind": "bom_stock_unchecked",
+   "refs": [
+    "J3",
+    "J4"
+   ],
+   "lcsc": "C32713270",
+   "mpn": "HX PZ2.54-1x4P ZZ",
+   "message": "C32713270 (hand_install): no stock figure checked in the last 30 days - run stock_check.py --workspace (LCSC rows in BOM.csv) or --mpn --bom fab/BOM-full.csv --workspace (the rest)"
+  }
+ ],
+ "bom_complete": true,
+ "castellated_pads": 0,
+ "castellated_refs": []
 }

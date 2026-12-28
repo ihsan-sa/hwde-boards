@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
-%TF.CreationDate,2026-12-27T03:09:12-05:00*%
+%TF.CreationDate,2026-12-27T22:02:13-05:00*%
 %TF.ProjectId,PCB-0007-A_rf-de-20m,5043422d-3030-4303-972d-415f72662d64,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-27 03:09:12*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-27 22:02:13*
 %MOMM*%
 %LPD*%
 G01*
@@ -137,8 +137,8 @@ X24634999Y-47334999D03*
 %TD*%
 D20*
 %TO.C,R201*%
-X25745000Y-50535000D03*
-X30525000Y-50535000D03*
+X25045000Y-50535000D03*
+X29825000Y-50535000D03*
 %TD*%
 D11*
 %TO.C,C304*%

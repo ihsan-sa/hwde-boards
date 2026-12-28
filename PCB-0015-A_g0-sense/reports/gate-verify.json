@@ -1,0 +1,1987 @@
+{
+  "script": "gate",
+  "gate": "verify",
+  "phase": "P8",
+  "tool": "verify",
+  "input": "PCB-0015-A_g0-sense/kicad/PCB-0015-A_g0-sense.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+  "status": "fail",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 46,
+    "by_severity": {
+      "warning": 34,
+      "error": 10,
+      "info": 2
+    },
+    "by_source": {
+      "check_current": 4,
+      "check_decoupling": 3,
+      "check_thermal": 1,
+      "check_route_style": 6,
+      "check_pdn": 1,
+      "check_ratings": 6,
+      "check_backfeed": 2,
+      "check_body_clash": 1,
+      "check_detours": 1,
+      "check_esd": 5,
+      "check_fp_geometry": 2,
+      "check_mate_pins": 4,
+      "check_mounting": 1,
+      "check_wicking": 8,
+      "audit.netlist": 1
+    },
+    "by_check": {
+      "check_return_path": 0,
+      "check_current": 4,
+      "check_decoupling": 3,
+      "check_diffpair": 0,
+      "check_creepage": 0,
+      "check_thermal": 1,
+      "check_silk": 0,
+      "check_route_style": 6,
+      "check_mating": 0,
+      "check_pdn": 1,
+      "check_ratings": 6,
+      "check_amp_input": 0,
+      "check_antenna": 0,
+      "check_backfeed": 2,
+      "check_body_clash": 1,
+      "check_bom_sync": 0,
+      "check_brief": 0,
+      "check_calcs": 0,
+      "check_cap_load": 0,
+      "check_connector_fit": 0,
+      "check_converter": 0,
+      "check_courtyard": 0,
+      "check_crystal": 0,
+      "check_ddr_timing": 0,
+      "check_detours": 1,
+      "check_dru_probe": 0,
+      "check_ep_paste": 0,
+      "check_esd": 5,
+      "check_fp_attr": 0,
+      "check_fp_geometry": 2,
+      "check_fp_package": 0,
+      "check_fw": 0,
+      "check_isolation": 0,
+      "check_keepout": 0,
+      "check_kelvin": 0,
+      "check_ldo_esr": 0,
+      "check_length_groups": 0,
+      "check_mate_pins": 4,
+      "check_model_fit": 0,
+      "check_model_paths": 0,
+      "check_mounting": 1,
+      "check_net_tie": 0,
+      "check_pin_caps": 0,
+      "check_pinouts": 0,
+      "check_power_path": 0,
+      "check_rail_budget": 0,
+      "check_reset_drive": 0,
+      "check_rf_match": 0,
+      "check_si": 0,
+      "check_stackup": 0,
+      "check_straps": 0,
+      "check_surge": 0,
+      "check_testpoints": 0,
+      "check_transformer": 0,
+      "check_usb_phy": 0,
+      "check_via_stubs": 0,
+      "check_vias": 0,
+      "check_wicking": 8,
+      "fp_verify": 0,
+      "mlcc_dcbias": 0,
+      "netlist_audit": 1
+    }
+  },
+  "failing_count": 10,
+  "failing": [
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        42.15,
+        44.6
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "C3",
+        "U1"
+      ],
+      "msg": "C3 (22uF 10V tantalum) reaches U1 pin 2 through 28.3 mm of +3V3 copper and 0 via(s), 9.2 mm in plan (bulk class limit 20.0 mm warn, 20.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C3 (22uF 10V tantalum) reaches U1 pin 2 through 28.3 mm of +3V3 copper and 0 via(s), 9.2 mm in plan (bulk class limit 20.0 mm warn, 20.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+          "pos": [
+            42.15,
+            44.6
+          ]
+        }
+      ],
+      "kind": "decoupler_copper",
+      "cap_class": "bulk",
+      "manhattan_mm": 9.22,
+      "euclid_mm": 9.22,
+      "loop_nh": 7.909,
+      "vias_in_loop": 1,
+      "pin": "U1.2",
+      "copper_mm": 28.2509,
+      "limit_mm": 20.0
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        32.3,
+        35.3
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "C10",
+        "U2"
+      ],
+      "msg": "C10 (100nF 50V X7R) reaches U2 pin 4 through 63.5 mm of +3V3 copper and 1 via(s), 2.4 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C10 (100nF 50V X7R) reaches U2 pin 4 through 63.5 mm of +3V3 copper and 1 via(s), 2.4 mm in plan (mid class limit 10.0 mm warn, 15.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+          "pos": [
+            32.3,
+            35.3
+          ]
+        }
+      ],
+      "kind": "decoupler_copper",
+      "cap_class": "mid",
+      "manhattan_mm": 2.4,
+      "euclid_mm": 2.1911,
+      "loop_nh": 5.3727,
+      "vias_in_loop": 3,
+      "pin": "U2.4",
+      "copper_mm": 63.4766,
+      "limit_mm": 15.0
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        32.3,
+        32.05
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "C11",
+        "U2"
+      ],
+      "msg": "C11 (4.7uF 16V X5R) reaches U2 pin 4 through 59.4 mm of +3V3 copper and 1 via(s), 5.7 mm in plan (bulk class limit 20.0 mm warn, 20.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C11 (4.7uF 16V X5R) reaches U2 pin 4 through 59.4 mm of +3V3 copper and 1 via(s), 5.7 mm in plan (bulk class limit 20.0 mm warn, 20.0 mm error). Fix: route the cap's pad to the pin first, or move the cap to where the rail reaches the pin",
+          "pos": [
+            32.3,
+            32.05
+          ]
+        }
+      ],
+      "kind": "decoupler_copper",
+      "cap_class": "bulk",
+      "manhattan_mm": 5.65,
+      "euclid_mm": 4.098,
+      "loop_nh": 7.6225,
+      "vias_in_loop": 3,
+      "pin": "U2.4",
+      "copper_mm": 59.4026,
+      "limit_mm": 20.0
+    },
+    {
+      "check": "check_thermal",
+      "severity": "error",
+      "pos": [
+        34.415,
+        44.6
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 dissipates 0.51 W through 241 mm2 top + 0 mm2 back +3V3 copper and 0 thermal via(s): ~59 C rise (theta_JA ~115 C/W) > 45 C allowed; add thermal vias into a back-side +3V3 pour",
+      "source": "check_thermal",
+      "items": [
+        {
+          "msg": "U1 dissipates 0.51 W through 241 mm2 top + 0 mm2 back +3V3 copper and 0 thermal via(s): ~59 C rise (theta_JA ~115 C/W) > 45 C allowed; add thermal vias into a back-side +3V3 pour",
+          "pos": [
+            34.415,
+            44.6
+          ]
+        }
+      ],
+      "kind": "thermal_area",
+      "power_w": 0.51,
+      "area_mm2": 249.8845,
+      "theta_ja": 114.7262,
+      "rise_c": 58.5104,
+      "dt_allowed_c": 45.0
+    },
+    {
+      "check": "check_route_style",
+      "severity": "error",
+      "pos": [
+        24.75,
+        47.25
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [],
+      "msg": "16 segment(s) off the 45-degree grid on +3V3 F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "heading 246.8 deg",
+          "pos": [
+            24.75,
+            47.25
+          ],
+          "uuid": "4d926282-6754-4549-bdc8-ad14f818ad30"
+        },
+        {
+          "msg": "heading 296.6 deg",
+          "pos": [
+            26.125,
+            49.0
+          ],
+          "uuid": "9e2d333c-3279-4aed-bf15-97c8815f7a51"
+        },
+        {
+          "msg": "heading 320.2 deg",
+          "pos": [
+            27.75,
+            47.5
+          ],
+          "uuid": "b43598d6-d274-42d5-9059-481729c5b4d0"
+        },
+        {
+          "msg": "heading 351.9 deg",
+          "pos": [
+            30.125,
+            46.125
+          ],
+          "uuid": "13b54b7c-d102-4f7e-8750-880f924a9926"
+        },
+        {
+          "msg": "heading 308.7 deg",
+          "pos": [
+            31.5,
+            45.375
+          ],
+          "uuid": "e173e288-2545-4b56-b52c-72bae7f37523"
+        },
+        {
+          "msg": "heading 174.3 deg",
+          "pos": [
+            32.5,
+            50.5
+          ],
+          "uuid": "9c505782-8839-41ed-ae7c-7937959e6f0a"
+        },
+        {
+          "msg": "heading 330.3 deg",
+          "pos": [
+            32.65,
+            35.1
+          ],
+          "uuid": "e6fff333-24b3-46f2-8955-34d3aa6fe3ba"
+        },
+        {
+          "msg": "heading 219.8 deg",
+          "pos": [
+            32.85,
+            32.325
+          ],
+          "uuid": "b4af6855-e7f7-4ff4-82f9-43aeb6683158"
+        },
+        {
+          "msg": "heading 175.1 deg",
+          "pos": [
+            32.875,
+            50.125
+          ],
+          "uuid": "5649b6af-a838-48b9-9874-1671d1881f26"
+        },
+        {
+          "msg": "heading 170.5 deg",
+          "pos": [
+            38.0,
+            49.625
+          ],
+          "uuid": "d363ff43-ff18-417f-93bb-a1c96eefdc4a"
+        },
+        {
+          "msg": "heading 161.6 deg",
+          "pos": [
+            38.25,
+            49.75
+          ],
+          "uuid": "f5666fdb-c848-4bbd-a805-d4f4882a84aa"
+        },
+        {
+          "msg": "heading 99.5 deg",
+          "pos": [
+            38.875,
+            48.75
+          ],
+          "uuid": "d17b81fa-366e-4bec-89d3-fa2ec59ae739"
+        },
+        {
+          "msg": "heading 167.0 deg",
+          "pos": [
+            46.25,
+            40.1
+          ],
+          "uuid": "fbabd5c1-cb1e-40e6-aed0-530e8d47b698"
+        },
+        {
+          "msg": "heading 198.4 deg",
+          "pos": [
+            46.375,
+            37.875
+          ],
+          "uuid": "2f372578-c60d-4298-b8b5-8cf17098bcbc"
+        },
+        {
+          "msg": "heading 341.6 deg",
+          "pos": [
+            46.375,
+            40.125
+          ],
+          "uuid": "cbabd477-2021-41ac-a5f4-53e4359d8b9a"
+        },
+        {
+          "msg": "heading 275.3 deg",
+          "pos": [
+            53.05,
+            40.285
+          ],
+          "uuid": "f377afd3-f191-4c65-8959-b3570dbbb862"
+        }
+      ],
+      "kind": "route_style",
+      "style": "angle"
+    },
+    {
+      "check": "check_route_style",
+      "severity": "error",
+      "pos": [
+        26.7575,
+        38.1305
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [],
+      "msg": "3 segment(s) off the 45-degree grid on GND F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "heading 328.6 deg",
+          "pos": [
+            26.7575,
+            38.1305
+          ],
+          "uuid": "b8c1b476-98f3-4ab1-b129-ba5724e43196"
+        },
+        {
+          "msg": "heading 31.4 deg",
+          "pos": [
+            26.7575,
+            44.8695
+          ],
+          "uuid": "6a1c9f0f-0e24-4713-9a06-bb13ccc6936d"
+        },
+        {
+          "msg": "heading 72.8 deg",
+          "pos": [
+            52.05,
+            40.335
+          ],
+          "uuid": "1969e58c-1bef-4e74-951f-87116162b3f9"
+        }
+      ],
+      "kind": "route_style",
+      "style": "angle"
+    },
+    {
+      "check": "check_ratings",
+      "severity": "error",
+      "pos": null,
+      "layer": null,
+      "net": "+5V",
+      "refs": [
+        "F1"
+      ],
+      "msg": "F1 (PPTC) holds 0.75 A at 23 C, 0.739 A at 25 C (default 25 C: constraints carry no ambient_c; x0.98, typical Bourns/Littelfuse derating - the part's own table wins), against 1.5 A on +5V (constraints power[]) and VBUS (constraints power[]): it trips in normal running",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "F1 (PPTC) holds 0.75 A at 23 C, 0.739 A at 25 C (default 25 C: constraints carry no ambient_c; x0.98, typical Bourns/Littelfuse derating - the part's own table wins), against 1.5 A on +5V (constraints power[]) and VBUS (constraints power[]): it trips in normal running",
+          "pos": null
+        }
+      ],
+      "kind": "rating_over_current",
+      "limit_a": 0.7385294117647059,
+      "current_a": 1.5,
+      "ambient_c": 25.0
+    },
+    {
+      "check": "check_esd",
+      "severity": "error",
+      "pos": [
+        26.48,
+        40.25
+      ],
+      "layer": null,
+      "net": "/power/CC1",
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1 pin A5 (/power/CC1) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin A5 (/power/CC1) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+          "pos": [
+            26.48,
+            40.25
+          ]
+        }
+      ],
+      "kind": "esd_unclamped",
+      "power": false
+    },
+    {
+      "check": "check_esd",
+      "severity": "error",
+      "pos": [
+        26.48,
+        43.25
+      ],
+      "layer": null,
+      "net": "/power/CC2",
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1 pin B5 (/power/CC2) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin B5 (/power/CC2) leaves the board with no ESD clamp on its line: add a TVS / ESD array at the connector, or list the connector as internal (constraints esd.internal) or the net as exempt",
+          "pos": [
+            26.48,
+            43.25
+          ]
+        }
+      ],
+      "kind": "esd_unclamped",
+      "power": false
+    },
+    {
+      "check": "check_esd",
+      "severity": "error",
+      "pos": [
+        26.48,
+        39.1
+      ],
+      "layer": null,
+      "net": "VBUS",
+      "refs": [
+        "D1",
+        "J1"
+      ],
+      "msg": "J1 pin A4B9 (VBUS): the clamp D1 (SMF5.0A TVS 5V) stands off 5 V (the TVS family name (stand-off in the part number)) on a line that works at 5.25 V (USB 2.0 Table 7-7 VBUS max, no PD contract (a PD contract: pd_source.contract_v)): it conducts in normal use; use a clamp whose VRWM is at least the line's voltage",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J1 pin A4B9 (VBUS): the clamp D1 (SMF5.0A TVS 5V) stands off 5 V (the TVS family name (stand-off in the part number)) on a line that works at 5.25 V (USB 2.0 Table 7-7 VBUS max, no PD contract (a PD contract: pd_source.contract_v)): it conducts in normal use; use a clamp whose VRWM is at least the line's voltage",
+          "pos": [
+            26.48,
+            39.1
+          ]
+        }
+      ],
+      "kind": "esd_clamp_vrwm",
+      "vrwm": 5.0,
+      "working_v": 5.25,
+      "working_v_from": "USB 2.0 Table 7-7 VBUS max, no PD contract (a PD contract: pd_source.contract_v)"
+    }
+  ],
+  "warnings_count": 36,
+  "warnings": [
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        28.5,
+        44.75
+      ],
+      "layer": "B.Cu",
+      "net": "VBUS",
+      "refs": [],
+      "msg": "VBUS track 0.800 mm wide on B.Cu meets IPC-2152's 0.800 mm for 1.50 A at dT=10C as drawn, but etches to ~0.750 mm (fab tolerance 0.05 mm) (worst of 7 such tracks on B.Cu) - widen it by the tolerance",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "VBUS track 0.800 mm wide on B.Cu meets IPC-2152's 0.800 mm for 1.50 A at dT=10C as drawn, but etches to ~0.750 mm (fab tolerance 0.05 mm) (worst of 7 such tracks on B.Cu) - widen it by the tolerance",
+          "pos": [
+            28.5,
+            44.75
+          ]
+        }
+      ],
+      "kind": "etch_derated_track",
+      "width_mm": 0.8,
+      "etched_mm": 0.75,
+      "required_mm": 0.8,
+      "current_a": 1.5,
+      "etch_tolerance_mm": 0.05,
+      "tracks": 7,
+      "segment": {
+        "start": [
+          28.5,
+          44.3
+        ],
+        "end": [
+          28.5,
+          45.2
+        ]
+      }
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        26.48,
+        39.1
+      ],
+      "layer": "F.Cu",
+      "net": "VBUS",
+      "refs": [
+        "J1"
+      ],
+      "msg": "VBUS pour on F.Cu necks to ~0.73 mm between its pad attachments (J1.A4B9) and its vias; IPC-2152 needs 0.800 mm for 1.50 A at dT=10C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 1.5 A to judge it at that part",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "VBUS pour on F.Cu necks to ~0.73 mm between its pad attachments (J1.A4B9) and its vias; IPC-2152 needs 0.800 mm for 1.50 A at dT=10C",
+          "pos": [
+            26.48,
+            39.1
+          ]
+        }
+      ],
+      "kind": "pour_neck_pad",
+      "neck_mm": 0.735,
+      "required_mm": 0.8,
+      "current_a": 1.5,
+      "pads": [
+        "J1.A4B9"
+      ]
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        26.48,
+        43.9
+      ],
+      "layer": "F.Cu",
+      "net": "VBUS",
+      "refs": [
+        "F1",
+        "J1"
+      ],
+      "msg": "VBUS pour on F.Cu necks to ~0.73 mm between its pad attachments (F1.1, J1.B4A9) and its vias; IPC-2152 needs 0.800 mm for 1.50 A at dT=10C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 1.5 A to judge it at that part",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "VBUS pour on F.Cu necks to ~0.73 mm between its pad attachments (F1.1, J1.B4A9) and its vias; IPC-2152 needs 0.800 mm for 1.50 A at dT=10C",
+          "pos": [
+            26.48,
+            43.9
+          ]
+        }
+      ],
+      "kind": "pour_neck_pad",
+      "neck_mm": 0.7348,
+      "required_mm": 0.8,
+      "current_a": 1.5,
+      "pads": [
+        "F1.1",
+        "J1.B4A9"
+      ]
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        48.62,
+        39.2
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [],
+      "msg": "+3V3 track 0.150 mm wide on F.Cu meets IPC-2152's 0.150 mm for 0.30 A at dT=10C as drawn, but etches to ~0.100 mm (fab tolerance 0.05 mm) (worst of 8 such tracks on F.Cu) - widen it by the tolerance",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "+3V3 track 0.150 mm wide on F.Cu meets IPC-2152's 0.150 mm for 0.30 A at dT=10C as drawn, but etches to ~0.100 mm (fab tolerance 0.05 mm) (worst of 8 such tracks on F.Cu) - widen it by the tolerance",
+          "pos": [
+            48.62,
+            39.2
+          ]
+        }
+      ],
+      "kind": "etch_derated_track",
+      "width_mm": 0.15,
+      "etched_mm": 0.1,
+      "required_mm": 0.15,
+      "current_a": 0.3,
+      "etch_tolerance_mm": 0.05,
+      "tracks": 8,
+      "segment": {
+        "start": [
+          48.62,
+          39.95
+        ],
+        "end": [
+          48.62,
+          38.45
+        ]
+      }
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        41.4583,
+        38.89
+      ],
+      "layer": "F.Cu",
+      "net": "/main/LED_USER",
+      "refs": [],
+      "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /main/LED_USER F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "sidestep 0.220 mm",
+          "pos": [
+            41.4583,
+            38.89
+          ],
+          "uuid": "dcb33419-1b91-40b0-90f7-1a273bab1f05"
+        }
+      ],
+      "kind": "route_style",
+      "style": "jog"
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        41.4543,
+        34.185
+      ],
+      "layer": "F.Cu",
+      "net": "/main/SWCLK",
+      "refs": [],
+      "msg": "1 needless jog(s): a sidestep smaller than the track clears nothing on /main/SWCLK F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "sidestep 0.070 mm",
+          "pos": [
+            41.4543,
+            34.185
+          ],
+          "uuid": "4d0c6711-7c33-4972-9f73-136b8ebe91db"
+        }
+      ],
+      "kind": "route_style",
+      "style": "jog"
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        30.7487,
+        29.9469
+      ],
+      "layer": "F.Cu",
+      "net": "/main/UART_RX",
+      "refs": [],
+      "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on /main/UART_RX F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "sidestep 0.099 mm",
+          "pos": [
+            30.7487,
+            29.9469
+          ],
+          "uuid": "5a25bb57-56bc-4e29-ad54-27968c4b1790"
+        },
+        {
+          "msg": "sidestep 0.177 mm",
+          "pos": [
+            33.2916,
+            39.5187
+          ],
+          "uuid": "af2af247-5ef0-4aa0-8cbc-9ac2a47a8f73"
+        }
+      ],
+      "kind": "route_style",
+      "style": "jog"
+    },
+    {
+      "check": "check_route_style",
+      "severity": "warning",
+      "pos": [
+        35.586,
+        36.1863
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [],
+      "msg": "2 needless jog(s): a sidestep smaller than the track clears nothing on GND F.Cu",
+      "source": "check_route_style",
+      "items": [
+        {
+          "msg": "sidestep 0.013 mm",
+          "pos": [
+            35.586,
+            36.1863
+          ],
+          "uuid": "5a0c3a4a-4bc3-4d21-b9af-95655cfe85c6"
+        },
+        {
+          "msg": "sidestep 0.110 mm",
+          "pos": [
+            38.1835,
+            40.7049
+          ],
+          "uuid": "8b9beb06-3e4d-4311-b05c-03e51c30f144"
+        }
+      ],
+      "kind": "route_style",
+      "style": "jog"
+    },
+    {
+      "check": "check_pdn",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "VBUS",
+      "refs": [
+        "C1"
+      ],
+      "msg": "power rail VBUS has 1 cap(s) but no bulk reservoir (>= 1 uF); only ceramics hold it",
+      "source": "check_pdn",
+      "items": [
+        {
+          "msg": "power rail VBUS has 1 cap(s) but no bulk reservoir (>= 1 uF); only ceramics hold it",
+          "pos": null
+        }
+      ],
+      "kind": "pdn_no_bulk",
+      "rail": "VBUS",
+      "cap_count": 1,
+      "bulk_count": 0
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J3"
+      ],
+      "msg": "J3 (C32713270): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "J3 (C32713270): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J4"
+      ],
+      "msg": "J4 (C32713270): no datasheet extraction",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "J4 (C32713270): no datasheet extraction",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "no datasheet extraction"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 (AMS1117-3.3): 1 connected pin(s) could not be checked - 4: on +3V3, not in the extraction's pinout",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "U1 (AMS1117-3.3): 1 connected pin(s) could not be checked - 4: on +3V3, not in the extraction's pinout",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "4: on +3V3, not in the extraction's pinout"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "U3"
+      ],
+      "msg": "U3 (SHT40-AD1B-R2): 2 connected pin(s) could not be checked - 1 SDA: no rating names it; 2 SCL: no rating names it",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "U3 (SHT40-AD1B-R2): 2 connected pin(s) could not be checked - 1 SDA: no rating names it; 2 SCL: no rating names it",
+          "pos": null
+        }
+      ],
+      "kind": "rating_unrated",
+      "pins": [
+        "1 SDA: no rating names it",
+        "2 SCL: no rating names it"
+      ]
+    },
+    {
+      "check": "check_ratings",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "C3",
+        "D1",
+        "R10",
+        "R11"
+      ],
+      "msg": "4 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C3, D1, R10, R11). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+      "source": "check_ratings",
+      "items": [
+        {
+          "msg": "4 part(s) were rated from a distributor's attribute, a part number's voltage code or family or a package table, with no datasheet read (C3, D1, R10, R11). This doesn't block release. To make them verified: run `datasheet_extract --fetch <ws>` and extract each PDF. A part with no number at all: `parts_enrich`",
+          "pos": null
+        }
+      ],
+      "kind": "rating_no_datasheet_read",
+      "pins": [
+        "C3",
+        "D1",
+        "R10",
+        "R11"
+      ]
+    },
+    {
+      "check": "check_backfeed",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "+3V3",
+      "refs": [
+        "J2",
+        "U1"
+      ],
+      "msg": "J2 pin 2 (+3V3) is the bare output of U1 (AMS1117-3.3), on a connector that also carries SCL, SDA. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+      "source": "check_backfeed",
+      "items": [
+        {
+          "msg": "J2 pin 2 (+3V3) is the bare output of U1 (AMS1117-3.3), on a connector that also carries SCL, SDA. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+          "pos": null
+        }
+      ],
+      "kind": "regulator_output_on_connector",
+      "pin": "2",
+      "signals": [
+        "/main/SCL",
+        "/main/SDA"
+      ]
+    },
+    {
+      "check": "check_backfeed",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "+3V3",
+      "refs": [
+        "J4",
+        "U1"
+      ],
+      "msg": "J4 pin 2 (+3V3) is the bare output of U1 (AMS1117-3.3), on a connector that also carries UART_RX, UART_TX. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+      "source": "check_backfeed",
+      "items": [
+        {
+          "msg": "J4 pin 2 (+3V3) is the bare output of U1 (AMS1117-3.3), on a connector that also carries UART_RX, UART_TX. A host that drives this pin from its own supply pushes reverse current into the output: add a series Schottky or ideal diode, or an open solder jumper, or list the connector in constraints backfeed.load_only if what plugs in has no supply of its own",
+          "pos": null
+        }
+      ],
+      "kind": "regulator_output_on_connector",
+      "pin": "2",
+      "signals": [
+        "/main/UART_RX",
+        "/main/UART_TX"
+      ]
+    },
+    {
+      "check": "check_body_clash",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": null,
+      "refs": [
+        "J1",
+        "J2",
+        "J3",
+        "J4"
+      ],
+      "msg": "No readable 3D model. J1 J2 J3 J4: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+      "source": "check_body_clash",
+      "items": [
+        {
+          "msg": "No readable 3D model. J1 J2 J3 J4: these connectors' bodies were checked against nothing. A connector is where a body clash costs most. Fix: add the models",
+          "pos": null
+        }
+      ],
+      "kind": "body_unjudged"
+    },
+    {
+      "check": "check_detours",
+      "severity": "warning",
+      "pos": [
+        24.75,
+        47.25
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "C10",
+        "C11",
+        "C13",
+        "C3",
+        "D2",
+        "J2",
+        "J3",
+        "J4",
+        "R10",
+        "R11",
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "msg": "+3V3: 58.3 mm of track, 5.0 times the 11.7 mm its pads need",
+      "source": "check_detours",
+      "items": [
+        {
+          "msg": "+3V3: 58.3 mm of track, 5.0 times the 11.7 mm its pads need",
+          "pos": [
+            24.75,
+            47.25
+          ]
+        }
+      ],
+      "kind": "trace_detour",
+      "length_mm": 58.3497,
+      "ideal_mm": 11.6552,
+      "ratio": 5.01,
+      "net_class": "plane"
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        43.3,
+        49.66
+      ],
+      "layer": null,
+      "net": "/main/SDA",
+      "refs": [
+        "J2",
+        "U2"
+      ],
+      "msg": "J2: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: SDA (pin 3, U2), SCL (pin 4, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J2: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: SDA (pin 3, U2), SCL (pin 4, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+          "pos": [
+            43.3,
+            49.66
+          ]
+        }
+      ],
+      "kind": "esd_header_unclamped",
+      "nets": [
+        "/main/SDA",
+        "/main/SCL"
+      ]
+    },
+    {
+      "check": "check_esd",
+      "severity": "warning",
+      "pos": [
+        31.87,
+        29.2
+      ],
+      "layer": null,
+      "net": "/main/UART_TX",
+      "refs": [
+        "J4",
+        "U2"
+      ],
+      "msg": "J4: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: UART_TX (pin 3, U2), UART_RX (pin 4, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+      "source": "check_esd",
+      "items": [
+        {
+          "msg": "J4: 2 signal pin(s) of this header go straight to an IC with no ESD clamp: UART_TX (pin 3, U2), UART_RX (pin 4, U2). A cable plugged in by hand takes a strike there: add an ESD array at the header, or list it as internal (constraints esd.internal) if it stays inside a housing",
+          "pos": [
+            31.87,
+            29.2
+          ]
+        }
+      ],
+      "kind": "esd_header_unclamped",
+      "nets": [
+        "/main/UART_TX",
+        "/main/UART_RX"
+      ]
+    },
+    {
+      "check": "check_fp_geometry",
+      "severity": "info",
+      "pos": [
+        52.6,
+        41.5
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "U3"
+      ],
+      "msg": "U3 (aiee:DFN-4_L1.5-W1.5-P0.8-TL-EP): against its part record SHT40-AD1B-R2 (boards/g0-sense/parts/U3_SHT40-AD1B-R2_C2909890.pdf): pad size(s) [[0.42, 0.505]] mm != datasheet [0.3, 0.5] mm (tol 0.1; min/max of 1 distinct sizes)",
+      "source": "check_fp_geometry",
+      "items": [
+        {
+          "msg": "U3 (aiee:DFN-4_L1.5-W1.5-P0.8-TL-EP): against its part record SHT40-AD1B-R2 (boards/g0-sense/parts/U3_SHT40-AD1B-R2_C2909890.pdf): pad size(s) [[0.42, 0.505]] mm != datasheet [0.3, 0.5] mm (tol 0.1; min/max of 1 distinct sizes)",
+          "pos": [
+            52.6,
+            41.5
+          ]
+        }
+      ],
+      "kind": "fp_pad_size_vs_record",
+      "footprint": "aiee:DFN-4_L1.5-W1.5-P0.8-TL-EP",
+      "record": "C2909890.json",
+      "drawing": "boards/g0-sense/parts/U3_SHT40-AD1B-R2_C2909890.pdf",
+      "expected_mm": [
+        0.3,
+        0.5
+      ],
+      "measured_mm": [
+        [
+          0.42,
+          0.505
+        ]
+      ],
+      "basis": "sorted"
+    },
+    {
+      "check": "check_fp_geometry",
+      "severity": "info",
+      "pos": [
+        37.35,
+        36.5
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "U2"
+      ],
+      "msg": "U2 (aiee:TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL): against its part record STM32G030F6P6 (parts/U2_STM32G030F6P6_C724040.pdf): pad size(s) [[0.364, 1.742]] mm != datasheet [0.4, 1.35] mm (tol 0.1; min/max of 1 distinct sizes)",
+      "source": "check_fp_geometry",
+      "items": [
+        {
+          "msg": "U2 (aiee:TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL): against its part record STM32G030F6P6 (parts/U2_STM32G030F6P6_C724040.pdf): pad size(s) [[0.364, 1.742]] mm != datasheet [0.4, 1.35] mm (tol 0.1; min/max of 1 distinct sizes)",
+          "pos": [
+            37.35,
+            36.5
+          ]
+        }
+      ],
+      "kind": "fp_pad_size_vs_record",
+      "footprint": "aiee:TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL",
+      "record": "C724040.json",
+      "drawing": "parts/U2_STM32G030F6P6_C724040.pdf",
+      "expected_mm": [
+        0.4,
+        1.35
+      ],
+      "measured_mm": [
+        [
+          0.364,
+          1.742
+        ]
+      ],
+      "basis": "sorted"
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        39.39,
+        29.2
+      ],
+      "layer": null,
+      "net": "GND",
+      "refs": [
+        "J3"
+      ],
+      "msg": "J3 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (+3V3): a rail shorted to ground; pin 2 (+3V3) on pin 3 (/main/SWDIO): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J3 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (+3V3): a rail shorted to ground; pin 2 (+3V3) on pin 3 (/main/SWDIO): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"shift\": ...}",
+          "pos": [
+            39.39,
+            29.2
+          ]
+        }
+      ],
+      "kind": "mate_shift_hazard",
+      "connector": "J3",
+      "pairs": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        39.39,
+        29.2
+      ],
+      "layer": null,
+      "net": "GND",
+      "refs": [
+        "J3"
+      ],
+      "msg": "J3 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug turned round meets pin 1 (GND) on pin 4 (/main/SWCLK): a driven output shorted to ground; pin 2 (+3V3) on pin 3 (/main/SWDIO): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"reverse\": ...}",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J3 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug turned round meets pin 1 (GND) on pin 4 (/main/SWCLK): a driven output shorted to ground; pin 2 (+3V3) on pin 3 (/main/SWDIO): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J3\", \"reverse\": ...}",
+          "pos": [
+            39.39,
+            29.2
+          ]
+        }
+      ],
+      "kind": "mate_reverse_hazard",
+      "connector": "J3",
+      "pairs": [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        26.79,
+        29.2
+      ],
+      "layer": null,
+      "net": "GND",
+      "refs": [
+        "J4"
+      ],
+      "msg": "J4 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (+3V3): a rail shorted to ground; pin 2 (+3V3) on pin 3 (/main/UART_TX): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J4\", \"shift\": ...}",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J4 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug put on one pin over meets pin 1 (GND) on pin 2 (+3V3): a rail shorted to ground; pin 2 (+3V3) on pin 3 (/main/UART_TX): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J4\", \"shift\": ...}",
+          "pos": [
+            26.79,
+            29.2
+          ]
+        }
+      ],
+      "kind": "mate_shift_hazard",
+      "connector": "J4",
+      "pairs": [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "check": "mate_pins",
+      "severity": "warning",
+      "pos": [
+        29.33,
+        29.2
+      ],
+      "layer": null,
+      "net": "+3V3",
+      "refs": [
+        "J4"
+      ],
+      "msg": "J4 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug turned round meets pin 2 (+3V3) on pin 3 (/main/UART_TX): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J4\", \"reverse\": ...}",
+      "source": "check_mate_pins",
+      "items": [
+        {
+          "msg": "J4 (HDR-TH_4P-P2.54-V-M) is an unkeyed single row: a plug turned round meets pin 2 (+3V3) on pin 3 (/main/UART_TX): a supply on a driven output. Use a keyed connector, move the pins apart, or state what happens in constraints plug_notes {\"ref\": \"J4\", \"reverse\": ...}",
+          "pos": [
+            29.33,
+            29.2
+          ]
+        }
+      ],
+      "kind": "mate_reverse_hazard",
+      "connector": "J4",
+      "pairs": [
+        [
+          "2",
+          "3"
+        ]
+      ]
+    },
+    {
+      "check": "check_mounting",
+      "severity": "warning",
+      "pos": [
+        27.295,
+        49.975
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [
+        "C2"
+      ],
+      "msg": "C2, a ceramic capacitor (0805), has a pad 4.0 mm from the wall of mounting hole H4, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+      "source": "check_mounting",
+      "items": [
+        {
+          "msg": "C2, a ceramic capacitor (0805), has a pad 4.0 mm from the wall of mounting hole H4, inside the 5 mm where a board bends when it is broken from its panel or screwed down: it can crack there. Move it out, cut a slot between them, or fit a smaller or soft-termination part",
+          "pos": [
+            27.295,
+            49.975
+          ]
+        }
+      ],
+      "kind": "mlcc_flex_zone",
+      "edge_mm": 5.515,
+      "hole_mm": 3.963,
+      "zone_mm": 5.0
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        45.2,
+        44.6
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "C3"
+      ],
+      "msg": "C3 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "C3 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            45.2,
+            44.6
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "2",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          45.2,
+          44.6
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        32.8,
+        38.15
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "D1"
+      ],
+      "msg": "D1 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "D1 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            32.8,
+            38.15
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "2",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          32.8,
+          38.15
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        27.035,
+        37.961
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1 pad A1B12: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "J1 pad A1B12: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            27.035,
+            37.961
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "A1B12",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          27.035,
+          37.961
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        27.035,
+        45.039
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "J1"
+      ],
+      "msg": "J1 pad B1A12: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "J1 pad B1A12: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            27.035,
+            45.039
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "B1A12",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          27.035,
+          45.039
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        44.3,
+        48.9
+      ],
+      "layer": "F.Cu",
+      "net": "/main/SCL",
+      "refs": [
+        "J2"
+      ],
+      "msg": "J2 pad 4: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "J2 pad 4: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            44.3,
+            48.9
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "4",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          44.3,
+          48.9
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        41.8,
+        35.9
+      ],
+      "layer": "F.Cu",
+      "net": "/main/SDA",
+      "refs": [
+        "R10"
+      ],
+      "msg": "R10 pad 1: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "R10 pad 1: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            41.8,
+            35.9
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "1",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          41.8,
+          35.9
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        41.69,
+        32.19
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "R13"
+      ],
+      "msg": "R13 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "R13 pad 2: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            41.69,
+            32.19
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "2",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          41.69,
+          32.19
+        ]
+      ]
+    },
+    {
+      "check": "check_wicking",
+      "severity": "warning",
+      "pos": [
+        32.577,
+        41.754
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "U1"
+      ],
+      "msg": "U1 pad 1: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+      "source": "check_wicking",
+      "items": [
+        {
+          "msg": "U1 pad 1: 1 open via(s) (drill 0.3 mm) inside the pad's mask opening; the joint's solder drains down the barrel. Move the via off the pad behind a mask dam, or order it filled and capped (IPC-4761 VII) and set the board's via filling/capping",
+          "pos": [
+            32.577,
+            41.754
+          ]
+        }
+      ],
+      "kind": "wick_via_in_pad",
+      "pad": "1",
+      "vias": 1,
+      "drill_mm": 0.3,
+      "at": [
+        [
+          32.577,
+          41.754
+        ]
+      ]
+    },
+    {
+      "check": "netlist_audit",
+      "severity": "warning",
+      "pos": null,
+      "layer": null,
+      "net": "VBUS",
+      "refs": [
+        "D1",
+        "F1",
+        "J1"
+      ],
+      "msg": "D1 (SMF5.0A TVS 5V) clamps 'VBUS' between J1 and fuse F1. If the supply stays above the TVS's breakdown (the wrong adapter), the TVS's current never passes F1, so the fuse can't open and the TVS burns. Move D1 to '+5V', the far side of F1, and check that F1 opens before the TVS overheats",
+      "source": "audit.netlist",
+      "items": [
+        {
+          "msg": "D1 (SMF5.0A TVS 5V) clamps 'VBUS' between J1 and fuse F1. If the supply stays above the TVS's breakdown (the wrong adapter), the TVS's current never passes F1, so the fuse can't open and the TVS burns. Move D1 to '+5V', the far side of F1, and check that F1 opens before the TVS overheats",
+          "pos": null
+        }
+      ],
+      "kind": "clamp_before_fuse",
+      "at": [
+        "D1.1"
+      ]
+    }
+  ],
+  "waived_count": 0,
+  "waived": [],
+  "waivers_invalid": [
+    {
+      "index": 0,
+      "waiver": {
+        "check": "check_thermal",
+        "kind": "thermal_area",
+        "net": "+3V3",
+        "refs": [
+          "U1"
+        ]
+      },
+      "problems": [
+        "waiver [check_thermal]: approved against artifact sexpr_no_uuid:78f20b4b13.. but the report's input is sexpr_no_uuid:0a472129f2.. - re-approve against the current artifact"
+      ]
+    }
+  ],
+  "waivers_not_release_ready": [
+    0
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "check_return_path",
+      "check_current",
+      "check_decoupling",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_amp_input",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_brief",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_crystal",
+      "check_ddr_timing",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_keepout",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pin_caps",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "ran": [
+      "check_return_path",
+      "check_current",
+      "check_decoupling",
+      "check_diffpair",
+      "check_creepage",
+      "check_thermal",
+      "check_silk",
+      "check_route_style",
+      "check_mating",
+      "check_pdn",
+      "check_ratings",
+      "check_amp_input",
+      "check_antenna",
+      "check_backfeed",
+      "check_body_clash",
+      "check_bom_sync",
+      "check_brief",
+      "check_calcs",
+      "check_cap_load",
+      "check_connector_fit",
+      "check_converter",
+      "check_courtyard",
+      "check_crystal",
+      "check_ddr_timing",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_esd",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_fw",
+      "check_isolation",
+      "check_keepout",
+      "check_kelvin",
+      "check_ldo_esr",
+      "check_length_groups",
+      "check_mate_pins",
+      "check_model_fit",
+      "check_model_paths",
+      "check_mounting",
+      "check_net_tie",
+      "check_pin_caps",
+      "check_pinouts",
+      "check_power_path",
+      "check_rail_budget",
+      "check_reset_drive",
+      "check_rf_match",
+      "check_si",
+      "check_stackup",
+      "check_straps",
+      "check_surge",
+      "check_testpoints",
+      "check_transformer",
+      "check_usb_phy",
+      "check_via_stubs",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "passed": [
+      "check_current",
+      "check_silk",
+      "check_mating",
+      "check_pdn",
+      "check_backfeed",
+      "check_bom_sync",
+      "check_brief",
+      "check_connector_fit",
+      "check_courtyard",
+      "check_detours",
+      "check_dru_probe",
+      "check_ep_paste",
+      "check_fp_attr",
+      "check_fp_geometry",
+      "check_fp_package",
+      "check_ldo_esr",
+      "check_mate_pins",
+      "check_mounting",
+      "check_pinouts",
+      "check_power_path",
+      "check_reset_drive",
+      "check_stackup",
+      "check_straps",
+      "check_testpoints",
+      "check_usb_phy",
+      "check_vias",
+      "check_wicking",
+      "fp_verify",
+      "mlcc_dcbias",
+      "netlist_audit"
+    ],
+    "failed": [
+      "check_decoupling",
+      "check_thermal",
+      "check_route_style",
+      "check_ratings",
+      "check_esd"
+    ],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {},
+    "nothing_to_judge": {
+      "check_return_path": "no high_speed entries in constraints, and no inductor or fast net on the board",
+      "check_diffpair": "no routed differential pair",
+      "check_creepage": "no two nets with copper on one layer are declared more than 30 V apart",
+      "check_amp_input": "no amplifier with a reference/amp_inputs.yaml row",
+      "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
+      "check_body_clash": "no 3D model could be read",
+      "check_calcs": "no design ledger at PCB-0015-A_g0-sense/kicad/design, and 12 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+      "check_cap_load": "no op-amp found",
+      "check_converter": "no inductor on a switch node driven by one switcher IC",
+      "check_crystal": "no crystal with both lines on one chip",
+      "check_ddr_timing": "no ddr block in constraints",
+      "check_fw": "no ESP32 on the board (no part's value, footprint or symbol names one)",
+      "check_isolation": "no isolation block in constraints",
+      "check_keepout": "no placement.keepouts entry keeps copper out and no connector is a pluggable module's",
+      "check_kelvin": "no shunt read by an amplifier and no sense_pads declared on this board",
+      "check_length_groups": "no length_groups in constraints",
+      "check_model_fit": "no 3D model could be read",
+      "check_model_paths": "no 3D model on the board",
+      "check_net_tie": "no net tie (net_tie_pad_groups) with two of a group's pads on the board, and no footprint that draws copper beside its netted pads",
+      "check_pin_caps": "no pin named as a chip's own supply, timing or analog input with a capacitor on it",
+      "check_rail_budget": "no load with a minimum supply on a rail from a source with a low-limit record, and no part with a reset threshold on record",
+      "check_rf_match": "no rf_match in constraints",
+      "check_si": "no net matches a signal class by name or si.nets",
+      "check_surge": "no surge.ports or surge.regen in constraints",
+      "check_transformer": "no transformer with a row in reference/transformers.yaml",
+      "check_via_stubs": "no high_speed, diff_pairs, rf or backdrill nets in constraints"
+    },
+    "not_judged": {
+      "check_creepage": [
+        "/power/PWR_LED_K: a supply with no stated voltage, read as 0 V"
+      ],
+      "check_ratings": [
+        "+3V3: no lowest voltage stated (constraints `voltages[].min`), so 1 supply pin(s) were not compared at the rail's lowest (U3.3 needs 1.08 V)",
+        "2 other line(s) with no known voltage kept 3 rated part(s) from being compared: /main/LED_A (D10 5 V), /main/NRST (C12 50 V, SW1 12 V)",
+        "U1: no VOUT rating row, so reverse current from its output was not judged",
+        "U3: a short in the cable at J2.3, J2.4 is not judged: no absolute maximum voltage for this pin",
+        "J3 (C32713270): no ratings row - no datasheet extraction, so it was not judged",
+        "J4 (C32713270): no ratings row - no datasheet extraction, so it was not judged"
+      ],
+      "check_backfeed": [
+        "no two rails whose sources are known can be on and off apart"
+      ],
+      "check_body_clash": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C2",
+        "C3",
+        "D1",
+        "D10",
+        "D2",
+        "F1",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "R1",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R2",
+        "R3",
+        "SW1",
+        "U1",
+        "U2",
+        "U3"
+      ],
+      "check_brief": [
+        "requirements.md:70: section 5 mentions 35 x 25 mm and the board is 35.79 x 28.34 mm",
+        "requirements.md:14: names layers in words this check can't read: \"The board is a small 2-layer USB-C powered temperature/humidity sensor node.\"",
+        "requirements.md:15: names USB-C connector in words this check can't read: \"A USB-C receptacle supplies 5 V (power only, no data);\"",
+        "requirements.md:24: names USB-C connector in words this check can't read: \"- USB-C receptacle, POWER ONLY: 5 V VBUS input;\"",
+        "requirements.md:11: Binding: the stated ~35 x 25 mm size is a SOFT preference, not a hard cap (see section 5).",
+        "requirements.md:32: I2C pull-ups required on the board (values per architect).",
+        "requirements.md:47: - VBUS input protection required (product scope, brief-stated): TVS, resettable fuse or equivalent;",
+        "requirements.md:73: It must NOT bind at P5 board_init;",
+        "requirements.md:73: This is a SOFT preference - no HARD cap.",
+        "requirements.md:127: Unit cost: is there a hard per-board cost cap?",
+        "requirements.md:128: Recommended default: NO hard cap - minimize via economy PCBA and Basic parts as the brief already directs.",
+        "requirements.md:134: Size confirmation: is ~35 x 25 mm truly a soft preference (the layout may exceed it if honesty demands), not an enclosure-driven hard cap?"
+      ],
+      "check_connector_fit": [
+        "J1: no extraction",
+        "J2: no extraction",
+        "J3: no extraction",
+        "J4: no extraction"
+      ],
+      "check_fp_geometry": {
+        "a connector: LCSC's models number connectors by their own convention": [
+          "J2",
+          "J3",
+          "J4",
+          "J1"
+        ]
+      },
+      "check_fp_package": {
+        "the package names give only a mount": 3,
+        "the part's package name is not read": 1
+      },
+      "check_rail_budget": [
+        "source U1 (AMS1117-3.3): its pads carry no pin names on this board (give rail_budget.sources.U1.pins)"
+      ],
+      "mlcc_dcbias": [
+        "+3V3: fed by U1, no effective-capacitance floor stated (constraints power[].min_cout or the regulator's pin_requirements row)"
+      ],
+      "netlist_audit": [
+        "rail_over on +3V3: U1 (AMS1117-3.3) is rated 1000 mA; the loads with a datasheet row ask 108 mA, and 2 load(s) have no current row (J2 (Qwiic JST SH 4P), D2 (an LED with no Vf in its value))"
+      ]
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+    "sch": "sexpr_no_uuid:e906ef135b72d49362b7a21107543dc0e846731af0b1ce3fc00be07f57250646",
+    "pro": "json_canonical:06b65ea177d0552f82bde3353482f31413726ef3cd26d099d910284e811ce5e0",
+    "dru": "text_eol:4047b1cbc1599d418cd3e1290fa5a5de5d4118a477a83b8b3918c52e2a753724",
+    "netlist": "netlist_canonical:476c50eb58df74310c6ec8edc4c914cfcdce6eff034f70d6ec39debcf3e273bf",
+    "constraints": "json_canonical:2128489b395e17605cbdcad37f5062c81b1285677db805b19c431b99d324e2f5",
+    "decoupling": "json_canonical:0a7e1619cf19821a1a3d6600721dfe9aaf7580009b98a9bb3012c5cf2d5ed1ee",
+    "parts": "json_canonical:da3a7261928a7cf1db2086fdcaff75b79e688b76deb52baa947edf357a9547d1",
+    "parts_dir": "dir_text:cfa0fd9b551e247871f82c664f10c1184b6a5457d1fcbb4aa5d53560c366cb41",
+    "power_tree": "text_eol:dab26adbee8fc19bfdadd3619d638ba17a9bf9ad7d036eef46122f7552928156",
+    "waivers": "json_canonical:5fa5696453e3bb543ac3fd6e20fff5a1d37987a826a74869a2fe826abe62a1d6",
+    "bom": "text_eol:a9af0ef25d0e7af8c38c2868e13cde8b21a74ff4712c4b6a5ac0ff6ebe1b9bd6",
+    "bom_full": "text_eol:dd0b79505b2d308f9f8392f21d7227cf69b0f11c88cd19899d78a369b8a0f27d",
+    "cpl": "text_eol:b3679bfe62d711df5c3dc6cbf6c8d2db38a4a950250086ec33c294cbcde17353"
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "PCB-0015-A_g0-sense",
+    "gate": "verify",
+    "status": "fail",
+    "attempts": 9,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+      "sch": "sexpr_no_uuid:e906ef135b72d49362b7a21107543dc0e846731af0b1ce3fc00be07f57250646",
+      "pro": "json_canonical:06b65ea177d0552f82bde3353482f31413726ef3cd26d099d910284e811ce5e0",
+      "dru": "text_eol:4047b1cbc1599d418cd3e1290fa5a5de5d4118a477a83b8b3918c52e2a753724",
+      "netlist": "netlist_canonical:476c50eb58df74310c6ec8edc4c914cfcdce6eff034f70d6ec39debcf3e273bf",
+      "constraints": "json_canonical:2128489b395e17605cbdcad37f5062c81b1285677db805b19c431b99d324e2f5",
+      "decoupling": "json_canonical:0a7e1619cf19821a1a3d6600721dfe9aaf7580009b98a9bb3012c5cf2d5ed1ee",
+      "parts": "json_canonical:da3a7261928a7cf1db2086fdcaff75b79e688b76deb52baa947edf357a9547d1",
+      "parts_dir": "dir_text:cfa0fd9b551e247871f82c664f10c1184b6a5457d1fcbb4aa5d53560c366cb41",
+      "power_tree": "text_eol:dab26adbee8fc19bfdadd3619d638ba17a9bf9ad7d036eef46122f7552928156",
+      "waivers": "json_canonical:5fa5696453e3bb543ac3fd6e20fff5a1d37987a826a74869a2fe826abe62a1d6",
+      "bom": "text_eol:a9af0ef25d0e7af8c38c2868e13cde8b21a74ff4712c4b6a5ac0ff6ebe1b9bd6",
+      "bom_full": "text_eol:dd0b79505b2d308f9f8392f21d7227cf69b0f11c88cd19899d78a369b8a0f27d",
+      "cpl": "text_eol:b3679bfe62d711df5c3dc6cbf6c8d2db38a4a950250086ec33c294cbcde17353"
+    }
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "script": "gate",
+  "gate": "dfm",
+  "phase": "P9",
+  "tool": "dfm",
+  "input": "kicad/PCB-0015-A_g0-sense.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+  "status": "pass",
+  "criteria": {
+    "fail_severities": [
+      "error"
+    ],
+    "max_count": 0
+  },
+  "counts": {
+    "total": 4,
+    "by_severity": {
+      "warning": 2,
+      "info": 2
+    },
+    "by_source": {
+      "check.dfm": 4
+    }
+  },
+  "failing_count": 0,
+  "failing": [],
+  "warnings_count": 4,
+  "warnings": [
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        21.54,
+        37.17
+      ],
+      "layer": null,
+      "net": null,
+      "refs": [],
+      "msg": "4 plated slots shorter than 2x their width (shortest 1.2000 x 0.8000 mm): JLC asks for at least 2x",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "slot 1.2000 x 0.8000 mm",
+          "pos": [
+            21.54,
+            37.17
+          ]
+        },
+        {
+          "msg": "slot 1.2000 x 0.8000 mm",
+          "pos": [
+            21.54,
+            45.83
+          ]
+        },
+        {
+          "msg": "slot 1.5000 x 0.8000 mm",
+          "pos": [
+            25.72,
+            37.17
+          ]
+        },
+        {
+          "msg": "slot 1.5000 x 0.8000 mm",
+          "pos": [
+            25.72,
+            45.83
+          ]
+        }
+      ],
+      "kind": "dfm_slot_size_preferred",
+      "count": 4,
+      "length_mm": 1.2,
+      "width_mm": 0.8,
+      "ratio": 2.0
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        28.7,
+        35.8
+      ],
+      "layer": "F.Cu",
+      "net": "VBUS",
+      "refs": [
+        "C1"
+      ],
+      "msg": "C1 (VBUS end 3.15 mm of copper leaving it, GND end 0.52 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "C1 (VBUS end 3.15 mm of copper leaving it, GND end 0.52 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            28.7,
+            35.8
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "VBUS",
+      "light_net": "GND",
+      "heavy_mm": 3.15,
+      "light_mm": 0.52
+    },
+    {
+      "check": "dfm",
+      "severity": "info",
+      "pos": [
+        41.0,
+        47.0
+      ],
+      "layer": "F.Cu",
+      "net": "+3V3",
+      "refs": [
+        "D2"
+      ],
+      "msg": "D2 (+3V3 end 1.0 mm of copper leaving it, /power/PWR_LED_K end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "D2 (+3V3 end 1.0 mm of copper leaving it, /power/PWR_LED_K end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+          "pos": [
+            41.0,
+            47.0
+          ]
+        }
+      ],
+      "kind": "dfm_tombstone_traces",
+      "pad": "1",
+      "heavy_net": "+3V3",
+      "light_net": "/power/PWR_LED_K",
+      "heavy_mm": 1.0,
+      "light_mm": 0.2
+    },
+    {
+      "check": "dfm",
+      "severity": "warning",
+      "pos": [
+        30.1306,
+        50.4857
+      ],
+      "layer": "F.Cu",
+      "net": null,
+      "refs": [],
+      "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 1 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+      "source": "check.dfm",
+      "items": [
+        {
+          "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 1 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+          "pos": [
+            30.1306,
+            50.4857
+          ]
+        }
+      ],
+      "kind": "acid_trap",
+      "what": "notch",
+      "count": 1,
+      "angle_deg": 0.8
+    }
+  ],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "placement_visual",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "ran": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "passed": [
+      "copper",
+      "copper_to_edge",
+      "zone_fill",
+      "drill",
+      "hole_to_edge",
+      "silk",
+      "polarity",
+      "placement",
+      "bom",
+      "release",
+      "castellation",
+      "netlist",
+      "teardrop",
+      "tombstone",
+      "iron_room",
+      "dead_island",
+      "tht_solder",
+      "pour_edge",
+      "class_fit",
+      "parity",
+      "acid_trap",
+      "wide_track",
+      "panel"
+    ],
+    "failed": [],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {
+      "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+    }
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+    "sch": "sexpr_no_uuid:e906ef135b72d49362b7a21107543dc0e846731af0b1ce3fc00be07f57250646",
+    "parts": "json_canonical:da3a7261928a7cf1db2086fdcaff75b79e688b76deb52baa947edf357a9547d1",
+    "dfm_waivers": null
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "PCB-0015-A_g0-sense",
+    "gate": "dfm",
+    "status": "pass",
+    "attempts": 4,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+      "sch": "sexpr_no_uuid:e906ef135b72d49362b7a21107543dc0e846731af0b1ce3fc00be07f57250646",
+      "parts": "json_canonical:da3a7261928a7cf1db2086fdcaff75b79e688b76deb52baa947edf357a9547d1",
+      "dfm_waivers": null
+    }
+  }
+}

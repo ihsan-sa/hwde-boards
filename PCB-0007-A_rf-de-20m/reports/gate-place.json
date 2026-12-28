@@ -3,8 +3,9 @@
   "gate": "place",
   "phase": "P6",
   "tool": "place",
-  "input": null,
-  "status": "pass",
+  "input": "kicad/PCB-0007-A_rf-de-20m.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:a7fe2d964e8fb70e91fcde5be50a847e716aa9a6d8c55e96b426248aa46b71a4",
+  "status": "fail",
   "criteria": {
     "fail_severities": [
       "error"
@@ -12,14 +13,302 @@
     "max_count": 0
   },
   "counts": {
-    "total": 4,
+    "total": 6,
     "by_severity": {
-      "warning": 4
+      "error": 6
     },
     "by_source": {
+      "place_metrics": 2,
       "check_decoupling": 4
     }
   },
-  "failing_count": 0,
-  "failing": []
+  "failing_count": 6,
+  "failing": [
+    {
+      "check": "place",
+      "severity": "error",
+      "pos": [
+        37.88,
+        60.58
+      ],
+      "layer": "F.Cu",
+      "net": "/SW",
+      "refs": [
+        "L202",
+        "Q201"
+      ],
+      "msg": "/SW L202 -> Q201: 9.2 A needs 11.894 mm of outer copper (5 C rise), but all the free copper of every layer at the narrowest place comes to 10.42 mm: no route can carry it. Move the parts there apart, or add placement.corridors {a: L202, b: Q201, width_mm: 11.894, net: /SW} and place again",
+      "source": "place_metrics",
+      "items": [
+        {
+          "msg": "/SW L202 -> Q201: 9.2 A needs 11.894 mm of outer copper (5 C rise), but all the free copper of every layer at the narrowest place comes to 10.42 mm: no route can carry it. Move the parts there apart, or add placement.corridors {a: L202, b: Q201, width_mm: 11.894, net: /SW} and place again",
+          "pos": [
+            37.88,
+            60.58
+          ]
+        }
+      ],
+      "kind": "power_corridor_narrow",
+      "cut_mm": {
+        "F.Cu": 11.0
+      },
+      "need_mm": 11.894,
+      "room_mm": 10.42,
+      "current_a": 9.2,
+      "corridor": {
+        "a": "L202",
+        "b": "Q201",
+        "width_mm": 11.894,
+        "net": "/SW"
+      }
+    },
+    {
+      "check": "place",
+      "severity": "error",
+      "pos": [
+        37.88,
+        65.08
+      ],
+      "layer": "F.Cu",
+      "net": "/SW",
+      "refs": [
+        "L202",
+        "Q202"
+      ],
+      "msg": "/SW L202 -> Q202: 9.2 A needs 11.894 mm of outer copper (5 C rise), but all the free copper of every layer at the narrowest place comes to 10.13 mm: no route can carry it. Move the parts there apart, or add placement.corridors {a: L202, b: Q202, width_mm: 11.894, net: /SW} and place again",
+      "source": "place_metrics",
+      "items": [
+        {
+          "msg": "/SW L202 -> Q202: 9.2 A needs 11.894 mm of outer copper (5 C rise), but all the free copper of every layer at the narrowest place comes to 10.13 mm: no route can carry it. Move the parts there apart, or add placement.corridors {a: L202, b: Q202, width_mm: 11.894, net: /SW} and place again",
+          "pos": [
+            37.88,
+            65.08
+          ]
+        }
+      ],
+      "kind": "power_corridor_narrow",
+      "cut_mm": {
+        "F.Cu": 11.0
+      },
+      "need_mm": 11.894,
+      "room_mm": 10.13,
+      "current_a": 9.2,
+      "corridor": {
+        "a": "L202",
+        "b": "Q202",
+        "width_mm": 11.894,
+        "net": "/SW"
+      }
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        51.6923,
+        79.9084
+      ],
+      "layer": "F.Cu",
+      "net": "/hk/VCC",
+      "refs": [
+        "C106",
+        "U101"
+      ],
+      "msg": "C106 (2.2uF 50V X7R 0805) rail pad is 3.4 mm Manhattan (2.7 mm direct) from U101 pin 6 (bulk class limit 3.0 mm)",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C106 (2.2uF 50V X7R 0805) rail pad is 3.4 mm Manhattan (2.7 mm direct) from U101 pin 6 (bulk class limit 3.0 mm)",
+          "pos": [
+            51.6923,
+            79.9084
+          ]
+        }
+      ],
+      "kind": "decoupler_distance",
+      "cap_class": "bulk",
+      "manhattan_mm": 3.3839,
+      "euclid_mm": 2.6968,
+      "loop_nh": 6.5041,
+      "vias_in_loop": 1,
+      "pin": "U101.6",
+      "limit_mm": 3.0
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        30.315,
+        61.035
+      ],
+      "layer": "F.Cu",
+      "net": "+5V_DRV",
+      "refs": [
+        "C201",
+        "U201"
+      ],
+      "msg": "C201 (100nF 16V X7R 0402) rail pad is 3.5 mm Manhattan (2.8 mm direct) from U201 pin A1 (mid class limit 0.5 mm)",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C201 (100nF 16V X7R 0402) rail pad is 3.5 mm Manhattan (2.8 mm direct) from U201 pin A1 (mid class limit 0.5 mm)",
+          "pos": [
+            30.315,
+            61.035
+          ]
+        }
+      ],
+      "kind": "decoupler_distance",
+      "cap_class": "mid",
+      "manhattan_mm": 3.495,
+      "euclid_mm": 2.7979,
+      "loop_nh": 6.0519,
+      "vias_in_loop": 3,
+      "pin": "U201.A1",
+      "limit_mm": 0.5
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        30.465,
+        62.335
+      ],
+      "layer": "F.Cu",
+      "net": "+5V_DRV",
+      "refs": [
+        "C202",
+        "U201"
+      ],
+      "msg": "C202 (10nF 25V X7R 0201) rail pad is 2.0 mm Manhattan (1.5 mm direct) from U201 pin A1 (mid class limit 0.5 mm)",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C202 (10nF 25V X7R 0201) rail pad is 2.0 mm Manhattan (1.5 mm direct) from U201 pin A1 (mid class limit 0.5 mm)",
+          "pos": [
+            30.465,
+            62.335
+          ]
+        }
+      ],
+      "kind": "decoupler_distance",
+      "cap_class": "mid",
+      "manhattan_mm": 2.045,
+      "euclid_mm": 1.5296,
+      "loop_nh": 3.1358,
+      "vias_in_loop": 1,
+      "pin": "U201.A1",
+      "limit_mm": 0.5
+    },
+    {
+      "check": "check_decoupling",
+      "severity": "error",
+      "pos": [
+        30.035,
+        59.435
+      ],
+      "layer": "F.Cu",
+      "net": "+5V_DRV",
+      "refs": [
+        "C213",
+        "U201"
+      ],
+      "msg": "C213 (1uF 16V X7R 0603) rail pad is 5.4 mm Manhattan (4.4 mm direct) from U201 pin A1 (bulk class limit 3.0 mm)",
+      "source": "check_decoupling",
+      "items": [
+        {
+          "msg": "C213 (1uF 16V X7R 0603) rail pad is 5.4 mm Manhattan (4.4 mm direct) from U201 pin A1 (bulk class limit 3.0 mm)",
+          "pos": [
+            30.035,
+            59.435
+          ]
+        }
+      ],
+      "kind": "decoupler_distance",
+      "cap_class": "bulk",
+      "manhattan_mm": 5.375,
+      "euclid_mm": 4.4143,
+      "loop_nh": 7.2977,
+      "vias_in_loop": 3,
+      "pin": "U201.A1",
+      "limit_mm": 3.0
+    }
+  ],
+  "warnings_count": 0,
+  "warnings": [],
+  "coverage": {
+    "strict": false,
+    "required": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites",
+      "power_corridor",
+      "pair_parts",
+      "sides",
+      "crystal",
+      "lane_order",
+      "port_pins",
+      "pair_escape"
+    ],
+    "ran": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "decoupler_distance",
+      "mating",
+      "ball_via_sites",
+      "power_corridor",
+      "pair_parts",
+      "sides",
+      "crystal",
+      "lane_order",
+      "port_pins",
+      "pair_escape"
+    ],
+    "passed": [
+      "courtyard",
+      "outline",
+      "edges",
+      "keepouts",
+      "mating",
+      "ball_via_sites",
+      "pair_parts",
+      "sides",
+      "crystal",
+      "lane_order",
+      "port_pins",
+      "pair_escape"
+    ],
+    "failed": [
+      "decoupler_distance",
+      "power_corridor"
+    ],
+    "waived": [],
+    "not_applicable": {},
+    "skipped_error": {}
+  },
+  "input_hashes": {
+    "pcb": "sexpr_no_uuid:a7fe2d964e8fb70e91fcde5be50a847e716aa9a6d8c55e96b426248aa46b71a4",
+    "constraints": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994",
+    "decoupling": "json_canonical:b95b2a43d8a2216968c83095882415d8028982d3b8c0f7d486cd38e45e39077f",
+    "place_waivers": null
+  },
+  "record_result": {
+    "ok": true,
+    "recorded": true,
+    "workspace": "PCB-0007-A_rf-de-20m",
+    "gate": "place",
+    "status": "fail",
+    "attempts": 1,
+    "inputs": {
+      "pcb": "sexpr_no_uuid:a7fe2d964e8fb70e91fcde5be50a847e716aa9a6d8c55e96b426248aa46b71a4",
+      "constraints": "json_canonical:6ade49cd49cbbc9f6dd8dbd2b50b3dc14ea6937e0a0ecd4710d78542b7978994",
+      "decoupling": "json_canonical:b95b2a43d8a2216968c83095882415d8028982d3b8c0f7d486cd38e45e39077f",
+      "place_waivers": null
+    }
+  }
 }

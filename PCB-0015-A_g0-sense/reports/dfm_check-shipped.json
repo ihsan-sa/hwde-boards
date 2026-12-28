@@ -1,0 +1,800 @@
+{
+ "script": "dfm_check",
+ "status": "pass",
+ "board": "PCB-0015-A_g0-sense.kicad_pcb",
+ "counts": {
+  "total": 4,
+  "by_severity": {
+   "warning": 2,
+   "info": 2
+  },
+  "by_source": {
+   "check.dfm": 4
+  }
+ },
+ "violations": [
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    21.54,
+    37.17
+   ],
+   "layer": null,
+   "net": null,
+   "refs": [],
+   "msg": "4 plated slots shorter than 2x their width (shortest 1.2000 x 0.8000 mm): JLC asks for at least 2x",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "slot 1.2000 x 0.8000 mm",
+     "pos": [
+      21.54,
+      37.17
+     ]
+    },
+    {
+     "msg": "slot 1.2000 x 0.8000 mm",
+     "pos": [
+      21.54,
+      45.83
+     ]
+    },
+    {
+     "msg": "slot 1.5000 x 0.8000 mm",
+     "pos": [
+      25.72,
+      37.17
+     ]
+    },
+    {
+     "msg": "slot 1.5000 x 0.8000 mm",
+     "pos": [
+      25.72,
+      45.83
+     ]
+    }
+   ],
+   "kind": "dfm_slot_size_preferred",
+   "count": 4,
+   "length_mm": 1.2,
+   "width_mm": 0.8,
+   "ratio": 2.0
+  },
+  {
+   "check": "dfm",
+   "severity": "info",
+   "pos": [
+    28.7,
+    35.8
+   ],
+   "layer": "F.Cu",
+   "net": "VBUS",
+   "refs": [
+    "C1"
+   ],
+   "msg": "C1 (VBUS end 3.15 mm of copper leaving it, GND end 0.52 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "C1 (VBUS end 3.15 mm of copper leaving it, GND end 0.52 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+     "pos": [
+      28.7,
+      35.8
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone_traces",
+   "pad": "1",
+   "heavy_net": "VBUS",
+   "light_net": "GND",
+   "heavy_mm": 3.15,
+   "light_mm": 0.52
+  },
+  {
+   "check": "dfm",
+   "severity": "info",
+   "pos": [
+    41.0,
+    47.0
+   ],
+   "layer": "F.Cu",
+   "net": "+3V3",
+   "refs": [
+    "D2"
+   ],
+   "msg": "D2 (+3V3 end 1.0 mm of copper leaving it, /power/PWR_LED_K end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "D2 (+3V3 end 1.0 mm of copper leaving it, /power/PWR_LED_K end 0.2 mm): the ends are unequal by track width (or thermal-relief spokes) - a part this small can stand up on the end that wets first; match the tracks if the part tombstones",
+     "pos": [
+      41.0,
+      47.0
+     ]
+    }
+   ],
+   "kind": "dfm_tombstone_traces",
+   "pad": "1",
+   "heavy_net": "+3V3",
+   "light_net": "/power/PWR_LED_K",
+   "heavy_mm": 1.0,
+   "light_mm": 0.2
+  },
+  {
+   "check": "dfm",
+   "severity": "warning",
+   "pos": [
+    30.1306,
+    50.4857
+   ],
+   "layer": "F.Cu",
+   "net": null,
+   "refs": [],
+   "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 1 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+   "source": "check.dfm",
+   "items": [
+    {
+     "msg": "1 sharp notch(es) in the copper of F.Cu, the sharpest 1 degrees (here): etchant stays in a wedge under 35 degrees and thins the copper beside it. Bring the trace in at 45 degrees or more, or fill the notch with a teardrop",
+     "pos": [
+      30.1306,
+      50.4857
+     ]
+    }
+   ],
+   "kind": "acid_trap",
+   "what": "notch",
+   "count": 1,
+   "angle_deg": 0.8
+  }
+ ],
+ "teardrop": {
+  "required": false,
+  "flex_areas": [],
+  "drops": 0,
+  "items_with_drops": 0,
+  "ring_limit_mm": 0.125,
+  "below_limit": 0
+ },
+ "tombstone": {
+  "small_chips": 13,
+  "unequal": 2
+ },
+ "zone_pieces": 8,
+ "pour_edge": {
+  "pours": 1
+ },
+ "class_fit": {
+  "pads": 80
+ },
+ "parity": {
+  "board_area_mm2": 1001.12,
+  "gerber_area_mm2": 1001.12,
+  "npth_pads": 6
+ },
+ "acid_trap": {
+  "layers": 2,
+  "thermal_pads": 32
+ },
+ "wide_track": {
+  "parts": 1,
+  "pads": 0
+ },
+ "castellated_pads": 0,
+ "castellated_refs": [],
+ "mask_color": null,
+ "netlist": {
+  "source": "package",
+  "file": "PCB-0015-A_g0-sense.ipc",
+  "test_points": 118,
+  "nets": 16,
+  "plated_holes": 50,
+  "islands": {
+   "F.Cu": 61,
+   "B.Cu": 10
+  },
+  "shorts": 0,
+  "opens": 0,
+  "name_clashes": 0,
+  "jumper_splits": 0,
+  "net_ties": 0,
+  "net_tie_opens": 0
+ },
+ "layers_present": [
+  "B.Cu",
+  "F.Cu",
+  "B.Mask",
+  "F.Mask",
+  "B.Silkscreen",
+  "F.Silkscreen"
+ ],
+ "n_holes": 52,
+ "missing_lcsc": [],
+ "unsourced": [],
+ "off_lcsc": [],
+ "missing_lcsc_unplaced": [
+  "H1",
+  "H2",
+  "H3",
+  "H4"
+ ],
+ "assembly_class_counts": {
+  "smt_placed": 24,
+  "hand_install": 2,
+  "board_feature": 4
+ },
+ "not_placed": [
+  {
+   "ref": "J3",
+   "class": "hand_install",
+   "source": "parts_ref"
+  },
+  {
+   "ref": "J4",
+   "class": "hand_install",
+   "source": "parts_ref"
+  }
+ ],
+ "via_fill": {
+  "filled_vias": 0,
+  "in_pad": 8,
+  "note_found": true
+ },
+ "placement": {
+  "cpl": "fab/CPL.csv",
+  "visual": null,
+  "vendor": "jlcpcb",
+  "basis": "jlc",
+  "status": "pass",
+  "not_judged": [],
+  "n_checked": 24,
+  "failed": [],
+  "fetch_failed": [],
+  "rate_limited": null,
+  "parts": [
+   {
+    "ref": "C1",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C2",
+    "lcsc": "C15850",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C3",
+    "lcsc": "C122643",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C10",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C11",
+    "lcsc": "C19666",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C12",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "C13",
+    "lcsc": "C14663",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0,
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D1",
+    "lcsc": "C284108",
+    "verdict": "ok",
+    "basis": "pad number (no K/A or +/- names on both sides)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D2",
+    "lcsc": "C2286",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "D10",
+    "lcsc": "C2297",
+    "verdict": "ok",
+    "basis": "pin role (K/A, +/-)",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "F1",
+    "lcsc": "C976303",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0,
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J1",
+    "lcsc": "C165948",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.002,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "J2",
+    "lcsc": "C160404",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.001,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R1",
+    "lcsc": "C23186",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R2",
+    "lcsc": "C23186",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R3",
+    "lcsc": "C23228",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R10",
+    "lcsc": "C22843",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R11",
+    "lcsc": "C22843",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R12",
+    "lcsc": "C22775",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0,
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "R13",
+    "lcsc": "C25804",
+    "verdict": "ok",
+    "basis": "pad number, either way round (unkeyed)",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0,
+     270.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "SW1",
+    "lcsc": "C318884",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 0.0,
+    "cpl_rot": 0.0,
+    "expected_rot": [
+     0.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": null,
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U1",
+    "lcsc": "C6186",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 180.0,
+    "cpl_rot": 180.0,
+    "expected_rot": [
+     180.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U2",
+    "lcsc": "C724040",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 270.0,
+    "cpl_rot": 270.0,
+    "expected_rot": [
+     270.0
+    ],
+    "offset_mm": 0.001,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   },
+   {
+    "ref": "U3",
+    "lcsc": "C2909890",
+    "verdict": "ok",
+    "basis": "pad number",
+    "board_rot": 90.0,
+    "cpl_rot": 90.0,
+    "expected_rot": [
+     90.0
+    ],
+    "offset_mm": 0.0,
+    "why": null,
+    "fetch_error": null,
+    "silk_mark": "ok",
+    "visual": null,
+    "agreement": "not_run"
+   }
+  ]
+ },
+ "panel": {
+  "files": 0
+ },
+ "iron_room": {
+  "hand_built": false,
+  "said": null,
+  "hand_parts": 0,
+  "room_mm": 1.27,
+  "room_from": "https://www.protoexpress.com/kb/manual-soldering/",
+  "pairs": 0
+ },
+ "tht_solder": {
+  "through_hole_refs": 3,
+  "smt_only": "- Through-hole parts: economy PCBA assembles SMD only, so the two 0.1 in",
+  "hand_solder": "headers are ASSUMED to ship unpopulated for owner hand-soldering (see open"
+ },
+ "polarity": {
+  "status": "checked",
+  "refs_checked": 26,
+  "refs_no_common_pads": [],
+  "refs_only_in_netlist": []
+ },
+ "capability_key": "2layer_1oz",
+ "material": "fr4",
+ "layer_count": 2,
+ "copper_oz": 1.0,
+ "copper_oz_source": "stackup",
+ "gerber_dir": "fab/gerbers",
+ "min_trace_width_mm": 0.127,
+ "min_hole_mm": 0.3,
+ "report_schema": 1,
+ "checker_version": 1,
+ "generated_at": "2026-12-28T03:02:00+00:00",
+ "input": "kicad/PCB-0015-A_g0-sense.kicad_pcb",
+ "input_digest": "sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252",
+ "constraints_digest": "json_canonical:2128489b395e17605cbdcad37f5062c81b1285677db805b19c431b99d324e2f5",
+ "coverage": {
+  "strict": false,
+  "required": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "placement_visual",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "ran": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "passed": [
+   "copper",
+   "copper_to_edge",
+   "zone_fill",
+   "drill",
+   "hole_to_edge",
+   "silk",
+   "polarity",
+   "placement",
+   "bom",
+   "release",
+   "castellation",
+   "netlist",
+   "teardrop",
+   "tombstone",
+   "iron_room",
+   "dead_island",
+   "tht_solder",
+   "pour_edge",
+   "class_fit",
+   "parity",
+   "acid_trap",
+   "wide_track",
+   "panel"
+  ],
+  "failed": [],
+  "waived": [],
+  "not_applicable": {},
+  "skipped_error": {
+   "placement_visual": "no cpl_visual.json - the fab step's image pass has not run"
+  }
+ }
+}

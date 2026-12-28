@@ -1,13 +1,19 @@
 # g0-sense - FAB PACKAGE (P9/P10)
 
 USB-C powered temperature/humidity sensor node. 2-layer, **35.790 x 28.340 mm**,
-1.6 mm FR-4, HASL, green. Built 2026-08-27 from `kicad/g0-sense.kicad_pcb`
-(`sexpr_no_uuid:78f20b4b13f8390f7df0b95c041135505a1e527b5c683a8131bb2062c4ec2c35`).
+1.6 mm FR-4, HASL, green. Exported 2026-12-27 from
+`kicad/PCB-0015-A_g0-sense.kicad_pcb`
+(`sexpr_no_uuid:0a472129f23bfa2418c776265e5cf87591cda2081ebd9aa46eb75cc655765252`).
 
-Gates at export: `erc` PASS, `place` PASS, `drc_routed` **PASS 0/0**,
-`verify` **PASS** (0 failing, 1 durable waiver, 5 warnings),
-`dfm` **PASS** (0 errors, 1 advisory warning). Release attestation rev 1
-verifies valid; disposition **order-ready**.
+**Don't order yet: see `DO-NOT-ORDER.md`.**
+
+Gates on this board: `erc`, `place`, `drc_routed` and `dfm` pass. `dfm` has 4
+warnings (section 7). `verify` **fails with 10 findings** and has 36 warnings:
+`reports/gate-verify.json`. What each one is:
+`../../PCB-0007-0015-TRIAGE-2026-12-27.md`.
+
+`attestation.json` was signed on 2026-08-27 for an older board and an older
+CPL.csv. It doesn't cover these files.
 
 ---
 
@@ -79,11 +85,9 @@ That proves the CPL agrees with the schematic for every part. It does **not**
 replace your own check: at upload, **eyeball JLC's rendered part preview** for
 C3, D1, D2, D10 and U3. A reversed tantalum or TVS is a dead board.
 
-**Note on U3's silkscreen**: U3's footprint carries 4 silk strokes at 0.06-0.08 mm,
-below JLC's 0.15 mm minimum, so its tiny outline and pin-1 marker may print faint
-or drop out entirely. That is cosmetic and known - **do not read a faint U3
-outline as a placement error.** U3's orientation is controlled by the CPL
-rotation above, not by the silk.
+**U3's silkscreen**: the outline and pin-1 dot are drawn with 0.15 mm lines
+since 2026-12-27, JLC's minimum, so they should print. U3's orientation still
+comes from the CPL rotation above.
 
 ---
 
@@ -104,29 +108,32 @@ looking at the top of the board with the USB-C connector on your left:**
 
 UART_TX is the **MCU's** transmit pin - cross it to your adapter's RX.
 
-Also note: refdes text for **R1, R2, C10 and D1** sits closer to a neighbouring
-part than to its own (and R1/R2/C10 end up under J1's shell and U2 after
-assembly). The board is too dense to relocate them without ripping routing;
-use this README and the schematic PDF rather than the silk for those four.
+R1, R2 and C10 have their labels under J1's shell and U2 once the board is
+assembled. Use the schematic PDF to find them.
 
 ---
 
 # 6. HUMAN STEPS (H5 - payment is never automated)
 
-1. Upload `fab/g0-sense_gerbers.zip` to https://jlcdfm.com/ and read the DFM
+1. Upload `fab/PCB-0015-A_g0-sense_gerbers.zip` to https://jlcdfm.com/ and read the DFM
    report (JLC's own 30+ checks; no public API, so this step is manual).
 2. Upload the same zip at https://cart.jlcpcb.com/quote; confirm the real price
    against the estimate in section 1.
 3. For assembly: upload `fab/BOM.csv` and `fab/CPL.csv`, then check the rendered
    part preview for every polarized part (section 4).
 4. Paste the section 2 and section 3 remarks into the order notes.
-5. Review, then pay.
+5. On the quote page pick **via fill (epoxy filled, capped)**. Eight vias sit
+   inside solder pads (`VIA-FILL.md`), and open vias drain the solder away.
+   This adds to the estimate in section 1.
+6. Review, then pay.
 
 ---
 
-# 7. KNOWN RESIDUALS (all recorded, none fab-blocking)
+# 7. WHAT THE CHECKS STILL REPORT
 
-- **1 durable waiver**: `check_thermal` on U1. The checker's theta_JA model
+- **`check_thermal` on U1 fails again.** The approval in
+  `reports/verify-waivers.json` was for the August board, so it doesn't apply
+  to this one. The owner has to approve it again. The evidence hasn't changed: the checker's theta_JA model
   credits only same-net top copper and ignores the 810.9 mm2 B.Cu GND spreader
   under the regulator. Against the vendor tables for this package (AMS1117 p5
   Table 1: 80 C/W; TI LM1117 Table 9-2: 84 C/W) the rise is 40.8-42.8 C, inside
@@ -134,10 +141,12 @@ use this README and the schematic PDF rather than the silk for those four.
   the entitlement-abuse case, against a 125 C limit. Full evidence and the
   proof that no geometry on this outline can satisfy the model:
   `reports/verify-waivers.json`.
-- **4 silk misattribution warnings** (R1, R2, C10, D1) - section 5.
 - **1 `pdn_no_bulk` warning on VBUS** - correct by design: bulk ahead of the PTC
   is forbidden by the USB-C 10 uF attach limit, so the 10 uF sits one PTC
   downstream on +5V.
-- **1 `dfm_silk_width` warning** - U3's footprint, section 4.
+- **4 `dfm` warnings**: J1's four plated slots are 1.2 x 0.8 mm and JLC prefers
+  a length of at least twice the width; C1 and D2 have uneven copper on their
+  two ends and could stand up in the oven; one sharp notch in the F.Cu copper.
+- The other `verify` findings are in the triage file named at the top.
 - **Bring-up check**: verify RH readings under sustained load. The LDO-to-sensor
   heat bias with a 300 mA Qwiic draw is not knowable from geometry.

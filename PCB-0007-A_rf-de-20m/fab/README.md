@@ -2,19 +2,20 @@
 
 20 MHz Class E GaN RF power amplifier. 4-layer, 120.000 x 80.000 mm.
 Built 2026-12-27 from `kicad/PCB-0007-A_rf-de-20m.kicad_pcb`
-(`sexpr_no_uuid:e98314b46d3dc7f55c479ba52a812107356543faf88e452877f4966106322bbc`).
+(`sexpr_no_uuid:a7fe2d964e8fb70e91fcde5be50a847e716aa9a6d8c55e96b426248aa46b71a4`).
 
 Gates at the time of export: `erc` pass, `drc_routed` **PASS** (0 findings),
-`dfm` **PASS** (0 errors, 5 warnings, s7), `verify` **FAIL** (138 failing,
+`dfm` **PASS** (0 errors, 5 warnings, s7), `verify` **FAIL** (35 failing,
 10 waived). The package was exported with `--allow-unreleased`.
 
 ---
 
 # 1. DO NOT ORDER YET
 
-**`verify` has to pass first.** It has 138 findings with today's checks
+**`verify` has to pass first.** It has 35 findings with today's checks
 (`reports/gate-verify.json`). The gerbers themselves match the board file:
-they were exported again on 2026-12-27 (`reports/route-notes.md` s19).
+they were exported again on 2026-12-27 (`reports/route-notes.md` s20).
+What each finding is: `../../PCB-0007-0015-TRIAGE-2026-12-27.md`.
 
 **EPC2019 (LCSC `C2836675`, Q201/Q202) was OUT OF STOCK at LCSC on
 2026-08-09, and nobody has checked since.** The order is
@@ -133,7 +134,7 @@ ordered (s3.2).
 | Inner copper | **0.5 oz** (0.0152 mm, In1.Cu and In2.Cu) |
 | Dielectrics | 0.2444 mm 1080x3 prepreg / 1.065 mm core / 0.2444 mm 1080x3 prepreg |
 | Solder mask | any colour |
-| Silkscreen | top only (`B.Silkscreen` is empty by design - the bottom is the heatsink face) |
+| Silkscreen | both sides (`B.Silkscreen` has only the "DANGER 180 V RF" text; the bottom is the heatsink face) |
 
 The board's own stackup block is byte-for-byte this template. The L1-L2
 dielectric of **0.2444 mm** is load-bearing: it is the return image the /SW
@@ -183,8 +184,8 @@ nevertheless still required, for two reasons that ARE built:
 | Missing LCSC numbers | **none** |
 | Polarity | **70 refs checked pad-by-pad against the schematic, 0 mismatches** - no part is mounted backwards |
 
-The bottom face carries **no parts, no paste and no silk** - it is the heatsink
-mating surface and nothing else.
+The bottom face carries **no parts and no paste**. It is the heatsink mating
+surface. Its only silk is the "DANGER 180 V RF" text.
 
 ---
 
@@ -405,15 +406,16 @@ it.
 
 | file | sha256 | bytes |
 |---|---|---|
-| `PCB-0007-A_rf-de-20m_gerbers.zip` | `692d5d29506e65a5609a51530c265184b1fa8e00930a48b990aa0f6f4ed98396` | 161381 |
+| `PCB-0007-A_rf-de-20m_gerbers.zip` | `07998bb7b814f7a2af3bbed62f0f72ddea244ff227af88da56ae0c4d264c359e` | 165855 |
 | `BOM.csv` (upload; 59 designators) | `458039db46b5abb9b4322ec96cbc4020ac8b62c61230c5ba2b48120d9ff8aabf` | 1445 |
 | `BOM-full.csv` (BOM of record; **not** an upload) | `dc4280d6719c83f7e71df34d8fb10e50edb5cd9886d4afe0b70d911a77d93c74` | 4065 |
-| `CPL.csv` (upload; 59 rows) | `477561127ca574ee90e7723d2da5cf4b3ae55526c6629e47d89554d680cf3e24` | 2072 |
-| `PCB-0007-A_rf-de-20m-pos.csv` (**raw, all 68 placements, NOT an upload**) | `9afff1d1abbb25ad8c8a380adfbe2ac73093ee8d3c5e78d1fa4a49a9d4d10aad` | 5132 |
-| `PCB-0007-A_rf-de-20m_assembly.pdf` (assembly drawing) | `65f134880232bd2958d7a27b35df4cd661c0f8a00e52b15f4395fe453ddc1668` | 210434 |
+| `CPL.csv` (upload; 59 rows) | `3e1ee2e7c0c0eaa7aab4364ca3c939b4668096d774ea3160739dac237e0b6c72` | 2072 |
+| `PCB-0007-A_rf-de-20m-pos.csv` (**raw, all 68 placements, NOT an upload**) | `b1ea051639e950ecfc32abca8c2d82594bb1cfff19f739e398264bef81e8a581` | 5132 |
+| `PCB-0007-A_rf-de-20m_assembly.pdf` (assembly drawing) | `503e32c4bb0be8f161e988530979e8e537989c3a5fb425126a116103cf20709c` | 210461 |
 | `prebuy.csv` (parts to buy for 5 boards) | `d835cf6edb1083c7e3884072da08543ffac5bd8c56f4e209057572e7fd2c4c9e` | 4921 |
 
-`BOM.csv` and `CPL.csv` have the same rows as the August files.
+`BOM.csv` has the same rows as the August file. In `CPL.csv` only R201 moved,
+from X 28.135 to X 27.435.
 `bom_cpl.py` has one finding: LCSC had none of C201 (`C60474`) to sell on
 2026-12-27, and 5 boards need 5.
 
@@ -427,7 +429,7 @@ Inside `PCB-0007-A_rf-de-20m_gerbers.zip` / `gerbers/` (14 files, per-file sha25
 | `PCB-0007-A_rf-de-20m-In2_Cu.g2` | In2.Cu (0.5 oz) - GND |
 | `PCB-0007-A_rf-de-20m-B_Cu.gbl` | B.Cu (1 oz) - GND + heatsink land |
 | `PCB-0007-A_rf-de-20m-F_Silkscreen.gto` | F.Silkscreen |
-| `PCB-0007-A_rf-de-20m-B_Silkscreen.gbo` | B.Silkscreen (empty by design) |
+| `PCB-0007-A_rf-de-20m-B_Silkscreen.gbo` | B.Silkscreen ("DANGER 180 V RF") |
 | `PCB-0007-A_rf-de-20m-F_Mask.gts` | F.Mask (172 openings) |
 | `PCB-0007-A_rf-de-20m-B_Mask.gbs` | B.Mask (11 openings - see s4) |
 | `PCB-0007-A_rf-de-20m-F_Paste.gtp` | F.Paste (161 apertures) |

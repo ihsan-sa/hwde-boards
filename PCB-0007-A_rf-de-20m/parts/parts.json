@@ -25,7 +25,66 @@
    "price": 0.1903,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2408211511_Cixi-Kefa-Elec-KF128-5-08-2P-AA_C474952.pdf",
    "alternates": [],
-   "role": "40V DC bus input, >=6A. CONFIRMED THT (only THT part on the board, by architecture design - blocks.md/sheets.md already place it at x<5mm, outside the [5,10,36,70] heatsink land, HS-3). This is a pre-resolved exception to single-sided SMT assembly, not a new conflict: JLC PCBA supports a single THT part mixed with SMT on an otherwise top-side-only build. No action needed, just confirming the placement discipline stays intact at P6."
+   "role": "40V DC bus input, >=6A. CONFIRMED THT (only THT part on the board, by architecture design - blocks.md/sheets.md already place it at x<5mm, outside the [5,10,36,70] heatsink land, HS-3). This is a pre-resolved exception to single-sided SMT assembly, not a new conflict: JLC PCBA supports a single THT part mixed with SMT on an otherwise top-side-only build. No action needed, just confirming the placement discipline stays intact at P6.",
+   "attributes": [
+    {
+     "name": "Operating Temperature",
+     "value": "-40℃~+105℃"
+    },
+    {
+     "name": "Number of Positions or Pins",
+     "value": "1x2P"
+    },
+    {
+     "name": "Voltage Rating (Max)",
+     "value": "250V"
+    },
+    {
+     "name": "Number of Rows",
+     "value": "1"
+    },
+    {
+     "name": "Color",
+     "value": "Green"
+    },
+    {
+     "name": "Current Rating",
+     "value": "24A"
+    },
+    {
+     "name": "Wire Gauge - AWG",
+     "value": "12~22"
+    },
+    {
+     "name": "Wire Gauge - mm2",
+     "value": "2.5"
+    },
+    {
+     "name": "Height Above Board",
+     "value": "14.1mm"
+    },
+    {
+     "name": "Mounting Type",
+     "value": "Through Hole"
+    },
+    {
+     "name": "Screw Specification",
+     "value": "M2.5"
+    },
+    {
+     "name": "Number of Pins",
+     "value": "2P"
+    },
+    {
+     "name": "Pitch",
+     "value": "5.08mm"
+    },
+    {
+     "name": "Number of PINs Per Row",
+     "value": "2"
+    }
+   ],
+   "description": "-40℃~+105℃ 1 12~22 1x2P 2 2.5 24A 250V 2P 5.08mm Green Through Hole 插件,P=5.08mm Screw Terminal Blocks ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -56,8 +115,41 @@
      "name": "Ripple Current",
      "value": "200mA@120Hz",
      "source": "LCSC listing C51953411, read 2026-12-27; this line's role quotes the same figure from datasheet page 6"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-40℃~+105℃"
+    },
+    {
+     "name": "Lifetime",
+     "value": "2000hrs@105℃"
+    },
+    {
+     "name": "Voltage Rating",
+     "value": "63V"
+    },
+    {
+     "name": "Height - Seated (Max)",
+     "value": "10.5mm"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±20%"
+    },
+    {
+     "name": "Polarity type",
+     "value": "Polarized"
+    },
+    {
+     "name": "Capacitance",
+     "value": "100uF"
+    },
+    {
+     "name": "Diameter",
+     "value": "10mm"
     }
-   ]
+   ],
+   "description": "-40℃~+105℃ 10.5mm 100uF 10mm 2000hrs@105℃ 200mA@120Hz 63V Polarized ±20% SMD,D10xL10.5mm Aluminum Electrolytic Capacitors - SMD ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -74,14 +166,33 @@
    "basic": false,
    "stock": 1074247,
    "price": 0.2854,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112151030_YAGEO-CC1206KKX7R0BB225_C577211.pdf",
    "alternates": [
     {
      "mpn": "TCC1206X7R225K101HT",
      "lcsc": "C7393990"
     }
    ],
-   "role": "Mid-frequency tier on +40V bus. PACKAGE SUBSTITUTED 0805->1206: the only 0805 2.2uF/100V X7R found at LCSC (CIA0805X7R225K101MT, C51295056) has stock=17, far short of the 5x-qty rule. 1206 is the same electrical part, just larger footprint - not load-bearing since this cap lives in zone A (plenty of room), not the tight switch cluster. X7R is correct here per architecture (bus tier, not tank)."
+   "role": "Mid-frequency tier on +40V bus. PACKAGE SUBSTITUTED 0805->1206: the only 0805 2.2uF/100V X7R found at LCSC (CIA0805X7R225K101MT, C51295056) has stock=17, far short of the 5x-qty rule. 1206 is the same electrical part, just larger footprint - not load-bearing since this cap lives in zone A (plenty of room), not the tight switch cluster. X7R is correct here per architecture (bus tier, not tank).",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "100V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "2.2uF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "100V 2.2uF X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "U",
@@ -105,7 +216,58 @@
      "note": "documented architecture fallback, NOT pin-compatible - async peak-current-mode part needing an added RC compensation network. Only reach for this if LM5017MRX/NOPB stock drops further; 435pcs is fine for a 5-board build (need 1x5=5, x5 margin=25)."
     }
    ],
-   "role": "+5V housekeeping buck off the 40V bus. Confirmed TI-branded, genuine part number, stock re-verified live (was 435 at research time too - stable)."
+   "role": "+5V housekeeping buck off the 40V bus. Confirmed TI-branded, genuine part number, stock re-verified live (was 435 at research time too - stable).",
+   "attributes": [
+    {
+     "name": "Operating Temperature",
+     "value": "-40℃~+125℃@(TJ)"
+    },
+    {
+     "name": "Function",
+     "value": "Step-down type"
+    },
+    {
+     "name": "Synchronous Rectifier",
+     "value": "Yes"
+    },
+    {
+     "name": "Frequency - Switching",
+     "value": "1MHz"
+    },
+    {
+     "name": "Voltage - Supply",
+     "value": "7.5V~100V"
+    },
+    {
+     "name": "Output Type",
+     "value": "Adjustable"
+    },
+    {
+     "name": "Output Current",
+     "value": "600mA"
+    },
+    {
+     "name": "Features",
+     "value": "Overcurrent Protection、Adjustable soft-start、Built-in LDO regulator"
+    },
+    {
+     "name": "Switch tube (built-in/external)",
+     "value": "Built-in"
+    },
+    {
+     "name": "Topology",
+     "value": "Buck"
+    },
+    {
+     "name": "Output Voltage",
+     "value": "1.225V~90V"
+    },
+    {
+     "name": "Number of Outputs",
+     "value": "1"
+    }
+   ],
+   "description": "-40℃~+125℃@(TJ) 1 1.225V~90V 1MHz 600mA 7.5V~100V Adjustable Buck Buck Built-in Yes SOIC-8-EP DC-DC Converters ROHS"
   },
   {
    "ref_prefix_hint": "L",
@@ -123,7 +285,34 @@
    "price": 0.061,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2310251551_Sunlord-SWPA4030S220MT_C83472.pdf",
    "alternates": [],
-   "role": "Buck inductor. PLACEHOLDER VALUE per architecture (sheets.md: 'P4 sizes against the chosen Fsw'). 22uH sits in the stated 15-47uH window and clears the >=0.5A budget comfortably (1A rated)."
+   "role": "Buck inductor. PLACEHOLDER VALUE per architecture (sheets.md: 'P4 sizes against the chosen Fsw'). 22uH sits in the stated 15-47uH window and clears the >=0.5A budget comfortably (1A rated).",
+   "attributes": [
+    {
+     "name": "Current - Saturation(Isat)",
+     "value": "1.3A"
+    },
+    {
+     "name": "Inductance",
+     "value": "22uH"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±20%"
+    },
+    {
+     "name": "Current Rating",
+     "value": "1A"
+    },
+    {
+     "name": "Application Grade",
+     "value": "Consumer grade"
+    },
+    {
+     "name": "DC Resistance(DCR)",
+     "value": "292mΩ"
+    }
+   ],
+   "description": "1.3A 1A 22uH 292mΩ ±20% SMD,4x4mm Power Inductors ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -141,9 +330,28 @@
    "basic": false,
    "stock": 1263606,
    "price": 0.0283,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/1811131730_YAGEO-CC0603KRX7R0BB104_C113803.pdf",
    "alternates": [],
-   "role": "100nF 100V X7R 0603, THREE sites: C105 = buck Vin local bypass, C109 = buck Vout HF cap, and C111 = Cac, the Type 3 ripple-injection ac-coupling cap on `hk` (P4 added that network; this line was never updated for it - review E5). Same part reused across all three - standard practice, avoids extra distinct-part lines for non-critical values. Cac's job is to pass the ramp while blocking DC: 100 nF into the divider's 7.5k Thevenin is tau 750 us against a 1.8 us switching period, which is what makes the ramp's mean zero and the E3 divider solve valid. Stock re-verified live 2026-08-08."
+   "role": "100nF 100V X7R 0603, THREE sites: C105 = buck Vin local bypass, C109 = buck Vout HF cap, and C111 = Cac, the Type 3 ripple-injection ac-coupling cap on `hk` (P4 added that network; this line was never updated for it - review E5). Same part reused across all three - standard practice, avoids extra distinct-part lines for non-critical values. Cac's job is to pass the ramp while blocking DC: 100 nF into the divider's 7.5k Thevenin is tau 750 us against a 1.8 us switching period, which is what makes the ramp's mean zero and the E3 divider solve valid. Stock re-verified live 2026-08-08.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "100V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "100nF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "100V 100nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -159,9 +367,28 @@
    "basic": false,
    "stock": 712633,
    "price": 0.0303,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603KRX7R7BB105_C106248.pdf",
    "alternates": [],
-   "role": "C213 ONLY as of 2026-08-08. This part used to serve both C106 (the LM5017's VCC decoupler, on `hk`) and C213 (the LMG1020's TI-mandated additional 1 uF reservoir, on `stage`); P4 review W3 moved C106 to a 2.2uF/50V 0805 part because a 16V X7R sitting on VCC's 7.6-8.55 V rail derates to 0.5-0.65 uF against a 1.0 uF requirement. C213 keeps this part: it sits on +5V_DRV at ~5.0-5.2 V, i.e. ~32% of the 16 V rating, where an 0603 1uF X7R retains roughly 0.7-0.8 uF - short of a literal 1.0 uF but against a requirement TI words as a recommendation ('an additional 1 uF capacitor must be placed as close to the IC as practical', s10.1.2) rather than a computed minimum, and the review did not flag it. NOT SILENTLY UPGRADED - see OPEN. Stock re-verified live 2026-08-08."
+   "role": "C213 ONLY as of 2026-08-08. This part used to serve both C106 (the LM5017's VCC decoupler, on `hk`) and C213 (the LMG1020's TI-mandated additional 1 uF reservoir, on `stage`); P4 review W3 moved C106 to a 2.2uF/50V 0805 part because a 16V X7R sitting on VCC's 7.6-8.55 V rail derates to 0.5-0.65 uF against a 1.0 uF requirement. C213 keeps this part: it sits on +5V_DRV at ~5.0-5.2 V, i.e. ~32% of the 16 V rating, where an 0603 1uF X7R retains roughly 0.7-0.8 uF - short of a literal 1.0 uF but against a requirement TI words as a recommendation ('an additional 1 uF capacitor must be placed as close to the IC as practical', s10.1.2) rather than a computed minimum, and the review did not flag it. NOT SILENTLY UPGRADED - see OPEN. Stock re-verified live 2026-08-08.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "16V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "1uF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "16V 1uF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -177,14 +404,33 @@
    "basic": false,
    "stock": 66190,
    "price": 0.2412,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2405091602_CCTC-TCC1206X7R226K160HT_C22392398.pdf",
    "alternates": [
     {
      "mpn": "CS3216X7R226K160NRI",
      "lcsc": "C5252682"
     }
    ],
-   "role": "Buck Vout bulk on +5V rail."
+   "role": "Buck Vout bulk on +5V rail.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "16V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "22uF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "16V 22uF X7R ±10% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "R",
@@ -202,7 +448,38 @@
    "price": 0.0076,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1002TCE_C25744.pdf",
    "alternates": [],
-   "role": "FB divider bottom leg. See R101 note."
+   "role": "FB divider bottom leg. See R101 note.",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "10kΩ"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+155℃"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "62.5mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "50V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±1%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "±100ppm/℃"
+    }
+   ],
+   "description": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
   },
   {
    "ref_prefix_hint": "J",
@@ -227,7 +504,42 @@
      "note": "Shenzhen Kinghelm, 50 ohm DC-6GHz, VSWR 1.35, stock 647, $0.5416 - 5.5x cheaper. Its pulled footprint is likewise F.Cu-only (4x 1.4mm square lands at 5.08mm pitch + 1.6mm centre land) and its datasheet's recommended PCB layout is 4 square lands + a centre circle, which is consistent with surface mount. NOT DATASHEET-CONFIRMED: the drawing's cross-section is ambiguous about whether the 4 SQ0.9 legs protrude below the seating plane, and the sheet lists a wave-solder rating. Do NOT substitute this in without re-reading the mechanical drawing to the same standard applied to the primary - that shortcut is exactly what produced the C496550 error."
     }
    ],
-   "role": "J201 = drive input (I1). J301 = RF output (I2), same part per architecture. RE-SOURCED 2026-08-07, replacing C496550 / BWSMA-KE-P001. MOUNT STYLE VERIFIED AGAINST THE MANUFACTURER DRAWING: TE customer drawing C-CONSMA001-SMD Rev G, SHEET 1, states verbatim 'Connector: SMA Jack (Female Socket)' and 'Termination: PCB Surface Mount'; SHEET 2 'RECOMMENDED FOOTPRINT' gives five top-side lands only (four 2.44mm squares at +/-2.66mm, one 2.05mm round centre, 7.76mm overall) with no drilled holes and no bottom-side copper, and sheet 1 DETAIL A specifies a 0.00-0.10mm centre-contact-to-mounting-plane standoff, i.e. nothing protrudes below the board. Local copy of that drawing is committed at parts/C22418168_TE_customer_drawing.pdf; the pulled EasyEDA footprint matches all three of its land dimensions exactly. WHY THE OLD PART WAS WRONG: C496550's LCSC listing says 'Board Side Inner hole Offset Pin SMA SMD' and its EasyEDA footprint is nominally 'SMD', but its manufacturer datasheet (parts/C496550.pdf pp.4-6) is a vertical THROUGH-HOLE 1/4-36 UNEF screw-thread panel-mount jack with 4 round pin legs, and its pulled footprint carries B.Cu lands. LCSC's package field and 'Board Side' connector type are NOT evidence of mount style in this category - the same wording appears on both parts. FLAT-HEATSINK IMPACT: none. Every land is F.Cu/F.Paste/F.Mask only, so unlike J101 these two connectors carry NO placement restriction relative to the [5,10,36,70] heatsink land, and the 100%-SMT goal is preserved. ELECTRICAL: 50 ohm, 18 GHz (LCSC) / 12.4 GHz (Linx) vs 20 MHz operation, and 100 Vrms / 141 Vpk / 2 Arms at 200 W into 50 ohm vs the ~335 Vrms standard SMA working class - electrically undemanding, as briefed, so mount style and stock drove the choice. STOCK/COST: 1744 in stock vs the 5x10=50 required (35x margin). Price is the one real regression: $2.97 vs $0.388, i.e. $29.74 vs $3.88 across the 10 pieces a 5-board build needs. That ~$26 delta buys the only SMA on the catalogue whose surface-mount termination is stated in the manufacturer's own drawing; see the alternate for a $0.54 option that would need the same verification done first."
+   "role": "J201 = drive input (I1). J301 = RF output (I2), same part per architecture. RE-SOURCED 2026-08-07, replacing C496550 / BWSMA-KE-P001. MOUNT STYLE VERIFIED AGAINST THE MANUFACTURER DRAWING: TE customer drawing C-CONSMA001-SMD Rev G, SHEET 1, states verbatim 'Connector: SMA Jack (Female Socket)' and 'Termination: PCB Surface Mount'; SHEET 2 'RECOMMENDED FOOTPRINT' gives five top-side lands only (four 2.44mm squares at +/-2.66mm, one 2.05mm round centre, 7.76mm overall) with no drilled holes and no bottom-side copper, and sheet 1 DETAIL A specifies a 0.00-0.10mm centre-contact-to-mounting-plane standoff, i.e. nothing protrudes below the board. Local copy of that drawing is committed at parts/C22418168_TE_customer_drawing.pdf; the pulled EasyEDA footprint matches all three of its land dimensions exactly. WHY THE OLD PART WAS WRONG: C496550's LCSC listing says 'Board Side Inner hole Offset Pin SMA SMD' and its EasyEDA footprint is nominally 'SMD', but its manufacturer datasheet (parts/C496550.pdf pp.4-6) is a vertical THROUGH-HOLE 1/4-36 UNEF screw-thread panel-mount jack with 4 round pin legs, and its pulled footprint carries B.Cu lands. LCSC's package field and 'Board Side' connector type are NOT evidence of mount style in this category - the same wording appears on both parts. FLAT-HEATSINK IMPACT: none. Every land is F.Cu/F.Paste/F.Mask only, so unlike J101 these two connectors carry NO placement restriction relative to the [5,10,36,70] heatsink land, and the 100%-SMT goal is preserved. ELECTRICAL: 50 ohm, 18 GHz (LCSC) / 12.4 GHz (Linx) vs 20 MHz operation, and 100 Vrms / 141 Vpk / 2 Arms at 200 W into 50 ohm vs the ~335 Vrms standard SMA working class - electrically undemanding, as briefed, so mount style and stock drove the choice. STOCK/COST: 1744 in stock vs the 5x10=50 required (35x margin). Price is the one real regression: $2.97 vs $0.388, i.e. $29.74 vs $3.88 across the 10 pieces a 5-board build needs. That ~$26 delta buys the only SMA on the catalogue whose surface-mount termination is stated in the manufacturer's own drawing; see the alternate for a $0.54 option that would need the same verification done first.",
+   "attributes": [
+    {
+     "name": "Number of Ports",
+     "value": "1"
+    },
+    {
+     "name": "Operating Temperature Range",
+     "value": "-65℃~+165℃"
+    },
+    {
+     "name": "Connector Type",
+     "value": "Board Side"
+    },
+    {
+     "name": "Frequency",
+     "value": "18GHz"
+    },
+    {
+     "name": "Style",
+     "value": "Normal Contact"
+    },
+    {
+     "name": "Impedance",
+     "value": "50Ω"
+    },
+    {
+     "name": "Interface",
+     "value": "Inner hole"
+    },
+    {
+     "name": "RF Series",
+     "value": "SMA"
+    }
+   ],
+   "description": "-65℃~+165℃ 1 18GHz 50Ω Board Side Inner hole Normal Contact SMA SMD Coaxial Connectors (RF) ROHS"
   },
   {
    "ref_prefix_hint": "U",
@@ -243,7 +555,7 @@
    "basic": false,
    "stock": 7809,
    "price": 0.721,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2308080943_Tokmas-LMG1020YFFR_C6423790.pdf",
    "alternates": [
     {
      "mpn": "LMG1020YFFR",
@@ -251,7 +563,70 @@
      "note": "GENUINE Texas Instruments-branded listing of the identical part number, stock 554, price $2.79. Exists specifically to resolve the authenticity flag below - swap primary<->alternate if the owner wants zero counterfeit risk on the fastest-switching part on the board; the ~$10 total cost delta across 5 boards is trivial against that risk."
     }
    ],
-   "role": "SINGLE-SOURCE IC, AUTHENTICITY RISK: this LCSC listing (C6423790) brands the part 'Tokmas', not Texas Instruments, despite carrying TI's exact MPN. Carried forward from P0/P1 as an explicit flag (OPEN-6 in decisions.md) - verify authenticity on receipt, or use the genuine-TI alternate C506817 instead. No other pin-compatible low-side GaN driver at this speed class exists at LCSC (see board LEARNINGS.md: LMG1210/LMG1205/UCC27714/IR2304/IR21844/FAN73932/SLM2101 were all already surveyed and rejected at P0/P1 for wrong topology or 100s-of-kHz speed class)."
+   "role": "SINGLE-SOURCE IC, AUTHENTICITY RISK: this LCSC listing (C6423790) brands the part 'Tokmas', not Texas Instruments, despite carrying TI's exact MPN. Carried forward from P0/P1 as an explicit flag (OPEN-6 in decisions.md) - verify authenticity on receipt, or use the genuine-TI alternate C506817 instead. No other pin-compatible low-side GaN driver at this speed class exists at LCSC (see board LEARNINGS.md: LMG1210/LMG1205/UCC27714/IR2304/IR21844/FAN73932/SLM2101 were all already surveyed and rejected at P0/P1 for wrong topology or 100s-of-kHz speed class).",
+   "attributes": [
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+125℃"
+    },
+    {
+     "name": "Propagation Delay tpHL",
+     "value": "3ns"
+    },
+    {
+     "name": "Driven Configuration",
+     "value": "Low Side"
+    },
+    {
+     "name": "Current - Output High(IOH)",
+     "value": "7A"
+    },
+    {
+     "name": "Number of Drivers",
+     "value": "1"
+    },
+    {
+     "name": "Load Type",
+     "value": "MOSFET"
+    },
+    {
+     "name": "Input Logic Level - Low",
+     "value": "1.1V~1.8V"
+    },
+    {
+     "name": "Quiescent Current(Iq)",
+     "value": "56uA"
+    },
+    {
+     "name": "Fall Time",
+     "value": "500ps"
+    },
+    {
+     "name": "Rise Time",
+     "value": "400ps"
+    },
+    {
+     "name": "Input Logic Level - High",
+     "value": "1.7V~2.6V"
+    },
+    {
+     "name": "Voltage - Supply",
+     "value": "4.5V~5.5V"
+    },
+    {
+     "name": "Features",
+     "value": "Enable shutdown"
+    },
+    {
+     "name": "Propagation Delay tpLH",
+     "value": "3ns"
+    },
+    {
+     "name": "Current - Output Low(IOL)",
+     "value": "5A"
+    }
+   ],
+   "description": "-55℃~+125℃ 1 1.1V~1.8V 1.7V~2.6V 3ns 3ns 4.5V~5.5V 400ps 500ps 56uA 5A 7A Enable shutdown Low Side MOSFET BGA-6 Gate Drivers ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -267,9 +642,28 @@
    "basic": false,
    "stock": 7413803,
    "price": 0.0072,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2203221430_YAGEO-CC0402KRX7R7BB104_C60474.pdf",
    "alternates": [],
-   "role": "LMG1020 VDD bypass, primary. Per architecture: <0.5mm from the VDD ball, via-in-pad ground return (P6 layout item, not a sourcing concern)."
+   "role": "LMG1020 VDD bypass, primary. Per architecture: <0.5mm from the VDD ball, via-in-pad ground return (P6 layout item, not a sourcing concern).",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "16V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "100nF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -285,14 +679,33 @@
    "basic": false,
    "stock": 3055089,
    "price": 0.0033,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0201B103K250NT_C285010.pdf",
    "alternates": [
     {
      "mpn": "GRM033R71A103KA01D",
      "lcsc": "C76941"
     }
    ],
-   "role": "LMG1020 VDD bypass, second (straddles the ball). DIELECTRIC SUBSTITUTED C0G->X7R: architecture (blocks.md/sheets.md) calls for '10nF 0201 C0G' but this does not exist as an orderable part - checked LCSC broadly, every 0201 C0G part tops out around 50pF (0 stock even there); 10nF at 0201 size is only physically achievable in X7R. This is not a P3 substitution of convenience: TI's own reference design (research/refdesign-classE-stage.json) specifies 'X7R or better' for this exact bypass network, so X7R is arguably the more correct call, and the architecture's own project-wide rule is 'no X7R in the TANK', not on the driver's local bypass loop. Flagging for P2/P4 awareness rather than silently deciding it - see OPEN."
+   "role": "LMG1020 VDD bypass, second (straddles the ball). DIELECTRIC SUBSTITUTED C0G->X7R: architecture (blocks.md/sheets.md) calls for '10nF 0201 C0G' but this does not exist as an orderable part - checked LCSC broadly, every 0201 C0G part tops out around 50pF (0 stock even there); 10nF at 0201 size is only physically achievable in X7R. This is not a P3 substitution of convenience: TI's own reference design (research/refdesign-classE-stage.json) specifies 'X7R or better' for this exact bypass network, so X7R is arguably the more correct call, and the architecture's own project-wide rule is 'no X7R in the TANK', not on the driver's local bypass loop. Flagging for P2/P4 awareness rather than silently deciding it - see OPEN.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "25V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "10nF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "10nF 25V X7R ±10% 0201 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "Q",
@@ -311,7 +724,58 @@
    "price": 3.9329,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_EPC-EPC2019_C2836675.pdf",
    "alternates": [],
-   "role": "OUT OF STOCK AT LCSC RIGHT NOW - stock=0, confirmed both via parts_search.py (live) and an independent LCSC page fetch ('Out of Stock', pricing shown as reference-only). This is a same-day change: board LEARNINGS.md records this exact part as 'in stock' during P1 research earlier today at ~$2.17; it is now $3.93 reference price with zero available units. Searched every other 200V-class GaN on LCSC (EPC2010C/C3288346 also 0 stock; EPC2022/C5331187 stock=7 at $13.11; EPC2034C/C3288334 stock=15 at $14.64) - none clears the 5x25=125-unit stock bar even before checking whether they meet D1's reopening window (Coss(er)<=300pF, Rds(on)<=12mohm typ, RthJB<=4.0C/W). alternates left empty because no candidate is both in the qualifying window AND in stock; see OPEN. This is the single blocking finding of this P3 pass."
+   "role": "OUT OF STOCK AT LCSC RIGHT NOW - stock=0, confirmed both via parts_search.py (live) and an independent LCSC page fetch ('Out of Stock', pricing shown as reference-only). This is a same-day change: board LEARNINGS.md records this exact part as 'in stock' during P1 research earlier today at ~$2.17; it is now $3.93 reference price with zero available units. Searched every other 200V-class GaN on LCSC (EPC2010C/C3288346 also 0 stock; EPC2022/C5331187 stock=7 at $13.11; EPC2034C/C3288334 stock=15 at $14.64) - none clears the 5x25=125-unit stock bar even before checking whether they meet D1's reopening window (Coss(er)<=300pF, Rds(on)<=12mohm typ, RthJB<=4.0C/W). alternates left empty because no candidate is both in the qualifying window AND in stock; see OPEN. This is the single blocking finding of this P3 pass.",
+   "attributes": [
+    {
+     "name": "Operating Temperature",
+     "value": "-40℃~+150℃"
+    },
+    {
+     "name": "Type",
+     "value": "N-Channel"
+    },
+    {
+     "name": "Ciss-Input Capacitance",
+     "value": "200pF"
+    },
+    {
+     "name": "Number",
+     "value": "1 N-channel"
+    },
+    {
+     "name": "Gate Threshold Voltage (Vgs(th))",
+     "value": "1.4V"
+    },
+    {
+     "name": "Technology",
+     "value": "E-mode"
+    },
+    {
+     "name": "Gate Charge(Qg)",
+     "value": "1.8nC"
+    },
+    {
+     "name": "Current - Continuous Drain(Id)",
+     "value": "8.5A"
+    },
+    {
+     "name": "Reverse Transfer Capacitance (Crss)",
+     "value": "0.7pF"
+    },
+    {
+     "name": "Drain to Source Voltage",
+     "value": "200V"
+    },
+    {
+     "name": "Output Capacitance(Coss)",
+     "value": "110pF"
+    },
+    {
+     "name": "RDS(on)",
+     "value": "36mΩ"
+    }
+   ],
+   "description": "-40℃~+150℃ 0.7pF 1 N-channel 1.4V 1.8nC 110pF 200V 200pF 36mΩ 8.5A E-mode N-Channel SMD GaN Transistors(GaN HEMT) ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -364,7 +828,7 @@
    "basic": false,
    "stock": 8086,
    "price": 0.0524,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC1206JKNPOCBN560_C113875.pdf",
    "alternates": [
     {
      "mpn": "1206N560J102CT",
@@ -372,7 +836,26 @@
      "note": "Walsin, same spec, stock 3002, cheaper at $0.0379"
     }
    ],
-   "role": "ONE PART, THREE ROLES, per architecture's explicit BOM commonality note: the C_shunt trim sites (C203-C206, 4 sites, C205/C206 DNP - populate to raise C_shunt, empty the bank for a max-Coss FET pair), the C_s tank bank (C301-C309, 9x, 504 pF) and the C_m match bank (C310-C318, 9x). CHANGED 2026-08-08 BY P4 REVIEW W1: C_m used to be 10 x 56 pF = 560 pF from this part alone, which is +5.7% on the 530.4 pF ideal L-match and presented 3.74 + j0.68 ohm to the tank (VSWR 1.22, series X/R 1.47 against the Class E optimum 1.1525, ~221 W not 200 W at a 40 V bus). One of those ten sites (C319) is now a 27 pF part of the same family, giving 531 pF, 4.12 + j0.07 ohm, VSWR 1.02, X/R 1.19 and ~200 W. So this line drops from 21 to 22 SITES but from 10 to 9 in the C_m bank. Current sharing follows capacitance, so each 56 pF part in C_m now carries 56/531 x 6.66 = 0.70 A rms (was 0.67 A); C_s parts carry 0.77 A rms and ~105 mW each. 22 sites x 5 boards = 110 pieces at full population; re-verified stock 8106 clears 5x110=550. 1kV C0G confirmed - no X7R anywhere in the tank, per the architecture rule, and 1 kV is >=6.6x the 151 V pk across the C_s bank. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): TWO POPULATE CHANGES, both because the POURS are part of the capacitance and were never folded in. (a) REVIEW E2 - C318 IS NOW DNP. The /tank/RFOUT F.Cu pour is 371.5 mm2, 84.5% of it over In1 GND at 0.2444 mm, and adds a measured 46.1 pF to GND right at the C_m node. 9 x 56 + 27 = 531 pF therefore SHIPPED as 577 pF - past the 560 pF bank P4 review W1 explicitly rejected (3.53 + j1.01 ohm, series X/R 1.65 against the Class E optimum 1.1525, ~233 W). 8 x 56 + 27 = 475 pF populated + 46.1 = 521 pF, -1.8% on the 530.4 pF ideal, presenting 4.26 - j0.15 ohm and X/R 1.10. C318 is the far end of the column, so depopulating it costs least in current sharing. (b) REVIEW W2 - C204 MOVES TO THE 27 pF LINE (C541492). The /SW pour adds 27.4 pF, so 2 x 56 = 112 pF external shipped 316 + 112 + 27.4 = 455.4 pF against a 403-449 pF requirement - over the top. 56 + 27 = 83 pF gives 316 + 83 + 27.4 = 426.4 pF, the middle of the band. C205/C206 stay DNP headroom: the bank EMPTIES for a max-Coss pair, which is why it exists. P8 FIX a3 2026-08-08 (the SPICE benches in kicad/sims/ - the FIRST time this board's declared simulations were executed; reports/sim-notes.md). THE ZVS POPULATE FIX, three sites, no new part and no new land: C308 and C309 go DNP, the C320 trim site is POPULATED, and C203 goes DNP. C_s 504 -> 419 pF and the C_shunt bank 83 -> 27 pF. WHY C_s FALLS, because it is counter-intuitive and someone will 'fix' it back: zone B carries no plane on any layer (D4 - a plane under a PCB air-core spiral is a shorted turn), so the TANK_A -> C_s bank -> TANK_B run has NO RETURN IMAGE and its partial self-inductance is free-space-like, ~30 nH (25-35 nH band) rather than the ~4 nH a microstrip model gives. At 20 MHz that is j3.77 ohm = 0.91 R dropped into a network whose entire design reactance is 1.283 R. EXTRA SERIES L IS CANCELLED BY LESS SERIES C: X_net = w(L_s+L_bridge) - 1/(wC_s) + X_match, and 1/(wC_s) grows as C_s shrinks. Measured on the same deck, same 30 V bench: X_net/R 2.00 -> 1.285 (design target 1.283), Vds at turn-on 15.60 -> 1.41 V, dVds/dt -5.89 -> -1.21 V/ns, P_out 53.4 -> 113.8 W, Vds,pk 122.2 V on a 200 V part. The fix holds across the whole 25-35 nH stray band (X/R 1.144 at 25 nH, 1.426 at 35 nH). The C_shunt half is NOT a separate finding: the ZVS-optimal shunt depends on the tank, so when C_s falls the optimum bank falls with it (bank 83 pF -> 15.6 V, 27 pF -> 1.41 V, 56 pF -> 3.94 V, i.e. not a knife edge). EFFECT ON THIS LINE: three more sites go DNP (C203 from the C_shunt bank, C308/C309 from the C_s bank), so populated qty falls 18 -> 15 of 21 sites. 21 sites x 5 boards = 105 pieces at FULL population (75 at the shipped populate); stock re-verified live 2026-08-08 at 8086, which clears 5 x 105 = 525 by 15x. PER-PART DUTY ROSE: current divides in proportion to capacitance, so each populated 56 pF C_s part now carries 56/419 x 6.96 = 0.93 A rms (was 56/504 x 6.96 = 0.77 A over nine parts, +21 %) and ~150 mW instead of ~105 mW. Inside a 1 kV C0G 1206's capability, but the C_s bank's temperature rise is a BRING-UP MEASUREMENT, not an assumption."
+   "role": "ONE PART, THREE ROLES, per architecture's explicit BOM commonality note: the C_shunt trim sites (C203-C206, 4 sites, C205/C206 DNP - populate to raise C_shunt, empty the bank for a max-Coss FET pair), the C_s tank bank (C301-C309, 9x, 504 pF) and the C_m match bank (C310-C318, 9x). CHANGED 2026-08-08 BY P4 REVIEW W1: C_m used to be 10 x 56 pF = 560 pF from this part alone, which is +5.7% on the 530.4 pF ideal L-match and presented 3.74 + j0.68 ohm to the tank (VSWR 1.22, series X/R 1.47 against the Class E optimum 1.1525, ~221 W not 200 W at a 40 V bus). One of those ten sites (C319) is now a 27 pF part of the same family, giving 531 pF, 4.12 + j0.07 ohm, VSWR 1.02, X/R 1.19 and ~200 W. So this line drops from 21 to 22 SITES but from 10 to 9 in the C_m bank. Current sharing follows capacitance, so each 56 pF part in C_m now carries 56/531 x 6.66 = 0.70 A rms (was 0.67 A); C_s parts carry 0.77 A rms and ~105 mW each. 22 sites x 5 boards = 110 pieces at full population; re-verified stock 8106 clears 5x110=550. 1kV C0G confirmed - no X7R anywhere in the tank, per the architecture rule, and 1 kV is >=6.6x the 151 V pk across the C_s bank. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): TWO POPULATE CHANGES, both because the POURS are part of the capacitance and were never folded in. (a) REVIEW E2 - C318 IS NOW DNP. The /tank/RFOUT F.Cu pour is 371.5 mm2, 84.5% of it over In1 GND at 0.2444 mm, and adds a measured 46.1 pF to GND right at the C_m node. 9 x 56 + 27 = 531 pF therefore SHIPPED as 577 pF - past the 560 pF bank P4 review W1 explicitly rejected (3.53 + j1.01 ohm, series X/R 1.65 against the Class E optimum 1.1525, ~233 W). 8 x 56 + 27 = 475 pF populated + 46.1 = 521 pF, -1.8% on the 530.4 pF ideal, presenting 4.26 - j0.15 ohm and X/R 1.10. C318 is the far end of the column, so depopulating it costs least in current sharing. (b) REVIEW W2 - C204 MOVES TO THE 27 pF LINE (C541492). The /SW pour adds 27.4 pF, so 2 x 56 = 112 pF external shipped 316 + 112 + 27.4 = 455.4 pF against a 403-449 pF requirement - over the top. 56 + 27 = 83 pF gives 316 + 83 + 27.4 = 426.4 pF, the middle of the band. C205/C206 stay DNP headroom: the bank EMPTIES for a max-Coss pair, which is why it exists. P8 FIX a3 2026-08-08 (the SPICE benches in kicad/sims/ - the FIRST time this board's declared simulations were executed; reports/sim-notes.md). THE ZVS POPULATE FIX, three sites, no new part and no new land: C308 and C309 go DNP, the C320 trim site is POPULATED, and C203 goes DNP. C_s 504 -> 419 pF and the C_shunt bank 83 -> 27 pF. WHY C_s FALLS, because it is counter-intuitive and someone will 'fix' it back: zone B carries no plane on any layer (D4 - a plane under a PCB air-core spiral is a shorted turn), so the TANK_A -> C_s bank -> TANK_B run has NO RETURN IMAGE and its partial self-inductance is free-space-like, ~30 nH (25-35 nH band) rather than the ~4 nH a microstrip model gives. At 20 MHz that is j3.77 ohm = 0.91 R dropped into a network whose entire design reactance is 1.283 R. EXTRA SERIES L IS CANCELLED BY LESS SERIES C: X_net = w(L_s+L_bridge) - 1/(wC_s) + X_match, and 1/(wC_s) grows as C_s shrinks. Measured on the same deck, same 30 V bench: X_net/R 2.00 -> 1.285 (design target 1.283), Vds at turn-on 15.60 -> 1.41 V, dVds/dt -5.89 -> -1.21 V/ns, P_out 53.4 -> 113.8 W, Vds,pk 122.2 V on a 200 V part. The fix holds across the whole 25-35 nH stray band (X/R 1.144 at 25 nH, 1.426 at 35 nH). The C_shunt half is NOT a separate finding: the ZVS-optimal shunt depends on the tank, so when C_s falls the optimum bank falls with it (bank 83 pF -> 15.6 V, 27 pF -> 1.41 V, 56 pF -> 3.94 V, i.e. not a knife edge). EFFECT ON THIS LINE: three more sites go DNP (C203 from the C_shunt bank, C308/C309 from the C_s bank), so populated qty falls 18 -> 15 of 21 sites. 21 sites x 5 boards = 105 pieces at FULL population (75 at the shipped populate); stock re-verified live 2026-08-08 at 8086, which clears 5 x 105 = 525 by 15x. PER-PART DUTY ROSE: current divides in proportion to capacitance, so each populated 56 pF C_s part now carries 56/419 x 6.96 = 0.93 A rms (was 56/504 x 6.96 = 0.77 A over nine parts, +21 %) and ~150 mW instead of ~105 mW. Inside a 1 kV C0G 1206's capability, but the C_s bank's temperature rise is a BRING-UP MEASUREMENT, not an assumption.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "1kV"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±5%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "56pF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "NP0"
+    }
+   ],
+   "description": "1kV 56pF NP0 ±5% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "L",
@@ -397,7 +880,38 @@
      "note": "Sunltech, 470nH, 8.4mohm DCR, 18A Isat/11A rated, stock 5003, $0.2372 - also clears every stated spec, slightly worse DCR"
     }
    ],
-   "role": "RF drain choke, L201 + L202 IN SERIES (refdes corrected 2026-08-08 from the L201A/L201B this file used to carry - review E5; letter-suffixed refdes are a known pipeline hazard, place_anneal silently drops refs it does not recognise, and kicad/constraints.json has named L201 AND L202 since the P4 schematic build). This is the architecture's own PRE-AUTHORISED escape (blocks.md B6, '2 x 0.47 uH in series'), not an improvisation: no single LCSC part combines L>=0.82uH + SRF>=80MHz + DCR<=25mohm + Isat>=12A - every catalog power/shielded/molded family either omits SRF entirely or, where SRF IS published (Sagami/FH 'RF' 0603 chip inductors), tops out at 300 mA against the ~6-9 A this choke carries. Series pair: combined L=0.94uH (14% over floor), combined DCR=8.2mohm (67% under the 25mohm budget), each leg Isat 20A. SRF NOT DATASHEET-PUBLISHED for either candidate and STILL NOT CLOSED - the P4 review lists it under 'what could not be verified' and it is worth closing before fab, because a choke resonating near 20 MHz stops being a choke; the architecture's own research already requires an empirical SRF sweep at bring-up (dummy load + RF detector) regardless of any datasheet claim. P6 must place the two PHYSICALLY SEPARATED."
+   "role": "RF drain choke, L201 + L202 IN SERIES (refdes corrected 2026-08-08 from the L201A/L201B this file used to carry - review E5; letter-suffixed refdes are a known pipeline hazard, place_anneal silently drops refs it does not recognise, and kicad/constraints.json has named L201 AND L202 since the P4 schematic build). This is the architecture's own PRE-AUTHORISED escape (blocks.md B6, '2 x 0.47 uH in series'), not an improvisation: no single LCSC part combines L>=0.82uH + SRF>=80MHz + DCR<=25mohm + Isat>=12A - every catalog power/shielded/molded family either omits SRF entirely or, where SRF IS published (Sagami/FH 'RF' 0603 chip inductors), tops out at 300 mA against the ~6-9 A this choke carries. Series pair: combined L=0.94uH (14% over floor), combined DCR=8.2mohm (67% under the 25mohm budget), each leg Isat 20A. SRF NOT DATASHEET-PUBLISHED for either candidate and STILL NOT CLOSED - the P4 review lists it under 'what could not be verified' and it is worth closing before fab, because a choke resonating near 20 MHz stops being a choke; the architecture's own research already requires an empirical SRF sweep at bring-up (dummy load + RF detector) regardless of any datasheet claim. P6 must place the two PHYSICALLY SEPARATED.",
+   "attributes": [
+    {
+     "name": "Current - Saturation(Isat)",
+     "value": "20A"
+    },
+    {
+     "name": "Inductance",
+     "value": "470nH"
+    },
+    {
+     "name": "Type",
+     "value": "Molded inductor"
+    },
+    {
+     "name": "Current Rating",
+     "value": "18A"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±20%"
+    },
+    {
+     "name": "Application Grade",
+     "value": "Consumer grade"
+    },
+    {
+     "name": "DC Resistance(DCR)",
+     "value": "4.1mΩ"
+    }
+   ],
+   "description": "18A 20A 4.1mΩ 470nH Consumer grade Molded inductor ±20% SMD,7x6.6mm Molding Power Inductors ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -417,9 +931,28 @@
    "basic": false,
    "stock": 1416563,
    "price": 0.0159,
-   "datasheet": "",
+   "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_YAGEO-CC0603KRX7R0BB103_C107059.pdf",
    "alternates": [],
-   "role": "10nF 100V X7R 0603, FIVE sites now: C207-C210 (bus HF decoupling bank, 4x of the 4x10nF+2x1nF pair) AND C107, the LM5017 BOOTSTRAP cap. THE C107 ASSIGNMENT IS P4 REVIEW E4, AND IT IS THE WHOLE POINT OF THAT FINDING: parts.json used to map C107 to C519422, a 2.2 nF 25 V part carrying the role text 'PLACEHOLDER VALUE - P4 confirms against LM5017's internal HS driver bootstrap spec'. P4 confirmed it in the SCHEMATIC (10 nF per datasheet s8.2.1.2.6, 'A good value for CBST = 0.01 uF') and never wrote back here - and because bom_cpl builds the BOM from parts.json, the assembled boards would have shipped a bootstrap cap 4.5x under spec with no gate catching it, since the ref DID have an LCSC number, just the wrong one. C519422 is deleted. 100 V against a 13 V BST-to-SW absolute maximum is 7.7x. DIELECTRIC SUBSTITUTED C0G->X7R for the C207-C210 role: architecture (blocks.md B6) specifies '100V C0G' and live search found genuine 100V/10nF C0G stock is effectively zero across every package; legitimate here because these caps sit on the +40V bus feed to L201, NOT in the resonant tank, and the brief itself states 'X7R is fine on the DC bus but NEVER in the tank'. Stock re-verified live 2026-08-08 against the new 5x25=125 need."
+   "role": "10nF 100V X7R 0603, FIVE sites now: C207-C210 (bus HF decoupling bank, 4x of the 4x10nF+2x1nF pair) AND C107, the LM5017 BOOTSTRAP cap. THE C107 ASSIGNMENT IS P4 REVIEW E4, AND IT IS THE WHOLE POINT OF THAT FINDING: parts.json used to map C107 to C519422, a 2.2 nF 25 V part carrying the role text 'PLACEHOLDER VALUE - P4 confirms against LM5017's internal HS driver bootstrap spec'. P4 confirmed it in the SCHEMATIC (10 nF per datasheet s8.2.1.2.6, 'A good value for CBST = 0.01 uF') and never wrote back here - and because bom_cpl builds the BOM from parts.json, the assembled boards would have shipped a bootstrap cap 4.5x under spec with no gate catching it, since the ref DID have an LCSC number, just the wrong one. C519422 is deleted. 100 V against a 13 V BST-to-SW absolute maximum is 7.7x. DIELECTRIC SUBSTITUTED C0G->X7R for the C207-C210 role: architecture (blocks.md B6) specifies '100V C0G' and live search found genuine 100V/10nF C0G stock is effectively zero across every package; legitimate here because these caps sit on the +40V bus feed to L201, NOT in the resonant tank, and the brief itself states 'X7R is fine on the DC bus but NEVER in the tank'. Stock re-verified live 2026-08-08 against the new 5x25=125 need.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "100V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "10nF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "100V 10nF X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -444,7 +977,26 @@
      "lcsc": "C388030"
     }
    ],
-   "role": "1nF 100V C0G 0603, THREE sites: C211/C212 terminate the bus HF bank's self-resonance, and C110 is Cr, the Type 3 ripple-injection ramp integrator on `hk` (P4 added that network; this line was never updated for it - review E5). Genuine C0G at the correct value/voltage/package, no substitution. Cr's tolerance matters more than a bypass cap's: it sets the injected ramp amplitude and therefore, through the COT valley-regulation mechanism, the DC level of the +5 V rail - the E3 divider solve carries Cr's +/-5% explicitly. Stock re-verified live 2026-08-08."
+   "role": "1nF 100V C0G 0603, THREE sites: C211/C212 terminate the bus HF bank's self-resonance, and C110 is Cr, the Type 3 ripple-injection ramp integrator on `hk` (P4 added that network; this line was never updated for it - review E5). Genuine C0G at the correct value/voltage/package, no substitution. Cr's tolerance matters more than a bypass cap's: it sets the injected ramp amplitude and therefore, through the COT valley-regulation mechanism, the DC level of the +5 V rail - the E3 divider solve carries Cr's +/-5% explicitly. Stock re-verified live 2026-08-08.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "100V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±5%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "1nF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "NP0"
+    }
+   ],
+   "description": "100V 1nF NP0 ±5% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "R",
@@ -468,7 +1020,38 @@
      "note": "Yageo, same 30.9k 0402 1%, stock 9204, $0.0038 - use if the Uniroyal line runs down. Any 1% 30.9k 0402 works; the tolerance is the load-bearing spec, not the brand."
     }
    ],
-   "role": "FB divider TOP leg (RFB2). ADDED 2026-08-08 BY P4 REVIEW E3, replacing C25553 / 0402WGJ0303TCE - a 30.0k part whose 'J' code is +/-5%, while R102/R103/R104 were all 'F' = 1%. The top leg is the dominant term, so the 5% part alone dragged the rail's low corner to 4.586 V, under the LMG1020's 4.75 V minimum VDD, and broke the IN+ absolute maximum (VDD+0.3 = 4.886 V) against the mandated unipolar 0/+5 V drive - the drive would forward-bias the input clamp on every cycle. The fix is BOTH 1% AND a re-centred ratio: 30.9k/10.0k gives N = 4.090, and the rail clears 4.75-5.40 V under both readings of where a COT part with Type 3 ripple injection actually regulates (envelope 4.835-5.381 V; IN+ margin +135 mV; EPC2019 VGS margin 0.62 V; LM5017 FB OVP 1.62 V vs a 1.34 V worst-case FB peak). The full two-model derivation, including why the reviewer's suggested 31.6k is NOT taken, is in kicad/gen/hk.py's docstring. 5 pieces needed, 5x25 rule cleared 195x. Stock verified live 2026-08-08."
+   "role": "FB divider TOP leg (RFB2). ADDED 2026-08-08 BY P4 REVIEW E3, replacing C25553 / 0402WGJ0303TCE - a 30.0k part whose 'J' code is +/-5%, while R102/R103/R104 were all 'F' = 1%. The top leg is the dominant term, so the 5% part alone dragged the rail's low corner to 4.586 V, under the LMG1020's 4.75 V minimum VDD, and broke the IN+ absolute maximum (VDD+0.3 = 4.886 V) against the mandated unipolar 0/+5 V drive - the drive would forward-bias the input clamp on every cycle. The fix is BOTH 1% AND a re-centred ratio: 30.9k/10.0k gives N = 4.090, and the rail clears 4.75-5.40 V under both readings of where a COT part with Type 3 ripple injection actually regulates (envelope 4.835-5.381 V; IN+ margin +135 mV; EPC2019 VGS margin 0.62 V; LM5017 FB OVP 1.62 V vs a 1.34 V worst-case FB peak). The full two-model derivation, including why the reviewer's suggested 31.6k is NOT taken, is in kicad/gen/hk.py's docstring. 5 pieces needed, 5x25 rule cleared 195x. Stock verified live 2026-08-08.",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "30.9kΩ"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+155℃"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "62.5mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "50V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±1%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "±100ppm/℃"
+    }
+   ],
+   "description": "-55℃~+155℃ 30.9kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
   },
   {
    "ref_prefix_hint": "R",
@@ -487,7 +1070,38 @@
    "price": 0.0103,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2205312316_UNI-ROYAL-Uniroyal-Elec-0805W8F1003T5E_C149504.pdf",
    "alternates": [],
-   "role": "R103 = COT RON (Fsw-setting) resistor, RON pin to VIN, fSW = VOUT/(K.RON) = 562 kHz. R104 = Rr, the Type 3 ripple-injection resistor, BUCK_SW to RINJ. ADDED 2026-08-08 BY P4 REVIEW W2, replacing C25741 / 0402WGF1003TCE at the same 100k value. THE LIMIT IS WORKING VOLTAGE, NOT POWER (16 mW): a thick-film 0402 is rated 50 V maximum working voltage, and R103 sits from the RON pin - held near ground by the on-timer - to +40V, so the whole bus stands across it continuously. 40 V is 80% of an 0402's limit with nothing left for the ~51 V LC turn-on overshoot P1 predicted on this bus, which exceeds it outright. R104 MOVED TOO, which the review did not require but which is the same defect one step quieter: Rr spans BUCK_SW to RINJ, so it stands off VIN-VOUT = 35 V normally and ~46 V on that same ring - 92% of an 0402's rating. The 0805 part is rated 150 V: 3.8x on the 40 V steady state, 2.9x on the ring. Moving both onto one part also DELETES a BOM line (the 100k 0402 disappears entirely). JLC Basic part, 6.0M in stock against a 5x10=50 need."
+   "role": "R103 = COT RON (Fsw-setting) resistor, RON pin to VIN, fSW = VOUT/(K.RON) = 562 kHz. R104 = Rr, the Type 3 ripple-injection resistor, BUCK_SW to RINJ. ADDED 2026-08-08 BY P4 REVIEW W2, replacing C25741 / 0402WGF1003TCE at the same 100k value. THE LIMIT IS WORKING VOLTAGE, NOT POWER (16 mW): a thick-film 0402 is rated 50 V maximum working voltage, and R103 sits from the RON pin - held near ground by the on-timer - to +40V, so the whole bus stands across it continuously. 40 V is 80% of an 0402's limit with nothing left for the ~51 V LC turn-on overshoot P1 predicted on this bus, which exceeds it outright. R104 MOVED TOO, which the review did not require but which is the same defect one step quieter: Rr spans BUCK_SW to RINJ, so it stands off VIN-VOUT = 35 V normally and ~46 V on that same ring - 92% of an 0402's rating. The 0805 part is rated 150 V: 3.8x on the 40 V steady state, 2.9x on the ring. Moving both onto one part also DELETES a BOM line (the 100k 0402 disappears entirely). JLC Basic part, 6.0M in stock against a 5x10=50 need.",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "100kΩ"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+155℃"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "125mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "150V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±1%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "±100ppm/℃"
+    }
+   ],
+   "description": "-55℃~+155℃ 100kΩ 125mW 150V Thick Film Resistor ±1% ±100ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -511,7 +1125,26 @@
      "note": "Samwha, same 2.2uF 50V X7R 0805 10%, stock 17780, $0.062 - 2.2x cheaper and still clears 5x5=25 by 711x. Kept as the alternate rather than the primary only because the Yageo line is the one already used elsewhere on this BOM."
     }
    ],
-   "role": "LM5017 VCC decoupler (C106). ADDED 2026-08-08 BY P4 REVIEW W3, replacing the 1uF 16V 0603 (C106248) this ref used to carry. THE DEFECT IS DC-BIAS DERATING, NOT THE NOMINAL VALUE: the datasheet wants 1.0 uF of REAL capacitance on VCC, and VCC is an internal linear regulator output at 7.6 V typ (up to 8.55 V over temperature). A 16 V 0603 X7R at 48-53% of its rated bias loses 35-50% of its value and lands at 0.5-0.65 uF - half the requirement - and that same cap sources the internal-diode recharge of the bootstrap cap every cycle, so the shortfall compounds C107. At 8.55 V the 50 V part sits at 17% of rating, where an 0805 X7R loses roughly 15-25%: >= 1.65 uF effective. Startup is unaffected - VCC's ~26 mA internal current limit charges 2.2 uF to 7.6 V in ~0.6 ms - and the datasheet sets no upper bound on CVCC."
+   "role": "LM5017 VCC decoupler (C106). ADDED 2026-08-08 BY P4 REVIEW W3, replacing the 1uF 16V 0603 (C106248) this ref used to carry. THE DEFECT IS DC-BIAS DERATING, NOT THE NOMINAL VALUE: the datasheet wants 1.0 uF of REAL capacitance on VCC, and VCC is an internal linear regulator output at 7.6 V typ (up to 8.55 V over temperature). A 16 V 0603 X7R at 48-53% of its rated bias loses 35-50% of its value and lands at 0.5-0.65 uF - half the requirement - and that same cap sources the internal-diode recharge of the bootstrap cap every cycle, so the shortfall compounds C107. At 8.55 V the 50 V part sits at 17% of rating, where an 0805 X7R loses roughly 15-25%: >= 1.65 uF effective. Startup is unaffected - VCC's ~26 mA internal current limit charges 2.2 uF to 7.6 V in ~0.6 ms - and the datasheet sets no upper bound on CVCC.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "50V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±10%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "2.2uF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "X7R"
+    }
+   ],
+   "description": "2.2uF 50V X7R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "R",
@@ -536,7 +1169,38 @@
      "note": "200 ohm 1206 1% 250mW, stock 336268, $0.007 - the FOUR-in-parallel alternative (4 x 200 = 50 ohm, 0.0625 W each = 39% of the 100 C derated rating). Equivalent margin in smaller bodies at twice the part count; take it if 2010 bodies are awkward at the connector."
     }
    ],
-   "role": "50 ohm drive-input termination, R201||R202, AT THE CONNECTOR. ADDED 2026-08-08 BY P4 REVIEW E6, replacing C17408 / 0805W8F1000T5E at the same 100 ohm value. THE OLD SIZING WAS OFF BY EXACTLY 2x because it was computed for a bipolar +/-2.5 V waveform: the design MANDATES unipolar 0/+5 V (decisions.md D8), and a 0/+5 V square at the Class-E nominal 50% duty dissipates P = (5^2/50) x 0.5 = 0.250 W in the termination, i.e. 0.125 W per part - exactly 100% of an 0805's 1/8 W rating at 70 C and ~154% of its capability in the 100 C-class local environment blocks.md itself assumes. They would have drifted and then opened, leaving the SMA line unterminated and putting the reflected edge on an input whose absolute maximum E3 had already shown to be marginal. The 2010 part is 750 mW (485 mW derated to 100 C): 25.8% used, 3.9x margin. Package parasitics are irrelevant at 20 MHz - about 1.5 nH per 2010, 0.75 nH for the pair, j0.09 ohm against 50 ohm. DC-coupled per D8; no series cap. 10 pieces needed, 5x50 rule cleared 234x."
+   "role": "50 ohm drive-input termination, R201||R202, AT THE CONNECTOR. ADDED 2026-08-08 BY P4 REVIEW E6, replacing C17408 / 0805W8F1000T5E at the same 100 ohm value. THE OLD SIZING WAS OFF BY EXACTLY 2x because it was computed for a bipolar +/-2.5 V waveform: the design MANDATES unipolar 0/+5 V (decisions.md D8), and a 0/+5 V square at the Class-E nominal 50% duty dissipates P = (5^2/50) x 0.5 = 0.250 W in the termination, i.e. 0.125 W per part - exactly 100% of an 0805's 1/8 W rating at 70 C and ~154% of its capability in the 100 C-class local environment blocks.md itself assumes. They would have drifted and then opened, leaving the SMA line unterminated and putting the reflected edge on an input whose absolute maximum E3 had already shown to be marginal. The 2010 part is 750 mW (485 mW derated to 100 C): 25.8% used, 3.9x margin. Package parasitics are irrelevant at 20 MHz - about 1.5 nH per 2010, 0.75 nH for the pair, j0.09 ohm against 50 ohm. DC-coupled per D8; no series cap. 10 pieces needed, 5x50 rule cleared 234x.",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "100Ω"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+155℃"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "750mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "200V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±1%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "±100ppm/℃"
+    }
+   ],
+   "description": "-55℃~+155℃ 100Ω 200V 750mW Thick Film Resistor ±1% ±100ppm/℃ 2010 Chip Resistor - Surface Mount ROHS"
   },
   {
    "ref_prefix_hint": "R",
@@ -563,7 +1227,38 @@
      "note": "Yageo 4.7 ohm 1206 1% 250mW, stock 227952, $0.0346 - same power rating in a larger body, and the gate-loop budget (now ~1.70 nH) can afford it. Use if the KOA 0805 line runs down. Do NOT substitute an 0603: 100 mW is 65 mW once derated to a 90 C local board, against 0.100 W of actual dissipation at the max-Qg corner."
     }
    ],
-   "role": "GATE RESISTORS R203-R206 - one 0805 per leg per FET, ALL FOUR LEGS ON THIS ONE PART AGAIN. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): the turn-OFF pair R205/R206 is reverted 6R8 (C5639707) -> 4R7. The 6R8 value was bought at P7 against a common-source-inductance term estimated 'of the order of volts'; the P8 board review MEASURED it. All four EPC2019 source escapes (0.49 / 0.55 / 0.55 / 1.47 nH) land on ONE F.Cu GND island, so the inductance common to the gate loop and the power loop is their PARALLEL combination, 0.157 nH - about 5x below P7's 0.768 nH single-escape figure. The injected term is therefore +0.38 V at 2.4 A/ns (+0.63 V at P7's 8 A/ns pair figure) plus 0.14-0.20 V of Miller, against VGSth_min 0.8 V - not a destruct path. At 4R7 the turn-off ring is -0.85 V against a -4 V floor (4.7x) and the first positive recovery is +0.14 V; the +6 V rail is set by the OUTH loop and peaks at ~5.005 V either way. What the revert buys is ~0.85 W across the pair at 40 V (~0.72 W at the derated 36 V bus) and about 4-6 C of Tj on the board whose thermal path is its hardest problem. BRING-UP OBLIGATION: measure VGS at the die during the turn-off edge - that mechanism is the one thing the second-order RLC model does not contain. TI'S >= 2 OHM MANDATE IS AT EACH OUTH/OUTL PIN, AND BOTH EPC2019 HANG OFF THE SAME PINS: with N devices on one pin each branch must be >= N x 2 ohm, so at N = 2 the floor is 4 ohm; 4.7 ohm gives 2.35 ohm per pin and 2.13 A of peak drive against 7 A source / 5 A sink. Q201 and Q202 branches are IDENTICAL by construction - same part, same reel, same 1% tolerance - which is what keeps static sharing and differential-mode damping symmetric, and having all four legs on ONE line restores that for the turn-off side too. PACKAGE IS 0805 BECAUSE OF DISSIPATION: Qg 1.8 nC typ / 2.5 nC max -> Qg.VDD.fSW = 0.18/0.25 W per FET, half per edge, of which the external resistor takes ~80% = 0.072 W typ / 0.100 W max per part; this 0805 is 250 mW (191 mW derated to a 90 C local board) = 52% used at the max-Qg corner. An 0603 (65 mW derated) would repeat the P4 E6 defect. GATE-LOOP CRITICAL-DAMPING BUDGET is 1.70 nH per FET (EPC WP008 Eq.1, L <= R^2.C_GS/4, R = 4.7+0.4+0.75 = 5.85 ohm, C_GS 199 pF); constraints.json still declares 0.48 nH deliberately. 20 pieces needed for a 5-board build; stock 14856 re-verified live 2026-08-08, 5x100 rule cleared 148x. P8 FIX a3 2026-08-08: THE 4R7 REVERT IS CONFIRMED BY SIMULATION, not just by the review's inductance re-measurement. kicad/sims/gate_symmetry.cir measures VGS AT THE DIE through the real gate loop with the 0.157 nH common-source inductance in place: 4R7 gives VGS max 5.04 V and VGS min -0.19 V against the EPC2019's +6 / -4 V abs max (21x margin on the negative rail), off-state VGS 0.12 V against a 0.8 V minimum threshold (6.5x), and 0.07 % peak-current sharing between the mirrored dice. The 6R8 variant was run in the same deck and buys 0.063 V of undershoot margin for ~4 C of Tj. 4R7 IS CORRECT - DO NOT GO BACK. Stock and price re-verified LIVE 2026-08-08 at the P8 fix a3 close-out: 14856 pcs, $0.0099; 20 pieces needed for a 5-board build, so the 5x100 rule clears by 148x."
+   "role": "GATE RESISTORS R203-R206 - one 0805 per leg per FET, ALL FOUR LEGS ON THIS ONE PART AGAIN. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): the turn-OFF pair R205/R206 is reverted 6R8 (C5639707) -> 4R7. The 6R8 value was bought at P7 against a common-source-inductance term estimated 'of the order of volts'; the P8 board review MEASURED it. All four EPC2019 source escapes (0.49 / 0.55 / 0.55 / 1.47 nH) land on ONE F.Cu GND island, so the inductance common to the gate loop and the power loop is their PARALLEL combination, 0.157 nH - about 5x below P7's 0.768 nH single-escape figure. The injected term is therefore +0.38 V at 2.4 A/ns (+0.63 V at P7's 8 A/ns pair figure) plus 0.14-0.20 V of Miller, against VGSth_min 0.8 V - not a destruct path. At 4R7 the turn-off ring is -0.85 V against a -4 V floor (4.7x) and the first positive recovery is +0.14 V; the +6 V rail is set by the OUTH loop and peaks at ~5.005 V either way. What the revert buys is ~0.85 W across the pair at 40 V (~0.72 W at the derated 36 V bus) and about 4-6 C of Tj on the board whose thermal path is its hardest problem. BRING-UP OBLIGATION: measure VGS at the die during the turn-off edge - that mechanism is the one thing the second-order RLC model does not contain. TI'S >= 2 OHM MANDATE IS AT EACH OUTH/OUTL PIN, AND BOTH EPC2019 HANG OFF THE SAME PINS: with N devices on one pin each branch must be >= N x 2 ohm, so at N = 2 the floor is 4 ohm; 4.7 ohm gives 2.35 ohm per pin and 2.13 A of peak drive against 7 A source / 5 A sink. Q201 and Q202 branches are IDENTICAL by construction - same part, same reel, same 1% tolerance - which is what keeps static sharing and differential-mode damping symmetric, and having all four legs on ONE line restores that for the turn-off side too. PACKAGE IS 0805 BECAUSE OF DISSIPATION: Qg 1.8 nC typ / 2.5 nC max -> Qg.VDD.fSW = 0.18/0.25 W per FET, half per edge, of which the external resistor takes ~80% = 0.072 W typ / 0.100 W max per part; this 0805 is 250 mW (191 mW derated to a 90 C local board) = 52% used at the max-Qg corner. An 0603 (65 mW derated) would repeat the P4 E6 defect. GATE-LOOP CRITICAL-DAMPING BUDGET is 1.70 nH per FET (EPC WP008 Eq.1, L <= R^2.C_GS/4, R = 4.7+0.4+0.75 = 5.85 ohm, C_GS 199 pF); constraints.json still declares 0.48 nH deliberately. 20 pieces needed for a 5-board build; stock 14856 re-verified live 2026-08-08, 5x100 rule cleared 148x. P8 FIX a3 2026-08-08: THE 4R7 REVERT IS CONFIRMED BY SIMULATION, not just by the review's inductance re-measurement. kicad/sims/gate_symmetry.cir measures VGS AT THE DIE through the real gate loop with the 0.157 nH common-source inductance in place: 4R7 gives VGS max 5.04 V and VGS min -0.19 V against the EPC2019's +6 / -4 V abs max (21x margin on the negative rail), off-state VGS 0.12 V against a 0.8 V minimum threshold (6.5x), and 0.07 % peak-current sharing between the mirrored dice. The 6R8 variant was run in the same deck and buys 0.063 V of undershoot margin for ~4 C of Tj. 4R7 IS CORRECT - DO NOT GO BACK. Stock and price re-verified LIVE 2026-08-08 at the P8 fix a3 close-out: 14856 pcs, $0.0099; 20 pieces needed for a 5-board build, so the 5x100 rule clears by 148x.",
+   "attributes": [
+    {
+     "name": "Resistance",
+     "value": "4.7Ω"
+    },
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+155℃"
+    },
+    {
+     "name": "Power(Watts)",
+     "value": "250mW"
+    },
+    {
+     "name": "Type",
+     "value": "Thick Film Resistor"
+    },
+    {
+     "name": "Voltage-Supply(Max)",
+     "value": "150V"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±1%"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "±200ppm/℃"
+    }
+   ],
+   "description": "-55℃~+155℃ 150V 250mW 4.7Ω Thick Film Resistor ±1% ±200ppm/℃ 0805 Chip Resistor - Surface Mount ROHS"
   },
   {
    "ref_prefix_hint": "FB",
@@ -587,7 +1282,34 @@
      "note": "TDK, 100 ohm@100MHz, 20 mohm DCR, 4A, 0805, stock 222251, $0.027 - equivalent, marginally lower DCR. Do NOT substitute a 600-ohm-class bead: those run 220-300 mohm and would spend 22-30 mV of the ~85 mV rail margin E3 fought for."
     }
    ],
-   "role": "FB201 - series filter between the buck output (+5V) and the driver's VDD rail (+5V_DRV). ADDED 2026-08-08 BY P4 REVIEW W4, which is the finding parts/C34355.json layout_notes[7] had explicitly deferred to P4/P6 ('filtering on the +5V feed to LMG1020 is needed regardless of the exact RON/fSW chosen; not resolved by component selection alone'). P4 resolved the DECOUPLING (C201/C202/C213 at the driver, C108/C109 at the buck, all correct per their datasheets) but added no series element, leaving +5V one low-impedance node from L101 to U201.A1. The driver draws 2 x Qg x fSW = 72 mA typ / 100 mA max AT A 20 MHz REPETITION RATE; with nothing in series that current returns across the whole board to C108 - which sits on `hk` at the far end of zone A by design - instead of staying inside the driver's local 1.1 uF, i.e. a board-scale 20 MHz loop running past the FB trace TI's own layout guideline 3 says to keep clear of switching nodes. The bead turns C108 || FB201 || (C201+C202+C213) into a pi filter. CHOSEN FOR DCR, NOT PEAK IMPEDANCE: 30 mohm is a 3 mV drop at 100 mA, and E3's rail floor has only ~85 mV of margin to the LMG1020's 4.75 V minimum. Charge transfer per switching cycle is 2 x Qg = 5 nC max, which droops the local 1.1 uF by 4.5 mV - the bead does not starve the driver. NOT A PROTECTION PART (no TVS/fuse/NTC is added anywhere; owner-acknowledged at P0 Q11). Consequence for the netlist: +5V_DRV is a separate global rail with its own PWR_FLAG on `stage` and its own power[] entry in kicad/constraints.json."
+   "role": "FB201 - series filter between the buck output (+5V) and the driver's VDD rail (+5V_DRV). ADDED 2026-08-08 BY P4 REVIEW W4, which is the finding parts/C34355.json layout_notes[7] had explicitly deferred to P4/P6 ('filtering on the +5V feed to LMG1020 is needed regardless of the exact RON/fSW chosen; not resolved by component selection alone'). P4 resolved the DECOUPLING (C201/C202/C213 at the driver, C108/C109 at the buck, all correct per their datasheets) but added no series element, leaving +5V one low-impedance node from L101 to U201.A1. The driver draws 2 x Qg x fSW = 72 mA typ / 100 mA max AT A 20 MHz REPETITION RATE; with nothing in series that current returns across the whole board to C108 - which sits on `hk` at the far end of zone A by design - instead of staying inside the driver's local 1.1 uF, i.e. a board-scale 20 MHz loop running past the FB trace TI's own layout guideline 3 says to keep clear of switching nodes. The bead turns C108 || FB201 || (C201+C202+C213) into a pi filter. CHOSEN FOR DCR, NOT PEAK IMPEDANCE: 30 mohm is a 3 mV drop at 100 mA, and E3's rail floor has only ~85 mV of margin to the LMG1020's 4.75 V minimum. Charge transfer per switching cycle is 2 x Qg = 5 nC max, which droops the local 1.1 uF by 4.5 mV - the bead does not starve the driver. NOT A PROTECTION PART (no TVS/fuse/NTC is added anywhere; owner-acknowledged at P0 Q11). Consequence for the netlist: +5V_DRV is a separate global rail with its own PWR_FLAG on `stage` and its own power[] entry in kicad/constraints.json.",
+   "attributes": [
+    {
+     "name": "Operating Temperature",
+     "value": "-55℃~+125℃"
+    },
+    {
+     "name": "Impedance @ Frequency",
+     "value": "120Ω@100MHz"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±25%"
+    },
+    {
+     "name": "Current Rating",
+     "value": "3A"
+    },
+    {
+     "name": "Number of Circuits",
+     "value": "1"
+    },
+    {
+     "name": "DC Resistance(DCR)",
+     "value": "30mΩ"
+    }
+   ],
+   "description": "1 120Ω@100MHz 30mΩ 3A ±25% 0805 Ferrite Beads ROHS"
   },
   {
    "ref_prefix_hint": "C",
@@ -621,7 +1343,26 @@
    "price": 0.0534,
    "datasheet": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2006151141_YAGEO-CC1206JKNPOCBN270_C541492.pdf",
    "alternates": [],
-   "role": "TANK FINE-TUNE AND BENCH-TRIM PART. ADDED 2026-08-08 BY P4 REVIEW W1. Same Yageo family, rating and package as the 56 pF part (C113875) - deliberately, so the tank keeps its one-footprint discipline. TWO JOBS. (1) C319 is POPULATED and completes C_m: 9 x 56 + 1 x 27 = 531 pF against the 530.4 pF ideal L-match, replacing a 10 x 56 = 560 pF bank that presented 3.74 + j0.68 ohm to the tank - VSWR 1.22, series X/R 1.47 against the Class E optimum 1.1525, and ~221 W rather than 200 W at a 40 V bus, which inflated I_dc, FET conduction loss and the 11.25 W / Tj 114 C two-FET thermal budget the whole paralleling decision rests on. As built now: 4.12 + j0.07 ohm, VSWR 1.02, X/R 1.19, ~200 W (20 MHz, L_s 164 nH, C_s 504 pF, L_m 110 nH into 50 ohm). C_s stays 9 x 56 = 504 pF - inside its 518 pF +/-5% window and within 1% of the 499 pF that would put X/R exactly on 1.1525, so it needs no third value. (2) C320-C323 are DNP BENCH-TRIM SITES, two per bank, which neither bank had: only C_shunt got DNP pads, so the tank could previously only be trimmed DOWN in 56 pF (11%) steps by depopulation. Now each bank trims both ways - +27/+54 pF by populating, -27 pF by depopulating C319, -56 pF per depopulated 56 pF site, and a fine C_s down-trim of 8 x 56 + 2 x 27 = 502 pF. That matters because L301/L302 are ETCHED SPIRALS whose realised inductance is the largest unknown in the tank (+/-10% is ordinary) and the capacitor banks are the only knob that answers it; SIM-4 still arbitrates C_s (OPEN-12). Current sharing follows capacitance: the 27 pF part in C_m carries 27/531 x 6.66 = 0.34 A rms. 5 sites x 5 boards = 25 pieces at full population; stock 7680 clears 5x25=125 by 61x. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): GAINS C204 (review W2): the C_shunt bank goes 2 x 56 pF -> 56 + 27 pF because the /SW pour's measured 27.4 pF put the as-built shunt at 455.4 pF, above the 403-449 pF band. Same 1206 land, same 1 kV C0G family, so this is a value change on an existing site, not a new footprint. 30 pieces needed for a 5-board build (10 populated). P8 FIX a3 2026-08-08 (the SPICE benches in kicad/sims/ - the FIRST time this board's declared simulations were executed; reports/sim-notes.md). THE ZVS POPULATE FIX, three sites, no new part and no new land: C308 and C309 go DNP, the C320 trim site is POPULATED, and C203 goes DNP. C_s 504 -> 419 pF and the C_shunt bank 83 -> 27 pF. WHY C_s FALLS, because it is counter-intuitive and someone will 'fix' it back: zone B carries no plane on any layer (D4 - a plane under a PCB air-core spiral is a shorted turn), so the TANK_A -> C_s bank -> TANK_B run has NO RETURN IMAGE and its partial self-inductance is free-space-like, ~30 nH (25-35 nH band) rather than the ~4 nH a microstrip model gives. At 20 MHz that is j3.77 ohm = 0.91 R dropped into a network whose entire design reactance is 1.283 R. EXTRA SERIES L IS CANCELLED BY LESS SERIES C: X_net = w(L_s+L_bridge) - 1/(wC_s) + X_match, and 1/(wC_s) grows as C_s shrinks. Measured on the same deck, same 30 V bench: X_net/R 2.00 -> 1.285 (design target 1.283), Vds at turn-on 15.60 -> 1.41 V, dVds/dt -5.89 -> -1.21 V/ns, P_out 53.4 -> 113.8 W, Vds,pk 122.2 V on a 200 V part. The fix holds across the whole 25-35 nH stray band (X/R 1.144 at 25 nH, 1.426 at 35 nH). The C_shunt half is NOT a separate finding: the ZVS-optimal shunt depends on the tank, so when C_s falls the optimum bank falls with it (bank 83 pF -> 15.6 V, 27 pF -> 1.41 V, 56 pF -> 3.94 V, i.e. not a knife edge). EFFECT ON THIS LINE: C320 STOPS BEING A DNP TRIM SITE AND IS POPULATED - 419 pF is reachable exactly as 7 x 56 + 1 x 27, which is the whole reason a second value exists on this tank. Populated qty rises 2 -> 3 of 6 sites (C204, C319, C320); C321/C322/C323 stay DNP. C_s's remaining UP-trim is now C321 alone (+27 pF). 6 sites x 5 boards = 30 pieces at full population (15 at the shipped populate); stock re-verified live 2026-08-08 at 7680, which clears 5 x 30 = 150 by 51x. C320 carries 27/419 x 6.96 = 0.45 A rms."
+   "role": "TANK FINE-TUNE AND BENCH-TRIM PART. ADDED 2026-08-08 BY P4 REVIEW W1. Same Yageo family, rating and package as the 56 pF part (C113875) - deliberately, so the tank keeps its one-footprint discipline. TWO JOBS. (1) C319 is POPULATED and completes C_m: 9 x 56 + 1 x 27 = 531 pF against the 530.4 pF ideal L-match, replacing a 10 x 56 = 560 pF bank that presented 3.74 + j0.68 ohm to the tank - VSWR 1.22, series X/R 1.47 against the Class E optimum 1.1525, and ~221 W rather than 200 W at a 40 V bus, which inflated I_dc, FET conduction loss and the 11.25 W / Tj 114 C two-FET thermal budget the whole paralleling decision rests on. As built now: 4.12 + j0.07 ohm, VSWR 1.02, X/R 1.19, ~200 W (20 MHz, L_s 164 nH, C_s 504 pF, L_m 110 nH into 50 ohm). C_s stays 9 x 56 = 504 pF - inside its 518 pF +/-5% window and within 1% of the 499 pF that would put X/R exactly on 1.1525, so it needs no third value. (2) C320-C323 are DNP BENCH-TRIM SITES, two per bank, which neither bank had: only C_shunt got DNP pads, so the tank could previously only be trimmed DOWN in 56 pF (11%) steps by depopulation. Now each bank trims both ways - +27/+54 pF by populating, -27 pF by depopulating C319, -56 pF per depopulated 56 pF site, and a fine C_s down-trim of 8 x 56 + 2 x 27 = 502 pF. That matters because L301/L302 are ETCHED SPIRALS whose realised inductance is the largest unknown in the tank (+/-10% is ordinary) and the capacitor banks are the only knob that answers it; SIM-4 still arbitrates C_s (OPEN-12). Current sharing follows capacitance: the 27 pF part in C_m carries 27/531 x 6.66 = 0.34 A rms. 5 sites x 5 boards = 25 pieces at full population; stock 7680 clears 5x25=125 by 61x. P8 FIX PASS 2026-08-08 (board review, owner ruling H4): GAINS C204 (review W2): the C_shunt bank goes 2 x 56 pF -> 56 + 27 pF because the /SW pour's measured 27.4 pF put the as-built shunt at 455.4 pF, above the 403-449 pF band. Same 1206 land, same 1 kV C0G family, so this is a value change on an existing site, not a new footprint. 30 pieces needed for a 5-board build (10 populated). P8 FIX a3 2026-08-08 (the SPICE benches in kicad/sims/ - the FIRST time this board's declared simulations were executed; reports/sim-notes.md). THE ZVS POPULATE FIX, three sites, no new part and no new land: C308 and C309 go DNP, the C320 trim site is POPULATED, and C203 goes DNP. C_s 504 -> 419 pF and the C_shunt bank 83 -> 27 pF. WHY C_s FALLS, because it is counter-intuitive and someone will 'fix' it back: zone B carries no plane on any layer (D4 - a plane under a PCB air-core spiral is a shorted turn), so the TANK_A -> C_s bank -> TANK_B run has NO RETURN IMAGE and its partial self-inductance is free-space-like, ~30 nH (25-35 nH band) rather than the ~4 nH a microstrip model gives. At 20 MHz that is j3.77 ohm = 0.91 R dropped into a network whose entire design reactance is 1.283 R. EXTRA SERIES L IS CANCELLED BY LESS SERIES C: X_net = w(L_s+L_bridge) - 1/(wC_s) + X_match, and 1/(wC_s) grows as C_s shrinks. Measured on the same deck, same 30 V bench: X_net/R 2.00 -> 1.285 (design target 1.283), Vds at turn-on 15.60 -> 1.41 V, dVds/dt -5.89 -> -1.21 V/ns, P_out 53.4 -> 113.8 W, Vds,pk 122.2 V on a 200 V part. The fix holds across the whole 25-35 nH stray band (X/R 1.144 at 25 nH, 1.426 at 35 nH). The C_shunt half is NOT a separate finding: the ZVS-optimal shunt depends on the tank, so when C_s falls the optimum bank falls with it (bank 83 pF -> 15.6 V, 27 pF -> 1.41 V, 56 pF -> 3.94 V, i.e. not a knife edge). EFFECT ON THIS LINE: C320 STOPS BEING A DNP TRIM SITE AND IS POPULATED - 419 pF is reachable exactly as 7 x 56 + 1 x 27, which is the whole reason a second value exists on this tank. Populated qty rises 2 -> 3 of 6 sites (C204, C319, C320); C321/C322/C323 stay DNP. C_s's remaining UP-trim is now C321 alone (+27 pF). 6 sites x 5 boards = 30 pieces at full population (15 at the shipped populate); stock re-verified live 2026-08-08 at 7680, which clears 5 x 30 = 150 by 51x. C320 carries 27/419 x 6.96 = 0.45 A rms.",
+   "attributes": [
+    {
+     "name": "Voltage Rating",
+     "value": "1kV"
+    },
+    {
+     "name": "Tolerance",
+     "value": "±5%"
+    },
+    {
+     "name": "Capacitance",
+     "value": "27pF"
+    },
+    {
+     "name": "Temperature Coefficient",
+     "value": "NP0"
+    }
+   ],
+   "description": "1kV 27pF NP0 ±5% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
   },
   {
    "ref_prefix_hint": "L",

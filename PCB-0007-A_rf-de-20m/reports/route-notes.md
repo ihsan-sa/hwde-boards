@@ -670,3 +670,16 @@ the gap at 0.1016 mm, so a refill leaves them closed. `.kicad_dru` has both
 rules, and `drc_routed` passes with 0 findings. The `.kicad_pcb` is unchanged.
 
 `verify` still fails with 138 findings, the same number as in s18.
+
+---
+
+## 20. R201 moved, warning text on the bottom, new factory files (2026-12-27)
+
+R201 and its via moved 0.7 mm in X (CPL 28.135 to 27.435). The bottom silk now
+carries "DANGER 180 V RF". `fab/` is exported again from this board.
+
+`verify` fails with 35 findings, down from 137. 90 of the drop came from
+updating the footprints from the library (59 `courtyard_pads`, 31
+`fp_attr_mismatch`). 11 came from capacitor ratings that were missing from
+`parts.json`. One was a checker bug, fixed since. `place` fails with 6. Each one
+is sorted in `../../PCB-0007-0015-TRIAGE-2026-12-27.md`.
