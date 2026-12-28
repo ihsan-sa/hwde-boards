@@ -13,14 +13,14 @@
     "max_count": 0
   },
   "counts": {
-    "total": 551,
+    "total": 543,
     "by_severity": {
-      "error": 103,
-      "warning": 431,
+      "error": 94,
+      "warning": 432,
       "info": 17
     },
     "by_source": {
-      "check_current": 99,
+      "check_current": 91,
       "check_decoupling": 4,
       "check_diffpair": 13,
       "check_creepage": 76,
@@ -43,7 +43,7 @@
     },
     "by_check": {
       "check_return_path": 0,
-      "check_current": 99,
+      "check_current": 91,
       "check_decoupling": 4,
       "check_diffpair": 13,
       "check_creepage": 76,
@@ -108,7 +108,7 @@
   },
   "failing_count": 0,
   "failing": [],
-  "warnings_count": 448,
+  "warnings_count": 449,
   "warnings": [
     {
       "check": "check_current",
@@ -153,31 +153,32 @@
       "check": "check_current",
       "severity": "warning",
       "pos": [
-        75.0,
-        51.54
+        21.64,
+        26.0
       ],
       "layer": "F.Cu",
       "net": "VM",
       "refs": [
-        "Q405"
+        "U201"
       ],
-      "msg": "VM pour on F.Cu necks to ~0.15 mm between its pad attachments (Q405.5) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
+      "msg": "VM pour on F.Cu necks to ~0.59 mm between its pad attachments (U201.2, U201.3) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
       "source": "check_current",
       "items": [
         {
-          "msg": "VM pour on F.Cu necks to ~0.15 mm between its pad attachments (Q405.5) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
+          "msg": "VM pour on F.Cu necks to ~0.59 mm between its pad attachments (U201.2, U201.3) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
           "pos": [
-            75.0,
-            51.54
+            21.64,
+            26.0
           ]
         }
       ],
       "kind": "pour_neck_pad",
-      "neck_mm": 0.1486,
+      "neck_mm": 0.5872,
       "required_mm": 4.2566,
       "current_a": 13.0,
       "pads": [
-        "Q405.5"
+        "U201.2",
+        "U201.3"
       ]
     },
     {
@@ -277,32 +278,64 @@
       "check": "check_current",
       "severity": "warning",
       "pos": [
-        20.37,
-        26.0
+        75.0,
+        51.54
       ],
       "layer": "F.Cu",
       "net": "VM",
       "refs": [
-        "U201"
+        "Q405"
       ],
-      "msg": "VM pour on F.Cu necks to ~0.59 mm between its pad attachments (U201.2, U201.3) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
+      "msg": "VM pour on F.Cu necks to ~0.15 mm between its pad attachments (Q405.5) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
       "source": "check_current",
       "items": [
         {
-          "msg": "VM pour on F.Cu necks to ~0.59 mm between its pad attachments (U201.2, U201.3) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
+          "msg": "VM pour on F.Cu necks to ~0.15 mm between its pad attachments (Q405.5) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
           "pos": [
-            20.37,
-            26.0
+            75.0,
+            51.54
           ]
         }
       ],
       "kind": "pour_neck_pad",
-      "neck_mm": 0.5872,
+      "neck_mm": 0.1486,
       "required_mm": 4.2566,
       "current_a": 13.0,
       "pads": [
-        "U201.2",
-        "U201.3"
+        "Q405.5"
+      ]
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        39.17,
+        65.9
+      ],
+      "layer": "F.Cu",
+      "net": "/power_stage/LS_SRC_A",
+      "refs": [
+        "Q402"
+      ],
+      "msg": "/power_stage/LS_SRC_A pour on F.Cu necks to ~1.30 mm between its pad attachments (Q402.1, Q402.2, Q402.3) and its vias; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "/power_stage/LS_SRC_A pour on F.Cu necks to ~1.30 mm between its pad attachments (Q402.1, Q402.2, Q402.3) and its vias; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
+          "pos": [
+            39.17,
+            65.9
+          ]
+        }
+      ],
+      "kind": "pour_neck_pad",
+      "neck_mm": 1.3008,
+      "required_mm": 2.9666,
+      "current_a": 10.0,
+      "pads": [
+        "Q402.1",
+        "Q402.2",
+        "Q402.3"
       ]
     },
     {
@@ -537,31 +570,31 @@
       "check": "check_current",
       "severity": "warning",
       "pos": [
-        77.065,
-        15.233
+        30.6,
+        15.7
       ],
       "layer": "F.Cu",
       "net": "GND",
       "refs": [
-        "J601"
+        "J701"
       ],
-      "msg": "GND pour on F.Cu necks to ~0.72 mm between its pad attachments (J601.9) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
+      "msg": "GND pour on F.Cu necks to ~0.74 mm between its pad attachments (J701.1) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
       "source": "check_current",
       "items": [
         {
-          "msg": "GND pour on F.Cu necks to ~0.72 mm between its pad attachments (J601.9) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
+          "msg": "GND pour on F.Cu necks to ~0.74 mm between its pad attachments (J701.1) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
           "pos": [
-            77.065,
-            15.233
+            30.6,
+            15.7
           ]
         }
       ],
       "kind": "pour_neck_pad",
-      "neck_mm": 0.7243,
+      "neck_mm": 0.7378,
       "required_mm": 4.2566,
       "current_a": 13.0,
       "pads": [
-        "J601.9"
+        "J701.1"
       ]
     },
     {
@@ -599,37 +632,6 @@
       "check": "check_current",
       "severity": "warning",
       "pos": [
-        30.6,
-        15.7
-      ],
-      "layer": "F.Cu",
-      "net": "GND",
-      "refs": [
-        "J701"
-      ],
-      "msg": "GND pour on F.Cu necks to ~0.74 mm between its pad attachments (J701.1) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "GND pour on F.Cu necks to ~0.74 mm between its pad attachments (J701.1) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
-          "pos": [
-            30.6,
-            15.7
-          ]
-        }
-      ],
-      "kind": "pour_neck_pad",
-      "neck_mm": 0.7378,
-      "required_mm": 4.2566,
-      "current_a": 13.0,
-      "pads": [
-        "J701.1"
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "warning",
-      "pos": [
         72.73,
         14.85
       ],
@@ -656,6 +658,37 @@
       "pads": [
         "J601.3",
         "J601.5"
+      ]
+    },
+    {
+      "check": "check_current",
+      "severity": "warning",
+      "pos": [
+        77.065,
+        15.233
+      ],
+      "layer": "F.Cu",
+      "net": "GND",
+      "refs": [
+        "J601"
+      ],
+      "msg": "GND pour on F.Cu necks to ~0.72 mm between its pad attachments (J601.9) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
+      "source": "check_current",
+      "items": [
+        {
+          "msg": "GND pour on F.Cu necks to ~0.72 mm between its pad attachments (J601.9) and its vias; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
+          "pos": [
+            77.065,
+            15.233
+          ]
+        }
+      ],
+      "kind": "pour_neck_pad",
+      "neck_mm": 0.7243,
+      "required_mm": 4.2566,
+      "current_a": 13.0,
+      "pads": [
+        "J601.9"
       ]
     },
     {
@@ -8108,28 +8141,10 @@
       ],
       "kind": "rule_cannot_fire",
       "rule": "aiee_fpwaive_hole_clearance_USB_C_GCT_USB4105"
-    },
-    {
-      "check": "check_dru_probe",
-      "severity": "warning",
-      "pos": null,
-      "layer": null,
-      "net": null,
-      "refs": [],
-      "msg": "PCB-0018-A_bldc-motor-driver.kicad_dru: rule \"aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073\" gave no DRC hit with hole_clearance min 25.18 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
-      "source": "check_dru_probe",
-      "items": [
-        {
-          "msg": "PCB-0018-A_bldc-motor-driver.kicad_dru: rule \"aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073\" gave no DRC hit with hole_clearance min 25.18 mm on a scratch copy: its condition matches nothing it tests here, or a later rule overrides it, so a clean DRC says nothing about it",
-          "pos": null
-        }
-      ],
-      "kind": "rule_cannot_fire",
-      "rule": "aiee_fpwaive_hole_clearance_USB_C_SMD_TYPE_C_16PIN_2MD_073"
     }
   ],
   "warnings_truncated": true,
-  "waived_count": 103,
+  "waived_count": 94,
   "waived": [
     {
       "check": "check_current",
@@ -8599,141 +8614,6 @@
       "check": "check_current",
       "severity": "error",
       "pos": [
-        44.14,
-        55.42
-      ],
-      "layer": "F.Cu",
-      "net": "/PHASE_A",
-      "refs": [],
-      "msg": "/PHASE_A pour on F.Cu necks to ~1.14 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_A pour on F.Cu necks to ~1.14 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            44.14,
-            55.42
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 1.1364,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C301",
-          "C431",
-          "Q401",
-          "U301"
-        ],
-        [
-          "Q401",
-          "Q402",
-          "R421",
-          "R432",
-          "R510",
-          "TP401"
-        ],
-        [
-          "Q402",
-          "R421",
-          "R510"
-        ],
-        [
-          "Q402",
-          "R421",
-          "R510"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        41.9863,
-        77.843
-      ],
-      "layer": "B.Cu",
-      "net": "/PHASE_A",
-      "refs": [],
-      "msg": "/PHASE_A pour on B.Cu necks to ~2.57 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_A pour on B.Cu necks to ~2.57 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            41.9863,
-            77.843
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 2.5719,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C301",
-          "C431",
-          "Q401",
-          "Q402",
-          "R421",
-          "R432",
-          "R510",
-          "U301"
-        ],
-        [
-          "R432",
-          "TP401"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        62.1,
-        40.4
-      ],
-      "layer": "In1.Cu",
-      "net": "/PHASE_A",
-      "refs": [],
-      "msg": "/PHASE_A pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_A pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C",
-          "pos": [
-            62.1,
-            40.4
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 0.2969,
-      "required_mm": 13.6621,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C301",
-          "U301"
-        ],
-        [
-          "C431",
-          "Q401",
-          "Q402",
-          "R421",
-          "R432",
-          "R510",
-          "TP401"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
         62.1,
         40.4
       ],
@@ -9020,141 +8900,6 @@
       "check": "check_current",
       "severity": "error",
       "pos": [
-        60.1,
-        61.6
-      ],
-      "layer": "F.Cu",
-      "net": "/PHASE_B",
-      "refs": [],
-      "msg": "/PHASE_B pour on F.Cu necks to ~0.83 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_B pour on F.Cu necks to ~0.83 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            60.1,
-            61.6
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 0.8336,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C302",
-          "C433",
-          "Q403",
-          "Q404",
-          "R423",
-          "R434",
-          "R512",
-          "TP402",
-          "U301"
-        ],
-        [
-          "Q404"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        57.9142,
-        75.1975
-      ],
-      "layer": "B.Cu",
-      "net": "/PHASE_B",
-      "refs": [],
-      "msg": "/PHASE_B pour on B.Cu necks to ~2.43 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_B pour on B.Cu necks to ~2.43 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            57.9142,
-            75.1975
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 2.4278,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C302",
-          "C433",
-          "Q403",
-          "Q404",
-          "R423",
-          "R434",
-          "R512",
-          "U301"
-        ],
-        [
-          "C433",
-          "R434",
-          "TP402"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        59.5,
-        58.5088
-      ],
-      "layer": "In1.Cu",
-      "net": "/PHASE_B",
-      "refs": [],
-      "msg": "/PHASE_B pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_B pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C",
-          "pos": [
-            59.5,
-            58.5088
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 0.2969,
-      "required_mm": 13.6621,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C302",
-          "U301"
-        ],
-        [
-          "C433",
-          "Q403",
-          "Q404",
-          "R423",
-          "R434",
-          "R512",
-          "TP402"
-        ],
-        [
-          "C433",
-          "Q403",
-          "Q404",
-          "R423",
-          "R434",
-          "R512",
-          "TP402"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
         58.9234,
         85.1712
       ],
@@ -9250,138 +8995,6 @@
       "kind": "insufficient_transition_vias",
       "vias": 1,
       "required": 11
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        73.07,
-        77.5
-      ],
-      "layer": "F.Cu",
-      "net": "/PHASE_C",
-      "refs": [],
-      "msg": "/PHASE_C pour on F.Cu necks to ~0.49 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_C pour on F.Cu necks to ~0.49 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            73.07,
-            77.5
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 0.4896,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C303",
-          "C435",
-          "Q405",
-          "Q406",
-          "R425",
-          "R436",
-          "R514",
-          "TP403",
-          "U301"
-        ],
-        [
-          "C303",
-          "C435",
-          "Q405",
-          "Q406",
-          "R425",
-          "R436",
-          "R514",
-          "TP403",
-          "U301"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        73.9863,
-        77.843
-      ],
-      "layer": "B.Cu",
-      "net": "/PHASE_C",
-      "refs": [],
-      "msg": "/PHASE_C pour on B.Cu necks to ~2.57 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_C pour on B.Cu necks to ~2.57 mm between via attachments; IPC-2152 needs 2.967 mm for 10.00 A at dT=20C",
-          "pos": [
-            73.9863,
-            77.843
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 2.5719,
-      "required_mm": 2.9666,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C303",
-          "C435",
-          "Q405",
-          "Q406",
-          "R425",
-          "R436",
-          "U301"
-        ],
-        [
-          "R514",
-          "TP403"
-        ]
-      ]
-    },
-    {
-      "check": "check_current",
-      "severity": "error",
-      "pos": [
-        73.3,
-        55.3
-      ],
-      "layer": "In1.Cu",
-      "net": "/PHASE_C",
-      "refs": [],
-      "msg": "/PHASE_C pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 10 A to judge it at that part",
-      "source": "check_current",
-      "items": [
-        {
-          "msg": "/PHASE_C pour on In1.Cu necks to ~0.30 mm between via attachments; IPC-2152 needs 13.662 mm for 10.00 A at dT=20C",
-          "pos": [
-            73.3,
-            55.3
-          ]
-        }
-      ],
-      "kind": "pour_neckdown",
-      "neck_mm": 0.2969,
-      "required_mm": 13.6621,
-      "current_a": 10.0,
-      "split": [
-        [
-          "C303",
-          "C435",
-          "U301"
-        ],
-        [
-          "Q405",
-          "Q406",
-          "R425",
-          "R436",
-          "R514",
-          "TP403"
-        ]
-      ]
     },
     {
       "check": "check_current",
@@ -9583,11 +9196,11 @@
       "layer": "F.Cu",
       "net": "GND",
       "refs": [],
-      "msg": "GND pour on F.Cu necks to ~0.78 mm between via attachments; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
+      "msg": "GND pour on F.Cu necks to ~0.89 mm between via attachments; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C; if only part of the current crosses it, give the entry source_ref and sinks that add up to 13 A to judge it at that part",
       "source": "check_current",
       "items": [
         {
-          "msg": "GND pour on F.Cu necks to ~0.78 mm between via attachments; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
+          "msg": "GND pour on F.Cu necks to ~0.89 mm between via attachments; IPC-2152 needs 4.257 mm for 13.00 A at dT=20C",
           "pos": [
             80.2785,
             64.622
@@ -9595,7 +9208,7 @@
         }
       ],
       "kind": "pour_neckdown",
-      "neck_mm": 0.7846,
+      "neck_mm": 0.8864,
       "required_mm": 4.2566,
       "current_a": 13.0,
       "split": [
@@ -9730,7 +9343,6 @@
           "C503",
           "C511",
           "C512",
-          "C513",
           "C521",
           "C522",
           "C523",
@@ -9829,7 +9441,6 @@
           "C503",
           "C511",
           "C512",
-          "C513",
           "C521",
           "C522",
           "C523",
@@ -9928,7 +9539,6 @@
           "C503",
           "C511",
           "C512",
-          "C513",
           "C521",
           "C522",
           "C523",
@@ -10027,7 +9637,104 @@
           "C503",
           "C511",
           "C512",
-          "C513",
+          "C521",
+          "C522",
+          "C523",
+          "C524",
+          "C525",
+          "C601",
+          "C602",
+          "C603",
+          "C604",
+          "C605",
+          "C606",
+          "C607",
+          "C608",
+          "C609",
+          "C610",
+          "C701",
+          "C702",
+          "C703",
+          "C704",
+          "C705",
+          "C706",
+          "D101",
+          "D601",
+          "D602",
+          "D603",
+          "D701",
+          "D702",
+          "D703",
+          "D704",
+          "D705",
+          "D709",
+          "D710",
+          "D711",
+          "J601",
+          "J701",
+          "J702",
+          "NT402",
+          "NT404",
+          "NT406",
+          "R201",
+          "R203",
+          "R205",
+          "R301",
+          "R302",
+          "R401",
+          "R402",
+          "R403",
+          "R511",
+          "R513",
+          "R515",
+          "R517",
+          "R601",
+          "RT501",
+          "SW601",
+          "SW602",
+          "TP102",
+          "U101",
+          "U201",
+          "U202",
+          "U203",
+          "U301",
+          "U501",
+          "U502",
+          "U503",
+          "U601"
+        ],
+        [
+          "C101",
+          "C103",
+          "C104",
+          "C202",
+          "C203",
+          "C204",
+          "C205",
+          "C206",
+          "C207",
+          "C208",
+          "C209",
+          "C213",
+          "C304",
+          "C305",
+          "C401",
+          "C402",
+          "C403",
+          "C404",
+          "C405",
+          "C406",
+          "C407",
+          "C408",
+          "C409",
+          "C410",
+          "C411",
+          "C412",
+          "C501",
+          "C502",
+          "C503",
+          "C511",
+          "C512",
           "C521",
           "C522",
           "C523",
@@ -11692,7 +11399,7 @@
       "net_class": "signal"
     }
   ],
-  "waived_one_reader": 103,
+  "waived_one_reader": 94,
   "waivers_not_release_ready": [
     0,
     1,
@@ -11789,16 +11496,7 @@
     92,
     93,
     94,
-    95,
-    96,
-    97,
-    98,
-    99,
-    100,
-    101,
-    102,
-    103,
-    104
+    95
   ],
   "coverage": {
     "strict": false,
@@ -12288,12 +11986,12 @@
     "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180",
     "dru": "text_eol:b6f932039d026c2b998eb120f116d6b5c04b26d144ab03d16aafebcaa5f06ab0",
     "netlist": "netlist_canonical:635401ddccec6f20565a1e40d9496049d2139efb368239b86005b7b0ec82b92c",
-    "constraints": "json_canonical:d35dc5072b89422a0be625e8b5c4850c11ae5008c05c99177f63628194804862",
+    "constraints": "json_canonical:467387d759a2643d7d353ad667904ed9ce506250f7298ef53278084d6c6e9337",
     "decoupling": "json_canonical:1025791e7cf9f350d415a1ef2fe3b5bc1f5f51f20b92054a7d9342affcbed3ae",
     "parts": null,
     "parts_dir": "dir_text:1ab38cb4d04800944d595da24a169aa3919cac6fa4f995f763537938b0ab8dbd",
     "power_tree": "text_eol:0ebbe76f15ec579ef9f8e07bf0e87d7b47a384ac5e5cd74fdb3f596e40ca3442",
-    "waivers": "json_canonical:5b098c447d39ea54a198e1f2b8bd4e7b54aff5a36d366e9df88d72ea05fc569e",
+    "waivers": "json_canonical:1cbd94674bdd8fd0a148596efc0621866d332e6240a1c722a3b9343011e1bfa8",
     "bom": "text_eol:9da8fee6c6f8fccad3aa1edae2993f9b659c1de38807c90ddeec6af1ebab05b8",
     "bom_full": "text_eol:f78cee6e832f284d078e36ee99dd33b7055ab5c3d3417bd8349590f3f53af2cc",
     "cpl": "text_eol:338bcb751442028b8a9006b653b59333179b89887d5c412e36adf8544e6e675c"
@@ -12301,22 +11999,22 @@
   "record_result": {
     "ok": true,
     "recorded": true,
-    "workspace": ".",
+    "workspace": "PCB-0018-A_bldc-motor-driver",
     "gate": "verify",
     "status": "pass",
-    "attempts": 23,
+    "attempts": 26,
     "inputs": {
       "pcb": "sexpr_no_uuid:f526ac87b303b58fddefb69c3163c95d4d764feef541db65ded42bdeef7effae",
       "sch": "sexpr_no_uuid:6198b4e374f07fa45625477394050cf42c399105d1a0ccf986ad0f1b9e9ccb28",
       "pro": "json_canonical:21bc9aa0b9a22f2207ff7a6936f5b69141cd2126f06bd9c2abd749bd2c2f2180",
       "dru": "text_eol:b6f932039d026c2b998eb120f116d6b5c04b26d144ab03d16aafebcaa5f06ab0",
       "netlist": "netlist_canonical:635401ddccec6f20565a1e40d9496049d2139efb368239b86005b7b0ec82b92c",
-      "constraints": "json_canonical:d35dc5072b89422a0be625e8b5c4850c11ae5008c05c99177f63628194804862",
+      "constraints": "json_canonical:467387d759a2643d7d353ad667904ed9ce506250f7298ef53278084d6c6e9337",
       "decoupling": "json_canonical:1025791e7cf9f350d415a1ef2fe3b5bc1f5f51f20b92054a7d9342affcbed3ae",
       "parts": null,
       "parts_dir": "dir_text:1ab38cb4d04800944d595da24a169aa3919cac6fa4f995f763537938b0ab8dbd",
       "power_tree": "text_eol:0ebbe76f15ec579ef9f8e07bf0e87d7b47a384ac5e5cd74fdb3f596e40ca3442",
-      "waivers": "json_canonical:5b098c447d39ea54a198e1f2b8bd4e7b54aff5a36d366e9df88d72ea05fc569e",
+      "waivers": "json_canonical:1cbd94674bdd8fd0a148596efc0621866d332e6240a1c722a3b9343011e1bfa8",
       "bom": "text_eol:9da8fee6c6f8fccad3aa1edae2993f9b659c1de38807c90ddeec6af1ebab05b8",
       "bom_full": "text_eol:f78cee6e832f284d078e36ee99dd33b7055ab5c3d3417bd8349590f3f53af2cc",
       "cpl": "text_eol:338bcb751442028b8a9006b653b59333179b89887d5c412e36adf8544e6e675c"

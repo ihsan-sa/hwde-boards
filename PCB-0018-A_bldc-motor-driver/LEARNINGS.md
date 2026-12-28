@@ -169,3 +169,9 @@ Task file: PCB-0018-A_bldc-motor-driver/research/tasks/block-half-bridge-inverte
 - Run the place and drc_routed gates on the scratch copy too, before the board is put back. KiCad's check alone missed what they found.
 - `bom_cpl.py` overwrites the priced BOM files. If Digi-Key answers 429, take the priced files back from git.
 - The guide builds with lualatex, run three times in `reports/guide/`, with `TEXINPUTS=.:/opt/pdf-material-builder/references/house-style:`. The fallback style in pcb-flow looks different. Figure 1 is still the picture from before the move.
+
+## 2026-12-27 [P8][current] The phase nets now say where the motor current enters and leaves
+- `check_current` held the thinnest strip of each phase pour to the full 10 A, side strips to unfitted snubber parts included. pcb-flow #2428 joined the pours, the thinnest strip became another one, and PHASE_B failed at a strip that only feeds R434 and C433.
+- Each PHASE entry in `constraints.json` now has `source_ref` (its test pad) and `sinks` (its high-side FET). The check then solves the net and holds each strip to its own current. The low-side FETs pass too, tried on a copy.
+- PHASE_B's fullest strip carries 3.6 A of 4.46 A. PHASE_A has one short 1.52 mm strip at (45.18, 72.50) on B.Cu with 10 A, where a long one could carry 6 A. The solve gives it no extra heat. Measure it at bring-up, and widen it if the board is revised.
+- Nine phase exceptions matched nothing after that and are gone. Next time: give `source_ref` and `sinks` with the first current entry, before anyone writes an exception.
