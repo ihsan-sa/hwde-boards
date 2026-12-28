@@ -8,7 +8,7 @@ yourself. Do not ask clarifying questions."), so all 33 requirements questions a
 all five human checkpoints were answered as DELEGATE. Nothing here was approved by
 a human; the record exists so each call can be audited and overturned.
 
-**73 decisions recorded.** The last five, from 2026-12-27, replace earlier ones, and those are marked. Several record a LIMIT OF KNOWLEDGE rather than a choice -
+**74 decisions recorded.** Of the last six, from 2026-12-27, five replace earlier ones, and those are marked. The sixth only tells the checker where the GND current goes. Several record a LIMIT OF KNOWLEDGE rather than a choice -
 those are the ones worth reading first, and they are marked in place.
 
 ---
@@ -335,7 +335,7 @@ those are the ones worth reading first, and they are marked in place.
 
 ---
 
-## 2026-12-27 changes  (5)
+## 2026-12-27 changes  (6)
 
 **C14 22 uF ceramic -> 220 uF 6.3 V 35 mOhm polymer (KEMET T520B227M006ATE035, C212685)**
 
@@ -356,5 +356,9 @@ those are the ones worth reading first, and they are marked in place.
 **KEEP R5, C2 and C3 at 0603, one of each, with no spare pads**
 
 > They can be changed with an iron if the loop measures badly. A spare part position would add copper to /FB and /COMP
+
+**GND's current is split in constraints.json: 3.3 A in at J2, 2.65 A out at J1 and 0.65 A at U1**
+
+> The check judged every strip of GND copper at the full 3.3 A, also the 1.11 mm strip on the top layer that only feeds C2 and R4. Now each strip is judged at the current that crosses it. 2.65 A is the input current at 7 V in, and the rest goes through U1's low-side switch. The 18 V split (1.02 A and 2.28 A) was solved too and passes. No copper changed
 
 ---

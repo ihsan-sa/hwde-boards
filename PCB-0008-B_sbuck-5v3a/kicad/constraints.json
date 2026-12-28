@@ -51,10 +51,12 @@
   {
    "net": "GND",
    "current_a": 3.3,
+   "source_ref": "J2",
+   "sinks": [{"ref": "J1", "current_a": 2.65}, {"ref": "U1", "current_a": 0.65}],
    "dt_c": 10,
    "via_amps": 0.5,
    "plane_fed": true,
-   "_note": "DECLARED ON PURPOSE. At 3.3 A check_current would otherwise only synthesize an advisory return-net entry. plane_fed downgrades stub-track and via-count findings to advisory while POUR NECKS STAY ERROR at the full 3.3 A budget - which is exactly the failure mode that matters here: no neck below 2.06 mm anywhere in the output return path. F.Cu island + In1 + In2 + B.Cu are all GND, so the plane_fed contract is satisfied by four zone fills. P8: an earlier attempt set pdn=false here to silence check_pdn's 'no decoupling capacitors' finding. REVERTED - pdn=false also excludes the net from check_irdrop, and +5V and GND at 3.3 A are precisely where IR drop matters. The check_pdn finding is a category error (an output rail feeding a connector, and a return net, have no IC pin to decouple) and is handled in reports/verify-waivers.json instead, which does not disable anything else."
+   "_note": "DECLARED ON PURPOSE. At 3.3 A check_current would otherwise only synthesize an advisory return-net entry. plane_fed downgrades stub-track and via-count findings to advisory while POUR NECKS STAY ERROR at the full 3.3 A budget - which is exactly the failure mode that matters here: no neck below 2.06 mm anywhere in the output return path. F.Cu island + In1 + In2 + B.Cu are all GND, so the plane_fed contract is satisfied by four zone fills. P8: an earlier attempt set pdn=false here to silence check_pdn's 'no decoupling capacitors' finding. REVERTED - pdn=false also excludes the net from check_irdrop, and +5V and GND at 3.3 A are precisely where IR drop matters. The check_pdn finding is a category error (an output rail feeding a connector, and a return net, have no IC pin to decouple) and is handled in reports/verify-waivers.json instead, which does not disable anything else. 2026-12-27: source_ref and sinks added, so each strip is judged at the current that crosses it. The load's 3.3 A comes in at J2 and leaves at J1 (the input current) and U1 (its low-side switch). The split is the 7 V line, 3.3 A x 5 V / (7 V x 0.891) = 2.65 A in. The 18 V line (1.02 A and 2.28 A) was solved too and passes. The 1.11 mm strip on F.Cu at (40.2, 49.95) feeds only C2 and R4."
   }
  ],
  "diff_pairs": [],
