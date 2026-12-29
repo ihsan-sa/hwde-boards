@@ -74,6 +74,9 @@ the design as unverified on real hardware.
   them show no 3D body in KiCad's 3D viewer. The copper, silkscreen and fab outputs are unaffected.
 - **Datasheets and app notes.** Vendor PDFs and copies of vendor pages are left out. The research
   notes and `parts/` records still cite them by name and part number.
+- **Design notes, parts research and reports** of the boards added since 15 November 2026 (PCB-0003-B, 0015-B,
+  0020-B, 0022-A, 0023-A and 0024-A). You get their KiCad project, footprints, order files and schematic PDF. Some of
+  their pages still name the files left out.
 - Order and shipment records, and a few design documents whose text carried private details.
   Their LaTeX sources are still under `reports/`.
 

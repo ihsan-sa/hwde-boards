@@ -99,7 +99,7 @@ Recorded so a later reviewer does not reopen it.
   board was made on. KiCad found none of them here (`check_model_paths` 19, one for each distinct file).
 - **Change:** the paths on the board and in 20 footprints now start with `${KIPRJMOD}/../lib/aiee.3dshapes/`, written by
   `pcb-flow check_model_paths --fix`. File names, offsets and turns are as they were.
-- **The files** are in `lib/aiee.3dshapes/` on the tower and are not in git, because vendor models are not redistributed
+- **The files** are in `lib/aiee.3dshapes/` on our own machine, not in git, because vendor models are not redistributed
   (the repo's README). In a fresh clone, `pcb-flow lib_pull` for a part fetches its model again.
 - **Left as they were:** the two LED module footprints (`LED-SMD_6P-BD8.0-LS14.5` and `LED-SMD_BD8.0-LS14.5_XL-HD6070UWC-A4-BD`).
   They aren't on the board, and we don't have their models.

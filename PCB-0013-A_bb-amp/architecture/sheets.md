@@ -31,8 +31,8 @@ net classes at P5):
 
 | net | from | to | note |
 |---|---|---|---|
-| `/IN_P` | J1 pin 1 | U1 pin 4 (+IN) | differential pair with `/IN_N`; matched, symmetric, over unbroken B.Cu |
-| `/IN_N` | J1 pin 2 | U1 pin 1 (-IN) | same |
+| `/IN_P` | J1 pin 2 | U1 pin 4 (+IN) | differential pair with `/IN_N`; matched, symmetric, over unbroken B.Cu |
+| `/IN_N` | J1 pin 1 | U1 pin 1 (-IN) | same |
 | `GND` | J1 pin 3, J2 pin 2, J3 pin 2 | plane | bias-current return path for both inputs (refdesign D12) - not a convenience pole |
 | `/VREF_SET` | R2/R3 junction, C4 | U2A + input | high-Z divider node, bypassed by C4 |
 | `/VREF` | U2A output | U1 pin 6 (REF), R5 | must stay below 2 ohm of source impedance (AD8226 Reference Terminal); one node, three loads |

@@ -110,7 +110,7 @@ Task file: PCB-0018-A_bldc-motor-driver/research/tasks/block-half-bridge-inverte
 - Still open since September: how much current the board can carry for long. At 10 A per phase, 5 to 6 A of ripple goes into the bus capacitors, and `requirements.md:117-123` only guesses that C101 and C104 take 1 to 2 A each. There is still no datasheet for C106675 on file. Get it before stating a continuous rating.
 - Checked, no fault: the FETs stay off while the MCU is in reset. The gate driver's inputs have built-in pull-downs of 120 to 280 kohm (DRV8300 datasheet, RPD_INHx and RPD_INLx).
 - Found by the flow's own schematic reviewer on a copy of the board, one read of 26 minutes.
-- 2026-12-29 (a59e5): the button is fixed. `firmware/src/board.c` now turns on PC13's pull-up before it first reads the pin. The firmware builds clean and the host tests pass; it hasn't run on a board. `fwe-manifest.json` still describes the build from before this change, so rebuild before you flash. The encoder lines and the 5 V pins are not fixed yet.
+- 2026-12-29: the button is fixed. `firmware/src/board.c` now turns on PC13's pull-up before it first reads the pin. The firmware builds clean and the host tests pass; it hasn't run on a board. `fwe-manifest.json` still describes the build from before this change, so rebuild before you flash. The encoder lines and the 5 V pins are not fixed yet.
 
 ## 2026-12-25 [P6][dfm][clearance] The board was routed to a 0.13 mm gap, but JLC's 2 oz outer layers need 0.15 mm
 - dfm showed 392 clearance findings. JLC's capabilities page gives 0.15 / 0.15 mm for 2 oz multilayer. The `.kicad_dru` had no outer-layer floor, so DRC passed the board at 0.13.
