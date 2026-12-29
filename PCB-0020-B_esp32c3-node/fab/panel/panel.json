@@ -1,0 +1,226 @@
+{
+ "board": "PCB-0020-B_esp32c3-node.kicad_pcb",
+ "board_sha256": "eafe1394b440a27cf72d3543660579702e5fecc6cc1fb2bbca9ecf95c7bfdc4e",
+ "boards": 1,
+ "width_mm": 70.0,
+ "height_mm": 70.0,
+ "rail_mm": {
+  "left": 14.6,
+  "right": 14.6,
+  "bottom": 6.0,
+  "top": 10.6
+ },
+ "slot_mm": 2.0,
+ "tabs": {
+  "top": [
+   {
+    "x0": 122.0,
+    "x1": 127.0,
+    "mouse_bites": true
+   },
+   {
+    "x0": 128.5,
+    "x1": 133.5,
+    "mouse_bites": true
+   }
+  ],
+  "right": [
+   {
+    "y0": 112.4,
+    "y1": 117.4,
+    "mouse_bites": true
+   }
+  ],
+  "left": [
+   {
+    "y0": 118.6,
+    "y1": 123.6,
+    "mouse_bites": true
+   }
+  ]
+ },
+ "fiducials": [
+  [
+   89.4,
+   94.0
+  ],
+  [
+   89.4,
+   140.0
+  ],
+  [
+   147.4,
+   94.0
+  ]
+ ],
+ "tooling_holes": [
+  [
+   87.25,
+   85.85
+  ],
+  [
+   149.55,
+   85.85
+  ],
+  [
+   87.25,
+   148.15
+  ],
+  [
+   149.55,
+   148.15
+  ]
+ ],
+ "checks": [
+  {
+   "check": "size",
+   "ok": true,
+   "mm": [
+    70.0,
+    70.0
+   ]
+  },
+  {
+   "check": "rails",
+   "ok": true,
+   "mm": {
+    "left": 14.6,
+    "right": 14.6,
+    "bottom": 6.0,
+    "top, over the antenna": 10.6
+   }
+  },
+  {
+   "check": "frame_is_one_piece",
+   "ok": true,
+   "pieces": 1
+  },
+  {
+   "check": "only_the_antenna_stands_past_the_edge_and_clears_the_frame",
+   "ok": true,
+   "mm": {
+    "U1": 2.05
+   },
+   "least_mm": 1.0
+  },
+  {
+   "check": "ceramic_capacitors_clear_the_tabs",
+   "ok": true,
+   "least_mm": 2.0,
+   "nearest_mm": {
+    "C4": 4.3,
+    "C2": 4.3,
+    "C3": 6.93,
+    "C1": 7.5
+   }
+  },
+  {
+   "check": "every_pad_clears_the_tabs",
+   "ok": true,
+   "least_mm": 0.9,
+   "nearest_mm": {
+    "J4": 1.0,
+    "J5": 1.4,
+    "R8": 1.43,
+    "Q2": 2.87
+   }
+  },
+  {
+   "check": "fiducials_3.35_mm_in",
+   "ok": true,
+   "from_corner_mm": [
+    [
+     6.0,
+     12.0
+    ],
+    [
+     6.0,
+     12.0
+    ],
+    [
+     6.0,
+     12.0
+    ]
+   ]
+  },
+  {
+   "check": "bites_keep_0.5_mm_from_the_slots",
+   "ok": true,
+   "holes": 24,
+   "drill_mm": 0.5,
+   "gap_mm": 0.25,
+   "nearest_mm": 0.58
+  },
+  {
+   "check": "copper_mask_paste_print_and_holes_are_the_board's",
+   "ok": true,
+   "files": {
+    "B_Cu.gbl": {
+     "board": 147,
+     "missing": 0,
+     "new": 0
+    },
+    "B_Mask.gbs": {
+     "board": 18,
+     "missing": 0,
+     "new": 28
+    },
+    "B_Paste.gbp": {
+     "board": 0,
+     "missing": 0,
+     "new": 0
+    },
+    "B_Silkscreen.gbo": {
+     "board": 1354,
+     "missing": 0,
+     "new": 0
+    },
+    "F_Cu.gtl": {
+     "board": 664,
+     "missing": 0,
+     "new": 3
+    },
+    "F_Mask.gts": {
+     "board": 257,
+     "missing": 0,
+     "new": 31
+    },
+    "F_Paste.gtp": {
+     "board": 240,
+     "missing": 0,
+     "new": 0
+    },
+    "F_Silkscreen.gto": {
+     "board": 2122,
+     "missing": 0,
+     "new": 0
+    },
+    "drl": {
+     "board": 115,
+     "missing": 0,
+     "new": 28
+    }
+   }
+  },
+  {
+   "check": "every_part_is_where_the_board_has_it",
+   "ok": true,
+   "parts": 63
+  },
+  {
+   "check": "kicad_design_rules",
+   "ok": true,
+   "bites_in_the_room_of_J4": 6,
+   "others": []
+  },
+  {
+   "check": "factory_limits",
+   "ok": true,
+   "the_board_s_own_warnings": 15,
+   "others": [],
+   "tests": 24,
+   "tests_only_the_board_had": []
+  }
+ ],
+ "status": "pass"
+}

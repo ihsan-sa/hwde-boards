@@ -1,0 +1,12 @@
+{"bounds": [
+  {"measure": "pin_v", "max": 2.5, "severity": "error", "msg": "V on IO3 with a full cell: U1 reads up to 2.5 V (ESP32-C3 datasheet p.57)"},
+  {"measure": "err_mv", "min": -100, "max": 100, "severity": "error", "msg": "mV that twice IO3's voltage is off from the cell's, before U1's own error, 35 mV on IO3 (ESP32-C3 datasheet p.57). More would make a 3.5 V cell look like 3.4 V"},
+  {"measure": "settle_s", "max": 0.4, "severity": "warning", "msg": "s from putting a full cell in until IO3 reaches 2.0 V: firmware must wait that long before it reads"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["R6", "R7", "C5", "ileak"],
+  "tolerances": {
+   "R6": {"lo": 0.01, "hi": 0.01},
+   "R7": {"lo": 0.01, "hi": 0.01},
+   "C5": {"lo": 0.1, "hi": 0.1},
+   "ileak": {"lo": 2.0, "hi": 0.0}}}}

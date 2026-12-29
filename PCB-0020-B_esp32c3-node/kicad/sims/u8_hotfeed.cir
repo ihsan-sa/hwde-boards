@@ -1,0 +1,41 @@
+* u8_hotfeed.cir - this board runs from USB and J3 is then fed 3.465 V. How high does +3V3 go?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: +3V3 = p3v3, VSYS = vsys, /main/+3V3_J3 = j3, GND = 0
+* covers: U8 U3 C16 C15 C10 C4
+* source: vfeed, 3.465 V (3.3 V + 5 %), behind 50 mohm and lf, 150 nH or about 15 cm of Qwiic lead,
+*   through a contact that closes at 20 us. The sweep takes the lead from 5 cm to 50 cm.
+* U8 (LM66100 datasheet p.5): opens at 80 mV, the most, so 1 A flows back first (IRCB); closes at
+*   250 mV. 79 mohm. 2 us late (tOFF). Body diode VIN to VOUT, 0.5 V at 10 mA.
+* U3 (RT9080 datasheet p.4): 3.3 V, and it can't take current back. This board draws 20 mA, a light
+*   load, the worse way round.
+* C10 loses value with voltage, so the sweep goes down to 0.6 of what it says.
+.param vfeed=3.465 lf=150n
+VF f 0 DC {vfeed}
+RF f f1 0.05
+LF f1 f2 {lf}
+Ssw f2 j3 sw 0 plug OFF
+.model plug SW(VT=0.5 VH=0.1 RON=1m ROFF=1g)
+Vsw sw 0 PULSE(0 1 20u 100n 100n 1 2)
+Bcmp cmpin 0 V = 2*(V(p3v3) - V(j3))
+Rcmp cmpin ta 50
+Tcmp ta 0 tb 0 Z0=50 TD=2u
+Rterm tb 0 50
+Vu8 p3v3 u8in DC 0
+SU8 u8in j3 tb 0 u8sw ON
+.model u8sw SW(VT=0.085 VH=0.165 RON=0.079 ROFF=680k)
+DU8 p3v3 j3 dbody
+.model dbody D(IS=4e-11 N=1)
+C16 j3 0 1u
+C15 p3v3 0 1u
+C4 p3v3 0 1u
+C10 p3v3 0 10u
+Iown p3v3 0 DC 20m
+Vsys vsys 0 DC 4.9
+Bu3 vsys p3v3 I = max(0,(3.3-V(p3v3))*20)
+.ic v(p3v3)=3.299 v(j3)=3.299 v(tb)=0
+.tran 40n 300u 0 40n
+.measure tran rail_max MAX v(p3v3) FROM=20u TO=300u
+.measure tran j3_max MAX v(j3) FROM=20u TO=300u
+.measure tran rev_pk_a MIN i(vu8) FROM=20u TO=300u
+.measure tran rev_pk PARAM='-rev_pk_a'
+.end

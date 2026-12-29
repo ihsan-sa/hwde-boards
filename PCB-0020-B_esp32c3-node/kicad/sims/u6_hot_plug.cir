@@ -1,0 +1,34 @@
+* u6_hot_plug.cir - a live USB cable goes into J1. U6 is still open, so VBUS has only C8 to fill, and
+*   it rings against the cable. How high does VBUS go?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS = vbus, GND = 0
+* covers: D1 C8 U6
+* USB: 5.5 V, the most a USB-C source may give, behind lc and rc, a cable of 0.3 to 2 m.
+* U6 (TPS25200 datasheet p.3 and p.6): its input takes 20 V. It closes 5.12 ms after it gets power,
+*   typical, long after the ringing has died. Then it brings +5V up over 2.05 ms, so filling C1, C6 and
+*   C3 takes under 0.1 A.
+* D1 (SMF6.0A): 7.37 V, its highest breakdown, and 10.3 V at 19.4 A.
+* left out: U4, which clamps VBUS too.
+* C8 loses value with voltage, so the sweep takes it to 0.7 of what it says.
+.param vs=5.5 lc=1u rc=0.2
+Vs s 0 DC {vs}
+Vct ct 0 PWL(0 0 1u 0 1.02u 1)
+Sct s s1 ct 0 swp
+.model swp SW(VT=0.5 VH=0 RON=1m ROFF=100meg)
+Rcab s1 s2 {rc}
+Lcab s2 vbus {lc}
+Rcab2 s2 vbus 200
+C8 vbus 0 100n
+Vd1 vbus d1k DC 0
+DD1 0 d1k tvs
+.model tvs D(IS=1e-12 N=1 RS=0.15 BV=7.37 IBV=10m CJO=500p)
+R5 vbus en 2.2k
+R20 en 0 2.2k
+.ic v(vbus)=0
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=300 method=gear
+.tran 2n 60u 0 2n
+.measure tran vbus_max MAX v(vbus)
+.measure tran d1_pk_a MAX i(Vd1)
+.measure tran u6_en_max MAX v(en)
+.measure tran vbus_end FIND v(vbus) AT=59u
+.end

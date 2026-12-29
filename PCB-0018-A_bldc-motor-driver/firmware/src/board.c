@@ -45,7 +45,9 @@ void board_init(void)
     gpio_mode(PIN_LED_FAULT_PORT, PIN_LED_FAULT_PIN, GPIO_OUT);
 #endif
 #ifdef PIN_USER_SW_PORT
-    gpio_mode(PIN_USER_SW_PORT, PIN_USER_SW_PIN, GPIO_IN); /* board provides the pull */
+    PIN_USER_SW_PORT->PUPDR = (PIN_USER_SW_PORT->PUPDR & ~(3u << (PIN_USER_SW_PIN * 2u)))
+                            | (1u << (PIN_USER_SW_PIN * 2u)); /* pull-up: the board has none, the button goes to GND */
+    gpio_mode(PIN_USER_SW_PORT, PIN_USER_SW_PIN, GPIO_IN);
     s_btn_level = gpio_read(PIN_USER_SW_PORT, PIN_USER_SW_PIN);
 #endif
 }

@@ -1,0 +1,13 @@
+{"bounds": [
+  {"measure": "vbat_max", "max": 6.0, "severity": "error", "msg": "highest VBAT as the cell goes in: U7's VIN2 takes 6 V (LM66200 datasheet p.4)"},
+  {"measure": "inrush_a", "max": 30, "severity": "error", "msg": "A through Q2 as C2 fills, over in a few microseconds: AO3400A takes 30 A in a pulse (datasheet p.1)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["vt2", "vt3", "ll", "rl", "C2", "C7"],
+  "tolerances": {
+   "vt2": {"lo": 0.27586, "hi": 0.27586},
+   "vt3": {"lo": 0.27586, "hi": 0.27586},
+   "ll": {"lo": 0.81818, "hi": 0.81818},
+   "rl": {"lo": 0.6129, "hi": 0.6129},
+   "C2": {"lo": 0.49, "hi": 0.0},
+   "C7": {"lo": 0.35, "hi": 0.1}}}}

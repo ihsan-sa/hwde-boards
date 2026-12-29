@@ -161,6 +161,15 @@ KiCad draws both with 0.12 mm lines. JLC's thinnest is 0.15 mm. The 22 lines on
 
 The `(model ...)` lines that came with the pulled parts are left out.
 
+### J1 and J2: 3D models added
+
+The body clash check needs a model to judge a part. Both lines are placement-only; no pad or line changed.
+
+- J1 (USB-C): `aiee.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step`, copied unchanged from KiCad's demo project
+  `royalblue54L_feather` (licence CERN-OHL-P v2). KiCad's stock library has no model for this part. Offset Y -1.4 mm:
+  our footprint's origin sits 1.4 mm from the one the model was drawn for.
+- J2 (Qwiic): KiCad's stock `JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal.step`, offset Y -0.06 mm.
+
 ### SHT40-AD1B-R3: no pin for the die pad
 
 LCSC's symbol has a pin 5, `EP`, for the pad under the middle of the chip. That pad is joined to nothing inside the

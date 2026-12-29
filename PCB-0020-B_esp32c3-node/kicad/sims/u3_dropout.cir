@@ -1,0 +1,28 @@
+* u3_dropout.cir - the board runs from the cell and the radio sends. How low can the cell go before
+*   +3V3 is under 3.0 V?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBAT = vbat, /power/CELL_NEG = n, /power/CELL_NEG1 = nm, /power/CELL_NEG2 = nd, VSYS = vsys,
+*   +3V3 = p3v3, GND = 0
+* covers: U3 U7 Q2 R23 R24
+* load: 0.45 A: 0.35 A for U1 while it sends (module datasheet p.22) and 0.1 A on J3.
+* U3 (RT9080 datasheet p.4): 3.3 V, or its input less the dropout when that is lower. Dropout
+*   0.53 V at 0.6 A, the most, so 0.883 ohm.
+* U7 (LM66200 datasheet p.5): 60 mohm, the most up to 105 C.
+* Q2 (AO3400A datasheet p.1): 48 mohm, the most with 2.5 V on its gate. It has more here.
+* cell: the voltage at J2 while it gives this current. An old or cold cell drops more inside.
+.param iload=0.45 rdo=0.883
+Vcell vbat n DC 3.7
+R23 n nm 0.1
+R24 nm nd 0.1
+RQ2 nd 0 0.048
+RU7 vbat vsys 0.06
+Breg reg 0 V = min(3.3, V(vsys) - {rdo}*I(Vout))
+Vout reg p3v3 DC 0
+Bin vsys 0 I = I(Vout)
+Iload p3v3 0 DC {iload}
+.dc Vcell 3.0 4.2 0.01
+.measure dc rail_3v6 FIND v(p3v3) AT=3.6
+.measure dc rail_3v7 FIND v(p3v3) AT=3.7
+.measure dc cell_low WHEN v(p3v3)=3.0
+.measure dc cell_full WHEN v(p3v3)=3.29
+.end

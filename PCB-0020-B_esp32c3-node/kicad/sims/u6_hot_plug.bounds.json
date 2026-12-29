@@ -1,0 +1,11 @@
+{"bounds": [
+  {"measure": "vbus_max", "max": 20, "severity": "error", "msg": "highest VBUS as the cable goes in: U6's input takes 20 V (TPS25200 datasheet p.3)"},
+  {"measure": "d1_pk_a", "max": 19.4, "severity": "error", "msg": "A through D1: 19.4 A is its rating for a 10/1000 us pulse (SMF6.0A datasheet), and this one is under 5 us"},
+  {"measure": "u6_en_max", "max": 7, "severity": "error", "msg": "highest voltage on U6's EN, which R5 and R20 halve: it takes 7 V (TPS25200 datasheet p.3)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["lc", "rc", "C8"],
+  "tolerances": {
+   "lc": {"lo": 0.85, "hi": 1.0},
+   "rc": {"lo": 0.55, "hi": 1.05},
+   "C8": {"lo": 0.3, "hi": 0.1}}}}

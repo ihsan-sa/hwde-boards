@@ -1,0 +1,21 @@
+* u1_vbat_sense.cir - a full cell goes into J2. What does U1 read on IO3, and how long does it take?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBAT = vbat, /VBAT_SENSE = sns, GND = 0
+* covers: R6 R7 C5
+* cell: 4.232 V, the highest U2 charges to (MCP73831 datasheet p.4).
+* U1's IO3 (ESP32-C3 datasheet p.56 and p.57): it reads up to 2.5 V, within 35 mV, and leaks 50 nA at
+*   the most, in or out. ileak is that current, out of IO3's net.
+* sweep: R6 and R7 1 % each way, C5 10 %, and the leak in both directions.
+.param vcell=4.232 ileak=50n
+Vbat vbat 0 PWL(0 0 10m 0 10.01m {vcell})
+R6 vbat sns 1meg
+R7 sns 0 1meg
+C5 sns 0 100n
+Ileak sns 0 DC {ileak}
+.ic v(sns)=0
+.tran 100u 600m 0 100u
+.measure tran pin_v FIND v(sns) AT=590m
+.measure tran cell_read PARAM='2*pin_v'
+.measure tran err_mv PARAM='(2*pin_v-vcell)*1000'
+.measure tran settle_s TRIG AT=10m TARG v(sns) VAL=2.0 RISE=1
+.end

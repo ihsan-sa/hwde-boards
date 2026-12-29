@@ -1,0 +1,61 @@
+* q2_reversed_usb_out.cir - the cell goes into J2 the wrong way round with no USB, and USB comes on
+*   60 us later. Does VBAT stay near GND, and does the charger waking up undo it?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS + +5V = vbus, VBAT = p, /power/CELL_NEG = n, /power/CELL_NEG2 = nd, /power/Q2_G = g2,
+*   /power/CELL_OK = ok, /power/Q3_G = g3, VSYS = vsys, GND = 0
+* covers: Q2 Q3 R8 R9 R23 R24 R25 R26 C2 C7
+* cell: 4.2 V behind rl and ll, its lead. The contact closes at 2 us.
+* Q2, Q3 (AO3400A datasheet p.2): threshold 1.05 V, 0.65 to 1.45 V at 250 uA. These models read
+*   0.4 V over that at Vto, so vt2 and vt3 are 1.45 V and the sweep takes them 0.4 V each way.
+* U2 (MCP73831 datasheet p.3): starts at 3.45 V and gives 0.11 A, its most with R3 = 10k.
+* U7 (LM66200 datasheet p.6): feeds VSYS from VBUS through 40 mohm. VBAT's side is open, because
+*   VBAT is near GND.
+* sweep: vt2, vt3, ll, rl and C2 at both ends of their range, at -20 C.
+.temp -20
+.param vcell=4.2 ll=165n rl=0.155 vt2=1.45 vt3=1.45
+Vusb us 0 PWL(0 0 60u 0 80u 5)
+Dus us us1 dideal
+.model dideal D(IS=1e-6 N=0.05)
+Rusb us1 vbus 0.25
+Cvbus vbus 0 3u
+Bu2 vbus p I = 0.11*min(1,max(0,(V(vbus)-3.45)/0.2))*min(1,max(0,(V(vbus)-V(p)-0.05)/0.05))*min(1,max(0,(4.2-V(p))/0.01))
+Bu7 vbus vsys I = max(0,V(vbus)-V(vsys))/0.04
+Cvsys vsys vsx 7u
+Rvsx vsx 0 5m
+Bld vsys 0 I = 0.1*min(1,max(0,V(vsys)-1))
+C2 p c2x 4.7u
+Rc2 c2x 0 6m
+Rdiv p 0 2meg
+C7 p c7x 1u
+Rc7 c7x n 8m
+R23 n nm 0.1
+R24 nm ns 0.1
+Vq2 ns nd DC 0
+MQ2 nd g2 0 q2
+.model q2 VDMOS NCHAN Vto={vt2} Kp=80 Rs=8m Rd=7m Rg=3 Cgs=580p Cgdmax=280p Cgdmin=40p Cjo=160p Is=4e-12 N=1 Rb=10m BV=30
+R26 p ok 1
+R8 ok g2 100
+Vq3 ok q3d DC 0
+MQ3 q3d g3 0 q3
+.model q3 VDMOS NCHAN Vto={vt3} Kp=80 Rs=8m Rd=7m Rg=3 Cgs=580p Cgdmax=280p Cgdmin=40p Cjo=160p Is=4e-12 N=1 Rb=10m BV=30
+R9 n g3 2.2k
+R25 g3 0 47k
+Vcell pc p DC {vcell}
+Lpk pc pl {ll}
+Rpk pl pk {rl}
+Vct ct 0 PWL(0 0 2u 0 2.01u 1)
+Sct pk n ct 0 swp
+.model swp SW(VT=0.5 VH=0 RON=2m ROFF=1g)
+Rnf n 0 1g
+.ic v(p)=0 v(n)=0 v(vsys)=0 v(vbus)=0
+.options reltol=2e-3 abstol=1e-10 vntol=1e-6 method=gear itl4=80
+.tran 5n 200u 0 5n
+.measure tran vbat_min MIN v(p)
+.measure tran vbat_end FIND v(p) AT=199u
+.measure tran j2_max MAX v(n)
+.measure tran q2_pk_a MAX i(Vq2)
+.measure tran q2_end_a FIND i(Vq2) AT=199u
+.measure tran q3_pk_a MAX i(Vq3)
+.measure tran q2_gate_max MAX v(g2)
+.measure tran q3_gate_max MAX v(g3)
+.end

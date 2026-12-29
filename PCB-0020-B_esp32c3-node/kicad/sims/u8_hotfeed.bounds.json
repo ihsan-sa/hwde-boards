@@ -1,0 +1,10 @@
+{"bounds": [
+  {"measure": "rail_max", "max": 3.6, "severity": "error", "msg": "the highest +3V3 gets when J3 is fed 3.465 V: U1 and U5 run at up to 3.6 V (ESP32-C3-MINI-1 datasheet p.21). Fed 5 V it fails, so the README says 3.3 V only"},
+  {"measure": "rev_pk", "max": 2.5, "severity": "error", "msg": "A back through U8 at the peak: 2.5 A is the most it takes in a pulse (LM66100 datasheet p.4, 120 ms, 2 % duty)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["lf", "C16", "C10"],
+  "tolerances": {
+   "lf": {"lo": 0.6667, "hi": 2.3333},
+   "C16": {"lo": 0.4, "hi": 0.1},
+   "C10": {"lo": 0.4, "hi": 0.1}}}}

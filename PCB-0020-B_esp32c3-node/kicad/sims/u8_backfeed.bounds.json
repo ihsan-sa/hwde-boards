@@ -1,0 +1,12 @@
+{"bounds": [
+  {"measure": "leak_ua", "max": 10, "severity": "error", "msg": "uA back through U8 with this board off and 3.465 V on J3. U8 leaks 5.1 uA at most up to 105 C (LM66100 datasheet p.5)"},
+  {"measure": "rail_on", "min": 3.22, "max": 3.6, "severity": "error", "msg": "+3V3 after USB comes on with J3 still live: U3's lowest output is 3.234 V (RT9080 datasheet p.4) and U1 runs at up to 3.6 V (ESP32-C3-MINI-1 datasheet p.21)"},
+  {"measure": "u3_rev", "max": 0.3, "severity": "warning", "msg": "V on +3V3 over VSYS with this board off and a live board on J3. U3 may see 0.3 V (RT9080 datasheet p.4). The other board's pull-ups cause it, through R14 and R15, at about 1 mA. README says to power both boards together"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["rext", "R14", "R15", "rdead"],
+  "tolerances": {
+   "rext": {"lo": 0.01, "hi": 1.2},
+   "R14": {"lo": 0.01, "hi": 0.01},
+   "R15": {"lo": 0.01, "hi": 0.01},
+   "rdead": {"lo": 0.9, "hi": 9.0}}}}

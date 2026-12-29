@@ -89,6 +89,7 @@ products:
     title: ESP32-C3 WiFi/BLE sensor node, USB-C, 1S LiPo, BME280
     revs:
       A: {dir: PCB-0020-A_esp32c3-node, date: 2026-10-01, bom: PCB-0020-A_esp32c3-node/fab/BOM.csv}
+      B: {dir: PCB-0020-B_esp32c3-node, date: 2026-12-29, bom: PCB-0020-B_esp32c3-node/fab/BOM.csv, change: "Two transistors cut off a battery that goes in backwards, and + and - are printed by its plug. U6 limits what the board draws from USB. The USB CC lines, the Qwiic socket and header J4 have static protection. The regulator has ground vias for its heat and sits farther from the sensor. The board is 36.8 x 44 mm. The faults that newer checks found in A are fixed."}
   PCB-0021:
     title: single-cell LiPo charger + 5 V / 1 A boost with load sharing
     revs:

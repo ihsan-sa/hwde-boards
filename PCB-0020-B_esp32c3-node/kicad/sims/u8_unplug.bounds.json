@@ -1,0 +1,11 @@
+{"bounds": [
+  {"measure": "rail_max", "max": 3.6, "severity": "error", "msg": "the highest +3V3 gets with a live board on J3, before and after USB is pulled: U1 and U5 run at up to 3.6 V (ESP32-C3-MINI-1 datasheet p.21)"},
+  {"measure": "vbus_pulled", "max": 0.8, "severity": "error", "msg": "V left on the USB socket 0.65 s after the cable is pulled with a live board on J3 and no cell in J2. A USB-C charger switches on only once VBUS is under 0.8 V"},
+  {"measure": "u3_rev", "max": 0.3, "severity": "warning", "msg": "V on +3V3 over VSYS after USB is pulled with a live board on J3 and no cell in J2. U3 may see 0.3 V (RT9080 datasheet p.4). U8 is on already and opens only when J3 is 0 to 80 mV higher, so it stays on and the other board runs this one. README says to switch both boards off together"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["voff", "vj3", "vbat0"],
+  "tolerances": {
+   "voff": {"lo": 1.0, "hi": 1.286},
+   "vj3": {"lo": 0.05, "hi": 0.05},
+   "vbat0": {"lo": 0.0475, "hi": 0.0575}}}}

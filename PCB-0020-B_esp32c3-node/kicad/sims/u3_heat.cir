@@ -1,0 +1,25 @@
+* u3_heat.cir - the board runs from USB, the radio listens all the time and J3 gives 0.1 A. How hot
+*   does U3 get?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS = vbus, +5V = p5v, VSYS = vsys, +3V3 = p3v3, GND = 0
+* covers: U3 U6 U7
+* load: 0.187 A: 87 mA for U1 while it listens (ESP32-C3 datasheet p.57) and 0.1 A on J3. Sending
+*   takes 0.35 A but only for milliseconds at a time.
+* U3 (RT9080 datasheet p.4): 230.6 C/W, on Richtek's four-layer test board. This board has two
+*   layers and has not been measured, so read these as within 10 C or so, not to the degree.
+* U6 60 mohm (TPS25200 datasheet p.4), U7 37 mohm (LM66200 p.5): the least, so U3 gets the most.
+* room: 40 C.
+.param iload=0.187 theta=230.6 tamb=40
+VBUS vbus 0 DC 5
+RU6 vbus p5v 0.06
+RU7 p5v vsys 0.037
+Breg reg 0 V = min(3.3, V(vsys) - 0.883*I(Vout))
+Vout reg p3v3 DC 0
+Bin vsys 0 I = I(Vout)
+Iload p3v3 0 DC {iload}
+Btj tj 0 V = {tamb} + {theta}*(V(vsys)-V(p3v3))*I(Vout)
+.dc VBUS 4.5 5.6 0.05
+.measure dc tj_5v0 FIND v(tj) AT=5.0
+.measure dc tj_5v25 FIND v(tj) AT=5.25
+.measure dc tj_5v5 FIND v(tj) AT=5.5
+.end

@@ -32,12 +32,13 @@ Layers and size come from each board's KiCad file. Stage is the hwde phase recor
 | [PCB-0013-A](PCB-0013-A_bb-amp) | Block-basics bridge-sensor amplifier | 2 | 48.0 x 28.3 | P9 |
 | [PCB-0014-A](PCB-0014-A_bb-adc) | Block-basics 12-bit single-channel ADC | 2 | 54.8 x 34.9 | P9 |
 | [PCB-0015-A](PCB-0015-A_g0-sense) | USB-C STM32G0 temperature/humidity sensor node | 2 | 35.8 x 28.3 | P10 |
-| [PCB-0015-B](PCB-0015-B_g0-sense) | The same, with a cooler regulator, static protection and A's faults fixed | 2 | 52 x 40 | P9 |
+| [PCB-0015-B](PCB-0015-B_g0-sense) | USB-C STM32G0 temperature/humidity sensor node, with a cooler regulator and static protection | 2 | 52 x 40 | P9 |
 | [PCB-0016-A](PCB-0016-A_pd-trigger-lite) | Low-cost USB-C PD trigger (CH224K) | 2 | 25 x 15 | P8 |
 | [PCB-0016-B](PCB-0016-B_pd-trigger-lite-dip) | The same, voltage picked with a DIP switch | 2 | 25 x 21 | P9 |
 | [PCB-0017-A](PCB-0017-A_stereo-class-d-amp) | TPA3118D2 stereo class-D amplifier, 12 V | 2 | 53.5 x 36.8 | P7 |
 | [PCB-0018-A](PCB-0018-A_bldc-motor-driver) | 3-phase BLDC motor driver, 10-28 V, 10 A RMS/phase, STM32G4 FOC | 4 | 78 x 78 | P9 |
 | [PCB-0020-A](PCB-0020-A_esp32c3-node) | ESP32-C3 WiFi/BLE sensor node, USB-C, 1S LiPo, BME280 | 2 | 26 x 38 | P8 |
+| [PCB-0020-B](PCB-0020-B_esp32c3-node) | ESP32-C3 WiFi/BLE sensor node, USB-C, 1S LiPo, BME280, with a guard against a battery wired backwards | 2 | 36.8 x 44 | P9 |
 | [PCB-0021-A](PCB-0021-A_lipo-boost) | Single-cell LiPo charger + 5 V / 1 A boost with load sharing | 2 | 53.9 x 38.8 | P9 |
 | [PCB-0022-A](PCB-0022-A_lumina-node) | ESP32 WLED LED controller, 12-24 V / 12 A, 4 PWM + 2 pixel outputs | 2 | 94.9 x 65 | P9 |
 | [PCB-0023-A](PCB-0023-A_lumina-par2) | LUMINA RGBW par light driver, 20-28 V, 4 LED channels of 700 mA | 4 | 72 x 72 | P8, no fab package |
@@ -56,11 +57,12 @@ All boards with a fab package are 1.6 mm thick.
 
 ## Ordering a board from JLCPCB
 
-1. On jlcpcb.com, start a PCB order and upload the board's `fab/<folder>_gerbers.zip`. Set the
+1. Read `fab/README.md` if the board has one, and go by it. PCB-0020-B, for one, is sent as the panel in `fab/panel/`.
+2. On jlcpcb.com, start a PCB order and upload the board's `fab/<folder>_gerbers.zip`. Set the
    layer count and thickness to match the table above.
-2. To have JLCPCB assemble it, turn on PCB Assembly and upload `fab/BOM.csv` as the BOM and
+3. To have JLCPCB assemble it, turn on PCB Assembly and upload `fab/BOM.csv` as the BOM and
    `fab/CPL.csv` as the pick-and-place file.
-3. Check the part matches and the placement preview before you pay. Stock changes, so a part may
+4. Check the part matches and the placement preview before you pay. Stock changes, so a part may
    need a substitute from the same footprint.
 
 Read the board's reports first. Unless a board's own documents say it was built and tested, treat

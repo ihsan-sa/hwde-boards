@@ -1,0 +1,62 @@
+* u8_backfeed.cir - this board has no power and a live board sits on J3. What gets in?
+*   Then USB comes on. Does +3V3 come up as it should?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: +3V3 = p3v3, VSYS = vsys, /main/+3V3_J3 = j3, /main/SDA = sda, /main/SCL = scl, GND = 0
+* covers: U8 R14 R15 U3 C16 C15 C4 C10 C3
+* other board: 3.465 V (3.3 V + 5 %) and its own 2.2k pull-ups on both lines.
+* U8 (LM66100 datasheet p.5): opens when CE is 80 mV over VIN and closes when CE is 250 mV under
+*   it, the slowest of each. 79 mohm. 2 us late (tOFF). Open, 680 k: 5.1 uA at 3.465 V, the most
+*   it leaks up to 105 C. Body diode VIN to VOUT, 0.5 V at 10 mA.
+* U3 (RT9080 datasheet p.4): 3.234 V, its lowest, or its input less 0.883 ohm times the load. Its body
+*   diode, from +3V3 to VSYS, isn't in the datasheet; a plain silicon diode stands in for it.
+* USB: 5 V behind 0.2 ohm, which is the cable, U6 and U7 together. It comes on at 600 ms.
+* U1, U5: what they draw with no power isn't in their datasheets. rdead stands in for it, and the
+*   sweep takes it from 100 ohm to 10k.
+.param rext=2200 rdead=1000
+VJ3 j3src 0 PWL(0 0 1m 0 2m 3.465)
+RJ3 j3src j3 0.05
+Vbus_in j3src pu DC 0
+Rx1 pu sda {rext}
+Rx2 pu scl {rext}
+R14 sda p3v3 4.7k
+R15 scl p3v3 4.7k
+C16 j3 0 1u
+* 2 us late: a matched line, twice in, once out
+Bcmp cmpin 0 V = 2*(V(p3v3) - V(j3))
+Rcmp cmpin ta 50
+Tcmp ta 0 tb 0 Z0=50 TD=2u
+Rterm tb 0 50
+Vu8 p3v3 u8in DC 0
+SU8 u8in j3 tb 0 u8sw OFF
+.model u8sw SW(VT=0.085 VH=0.165 RON=0.079 ROFF=680k)
+DU8 p3v3 j3 dbody
+.model dbody D(IS=4e-11 N=1)
+C15 p3v3 0 1u
+C4 p3v3 0 1u
+C10 p3v3 0 10u
+C11 p3v3 0 100n
+C13 p3v3 0 100n
+C14 p3v3 0 100n
+C3 vsys 0 10u
+DU3 p3v3 vsys dsi
+.model dsi D(IS=1e-13 N=1)
+Bu3 vsys p3v3 I = min(max(0,(3.234-V(p3v3))*200), max(0,(V(vsys)-V(p3v3))/0.883))
+Brev rev 0 V = V(p3v3)-V(vsys)
+VUSB usb 0 PWL(0 0 600m 0 602m 5)
+SUSB usb vsys usb 0 usbsw OFF
+.model usbsw SW(VT=1 VH=0.1 RON=0.2 ROFF=1g)
+Rdead p3v3 0 {rdead}
+Bld p3v3 0 I = 0.02*min(1,max(0,V(usb)-4))
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=300 method=gear
+.tran 20u 900m 0 20u
+.measure tran i_u8_off FIND i(vu8) AT=590m
+.measure tran leak_ua PARAM='-i_u8_off*1e6'
+.measure tran i_bus_ma_a MAX i(vbus_in)
+.measure tran i_bus_ma PARAM='i_bus_ma_a*1e3'
+.measure tran rail_off FIND v(p3v3) AT=590m
+.measure tran vsys_off FIND v(vsys) AT=590m
+.measure tran u3_rev MAX v(rev) FROM=0 TO=590m
+.measure tran sda_off FIND v(sda) AT=590m
+.measure tran sda_first MAX v(sda) FROM=0 TO=3m
+.measure tran rail_on FIND v(p3v3) AT=890m
+.end

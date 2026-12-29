@@ -1,0 +1,102 @@
+* u8_unplug.cir - no cell in J2, this board on USB and a live board on J3. Someone pulls this board's
+*   USB cable. Does J3 keep it on, and does the USB socket go dead?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS = vbus, +5V = p5v, /power/U6_EN = en, /power/DAMP = damp, VSYS = vsys, VBAT = vbat,
+*   +3V3 = p3v3, /main/+3V3_J3 = j3, GND = 0
+* covers: U8 U7 U6 U3 U2 C1 C2 C3 C6 C8 C10 C15 C16 R5 R20 R22 R6 R7
+* USB comes on at 5 ms, the other board at 50 ms. USB goes at 200 ms.
+* other board: vj3 behind 50 mohm. It gives current and can't take any. The sweep takes it 5 % either
+*   way.
+* U8 (LM66100 datasheet p.5): opens when CE is over VIN by voff, 35 mV typical, 0 to 80 mV. Closes
+*   when CE is 250 mV under it. 79 mohm. Open, 680 k. Body diode VIN to VOUT. Its 2 us delay is
+*   left out, because nothing here is that quick.
+* U7 (LM66200 datasheet p.6 and p.9): takes the higher of +5V and VBAT, 37 mohm and 60 mohm. A channel
+*   opens when VSYS is vrcb over its input, 42 mV typical and here 70 mV, the most, and closes again
+*   at 40 % of that. So it lets a small current run back. How far one input must pass the other before
+*   U7 changes over isn't in the datasheet. vhys stands in for it: 50 mV, the slow way round.
+* U6 (TPS25200 datasheet p.4 and p.5): 60 mohm, both ways, while EN and VBUS are high enough. EN turns
+*   it off at ven, here 0.6 V, the least, and on 0.33 V higher. VBUS turns it off at 2.32 V. Off, it
+*   blocks, and pulls +5V down through 480 ohm for as long as VBUS lasts. On, it draws 134 uA.
+* U2 (MCP73831 datasheet p.4): with no cell it keeps C2 between 3.81 V and 4.23 V while USB is in.
+*   Without USB it takes 2 uA from C2. C2 is why U7 lets go of +5V once USB is gone. If C2 were empty,
+*   2.7 V would stay on the USB socket.
+* U3 (RT9080 datasheet p.4): 3.3 V, or its input less 0.883 ohm times the load. Its body diode, from
+*   +3V3 to VSYS, isn't in the datasheet; a plain silicon diode stands in for it. U3 and U7 draw
+*   7.7 uA from VSYS between them, the most of each.
+* this board draws 20 mA from +3V3, less when the rail is under 2 V.
+.param voff=0.035 vj3=3.3 ven=0.6 vrcb=0.07 vhys=50m vbat0=4.0
+Vone one 0 DC 1
+* USB and its cable
+VUSB usb 0 PWL(0 0 5m 0 6m 5)
+VPULL pull 0 PWL(0 1 200m 1 200.01m 0)
+SUSB usb vbus pull 0 usbsw ON
+.model usbsw SW(VT=0.5 VH=0.1 RON=0.1 ROFF=1g)
+C8 vbus 0 100n
+R5 vbus en 2.2k
+R20 en 0 2.2k
+* U6
+SU6a one u6en en 0 swen OFF
+.model swen SW(VT={ven+0.165} VH=0.165 RON=1 ROFF=1g)
+Ru6a u6en 0 10k
+SU6b one u6uv vbus 0 swuv OFF
+.model swuv SW(VT=2.335 VH=0.015 RON=1 ROFF=1g)
+Ru6b u6uv 0 10k
+Bu6 vbus p5v I = V(u6en)*V(u6uv)*(V(vbus)-V(p5v))/0.06
+Bu6q vbus 0 I = V(u6en)*V(u6uv)*134u
+Bu6d p5v 0 I = (1-V(u6en)*V(u6uv))*V(p5v)/480*min(1,max(0,V(vbus)/2.5))
+C1 p5v 0 4.7u
+R22 p5v damp 1
+C6 damp 0 10u
+* U2 and what sits on VBAT
+Vu2 u2o 0 DC {vbat0}
+SU2 u2o vbat pull 0 u2sw ON
+.model u2sw SW(VT=0.5 VH=0.1 RON=10 ROFF=1g)
+Bu2 vbat 0 I = 2u*min(1,max(0,V(vbat)))
+C2 vbat 0 4.7u
+R6 vbat sens 1meg
+R7 sens 0 1meg
+* U7
+SP one pick p5v vbat swpick ON
+.model swpick SW(VT=0 VH={vhys} RON=1 ROFF=1g)
+Rp pick 0 10k
+SR1 one r1 p5v vsys swrcb OFF
+SR2 one r2 vbat vsys swrcb OFF
+.model swrcb SW(VT={-0.7*vrcb} VH={0.3*vrcb} RON=1 ROFF=1g)
+Rpick1 r1 0 10k
+Rpick2 r2 0 10k
+Bch1 p5v vsys I = V(pick)*V(r1)*(V(p5v)-V(vsys))/0.037
+Bch2 vbat vsys I = (1-V(pick))*V(r2)*(V(vbat)-V(vsys))/0.06
+C3 vsys 0 10u
+Bq vsys 0 I = 7.7u*min(1,max(0,V(vsys)))
+* U3
+Bu3 vsys p3v3 I = min(max(0,(3.3-V(p3v3))*200), max(0,(V(vsys)-V(p3v3))/0.883))
+DU3 p3v3 vsys dsi
+.model dsi D(IS=1e-13 N=1)
+Brev rev 0 V = V(p3v3)-V(vsys)
+C10 p3v3 0 10u
+C15 p3v3 0 1u
+C4 p3v3 0 1u
+Bload p3v3 0 I = 0.02*min(1,max(0,V(p3v3)/2))
+* U8 and the other board
+VJ3 j3src 0 PWL(0 0 50m 0 51m {vj3})
+DJ3 j3src j3 dideal
+.model dideal D(IS=1e-6 N=0.02 RS=0.05)
+C16 j3 0 1u
+Bcmp cmp 0 V = V(p3v3)-V(j3)
+Vu8 p3v3 u8in DC 0
+SU8 u8in j3 cmp 0 u8sw OFF
+.model u8sw SW(VT={(0.25-voff)/2} VH={(0.25+voff)/2} RON=0.079 ROFF=680k)
+DU8 p3v3 j3 dbody
+.model dbody D(IS=4e-11 N=1)
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=300 method=gear
+.tran 500u 3 0 500u
+.measure tran rail_both FIND v(p3v3) AT=190m
+.measure tran rail_pulled FIND v(p3v3) AT=2.99
+.measure tran rail_max MAX v(p3v3) FROM=50m TO=3
+.measure tran vbus_pulled FIND v(vbus) AT=850m
+.measure tran p5v_pulled FIND v(p5v) AT=2.99
+.measure tran vsys_pulled FIND v(vsys) AT=2.99
+.measure tran u3_rev MAX v(rev) FROM=200m TO=3
+.measure tran i_u8_a FIND i(vu8) AT=2.99
+.measure tran i_u8_ma PARAM='-i_u8_a*1e3'
+.end

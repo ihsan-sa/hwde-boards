@@ -1,0 +1,54 @@
+* u7_unplug.cir - the board runs from USB with a cell in J2, the radio sends, and someone pulls the USB
+*   cable. How far does +3V3 dip before the cell takes over?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS = vbus, +5V = p5v, /power/DAMP = damp, VSYS = vsys, +3V3 = p3v3, VBAT = vbat,
+*   /power/CELL_NEG = n, GND = 0
+* covers: U7 U3 U6 C1 C6 R22 C3 C4 C10 C2 C7
+* U7 (LM66200 datasheet p.5 and p.6): 37 mohm from +5V, 60 mohm from VBAT. When +5V falls under VBAT
+*   it opens +5V at once and closes VBAT after gap. The sheet gives gap as 8 us typical and no most,
+*   so the sweep takes it to 24 us.
+* U3 (RT9080 datasheet p.4): 3.3 V, or its input less 0.883 ohm times the load, its worst dropout.
+*   It can't take current back except through its body diode.
+* load: 0.45 A from +3V3: 0.35 A for U1 while it sends and 0.1 A on J3.
+* cell: vcell with nothing drawn from it, and 0.15 ohm of its own. R23, R24 and Q2 are 0.25 ohm in its
+*   return.
+* C1, C2, C3, C6 and C10 lose value with voltage, so the sweep goes down to 0.6 for C3 and C10.
+.param vcell=3.8 gap=8u iload=0.45
+VUSB usb 0 DC 5
+Vct ct 0 PWL(0 1 100u 1 101u 0)
+Sct usb vbus ct 0 swp
+.model swp SW(VT=0.5 VH=0 RON=0.1 ROFF=100meg)
+C8 vbus 0 100n
+R5 vbus en 2.2k
+R20 en 0 2.2k
+RU6 vbus p5v 0.07
+C1 p5v 0 4.7u
+R22 p5v damp 1
+C6 damp 0 10u
+Vcell cp n DC {vcell}
+Rcell cp cl 0.15
+Lcell cl vbat 200n
+Rneg n 0 0.248
+C7 vbat n 1u
+C2 vbat 0 4.7u
+Bpick pick 0 V = 0.5+0.5*tanh((V(p5v)-V(vbat))/0.01)
+Rgap pick late 1k
+Cgap late 0 {gap/0.69/1e3} IC=1
+Bch1 p5v vsys I = V(pick)*(0.5+0.5*tanh((V(p5v)-V(vsys)-0.01)/0.004))*(V(p5v)-V(vsys))/0.037
+Bch2 vbat vsys I = (1-V(pick))*(0.5+0.5*tanh((0.5-V(late))/0.03))*(0.5+0.5*tanh((V(vbat)-V(vsys)-0.01)/0.004))*(V(vbat)-V(vsys))/0.06
+C3 vsys 0 10u
+Bu3 vsys p3v3 I = min(max(0,(3.3-V(p3v3))*200), max(0,(V(vsys)-V(p3v3))/0.883))
+DU3 p3v3 vsys dbody
+.model dbody D(IS=1e-10 N=1.2 RS=0.1)
+C4 p3v3 0 1u
+C10 p3v3 0 10u
+Bld p3v3 0 I = {iload}*min(1,max(0,V(p3v3)-1))
+.ic v(vbus)=4.95 v(p5v)=4.9 v(damp)=4.9 v(vsys)=4.88 v(p3v3)=3.297 v(vbat)={vcell} v(n)=0
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=300 method=gear
+.tran 0.2u 600u 0 0.2u
+.measure tran rail_usb FIND v(p3v3) AT=95u
+.measure tran rail_min MIN v(p3v3) FROM=100u TO=600u
+.measure tran vsys_min MIN v(vsys) FROM=100u TO=600u
+.measure tran rail_cell FIND v(p3v3) AT=590u
+.measure tran dip PARAM='rail_cell-rail_min'
+.end

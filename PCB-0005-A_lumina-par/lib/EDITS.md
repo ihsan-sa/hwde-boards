@@ -81,6 +81,33 @@ Recorded so a later reviewer does not reopen it.
 - Removed the two inner silk lines and the dot from both `.kicad_mod` files and from the
   board. The pad table in `requirements.md` s2.1/s2.2 says which pad is which.
 
+### Courtyards redrawn on 20 footprints (2026-12-29)
+
+- **Why:** the EasyEDA pulls drew the courtyard round the part's body, inside its own pads. `verify` listed it as
+  `check_courtyard` 143 times, once for each such part on the board.
+- **Change:** each courtyard now covers the pads plus 0.25 mm, rounded out to 0.05 mm (rule E of pcb-flow's `fpfix`).
+  The same was done on the 143 parts on the board. No pad, copper, silkscreen or position changed.
+- **Exception:** `C0603` is 0.20 mm past its pads on the long sides, not 0.25 mm. At 0.25 mm, C203's courtyard
+  overlapped U203's by 0.025 mm. Their pads are 0.54 mm apart.
+- **Left as they were:** `L_Cenker_CKCS4030` and the headers J3 and J4, which already cover their pads.
+- **Effect:** `check_courtyard` 143 -> 0, the `verify` gate 233 -> 90 failing. KiCad's DRC finds no overlapping courtyards.
+- A fresh `lib_pull.py` brings the small ones back. Run `pcb-flow fpfix` on the library after one.
+
+### 3D model paths and U401's placement type (2026-12-29)
+
+- **3D models, why:** 145 parts named a model as `boards/lumina-par/lib/aiee.3dshapes/...`, a path from the machine the
+  board was made on. KiCad found none of them here (`check_model_paths` 19, one for each distinct file).
+- **Change:** the paths on the board and in 20 footprints now start with `${KIPRJMOD}/../lib/aiee.3dshapes/`, written by
+  `pcb-flow check_model_paths --fix`. File names, offsets and turns are as they were.
+- **The files** are in `lib/aiee.3dshapes/` on the tower and are not in git, because vendor models are not redistributed
+  (the repo's README). In a fresh clone, `pcb-flow lib_pull` for a part fetches its model again.
+- **Left as they were:** the two LED module footprints (`LED-SMD_6P-BD8.0-LS14.5` and `LED-SMD_BD8.0-LS14.5_XL-HD6070UWC-A4-BD`).
+  They aren't on the board, and we don't have their models.
+- **U401** `TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL`: `(attr through_hole)` -> `(attr smd)`, on the board and in the library. All 14
+  pads are surface-mount. With the old mark, KiCad leaves the chip out of a pick-and-place file that lists only
+  surface-mount parts.
+- **Effect:** `check_model_paths` 19 -> 0, `check_fp_attr` 1 -> 0, `check_model_fit` 0 with all 149 models read (4 before).
+
 ## Not edited - flagged instead
 
 - **Q102 `SOT-23-3_L2.9-W1.5-P1.90-LS2.6-BR` (C427379 BSS123).** All three pads carry

@@ -1,0 +1,16 @@
+{"bounds": [
+  {"measure": "vbat_min", "min": -0.3, "severity": "error", "msg": "lowest VBAT with a cell in backwards. U2's and U7's battery pins may go 0.3 V under GND (MCP73831 datasheet p.3, LM66200 p.4)"},
+  {"measure": "j2_max", "max": 30, "severity": "error", "msg": "highest V on J2's minus contact, which is Q2's drain: Q2 and Q3 are 30 V parts (AO3400A datasheet p.1)"},
+  {"measure": "q2_pk_a", "max": 30, "severity": "error", "msg": "A through Q2 at the peak, over in a few microseconds: AO3400A takes 30 A in a pulse (datasheet p.1)"},
+  {"measure": "q3_gate_max", "max": 12, "severity": "error", "msg": "highest V on Q3's gate: 12 V is the most (AO3400A datasheet p.1)"},
+  {"measure": "q2_gate_max", "max": 12, "severity": "error", "msg": "highest V on Q2's gate: 12 V is the most (AO3400A datasheet p.1)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["vt2", "vt3", "ll", "rl", "C2", "C7"],
+  "tolerances": {
+   "vt2": {"lo": 0.27586, "hi": 0.27586},
+   "vt3": {"lo": 0.27586, "hi": 0.27586},
+   "ll": {"lo": 0.81818, "hi": 0.81818},
+   "rl": {"lo": 0.6129, "hi": 0.6129},
+   "C2": {"lo": 0.49, "hi": 0.0},
+   "C7": {"lo": 0.35, "hi": 0.1}}}}

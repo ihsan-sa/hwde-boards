@@ -1,0 +1,14 @@
+{"bounds": [
+  {"measure": "p5v_max", "max": 6.0, "severity": "error", "msg": "highest +5V when the plug comes back: U7's VIN1 takes 6 V (LM66200 datasheet p.4) and so does U2 in use (MCP73831 p.3)"},
+  {"measure": "vsys_max", "max": 6.0, "severity": "error", "msg": "highest VSYS when the plug comes back: U7's VOUT takes 6 V (LM66200 datasheet p.4), U3's input 6.5 V (RT9080 p.4)"},
+  {"measure": "vbus_max", "max": 20, "severity": "error", "msg": "highest VBUS: U6's input takes 20 V (TPS25200 datasheet p.3)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["lc", "rc", "tlim", "C1", "C3", "C6"],
+  "tolerances": {
+   "lc": {"lo": 0.85, "hi": 1.0},
+   "rc": {"lo": 0.55, "hi": 1.05},
+   "tlim": {"lo": 0.0, "hi": 1.0},
+   "C1": {"lo": 0.5, "hi": 0.0},
+   "C3": {"lo": 0.4, "hi": 0.1},
+   "C6": {"lo": 0.4, "hi": 0.1}}}}

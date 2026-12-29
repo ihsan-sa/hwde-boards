@@ -1,6 +1,6 @@
 # PCB-0015-B g0-sense: order notes
 
-These files were made on 2026-12-28 from `kicad/PCB-0015-B_g0-sense.kicad_pcb`. `reports/fab_export.json` has the
+These files were made on 2026-12-29 from `kicad/PCB-0015-B_g0-sense.kicad_pcb`. `reports/fab_export.json` has the
 checksum of every Gerber.
 
 ## What to pick on JLC's order page

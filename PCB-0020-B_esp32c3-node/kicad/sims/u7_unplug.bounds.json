@@ -1,0 +1,12 @@
+{"bounds": [
+  {"measure": "rail_min", "min": 2.6, "severity": "error", "msg": "lowest +3V3 as the cell takes over: U1 resets itself at 2.51 V (ESP-IDF's brown-out setting)"},
+  {"measure": "rail_min", "min": 3.0, "severity": "warning", "msg": "lowest +3V3 as the cell takes over: U1's datasheet asks for 3.0 V (ESP32-C3-MINI-1 p.21)"}
+ ],
+ "tolerance": {"analysis": "corners",
+  "vary": ["gap", "vcell", "C1", "C3", "C10"],
+  "tolerances": {
+   "gap": {"lo": 0.25, "hi": 2.0},
+   "vcell": {"lo": 0.08, "hi": 0.105},
+   "C1": {"lo": 0.5, "hi": 0.0},
+   "C3": {"lo": 0.4, "hi": 0.1},
+   "C10": {"lo": 0.4, "hi": 0.1}}}}

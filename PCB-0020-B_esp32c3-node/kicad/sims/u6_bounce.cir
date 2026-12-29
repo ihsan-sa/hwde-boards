@@ -1,0 +1,46 @@
+* u6_bounce.cir - the USB plug wobbles: the contact opens, +5V sinks to 2.35 V, and the contact comes
+*   back while U6 is still on. How high do +5V and VSYS go?
+* netlist: ../PCB-0020-B_esp32c3-node.net
+* names: VBUS = vbus, +5V = p5v, /power/DAMP = damp, VSYS = vsys, GND = 0
+* covers: U6 U7 D1 C8 C1 C6 R22 C3
+* USB: 5.5 V, the most a USB-C source may give, behind lc and rc, a cable of 0.3 to 2 m.
+* start: 2.35 V. Lower than that U6 has turned itself off (TPS25200 datasheet p.5) and comes back
+*   with a slow ramp, so this is the hardest place to start from.
+* U6 (TPS25200 datasheet p.4 and p.6): 60 mohm, the least, until the current has been over 0.9 A for
+*   tlim, then it holds 0.9 A. The sheet gives tlim as 3.5 us typical and no most, so the sweep takes
+*   it to 7 us. Its 5.4 V clamp is not counted on: Figure 8-7 (p.19) shows it doing nothing in the
+*   first microseconds.
+* U7 (LM66200 datasheet p.5): 37 mohm from +5V to VSYS, one way.
+* D1 (SMF6.0A): 7.37 V, its highest breakdown, and 10.3 V at 19.4 A. U4 clamps VBUS too, left out.
+* C1, C3, C6 lose value at 5 V, so the sweep goes to half for C1 and to 0.6 for C3 and C6.
+* load: none, the worst for the peak.
+.param vs=5.5 lc=1u rc=0.2 tlim=3.5u ilim=0.9
+Vs s 0 DC {vs}
+Vct ct 0 PWL(0 0 1u 0 1.05u 1)
+Sct s s1 ct 0 swp
+.model swp SW(VT=0.5 VH=0 RON=1m ROFF=100meg)
+Rcab s1 s2 {rc}
+Lcab s2 vbus {lc}
+Rcab2 s2 vbus 200
+C8 vbus 0 100n
+DD1 0 vbus tvs
+.model tvs D(IS=1e-12 N=1 RS=0.15 BV=7.37 IBV=1m CJO=500p)
+Vu6 vbus u6a DC 0
+Btr tr 0 V = 0.5+0.5*tanh((I(Vu6)-{ilim})/0.05)
+Rtr tr tq 1k
+Ctr tq 0 {tlim/0.69/1e3} IC=0
+Bu6 u6a p5v I = (V(u6a)-V(p5v))/0.06*(0.5-0.5*tanh((V(tq)-0.5)/0.03)) + (0.5+0.5*tanh((V(tq)-0.5)/0.03))*{ilim}*tanh((V(u6a)-V(p5v))/0.054)
+C1 p5v 0 4.7u
+R22 p5v damp 1
+C6 damp 0 10u
+Bu7 p5v vsys I = (0.5+0.5*tanh((V(p5v)-V(vsys)-0.01)/0.004))*(V(p5v)-V(vsys))/0.037
+C3 vsys 0 10u
+.ic v(vbus)=2.35 v(p5v)=2.35 v(damp)=2.35 v(vsys)=2.35
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=300 method=gear
+.tran 10n 80u 0 10n
+.measure tran p5v_max MAX v(p5v)
+.measure tran vsys_max MAX v(vsys)
+.measure tran vbus_max MAX v(vbus)
+.measure tran u6_pk_a MAX i(Vu6)
+.measure tran p5v_end FIND v(p5v) AT=79u
+.end

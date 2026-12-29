@@ -1,0 +1,1023 @@
+{
+  "_provenance": "P2 architect merge, esp32c3-node, 2026-10-01. Sources: research/power.json (rails, copper, thermal), research/interface-usb-fs.json (diff pair, high_speed), research/refdesign-esp32c3-module.json (straps, antenna keep-out), research/refdesign-charger-loadshare.json (power path), research/{module,charger,ldo,sensor-io}.json (parts). Power nets are bare (power symbols); /USB_DP, /USB_DM, /VBAT_SENSE are root-level labels. REVISION B (2026-12-29, architecture/decisions.md): the current limiter U6 makes +5V from VBUS, U7 picks the supply for VSYS, Q2 and Q3 cut off a cell plugged in backwards, U8 feeds the Qwiic socket, and D4 and D11-D14 clamp the connector pins, so power, voltages, groups and blocks changed with them. New supply nets: +5V and /main/+3V3_J3.",
+  "ambient_c": 40,
+  "power": [
+    {
+      "net": "VBUS",
+      "current_a": 0.9,
+      "dt_c": 10,
+      "_notes": "0.9 A is the most U6 lets through with R21 at 120k. In use the board takes 0.55 A at most: 0.1 A for the cell and 0.45 A for +3V3. CAP RULE (Type-C attach limit, 10 uF): C8 = 100 nF is the only capacitor ahead of U6."
+    },
+    {
+      "net": "+5V",
+      "current_a": 0.9,
+      "dt_c": 10,
+      "_notes": "Behind U6, so the same limit. C6 with R22 in series, and C1, live here."
+    },
+    {
+      "net": "VSYS",
+      "current_a": 0.5,
+      "dt_c": 10
+    },
+    {
+      "net": "VBAT",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "_notes": "0.45 A out of the cell at a Wi-Fi peak with 0.1 A on J3, 0.1 A into it from U2."
+    },
+    {
+      "net": "/power/CELL_NEG",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "pdn": false,
+      "_notes": "The cell's minus wire, ahead of R23."
+    },
+    {
+      "net": "/power/CELL_NEG1",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "pdn": false,
+      "_notes": "Between R23 and R24."
+    },
+    {
+      "net": "/power/CELL_NEG2",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "pdn": false,
+      "_notes": "R24 to Q2's drain."
+    },
+    {
+      "net": "+3V3",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "_notes": "ESP32-C3 WiFi TX peak 350 mA + Qwiic reserve 100 mA."
+    },
+    {
+      "net": "/main/+3V3_J3",
+      "current_a": 0.5,
+      "dt_c": 10,
+      "_notes": "J3's 3.3 V pin, behind U8. The Qwiic reserve is 0.1 A; the copper is sized for all that +3V3 is declared at."
+    },
+    {
+      "net": "GND",
+      "current_a": 0.9,
+      "dt_c": 10,
+      "plane_fed": true,
+      "pdn": false
+    }
+  ],
+  "voltages": [
+    {
+      "net": "VBUS",
+      "voltage": 5.5
+    },
+    {
+      "net": "+5V",
+      "voltage": 5.5
+    },
+    {
+      "net": "VSYS",
+      "voltage": 5.5
+    },
+    {
+      "net": "VBAT",
+      "voltage": 4.2
+    },
+    {
+      "net": "+3V3",
+      "voltage": 3.3
+    },
+    {
+      "net": "/main/+3V3_J3",
+      "voltage": 3.3
+    },
+    {
+      "net": "/power/CELL_NEG",
+      "voltage": 4.2
+    },
+    {
+      "net": "/power/CELL_NEG1",
+      "voltage": 4.2
+    },
+    {
+      "net": "/power/CELL_NEG2",
+      "voltage": 4.2
+    },
+    {
+      "net": "GND",
+      "voltage": 0
+    }
+  ],
+  "_voltages_notes": "The highest each net can be. USB allows VBUS up to 5.5 V. The three CELL_NEG nets sit at 0 V with a cell the right way round. Backwards, a full cell lifts them to 4.2 V.",
+  "high_speed": [
+    {
+      "net": "/USB_DP",
+      "reference": "GND",
+      "k": 3,
+      "t_rise_ns": 4.0,
+      "return_via_radius_mm": 2.0
+    },
+    {
+      "net": "/USB_DM",
+      "reference": "GND",
+      "k": 3,
+      "t_rise_ns": 4.0,
+      "return_via_radius_mm": 2.0
+    }
+  ],
+  "diff_pairs": [
+    {
+      "p": "/USB_DP",
+      "n": "/USB_DM",
+      "base": "USB",
+      "data_rate_mbps": 12,
+      "max_skew_mm": 5.0,
+      "max_uncoupled_mm": 5.0,
+      "_notes": "No impedance_ohm: 90 ohm is not achievable on 1.6 mm 2L at sane widths and USB-FS at 12 Mb/s over < 30 mm does not need it (interface-usb-fs research). Route coupled, over unbroken B.Cu GND.",
+      "impedance_ohm": 140,
+      "_impedance_notes": "P5: NOT a controlled target. rules_gen defaults a missing impedance_ohm to 90, which on JLC2313 1.6 mm 2L solves to 1.09 mm traces (unroutable into the module/USB-C pads). 140 ohm is what the natural 0.20 mm / 0.30 mm coupled pair over B.Cu GND actually is; USB-FS over < 30 mm tolerates it (P1 interface research). Revision B keeps the same tracks. The wide tolerance says the same thing: nothing here depends on the number.",
+      "impedance_tol_pct": 35
+    }
+  ],
+  "coating": "soldermask",
+  "thermal": [
+    {
+      "ref": "U3",
+      "power_w": 0.34,
+      "net": "GND",
+      "dt_c": 80,
+      "min_vias": 2,
+      "theta_jb_c_w": 64.4,
+      "tj_max_c": 125,
+      "_notes": "RT9080-33 in TSOT-23-5, 1.7 V x 0.2 A: the radio listening all the time (87 mA) with 0.1 A on J3. Revision A's Schottky took 0.45 V of that away; U7 takes almost nothing, so U3 has more to do on USB. The datasheet gives 230.6 C/W on a four-layer JEDEC board (p.5): that is 78 C over the air, 118 C in 40 C air, under the 125 C limit. This board has two layers, four ground vias near U3 take heat to the back copper, and nobody has measured it. kicad/sims/u3_heat works out 0.187 A at 5.0, 5.25 and 5.5 V. While the radio sends (0.35 A) it makes 0.6 W, in bursts of milliseconds. Junction to board, 64.4 C/W, is TI's figure for the same package (TLV755P data sheet, DBV), whose junction to air is 231.1 C/W; this data sheet gives none."
+    },
+    {
+      "ref": "U2",
+      "power_w": 0.2,
+      "net": "GND",
+      "dt_c": 70,
+      "min_vias": 2,
+      "power_max_w": 0.31,
+      "governor": "U2 lowers its own charge current as its die passes about 80 C (MCP73831 datasheet, figure 4-2).",
+      "theta_jb_c_w": 64.4,
+      "_notes": "MCP73831 in SOT-23-5. 0.2 W is 5 V in and a cell at 3.0 V, taking 0.1 A. 0.31 W is the worst: 5.5 V in and a cell at 2.67 V, the lowest at which full charging starts, taking 0.11 A. By the datasheet's own board (230 C/W) that is 46 C and 71 C over the air. The datasheet gives 130 C/W or better with a large copper area. Junction to board, 64.4 C/W, is TI's figure for the same package (TLV755P data sheet, DBV), whose junction to air is 231.1 C/W; this data sheet gives none."
+    },
+    {
+      "ref": "U1",
+      "power_w": 0.29,
+      "net": "GND",
+      "dt_c": 45,
+      "tj_max_c": 85,
+      "_notes": "The radio listening all the time: 87 mA at 3.3 V. It heats the board U3 and U2 sit on. Espressif rates the module for 85 C right outside it, so the limit here is the board's own temperature under it."
+    }
+  ],
+  "plug_notes": [
+    {
+      "ref": "J5",
+      "shift": "One hole over, +5V or +3V3 lands on the other board's ground. U6 holds +5V to 0.9 A and turns off when it gets hot. U3 holds +3V3 to about 1.1 A and turns off at 150 C. The module restarts when +3V3 drops. The two supplies stay apart: the two grounds sit between them.",
+      "reverse": "Turned round, 5 V lands on the other board's 3.3 V pin, and 3.3 V on its 5 V pin. That can kill a 3.3 V board, and part of the 5 V can come back to +3V3 through that board's own regulator. J5 is four bare holes, and the print beside each one says what it carries."
+    }
+  ],
+  "placement": {
+    "judge": {
+      "signal_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "loss": {
+        "db_per_mm": 0.0004,
+        "max_db": 21.9,
+        "fixed_db": 0.67,
+        "min_rate_mbps": 1,
+        "source": "USB 2.0 specification (27 April 2000). Table 7-7: a full-speed driver gives at least 2.8 V less 0.3 V, and a receiver needs 0.2 V, so 21.9 dB. Table 7-6: the worst cable takes 0.67 dB at 12 MHz (fixed_db). The loss per mm is worked out, not measured: 0.2 mm of 35 um copper at 12 MHz into 140 ohm, plus FR-4 at a loss tangent of 0.02."
+      },
+      "ambient_c": 40,
+      "h_w_m2k": 20,
+      "heat_source": "Still air in the open: 10 W/m2K a face, the figure check_thermal.py uses, on both faces. Nobody has measured this board."
+    },
+    "edges": [
+      {
+        "ref": "U1",
+        "edge": "top",
+        "pos": 0.33
+      },
+      {
+        "ref": "J1",
+        "edge": "bottom",
+        "pos": 0.55
+      },
+      {
+        "ref": "J2",
+        "edge": "bottom",
+        "pos": 0.88
+      },
+      {
+        "ref": "J3",
+        "edge": "left"
+      }
+    ],
+    "_edges_notes": "U1's antenna hangs over the top edge, the placement its datasheet asks for. J1 and J2 are on the opposite edge, so the USB cable and the battery lead stay away from the antenna. J3 is on the left edge, below the signal pads J4; J5 is on the right edge.",
+    "groups": [
+      {
+        "name": "usb_in",
+        "anchor": "J1",
+        "members": [
+          "R1",
+          "R2",
+          "D1",
+          "D4",
+          "U4"
+        ]
+      },
+      {
+        "name": "limiter",
+        "anchor": "U6",
+        "members": [
+          "C8",
+          "R5",
+          "R20",
+          "R21",
+          "R22",
+          "C6"
+        ]
+      },
+      {
+        "name": "charger",
+        "anchor": "U2",
+        "members": [
+          "C1",
+          "C2",
+          "R3",
+          "D2",
+          "R4"
+        ]
+      },
+      {
+        "name": "guard",
+        "anchor": "J2",
+        "members": [
+          "C7",
+          "R23",
+          "R24",
+          "Q2",
+          "Q3",
+          "R9",
+          "R25",
+          "R26",
+          "R8"
+        ]
+      },
+      {
+        "name": "ldo",
+        "anchor": "U3",
+        "members": [
+          "U7",
+          "C3",
+          "C4",
+          "R6",
+          "R7"
+        ]
+      },
+      {
+        "name": "module",
+        "anchor": "U1",
+        "members": [
+          "C10",
+          "C11",
+          "C5",
+          "R10",
+          "C12",
+          "R11",
+          "R12",
+          "R13"
+        ]
+      },
+      {
+        "name": "signal_pads",
+        "anchor": "J4",
+        "members": [
+          "D12",
+          "D13",
+          "D14"
+        ]
+      },
+      {
+        "name": "qwiic",
+        "anchor": "J3",
+        "members": [
+          "U8",
+          "C15",
+          "C16",
+          "D11"
+        ]
+      },
+      {
+        "name": "sensor",
+        "anchor": "U5",
+        "members": [
+          "C13",
+          "C14",
+          "R14"
+        ]
+      }
+    ],
+    "separation": [
+      {
+        "a": [
+          "U5"
+        ],
+        "b": [
+          "U1",
+          "U2",
+          "U3",
+          "U6"
+        ],
+        "min_mm": 10,
+        "reason": "BME280 self-heating error from module/LDO/charger/limiter copper conduction; no pour under U5."
+      }
+    ],
+    "sides": [
+      {
+        "ref": "U1",
+        "side": "front",
+        "reason": "single-sided assembly; antenna keep-out"
+      },
+      {
+        "ref": "J1",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "J2",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "J3",
+        "side": "front",
+        "reason": "Qwiic cable mates from the top"
+      },
+      {
+        "ref": "SW1",
+        "side": "front",
+        "reason": "RESET pressable"
+      },
+      {
+        "ref": "SW2",
+        "side": "front",
+        "reason": "BOOT pressable"
+      },
+      {
+        "ref": "U5",
+        "side": "front",
+        "reason": "sensor port faces open air"
+      },
+      {
+        "ref": "D10",
+        "side": "front",
+        "reason": "status LED visible"
+      },
+      {
+        "ref": "D2",
+        "side": "front",
+        "reason": "charge LED visible"
+      },
+      {
+        "ref": "U6",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "U7",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "U8",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "Q2",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "Q3",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D1",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D4",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D11",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D12",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D13",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      },
+      {
+        "ref": "D14",
+        "side": "front",
+        "reason": "single-sided SMD assembly"
+      }
+    ],
+    "_mounting_notes": "No mounting holes (requirements section 5): board_init must not add default holes."
+  },
+  "blocks": [
+    {
+      "topology": "usbc-sink",
+      "block": "B1",
+      "name": "J1 USB-C 2.0 sink, 5.1k Rd x2 with the clamp D4, SMF6.0A VBUS TVS, USBLC6-2SC6 on D+/D-, then the TPS25200 limiter U6",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 5.0,
+        "vout_v": 5.0,
+        "iout_a": 0.55,
+        "pdiss_w": 0.03,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "li-charger",
+      "block": "B2",
+      "name": "U2 MCP73831-2 linear 1S charger at 100 mA + LM66200 switch-over U7",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 5.0,
+        "vout_v": 4.2,
+        "iout_a": 0.1,
+        "pdiss_w": 0.2,
+        "board_layers": 2,
+        "integration_kind": "integrated-fet"
+      }
+    },
+    {
+      "topology": "ldo",
+      "block": "B3",
+      "name": "U3 RT9080-33 600 mA LDO, VSYS -> +3V3",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 5.0,
+        "vout_v": 3.3,
+        "iout_a": 0.45,
+        "pdiss_w": 0.34,
+        "board_layers": 2,
+        "integration_kind": "integrated-fet"
+      }
+    },
+    {
+      "topology": "mcu",
+      "block": "B4",
+      "name": "U1 ESP32-C3-MINI-1-N4 module (PCB antenna), native USB-Serial-JTAG",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 3.3,
+        "iout_a": 0.35,
+        "pdiss_w": 1.2,
+        "board_layers": 2,
+        "fsw_khz": 160000
+      }
+    },
+    {
+      "topology": "bme280",
+      "block": "B5",
+      "name": "U5 BME280 T/RH/P, I2C 0x76, shared with Qwiic J3 behind the one-way switch U8",
+      "operating_point": {
+        "source_kind": "usb",
+        "vin_v": 3.3,
+        "iout_a": 0.001,
+        "pdiss_w": 0.003,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "reverse-battery-guard",
+      "block": "B6",
+      "name": "J2 battery socket; Q2 in the minus wire, turned off by Q3 when the cell is backwards",
+      "operating_point": {
+        "source_kind": "battery",
+        "vin_v": 3.7,
+        "vout_v": 3.6,
+        "iout_a": 0.45,
+        "pdiss_w": 0.05,
+        "board_layers": 2
+      }
+    },
+    {
+      "topology": "ideal-diode",
+      "block": "B7",
+      "name": "U8 LM66100, one-way switch from +3V3 to J3's 3.3 V pin",
+      "operating_point": {
+        "vin_v": 3.3,
+        "vout_v": 3.3,
+        "iout_a": 0.1,
+        "pdiss_w": 0.001,
+        "board_layers": 2,
+        "source_kind": "usb",
+        "integration_kind": "integrated-fet"
+      },
+      "_notes": "CE is tied to VOUT, so U8 turns off when J3's pin is higher than +3V3. iout_a is the Qwiic reserve."
+    }
+  ],
+  "planes": [
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "region": [
+        100.5,
+        100.5,
+        136.3,
+        139.3
+      ],
+      "priority": 0,
+      "clearance": 0.2,
+      "connect": "thermal"
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "region": [
+        108.7,
+        139.3,
+        136.3,
+        143.5
+      ],
+      "priority": 0,
+      "clearance": 0.2,
+      "connect": "thermal"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        100.5,
+        100.5,
+        136.3,
+        139.3
+      ],
+      "priority": 0,
+      "clearance": 0.2,
+      "connect": "thermal"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        108.7,
+        139.3,
+        136.3,
+        143.5
+      ],
+      "priority": 0,
+      "clearance": 0.2,
+      "connect": "thermal"
+    },
+    {
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "region": [
+        120.0,
+        102.7,
+        127.4,
+        104.5
+      ],
+      "priority": 2,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "region": [
+        124.95,
+        104.5,
+        125.85,
+        105.1
+      ],
+      "priority": 2,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+3V3",
+      "layer": "F.Cu",
+      "region": [
+        126.9,
+        104.5,
+        127.4,
+        105.25
+      ],
+      "priority": 2,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "region": [
+        122.4,
+        133.6,
+        128.1,
+        134.85
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "region": [
+        122.35,
+        134.85,
+        122.85,
+        136.8
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "region": [
+        127.1,
+        128.1,
+        128.1,
+        133.6
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBUS",
+      "layer": "F.Cu",
+      "region": [
+        126.05,
+        126.05,
+        128.1,
+        128.1
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+5V",
+      "layer": "F.Cu",
+      "region": [
+        126.1,
+        113.35,
+        127.1,
+        124.55
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+5V",
+      "layer": "F.Cu",
+      "region": [
+        127.1,
+        113.35,
+        128.2,
+        114.9
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+5V",
+      "layer": "F.Cu",
+      "region": [
+        124.65,
+        120.25,
+        126.1,
+        121.55
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "+5V",
+      "layer": "F.Cu",
+      "region": [
+        127.1,
+        115.25,
+        127.9,
+        117.75
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VSYS",
+      "layer": "F.Cu",
+      "region": [
+        126.7,
+        106.55,
+        127.65,
+        108.9
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VSYS",
+      "layer": "F.Cu",
+      "region": [
+        126.7,
+        108.9,
+        128.2,
+        113.05
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        129.65,
+        132.4,
+        132.35,
+        133.85
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        129.65,
+        133.85,
+        131.8,
+        135.2
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        129.65,
+        124.6,
+        130.5,
+        132.4
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        130.5,
+        124.6,
+        131.65,
+        125.2
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        130.55,
+        123.85,
+        132.3,
+        124.6
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        131.5,
+        115.25,
+        132.5,
+        123.85
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        130.7,
+        117.15,
+        131.5,
+        117.75
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "VBAT",
+      "layer": "F.Cu",
+      "region": [
+        131.05,
+        113.3,
+        132.5,
+        115.25
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "/power/CELL_NEG",
+      "layer": "F.Cu",
+      "region": [
+        132.9,
+        131.05,
+        133.7,
+        134.05
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "/power/CELL_NEG",
+      "layer": "F.Cu",
+      "region": [
+        132.35,
+        134.05,
+        133.7,
+        135.2
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "/power/CELL_NEG",
+      "layer": "F.Cu",
+      "region": [
+        133.7,
+        132.15,
+        136.1,
+        134.4
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "/power/CELL_NEG1",
+      "layer": "F.Cu",
+      "region": [
+        134.4,
+        127.3,
+        136.1,
+        130.35
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "/power/CELL_NEG2",
+      "layer": "F.Cu",
+      "region": [
+        134.4,
+        122.7,
+        136.1,
+        125.5
+      ],
+      "priority": 3,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        127.65,
+        106.0,
+        128.55,
+        107.6
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        127.65,
+        107.6,
+        131.2,
+        108.85
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        128.4,
+        108.85,
+        131.2,
+        110.9
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        128.75,
+        116.3,
+        129.85,
+        120.4
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        129.85,
+        117.95,
+        131.3,
+        118.85
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        128.0,
+        114.3,
+        131.3,
+        116.6
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "region": [
+        108.6,
+        102.2,
+        115.4,
+        109.1
+      ],
+      "priority": 1,
+      "clearance": 0.2,
+      "connect": "solid"
+    }
+  ],
+  "_planes_notes": "GND on both sides, left out round U5 so the sensor stays cool. In front, VBUS, +5V, VSYS, VBAT and +3V3 are drawn as areas between their parts. Two small GND areas carry U3's and U2's heat to the back through vias."
+}
