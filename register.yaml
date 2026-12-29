@@ -71,6 +71,7 @@ products:
     title: USB-C STM32G0 temperature/humidity sensor node
     revs:
       A: {dir: PCB-0015-A_g0-sense, date: 2026-09-05, bom: PCB-0015-A_g0-sense/fab/BOM.csv}
+      B: {dir: PCB-0015-B_g0-sense, date: 2026-12-28, bom: PCB-0015-B_g0-sense/fab/BOM.csv, change: "U1 has more copper to cool it, so the board is 52 x 40 mm. The surge clamp sits behind the fuse. The USB CC lines and the headers have static protection. The Qwiic socket's 3.3 V goes through U4, which blocks current coming back. The faults that newer checks found in A are fixed."}
   PCB-0016:
     title: low-cost USB-C PD trigger (CH224K)
     revs:

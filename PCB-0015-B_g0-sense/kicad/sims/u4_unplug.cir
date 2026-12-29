@@ -1,0 +1,52 @@
+* u4_unplug.cir - both boards run, then someone pulls this board's USB cable. Does J2 keep it on?
+* netlist: ../PCB-0015-B_g0-sense.net
+* names: VBUS + +5V = p5v, +3V3 = p3v3, /main/+3V3_J2 = j2, U4's CE = ce, D2's anode side = led,
+*   GND = 0
+* covers: U4 U1 R3 D2 C2 C3
+* other board: 3.3 V of its own behind 50 mohm. It comes on at 50 ms. USB goes at 200 ms.
+* U4 (LM66100 datasheet p.5): opens when CE is over VIN by voff, 35 mV typical, 0 to 80 mV. Closes
+*   when CE is 250 mV under it. 79 mohm. 2 us late (tOFF). Open, 680 k. Body diode VIN to VOUT.
+* U1: 3.3 V behind 50 mohm, can't take current back. AMS says it has a diode from output to input;
+*   a plain silicon diode stands in for it. It draws 5 mA from its input (AMS p.3, typical).
+* this board draws 20 mA from +3V3, less when the rail is under 2 V.
+* D2: red LED, 1.9 V at 2 mA.
+.param voff=0.035
+VJ2 j2src 0 PWL(0 0 50m 0 51m 3.3)
+RJ2 j2src j2 0.05
+C15 j2 0 1u
+Bce ce 0 V = V(j2)
+* 2 us late: a matched line, twice in, once out
+Bcmp cmpin 0 V = 2*(V(p3v3) - V(ce))
+Rcmp cmpin ta 50
+Tcmp ta 0 tb 0 Z0=50 TD=2u
+Rterm tb 0 50
+Vu4 p3v3 u4in DC 0
+SU4 u4in j2 tb 0 u4sw OFF
+.model u4sw SW(VT={(0.25-voff)/2} VH={(0.25+voff)/2} RON=0.079 ROFF=680k)
+DU4 p3v3 j2 dbody
+.model dbody D(IS=4e-11 N=1)
+R3 p3v3 led 680
+DD2 led 0 dred
+.model dred D(IS=2.6e-19 N=2)
+C11 p3v3 0 4.7u
+C14 p3v3 0 1u
+RC3 p3v3 c3t 3
+C3 c3t 0 22u
+Bload p3v3 0 I = 0.02 * min(1, max(0, V(p3v3)/2))
+VUSB usb 0 PWL(0 0 5m 0 6m 5)
+VPULL pull 0 PWL(0 1 200m 1 200.01m 0)
+SUSB usb p5v pull 0 usbsw ON
+.model usbsw SW(VT=0.5 VH=0.1 RON=0.385 ROFF=1g)
+C2 p5v 0 10u
+Biq p5v 0 I = 0.005 * min(1, max(0, V(p5v)/2))
+DU1 p3v3 p5v dsi
+.model dsi D(IS=1e-13 N=1)
+Bu1 u1o 0 V = min(3.3, max(0, V(p5v)-1.1))
+DU1o u1o p3v3 dideal
+.model dideal D(IS=1e-6 N=0.02 RS=0.05)
+.tran 20u 400m 0 20u
+.measure tran rail_both FIND v(p3v3) AT=190m
+.measure tran rail_pulled FIND v(p3v3) AT=390m
+.measure tran vbus_pulled FIND v(p5v) AT=390m
+.measure tran i_u4_pulled FIND i(vu4) AT=390m
+.end

@@ -1,0 +1,24 @@
+* u1_dropout.cir - does +3V3 hold at 0.3 A when USB is low, and how hot is U1 when USB is high?
+* netlist: ../PCB-0015-B_g0-sense.net
+* names: VBUS = vbus, +5V = p5v, +3V3 = p3v3, GND = 0
+* covers: U1 F1
+* U1: a boundary model. Its output is 3.3 V, or its input less the dropout when that is lower.
+*   Dropout 1.3 V: the most at 0.8 A (AMS1117 datasheet p.2). The sheet has no row at 0.3 A and
+*   says it is lower there (p.1), so this is on the safe side. Own current 11 mA, the most (p.2).
+*   90 C/W: the sheet's figure for SOT-223 with little copper. Room at 40 C.
+* F1: 0.385 ohm, the most an hour after a trip or after soldering (LCSC C976303).
+* load: 0.3 A, the rail current declared in architecture/power_tree.md.
+.param vset=3.3 vdo=1.3 iq=11m iload=0.3 theta=90 tamb=40
+VBUS vbus 0 DC 5
+RF1 vbus p5v 0.385
+Breg reg 0 V = min({vset}, V(p5v) - {vdo})
+Vout reg p3v3 DC 0
+Bin p5v 0 I = I(Vout) + {iq}
+Iload p3v3 0 DC {iload}
+Btj tj 0 V = {tamb} + {theta}*((V(p5v)-V(p3v3))*I(Vout) + V(p5v)*{iq})
+.dc VBUS 4.2 5.7 0.05
+.measure dc rail_4v75 FIND v(p3v3) AT=4.75
+.measure dc rail_4v5 FIND v(p3v3) AT=4.5
+.measure dc tj_5v0 FIND v(tj) AT=5.0
+.measure dc tj_5v5 FIND v(tj) AT=5.5
+.end

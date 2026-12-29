@@ -32,6 +32,7 @@ Layers and size come from each board's KiCad file. Stage is the hwde phase recor
 | [PCB-0013-A](PCB-0013-A_bb-amp) | Block-basics bridge-sensor amplifier | 2 | 48.0 x 28.3 | P9 |
 | [PCB-0014-A](PCB-0014-A_bb-adc) | Block-basics 12-bit single-channel ADC | 2 | 54.8 x 34.9 | P9 |
 | [PCB-0015-A](PCB-0015-A_g0-sense) | USB-C STM32G0 temperature/humidity sensor node | 2 | 35.8 x 28.3 | P10 |
+| [PCB-0015-B](PCB-0015-B_g0-sense) | The same, with a cooler regulator, static protection and A's faults fixed | 2 | 52 x 40 | P9 |
 | [PCB-0016-A](PCB-0016-A_pd-trigger-lite) | Low-cost USB-C PD trigger (CH224K) | 2 | 25 x 15 | P8 |
 | [PCB-0016-B](PCB-0016-B_pd-trigger-lite-dip) | The same, voltage picked with a DIP switch | 2 | 25 x 21 | P9 |
 | [PCB-0017-A](PCB-0017-A_stereo-class-d-amp) | TPA3118D2 stereo class-D amplifier, 12 V | 2 | 53.5 x 36.8 | P7 |

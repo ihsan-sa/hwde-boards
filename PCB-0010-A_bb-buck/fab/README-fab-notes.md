@@ -42,11 +42,19 @@ fillet. A cold joint there is a 2.6 A return path.
 By design (the board is a deliberately minimal study article), so **the silk
 is the only defense**:
 
-- **J1 = INPUT.** Silk reads `VIN`, with `+` marking pin 1. Pin 2 is ground.
+- **J1 = INPUT.** Silk reads `VIN`, with `+` marking pin 1 and `-` marking
+  pin 2 (ground). The `-` is just below the terminal block.
 - **J2 = OUTPUT.** Silk reads `5V OUT`, with `-` marking pin 2. Pin 1 is +5 V.
 
 J1 and J2 are the same physical part. Connecting the 24 V supply backwards
-to J1 destroys U1.
+to J1 destroys U1 (LMR33630ADDAR): its VIN pin sees the reversed voltage and
+is rated to -0.3 V.
+
+**Accepted for this board (ac80e, an agent, 2026-12-28; the person has not
+approved it).** The brief's build mode leaves protection out
+(`requirements.md`). Check the polarity before switching the supply on. A
+later revision that adds protection would put a series diode or P-FET in the
+`VIN` wire.
 
 ## 4. Bench operating notes (for whoever brings this up)
 
@@ -62,6 +70,13 @@ to J1 destroys U1.
 - Regulation holds +/-3 % and <= 50 mV ripple from ~200 mA to 2 A. Below
   ~200 mA the converter enters PFM/burst mode: ripple and output voltage
   both rise, and that is expected, not a fault.
+
+**If the feedback divider fails, the output can rise to the input voltage.**
+One open or shorted part of R1/R2 can turn U1 fully on, and nothing on the
+board cuts it off. So power up with no load, measure 5 V at J2, then connect
+the load. Only connect a load that can survive 30 V. **Accepted for this
+board (ac80e, an agent, 2026-12-28; the person has not approved it)**, on the
+same build-mode grounds. Do not reuse this board to feed electronics.
 
 ## 5. What this board deliberately does NOT have
 

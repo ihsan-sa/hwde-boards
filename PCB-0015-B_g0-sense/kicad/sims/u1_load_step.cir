@@ -1,0 +1,29 @@
+* u1_load_step.cir - how long do the capacitors alone hold +3V3 up when 200 mA switches on at once?
+* netlist: ../PCB-0015-B_g0-sense.net
+* names: +3V3 = p3v3, /main/+3V3_J2 = j2, GND = 0
+* covers: U1 C3 C10 C11 C13 C14 C15 C16
+* load: 100 mA for U3's heater, the most (SHT4x datasheet 7.3, Table 4), and 100 mA for a board
+*   on J2, the reserve in architecture/power_tree.md, in the same 50 ns.
+* U1: not modelled. AMS prints no load-step plot and no bandwidth, so its current stays where it
+*   was before the step. The number is the time U1 has to react. Check the real dip on a scope.
+* C3: 3 ohm in series, its ESR at 100 kHz (LCSC C122643). At this speed it helps little.
+* U4: on, 0.14 ohm, the most at 3.6 V (LM66100 datasheet p.5).
+V1 set 0 DC 3.3
+Rset set hold 1
+* a 1 H choke keeps the current that flowed before the step
+Lset hold p3v3 1
+RC3 p3v3 c3t 3
+C3 c3t 0 22u
+C11 p3v3 0 4.7u
+C14 p3v3 0 1u
+C10 p3v3 0 100n
+C13 p3v3 0 100n
+C16 p3v3 0 100n
+RU4 p3v3 j2 0.14
+C15 j2 0 1u
+Iheat p3v3 0 PULSE(0 100m 10u 50n 50n 80u 1)
+Ij2 j2 0 PULSE(0 100m 10u 50n 50n 80u 1)
+.tran 20n 60u 0 20n
+.measure tran t_low WHEN v(p3v3)=2.97 FALL=1
+.measure tran hold_us PARAM='(t_low-10u)*1e6'
+.end

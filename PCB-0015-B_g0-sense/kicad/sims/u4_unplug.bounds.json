@@ -1,0 +1,6 @@
+[
+ {"measure": "rail_pulled", "max": 3.6, "severity": "error",
+  "msg": "+3V3 after the USB cable is pulled with a live 3.3 V board on J2: no more than U2 and U3 run at (3.6 V)"},
+ {"measure": "vbus_pulled", "max": 0.8, "severity": "warning",
+  "msg": "V left on the USB socket after the cable is pulled with a live board on J2. U4 is already on and opens only when J2 is 0 to 80 mV higher, so it stays on, and U1 passes current from output to input. A USB-C charger switches on only once VBUS is under 0.8 V (vSafe0V). Nothing goes over a limit. README says to unplug J2 before USB"}
+]

@@ -1,0 +1,60 @@
+* u4_backfeed.cir - this board has no USB power and a live board sits on J2. What gets in?
+*   Then USB comes on. Does +3V3 come up as it should?
+* netlist: ../PCB-0015-B_g0-sense.net
+* names: VBUS = vbus, +5V = p5v, +3V3 = p3v3, /main/+3V3_J2 = j2, /main/SDA + /main/SCL = bus,
+*   U4's CE = ce, D2's anode side = led, GND = 0
+* covers: U4 R10 R11 R3 D2 U1
+* other board: 3.465 V (3.3 V + 5 %) and its own 2.2k pull-ups on both lines. The two lines are
+*   drawn as one, so R10 and R11 are in parallel, and so are the other board's two.
+* U4 (LM66100 datasheet p.5): opens when CE is 80 mV over VIN and closes when CE is 250 mV under
+*   it, the slowest of each. 79 mohm. 2 us late (tOFF). Open, 680 k: 5.1 uA at 3.465 V, the most
+*   it leaks up to 105 C. Body diode VIN to VOUT, 0.5 V at 10 mA.
+* U1: held off until USB comes on. AMS says it has a diode from output to input; a plain silicon
+*   diode stands in for it. On, it is 3.3 V behind 50 mohm and can't take current back.
+* D2: red LED, 1.9 V at 2 mA.
+* left out: U2 and U3. What they draw with no power isn't in their datasheets. It would pull
+*   +3V3 lower than shown.
+.param R10=1500 R11=1500 rext=2200 ce_to_gnd=0
+VJ2 j2src 0 PWL(0 0 1m 0 2m 3.465)
+RJ2 j2src j2 0.05
+Vce_out ce_v 0 DC 0
+Bce ce 0 V = {ce_to_gnd} > 0.5 ? 0 : V(j2)
+* 2 us late: a matched line, twice in, once out
+Bcmp cmpin 0 V = 2*(V(p3v3) - V(ce))
+Rcmp cmpin ta 50
+Tcmp ta 0 tb 0 Z0=50 TD=2u
+Rterm tb 0 50
+Vu4 p3v3 u4in DC 0
+SU4 u4in j2 tb 0 u4sw OFF
+.model u4sw SW(VT=0.085 VH=0.165 RON=0.079 ROFF=680k)
+DU4 p3v3 j2 dbody
+.model dbody D(IS=4e-11 N=1)
+C15 j2 0 1u
+Rbus j2src bus {rext/2}
+R10p bus p3v3 {R10*R11/(R10+R11)}
+R3 p3v3 led 680
+DD2 led 0 dred
+.model dred D(IS=2.6e-19 N=2)
+C11 p3v3 0 4.7u
+C14 p3v3 0 1u
+RC3 p3v3 c3t 3
+C3 c3t 0 22u
+VUSB usb 0 PWL(0 0 200m 0 201m 5)
+SUSB usb p5v usb 0 usbsw OFF
+.model usbsw SW(VT=1 VH=0.1 RON=0.385 ROFF=1g)
+C2 p5v 0 10u
+DU1 p3v3 p5v dsi
+.model dsi D(IS=1e-13 N=1)
+Bu1 u1o 0 V = min(3.3, max(0, V(p5v)-1.1))
+DU1o u1o p3v3 dideal
+.model dideal D(IS=1e-6 N=0.02 RS=0.05)
+.options savecurrents
+.tran 20u 400m 0 20u
+.measure tran i_u4_off FIND i(vu4) AT=190m
+.measure tran leak_ua PARAM='-i_u4_off*1e6'
+.measure tran rail_off FIND v(p3v3) AT=190m
+.measure tran v5_off FIND v(p5v) AT=190m
+.measure tran bus_off FIND v(bus) AT=190m
+.measure tran bus_over PARAM='bus_off-rail_off'
+.measure tran rail_on FIND v(p3v3) AT=390m
+.end

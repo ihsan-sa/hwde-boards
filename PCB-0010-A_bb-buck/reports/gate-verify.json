@@ -3,8 +3,8 @@
   "gate": "verify",
   "phase": "P8",
   "tool": "verify",
-  "input": "kicad/PCB-0010-A_bb-buck.kicad_pcb",
-  "input_digest": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
+  "input": "PCB-0010-A_bb-buck/kicad/PCB-0010-A_bb-buck.kicad_pcb",
+  "input_digest": "sexpr_no_uuid:a9239df67afa0e3bd530b939a7efcadc8b26d96084b2f1f491cd8433b5737849",
   "status": "pass",
   "criteria": {
     "fail_severities": [
@@ -13,16 +13,16 @@
     "max_count": 0
   },
   "counts": {
-    "total": 28,
+    "total": 26,
     "by_severity": {
-      "warning": 24,
+      "warning": 22,
       "info": 4
     },
     "by_source": {
       "check_return_path": 1,
       "check_current": 1,
       "check_thermal": 1,
-      "check_silk": 6,
+      "check_silk": 4,
       "check_route_style": 2,
       "check_ratings": 2,
       "check_body_clash": 1,
@@ -41,7 +41,7 @@
       "check_diffpair": 0,
       "check_creepage": 0,
       "check_thermal": 1,
-      "check_silk": 6,
+      "check_silk": 4,
       "check_route_style": 2,
       "check_mating": 0,
       "check_pdn": 0,
@@ -100,7 +100,7 @@
   },
   "failing_count": 0,
   "failing": [],
-  "warnings_count": 28,
+  "warnings_count": 26,
   "warnings": [
     {
       "check": "check_return_path",
@@ -340,61 +340,6 @@
       "nearest_mm": 0.025
     },
     {
-      "check": "check_silk",
-      "severity": "warning",
-      "pos": [
-        31.67,
-        53.38
-      ],
-      "layer": null,
-      "net": null,
-      "refs": [
-        "J1"
-      ],
-      "msg": "J1: 1 of its 2 pins have no name on the silk within 5 mm (2 GND). Wired from the board alone, power can go in the wrong way round. Print each net's name, or the pin's number, beside its pin",
-      "source": "check_silk",
-      "items": [
-        {
-          "msg": "J1: 1 of its 2 pins have no name on the silk within 5 mm (2 GND). Wired from the board alone, power can go in the wrong way round. Print each net's name, or the pin's number, beside its pin",
-          "pos": [
-            31.67,
-            53.38
-          ]
-        }
-      ],
-      "kind": "pin_labels_missing",
-      "ref": "J1",
-      "form": "pins",
-      "pins": [
-        "2"
-      ],
-      "nets": [
-        "GND"
-      ],
-      "pins_needed": 2
-    },
-    {
-      "check": "check_silk",
-      "severity": "warning",
-      "pos": null,
-      "layer": null,
-      "net": null,
-      "refs": [],
-      "msg": "nothing printed on the board gives its name or its revision. Two revisions on one bench look the same. Print both on the silk (place_edit.py add_text)",
-      "source": "check_silk",
-      "items": [
-        {
-          "msg": "nothing printed on the board gives its name or its revision. Two revisions on one bench look the same. Print both on the silk (place_edit.py add_text)",
-          "pos": null
-        }
-      ],
-      "kind": "board_marking_missing",
-      "missing": [
-        "its name",
-        "its revision"
-      ]
-    },
-    {
       "check": "check_route_style",
       "severity": "warning",
       "pos": [
@@ -596,11 +541,11 @@
         "J1",
         "J2"
       ],
-      "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+      "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT/SWITCH or rail-name silk text sits within 3 mm of its body: a wire meant for one goes into the other. Label it on silk",
       "source": "check_mate_pins",
       "items": [
         {
-          "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+          "msg": "J1 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J2 but carries +VIN, and no IN/OUT/SWITCH or rail-name silk text sits within 3 mm of its body: a wire meant for one goes into the other. Label it on silk",
           "pos": [
             31.72,
             53.38
@@ -629,11 +574,11 @@
         "J1",
         "J2"
       ],
-      "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+      "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT/SWITCH or rail-name silk text sits within 3 mm of its body: a wire meant for one goes into the other. Label it on silk",
       "source": "check_mate_pins",
       "items": [
         {
-          "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT or rail-name silk text sits within 3 mm: a wire meant for one goes into the other. Label it on silk",
+          "msg": "J2 (CONN-TH_P5.08_KF128-5.08-2P) is the same screw terminal as J1 but carries +5V, and no IN/OUT/SWITCH or rail-name silk text sits within 3 mm of its body: a wire meant for one goes into the other. Label it on silk",
           "pos": [
             48.77,
             53.83
@@ -1099,7 +1044,7 @@
       "check_antenna": "no module reference/rf_modules.yaml knows, and no pcb_antennas row",
       "check_backfeed": "no two rails whose sources are known can be on and off apart",
       "check_body_clash": "no 3D model could be read",
-      "check_calcs": "no design ledger at kicad/design, and 11 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
+      "check_calcs": "no design ledger at PCB-0010-A_bb-buck/kicad/design, and 11 parts need a calc: write design/calcs.yaml (eng/README.md) for every value a calc sets",
       "check_cap_load": "no op-amp found",
       "check_connector_fit": "2 connector(s) on the board, none with an extraction or a stock lead to check against",
       "check_crystal": "no crystal with both lines on one chip",
@@ -1210,7 +1155,7 @@
     }
   },
   "input_hashes": {
-    "pcb": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
+    "pcb": "sexpr_no_uuid:a9239df67afa0e3bd530b939a7efcadc8b26d96084b2f1f491cd8433b5737849",
     "sch": "sexpr_no_uuid:364658341078579e6753f7261d1be7381608b174bcdc23f7c5b3d9860b24fc97",
     "pro": "json_canonical:e708580c255df05a7070614fa638666a116b4a0cf22255655bd39ceb1467ef3b",
     "dru": "text_eol:3cc1b487a41ab0010cc2a5db59774129fbaf9fd2b1f17a133dc51a793e88236d",
@@ -1228,12 +1173,12 @@
   "record_result": {
     "ok": true,
     "recorded": true,
-    "workspace": ".",
+    "workspace": "PCB-0010-A_bb-buck",
     "gate": "verify",
     "status": "pass",
-    "attempts": 8,
+    "attempts": 11,
     "inputs": {
-      "pcb": "sexpr_no_uuid:74d8740fcfb25fec4b3f0bde5c65455fb6f3042928794660b097f75cc2390e19",
+      "pcb": "sexpr_no_uuid:a9239df67afa0e3bd530b939a7efcadc8b26d96084b2f1f491cd8433b5737849",
       "sch": "sexpr_no_uuid:364658341078579e6753f7261d1be7381608b174bcdc23f7c5b3d9860b24fc97",
       "pro": "json_canonical:e708580c255df05a7070614fa638666a116b4a0cf22255655bd39ceb1467ef3b",
       "dru": "text_eol:3cc1b487a41ab0010cc2a5db59774129fbaf9fd2b1f17a133dc51a793e88236d",

@@ -1,0 +1,8 @@
+[
+ {"measure": "leak_ua", "max": 10, "severity": "error",
+  "msg": "uA back through U4 with this board off and 3.465 V on J2. U4 leaks 5.1 uA at most up to 105 C (LM66100 datasheet p.5). With CE on ground instead of VOUT this fails: the other board then feeds this whole board"},
+ {"measure": "rail_on", "min": 3.201, "max": 3.6, "severity": "error",
+  "msg": "+3V3 after USB comes on with J2 still live: at least AMS's lowest output (3.201 V, p.2) and no more than U2 and U3 run at (3.6 V)"},
+ {"measure": "bus_over", "max": 0.3, "severity": "warning",
+  "msg": "V on SDA and SCL over +3V3 with this board off and a live board on J2. U3's pins may go 0.3 V over its supply (SHT4x datasheet, Absolute Maximum Ratings). The other board's 2.2k pull-ups cause it, under 1 mA a line. README says to power both boards together"}
+]

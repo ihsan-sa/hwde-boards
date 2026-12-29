@@ -1,0 +1,41 @@
+* u4_hotfeed.cir - this board runs from USB and J2 is then fed 3.465 V. How high does +3V3 go?
+* netlist: ../PCB-0015-B_g0-sense.net
+* names: +3V3 = p3v3, /main/+3V3_J2 = j2, GND = 0
+* covers: U4 C15 C11 C14
+* source: 3.465 V (3.3 V + 5 %) behind 50 mohm and 150 nH, about 15 cm of Qwiic lead, through a
+*   contact that closes at 20 us.
+* U4 (LM66100 datasheet p.5): opens at 80 mV, the most, so 1 A flows back first (IRCB); closes at
+*   250 mV. 79 mohm. 2 us late (tOFF). Body diode VIN to VOUT, 0.5 V at 10 mA.
+* U1: 3.3 V behind 50 mohm. It gives current and can't take any, so nothing but the load pulls the
+*   rail back down. This board draws 20 mA, a light load, the worse way round.
+.param vfeed=3.465
+VF f 0 DC {vfeed}
+RF f f1 0.05
+LF f1 f2 150n
+Ssw f2 j2 sw 0 plug OFF
+.model plug SW(VT=0.5 VH=0.1 RON=1m ROFF=1g)
+Vsw sw 0 PULSE(0 1 20u 100n 100n 1 2)
+Bcmp cmpin 0 V = 2*(V(p3v3) - V(j2))
+Rcmp cmpin ta 50
+Tcmp ta 0 tb 0 Z0=50 TD=2u
+Rterm tb 0 50
+Vu4 p3v3 u4in DC 0
+SU4 u4in j2 tb 0 u4sw ON
+.model u4sw SW(VT=0.085 VH=0.165 RON=0.079 ROFF=680k)
+DU4 p3v3 j2 dbody
+.model dbody D(IS=4e-11 N=1)
+C15 j2 0 1u
+C11 p3v3 0 4.7u
+C14 p3v3 0 1u
+RC3 p3v3 c3t 3
+C3 c3t 0 22u
+Iown p3v3 0 DC 20m
+VU1 u1o 0 DC 3.3
+DU1o u1o p3v3 dideal
+.model dideal D(IS=1e-6 N=0.02 RS=0.05)
+.ic v(p3v3)=3.3 v(j2)=3.3 v(c3t)=3.3 v(tb)=0
+.tran 10n 300u 0 10n
+.measure tran rail_max MAX v(p3v3) FROM=20u TO=300u
+.measure tran rev_pk_a MIN i(vu4) FROM=20u TO=300u
+.measure tran rev_pk PARAM='-rev_pk_a'
+.end
