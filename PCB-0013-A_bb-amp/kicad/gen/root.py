@@ -118,8 +118,8 @@ Passives, by pin: R1 (1,2) across U1 pins 2-3; R2 +3V3 -> /VREF_SET; R3
 /VREF_SET -> GND; C4 /VREF_SET -> GND; R4 /VOUT -> /FB2; R5 /FB2 -> /VREF;
 C1/C2/C3 +3V3 -> GND.
 Connectors: J1 (1 /IN_N, 2 /IN_P, 3 GND), J2 (1 /VOUT, 2 GND),
-J3 (1 +3V3, 2 GND) - J2/J3 per sheets.md s2; J1's two signal poles are
-DELIBERATELY the reverse of sheets.md's order, see below.
+J3 (1 +3V3, 2 GND) - per sheets.md s2; J1's two signal poles were swapped
+there after P6, see below.
 
 *** J1 POLE ORDER IS IN- / IN+ / GND, NOT IN+ / IN- / GND. ***
 sheets.md s2 tabulated J1 pin 1 = /IN_P, pin 2 = /IN_N.  P6 found that this
